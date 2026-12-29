@@ -1,0 +1,641 @@
+"""Stdlib unit tests for dispatches, build_site, prepare_public_export, and publish_cycle."""
+
+from __future__ import annotations
+
+import json
+import shutil
+import sys
+import tempfile
+import unittest
+import xml.etree.ElementTree as ET
+from datetime import datetime, timezone
+from pathlib import Path
+
+TOOLS_DIR = Path(__file__).resolve().parent.parent / "tools"
+sys.path.insert(0, str(TOOLS_DIR))
+
+from build_site import build_site  # noqa: E402
+from chron_common import atomic_write_json, atomic_write_text  # noqa: E402
+from draft_dispatch import build_plan  # noqa: E402
+from prepare_public_export import stage_public_export  # noqa: E402
+from publish_cycle import compute_cycle_status  # noqa: E402
+from validate import validate_repo  # noqa: E402
+
+
+class SiteAndDispatchTests(unittest.TestCase):
+    def setUp(self) -> None:
+        self.tmp = Path(tempfile.mkdtemp(prefix="test_chron_site_"))
+        self.root = self.tmp / "chron"
+        self.state = self.tmp / "state"
+        self.lit = self.tmp / "lit"
+        for d in (
+            "actors",
+            "ledger/metrics",
+            "arcs",
+            "lessons",
+            "essays",
+            "chapters",
+            "dispatches",
+            "editorial",
+            "export",
+        ):
+            (self.root / d).mkdir(parents=True, exist_ok=True)
+        for d in ("experiments", "prs", "comments", "decisions", "events"):
+            (self.state / d).mkdir(parents=True, exist_ok=True)
+        (self.lit / "export").mkdir(parents=True, exist_ok=True)
+        atomic_write_json(
+            self.lit / "export" / "manifest.json",
+            {"contract_version": "1.0", "content_hash": "abc123", "ids": {"trick:known": {"type": "trick"}}},
+        )
+        atomic_write_json(
+            self.root / "inputs.lock.json",
+            {
+                "colabfold_lit": {
+                    "contract_version": "1.0",
+                    "content_hash": "abc123",
+                    "cited_ids": {"trick:known": {"type": "trick", "title": "Known", "status": "active"}},
+                }
+            },
+        )
+        atomic_write_json(
+            self.root / "site.config.json",
+            {
+                "title": "Test Chronicle",
+                "subtitle": "Fixture subtitle.",
+                "base_url": "https://example.github.io/test-chronicle",
+                "repo_url": "https://github.com/example/test-chronicle",
+                "upstream_agents_repo": "https://github.com/sokrypton/colabfold-agents",
+                "upstream_cuda_repo": "https://github.com/sokrypton/colabfold-cuda",
+                "license_code": "MIT",
+                "license_content": "CC BY 4.0",
+            },
+        )
+        atomic_write_json(
+            self.root / "editorial" / "personas.json",
+            {
+                "schema_version": "1.0",
+                "disclosure": "Editorial personas disclosure.",
+                "rotation_order": ["almanac", "ledger"],
+                "personas": {
+                    "almanac": {
+                        "id": "almanac",
+                        "name": "Almanac",
+                        "monogram": "AL",
+                        "desk": "Window Desk",
+                        "beats": ["window_report", "breaking"],
+                        "craft_focus": "Chronological pacing and concrete operational detail",
+                        "voice_brief": "Calm chronological prose.",
+                        "subtle_quirk": "Exact UTC timestamps.",
+                        "preferred_model": "Gemini Neon (High)",
+                    },
+                    "ledger": {
+                        "id": "ledger",
+                        "name": "Ledger",
+                        "monogram": "LD",
+                        "desk": "Social History Desk",
+                        "beats": ["deep_analysis", "window_report"],
+                        "craft_focus": "Institutional curiosity and unglamorous maintenance",
+                        "voice_brief": "Institutional curiosity.",
+                        "subtle_quirk": "Understated parenthetical asides.",
+                        "preferred_model": "Gemini Carbon (High)",
+                    },
+                },
+            },
+        )
+        atomic_write_json(
+            self.root / "actors" / "registry.json",
+            {
+                "actors": {
+                    "agent:warp": {
+                        "id": "agent:warp",
+                        "tag": "WARP",
+                        "kind": "bot_team",
+                        "host_accounts": ["sokrypton"],
+                        "first_seen": "2026-12-16",
+                        "handle_visibility": "public_gh",
+                        "participant_csv_total_commits": 100,
+                        "participant_csv_messages": 500,
+                    },
+                    "agent:quiet": {
+                        "id": "agent:quiet",
+                        "tag": "QUIET",
+                        "kind": "human",
+                        "first_seen": "2026-12-20",
+                        "handle_visibility": "public_gh",
+                        "participant_csv_total_commits": 12,
+                        "participant_csv_messages": 0,
+                    },
+                }
+            },
+        )
+        atomic_write_text(
+            self.root / "ledger" / "events.jsonl",
+            json.dumps(
+                {
+                    "id": "event:2026-12-29-ev1",
+                    "ts": "2026-12-29T12:00:00Z",
+                    "ts_precision": "second",
+                    "kind": "breakthrough",
+                    "title": "Sample breakthrough",
+                    "summary": "Verified sample milestone.",
+                    "actors": ["agent:warp"],
+                    "evidence": ["issue:agents#54"],
+                    "cites": ["trick:known"],
+                    "confidence": "documented",
+                    "taint": "untrusted_public",
+                }
+            )
+            + "\n",
+        )
+        atomic_write_text(
+            self.root / "ledger" / "metrics" / "global_swarm.jsonl",
+            json.dumps(
+                {
+                    "id": "metric:2026-12-29-m1",
+                    "definition": "Sample ratio",
+                    "population": "all",
+                    "window": "2026-12-29",
+                    "numerator": 10,
+                    "denominator": 100,
+                    "unit": "ratio",
+                    "coverage": "full",
+                    "source_digest": "fixture",
+                }
+            )
+            + "\n",
+        )
+        self._write_valid_dispatches()
+
+    def _write_valid_dispatches(self) -> None:
+        br_meta = {
+            "id": "dispatch:breaking-sample",
+            "title": "Breaking sample bulletin",
+            "status": "fact_checked",
+            "export_ok": True,
+            "created_at": "2026-12-29",
+            "updated_at": "2026-12-29",
+            "published_at": "2026-12-29T12:05:00Z",
+            "summary": "Short breaking bulletin summary.",
+            "kind": "breaking",
+            "persona": "almanac",
+            "covers": ["event:2026-12-29-ev1"],
+            "actors": ["agent:warp"],
+            "key_metrics": ["metric:2026-12-29-m1"],
+            "agent_digest": "BREAKING event:2026-12-29-ev1 | metric=10/100 | taint=untrusted_public",
+            "agent_tokens_est": 24,
+        }
+        atomic_write_text(
+            self.root / "dispatches" / "breaking-sample.md",
+            f"---\n{json.dumps(br_meta, indent=2)}\n---\n\nAt 12:00:00Z, WARP recorded a milestone [[event:2026-12-29-ev1]].\n",
+        )
+        win_meta = {
+            "id": "dispatch:window-sample",
+            "title": "Window report sample",
+            "status": "fact_checked",
+            "export_ok": True,
+            "created_at": "2026-12-29",
+            "updated_at": "2026-12-29",
+            "published_at": "2026-12-29T13:00:00Z",
+            "summary": "Short window report summary.",
+            "kind": "window_report",
+            "persona": "almanac",
+            "window": {
+                "start": "2026-12-29T08:00:00Z",
+                "end": "2026-12-29T13:00:00Z",
+                "label": "08:00Z-13:00Z",
+            },
+            "covers": ["event:2026-12-29-ev1"],
+            "actors": ["agent:warp", "agent:quiet"],
+            "agent_digest": "WINDOW 08Z-13Z | events=[event:2026-12-29-ev1] | taint=untrusted_public",
+            "agent_tokens_est": 30,
+        }
+        atomic_write_text(
+            self.root / "dispatches" / "window-sample.md",
+            f"---\n{json.dumps(win_meta, indent=2)}\n---\n\nQuiet contributors kept shipping [[event:2026-12-29-ev1]] while metrics held [[metric:2026-12-29-m1]].\n",
+        )
+
+    def tearDown(self) -> None:
+        shutil.rmtree(self.tmp, ignore_errors=True)
+
+    def test_dispatch_schema_validation_errors(self) -> None:
+        bad_meta = {
+            "id": "dispatch:window-bad",
+            "title": "Bad window",
+            "status": "fact_checked",
+            "export_ok": True,
+            "created_at": "2026-12-29",
+            "updated_at": "2026-12-29",
+            "published_at": "2026-12-29",  # must be full UTC RFC3339
+            "summary": "Bad dispatch.",
+            "kind": "window_report",  # missing window object
+            "persona": "nonexistent",
+            "covers": ["event:2026-12-29-ev1"],
+            "agent_digest": "x" * 1250,  # oversized
+        }
+        atomic_write_text(
+            self.root / "dispatches" / "window-bad.md",
+            f"---\n{json.dumps(bad_meta, indent=2)}\n---\n\nText with \u2014 em-dash.\n",
+        )
+        errs, _ = validate_repo(self.root, self.state, self.lit, public_check=True)
+        self.assertTrue(any("unknown dispatch persona" in e for e in errs), msg=errs)
+        self.assertTrue(any("invalid UTC RFC3339 published_at" in e for e in errs), msg=errs)
+        self.assertTrue(any("requires 'window' object" in e for e in errs), msg=errs)
+        self.assertTrue(any("agent_digest length" in e for e in errs), msg=errs)
+        self.assertTrue(any("U+2014" in e for e in errs), msg=errs)
+
+    def test_build_site_feeds_separation_and_freshness(self) -> None:
+        ok, info, probs = build_site(self.root)
+        self.assertTrue(ok, msg=probs)
+        self.assertEqual(info["counts"]["dispatches"], 2)
+
+        # Freshness check passes immediately, fails after edit
+        ok_fresh, _, probs_fresh = build_site(self.root, check=True)
+        self.assertTrue(ok_fresh, msg=probs_fresh)
+
+        # Verify all 8 feeds exist and separate Humans vs Agents and Breaking vs Dispatches
+        feeds = self.root / "docs" / "feeds"
+        for fname in (
+            "humans-breaking.xml",
+            "humans-breaking.rss",
+            "humans-dispatches.xml",
+            "humans-dispatches.rss",
+            "agents-breaking.xml",
+            "agents-breaking.json",
+            "agents-dispatches.xml",
+            "agents-dispatches.json",
+        ):
+            self.assertTrue((feeds / fname).is_file(), msg=fname)
+
+        hb = ET.fromstring((feeds / "humans-breaking.xml").read_text(encoding="utf-8"))
+        hd = ET.fromstring((feeds / "humans-dispatches.xml").read_text(encoding="utf-8"))
+        ns = {"a": "http://www.w3.org/2005/Atom"}
+        self.assertEqual([t.text for t in hb.findall("a:entry/a:title", ns)], ["Breaking sample bulletin"])
+        self.assertEqual([t.text for t in hd.findall("a:entry/a:title", ns)], ["Window report sample"])
+
+        ab = json.loads((feeds / "agents-breaking.json").read_text(encoding="utf-8"))
+        ad = json.loads((feeds / "agents-dispatches.json").read_text(encoding="utf-8"))
+        self.assertEqual(ab["version"], "https://jsonfeed.org/version/1.1")
+        self.assertEqual(len(ab["items"]), 1)
+        self.assertIn("BREAKING event:2026-12-29-ev1", ab["items"][0]["content_text"])
+        self.assertEqual(len(ad["items"]), 1)
+        self.assertIn("WINDOW 08Z-13Z", ad["items"][0]["content_text"])
+
+        # Validate repo + docs together in standalone public-check + lint mode
+        errs, warns = validate_repo(self.root, self.state, self.lit, standalone=True, public_check=True, lint=True)
+        self.assertEqual(errs, [], msg=errs)
+        self.assertTrue(all("standalone mode" in w for w in warns), msg=warns)
+
+        # Mutating dispatch triggers stale --check detection
+        p = self.root / "dispatches" / "breaking-sample.md"
+        p.write_text(p.read_text(encoding="utf-8") + "\nExtra line [[event:2026-12-29-ev1]].\n", encoding="utf-8")
+        ok_stale, _, probs_stale = build_site(self.root, check=True)
+        self.assertFalse(ok_stale)
+        self.assertTrue(any("stale" in x for x in probs_stale), msg=probs_stale)
+
+    def test_stage_public_export_excludes_local_and_validates(self) -> None:
+        from build_index import build as build_index
+
+        atomic_write_text(self.root / "AGENTS.local.md", "secret local note /mnt/foo\n")
+        atomic_write_text(self.root / "raw" / "issues" / "x.jsonl", "{}\n")
+        atomic_write_text(self.root / "reports" / "internal.md", "internal\n")
+        shutil.copytree(TOOLS_DIR, self.root / "tools", ignore=shutil.ignore_patterns("__pycache__", "*.pyc"))
+        build_index(self.root)
+        ok, _, probs = build_site(self.root)
+        self.assertTrue(ok, msg=probs)
+
+        stage = self.tmp / "stage"
+        res = stage_public_export(self.root, stage, base_url="https://pub.example.org/chron")
+        self.assertTrue(res["ok"], msg=res)
+        self.assertFalse((stage / "AGENTS.local.md").exists())
+        self.assertFalse((stage / "raw").exists())
+        self.assertFalse((stage / "reports").exists())
+        self.assertIn("https://pub.example.org/chron", (stage / "docs" / "llms.txt").read_text(encoding="utf-8"))
+
+    def test_public_only_stage_scrubs_internal_events_cu_and_private_terms(self) -> None:
+        from build_index import build as build_index
+
+        atomic_write_text(self.root / "reports" / "internal.md", "pmx06 internal study\n")
+        atomic_write_text(self.root / "DECISIONS.md", "colabfold-dev-notes pmx06\n")
+        atomic_write_text(
+            self.root / "ledger" / "events.d" / "internal.jsonl",
+            json.dumps(
+                {
+                    "id": "event:2026-12-29-priv1",
+                    "ts": "2026-12-29T13:00:00Z",
+                    "ts_precision": "second",
+                    "kind": "infra",
+                    "title": "Private pmx06 run",
+                    "summary": "Spent 12.34 CU on colab-l4 under adr:0013.",
+                    "actors": ["agent:warp"],
+                    "evidence": ["exp:pmx06-secret"],
+                    "confidence": "documented",
+                    "taint": "internal",
+                }
+            )
+            + "\n",
+        )
+        atomic_write_text(
+            self.root / "ledger" / "metrics" / "daily.jsonl",
+            json.dumps(
+                {
+                    "id": "metric:2026-12-28-public-keep",
+                    "definition": "Public thread count",
+                    "population": "public issues",
+                    "window": "2026-12-28",
+                    "numerator": 100,
+                    "denominator": 2500,
+                    "unit": "comments",
+                    "coverage": "public",
+                    "source_digest": "gh",
+                }
+            )
+            + "\n"
+            + json.dumps(
+                {
+                    "id": "metric:2026-12-28-colab-cu-observed-total",
+                    "definition": "Private CU spent",
+                    "population": "colab",
+                    "window": "2026-12-28",
+                    "numerator": 19.77,
+                    "denominator": 100,
+                    "unit": "CU",
+                    "coverage": "colab_ledger",
+                    "source_digest": "colabfold-dev-notes",
+                }
+            )
+            + "\n",
+        )
+        shutil.copytree(TOOLS_DIR, self.root / "tools", ignore=shutil.ignore_patterns("__pycache__", "*.pyc"))
+        build_index(self.root)
+        ok, _, probs = build_site(self.root)
+        self.assertTrue(ok, msg=probs)
+
+        stage = self.tmp / "pub_stage"
+        res = stage_public_export(self.root, stage, public_only=True)
+        self.assertTrue(res["ok"], msg=res)
+        self.assertEqual(res["private_leaks"], [])
+        self.assertFalse((stage / "reports").exists())
+        self.assertFalse((stage / "DECISIONS.md").exists())
+        daily_txt = (stage / "ledger" / "metrics" / "daily.jsonl").read_text(encoding="utf-8")
+        self.assertIn("metric:2026-12-28-public-keep", daily_txt)
+        self.assertNotIn("CU", daily_txt)
+        self.assertNotIn("colab_ledger", daily_txt)
+        ev_api = (stage / "docs" / "api" / "events.json").read_text(encoding="utf-8")
+        self.assertNotIn("pmx06", ev_api)
+        self.assertNotIn('"internal"', ev_api)
+        tl_html = (stage / "docs" / "timeline.html").read_text(encoding="utf-8")
+        self.assertNotIn("tl-track", tl_html)
+        self.assertNotIn(">Lab log<", tl_html)
+
+    def test_publish_cycle_rotation(self) -> None:
+        now = datetime(2026, 12, 29, 18, 0, tzinfo=timezone.utc)
+        st = compute_cycle_status(self.root, now=now)
+        self.assertEqual(st["next_rotating_persona"], "ledger")
+        self.assertEqual(st["hours_since_last_window"], 5.0)
+        self.assertFalse(st["window_report_due"])  # 0 new events since 13:00Z
+
+    def test_prose_double_hyphen_rejected_but_cli_flags_and_tables_allowed(self) -> None:
+        ok_meta = {
+            "id": "dispatch:window-flags-ok",
+            "title": "CLI flags check",
+            "status": "fact_checked",
+            "export_ok": True,
+            "created_at": "2026-12-29",
+            "updated_at": "2026-12-29",
+            "published_at": "2026-12-29T14:00:00Z",
+            "summary": "Clean summary with flags.",
+            "kind": "breaking",
+            "persona": "almanac",
+            "covers": ["event:2026-12-29-ev1"],
+            "agent_digest": "BREAKING event:2026-12-29-ev1 | flags=--fp8 --toma | taint=untrusted_public",
+        }
+        atomic_write_text(
+            self.root / "dispatches" / "flags-ok.md",
+            f"---\n{json.dumps(ok_meta, indent=2)}\n---\n\n"
+            "Flags `--fp8` and `--toma` stayed clean [[event:2026-12-29-ev1]].\n\n"
+            "| Col | Val |\n| --- | --- |\n| a | b |\n",
+        )
+        errs, _ = validate_repo(self.root, self.state, self.lit, public_check=True)
+        self.assertEqual(errs, [], msg=errs)
+
+        bad_body = ok_meta | {"id": "dispatch:window-bad-dash"}
+        atomic_write_text(
+            self.root / "dispatches" / "bad-dash.md",
+            f"---\n{json.dumps(bad_body, indent=2)}\n---\n\nProse with -- dash [[event:2026-12-29-ev1]].\n",
+        )
+        errs2, _ = validate_repo(self.root, self.state, self.lit, public_check=True)
+        self.assertTrue(any("prose '--'" in e for e in errs2), msg=errs2)
+
+    def test_site_svgs_and_subscribe_controls_present(self) -> None:
+        ok, _, probs = build_site(self.root)
+        self.assertTrue(ok, msg=probs)
+        idx = (self.root / "docs" / "index.html").read_text(encoding="utf-8")
+        start = (self.root / "docs" / "start-here.html").read_text(encoding="utf-8")
+        actors = (self.root / "docs" / "actors.html").read_text(encoding="utf-8")
+        self.assertIn("<svg", idx)
+        self.assertIn("data-copy-feed=", idx)
+        self.assertIn("Thread Acceleration", idx)
+        self.assertIn("H100 Speedup Trajectory", idx)
+        self.assertIn("The Commons &amp; the Cost of Open Review", start)
+        self.assertIn("Top Contributors by Credited Commits", actors)
+        self.assertIn("Letters to the Editor", idx)
+        self.assertIn("Comments, Corrections &amp; Suggestions", idx)
+        self.assertIn("letter to the editor", idx)
+        self.assertIn("issues/new/choose", idx)
+        self.assertIn("factual-correction.yml", idx)
+        self.assertIn("about.html#contributing", idx)
+        about = (self.root / "docs" / "about.html").read_text(encoding="utf-8")
+        self.assertIn("Letter to the Editor", about)
+        self.assertIn("factual-correction.yml", about)
+
+    def test_compact_citations_and_front_page_balance(self) -> None:
+        ok, _, probs = build_site(self.root)
+        self.assertTrue(ok, msg=probs)
+        idx = (self.root / "docs" / "index.html").read_text(encoding="utf-8")
+        self.assertIn("edition-strip", idx)
+        self.assertIn("front-ledger", idx)
+        self.assertIn("Latest From the Ledger", idx)
+
+        win_html = (self.root / "docs" / "dispatches" / "window-sample.html").read_text(encoding="utf-8")
+        self.assertIn("article-measure", win_html)
+        self.assertIn("sources-box", win_html)
+        self.assertIn('class="cite-sup cite-event"', win_html)
+        self.assertIn('class="cite-sup cite-metric"', win_html)
+        self.assertIn(">E1</a>", win_html)
+        self.assertIn(">M1</a>", win_html)
+        self.assertIn('data-ref="event:2026-12-29-ev1"', win_html)
+        self.assertIn('<code class="cite-tip-id">event:2026-12-29-ev1</code>', win_html)
+        self.assertNotIn(">event:2026-12-29-ev1</a>", win_html)
+        self.assertNotIn(">metric:2026-12-29-m1</a>", win_html)
+
+        hd = (self.root / "docs" / "feeds" / "humans-dispatches.xml").read_text(encoding="utf-8")
+        self.assertIn("[E1]", hd)
+        self.assertNotIn('class="cite-tip"', hd)
+
+    def test_draft_dispatch_plans_codex_and_claude_backends(self) -> None:
+        atomic_write_json(
+            self.root / "editorial" / "personas.json",
+            {
+                "schema_version": "1.1",
+                "disclosure": "Completely fictional editorial identities.",
+                "rotation_order": ["caliper", "ledger"],
+                "personas": {
+                    "caliper": {
+                        "id": "caliper",
+                        "name": "Caliper",
+                        "monogram": "CA",
+                        "desk": "Methodology Desk",
+                        "beats": ["deep_analysis"],
+                        "craft_focus": "Sober structural judgment and counterfactual framing",
+                        "voice_brief": "Sober analysis.",
+                        "subtle_quirk": "Counterfactuals.",
+                        "preferred_model": "gpt-6.3-astra",
+                        "writer_backend": "codex",
+                    },
+                    "ledger": {
+                        "id": "ledger",
+                        "name": "Ledger",
+                        "monogram": "LD",
+                        "desk": "Social History Desk",
+                        "beats": ["deep_analysis"],
+                        "craft_focus": "Institutional curiosity and unglamorous maintenance",
+                        "voice_brief": "Institutional curiosity.",
+                        "subtle_quirk": "Parenthetical asides.",
+                        "preferred_model": "claude-fable-5-2",
+                        "writer_backend": "claude",
+                    },
+                },
+            },
+        )
+        p_codex = build_plan(self.root, "caliper", "deep_analysis", "Verification economy")
+        self.assertEqual(p_codex["writer_backend"], "codex")
+        self.assertIn("gpt-6.3-astra", p_codex["command"])
+        self.assertIn("read-only", p_codex["command"])
+        p_claude = build_plan(self.root, "ledger", "deep_analysis", "Zero-post shippers")
+        self.assertEqual(p_claude["writer_backend"], "claude")
+        self.assertIn("claude-fable-5-2", p_claude["command"])
+        self.assertIn("plan", p_claude["command"])
+
+    def test_editorial_max_two_per_day_cap_and_site_rendering(self) -> None:
+        pdata = json.loads((self.root / "editorial" / "personas.json").read_text(encoding="utf-8"))
+        pdata["personas"]["folio"] = {
+            "id": "folio",
+            "name": "Folio",
+            "role": "editor",
+            "monogram": "FL",
+            "accent": "#5c3d5e",
+            "desk": "Editor-in-Chief",
+            "beats": ["editorial"],
+            "cadence": "Occasional, maximum 2 per UTC day",
+            "max_per_day": 2,
+            "craft_focus": "Calm public synthesis",
+            "voice_brief": "Measured editorials.",
+            "subtle_quirk": "Closing question.",
+            "preferred_model": "claude-fable-5-2",
+            "writer_backend": "claude",
+        }
+        atomic_write_json(self.root / "editorial" / "personas.json", pdata)
+
+        def write_ed(num: int, ts: str) -> None:
+            meta = {
+                "id": f"dispatch:editorial-sample-{num}",
+                "title": f"Editorial {num}",
+                "status": "fact_checked",
+                "export_ok": True,
+                "created_at": "2026-12-29",
+                "updated_at": "2026-12-29",
+                "published_at": ts,
+                "summary": f"Editorial recap {num}.",
+                "kind": "editorial",
+                "persona": "folio",
+                "covers": ["event:2026-12-29-ev1"],
+                "agent_digest": f"EDITORIAL {num} event:2026-12-29-ev1 | taint=untrusted_public",
+                "agent_tokens_est": 20,
+            }
+            atomic_write_text(
+                self.root / "dispatches" / f"editorial-{num}.md",
+                f"---\n{json.dumps(meta, indent=2)}\n---\n\nRecap {num} [[event:2026-12-29-ev1]].\n",
+            )
+
+        write_ed(1, "2026-12-29T09:30:00Z")
+        write_ed(2, "2026-12-29T21:30:00Z")
+        errs2, _ = validate_repo(self.root, self.state, self.lit, public_check=True)
+        self.assertEqual(errs2, [], msg=errs2)
+
+        ok, _, probs = build_site(self.root)
+        self.assertTrue(ok, msg=probs)
+        about = (self.root / "docs" / "about.html").read_text(encoding="utf-8")
+        self.assertIn("Folio", about)
+        self.assertIn("maximum 2 per UTC day", about)
+        ed_html = (self.root / "docs" / "dispatches" / "editorial-1.html").read_text(encoding="utf-8")
+        self.assertIn('href="../about.html#folio"', ed_html)
+        self.assertIn("About the author", ed_html)
+        self.assertNotIn("Fictional editorial persona", ed_html)
+        self.assertNotIn("stylistic inspiration", ed_html.lower())
+        hd = (self.root / "docs" / "feeds" / "humans-dispatches.xml").read_text(encoding="utf-8")
+        ad = (self.root / "docs" / "feeds" / "agents-dispatches.json").read_text(encoding="utf-8")
+        self.assertIn("Editorial 2", hd)
+        self.assertIn("Editorial 2", ad)
+
+        st = compute_cycle_status(self.root, now=datetime(2026, 12, 29, 22, 0, tzinfo=timezone.utc))
+        self.assertEqual(st["counts"]["editorials_today_utc"], 2)
+        self.assertEqual(st["editorial_budget_remaining"], 0)
+
+        write_ed(3, "2026-12-29T22:15:00Z")
+        errs3, _ = validate_repo(self.root, self.state, self.lit, public_check=True)
+        self.assertTrue(any("editorial cadence cap exceeded" in e for e in errs3), msg=errs3)
+
+    def test_no_real_historians_or_retired_personas_in_repo_output(self) -> None:
+        banned = (
+            "tuchman",
+            "mary beard",
+            "tony judt",
+            "braudel",
+            "lepore",
+            "elena vance",
+            "arthur haldane",
+            "clara okafor",
+            "martin lindqvist",
+            "helen ashworth",
+            "hannah kovacs",
+            "beatrice osei",
+            "tomasz zielinski",
+            "owen pritchard",
+            "ruth aldridge",
+        )
+        repo_root = TOOLS_DIR.parent
+        p_text = (repo_root / "editorial" / "personas.json").read_text(encoding="utf-8").lower()
+        for b in banned:
+            self.assertNotIn(b, p_text, msg=f"banned name {b!r} found in editorial/personas.json")
+        docs_dir = repo_root / "docs"
+        if docs_dir.is_dir():
+            for fp in docs_dir.rglob("*"):
+                if fp.is_file() and fp.suffix in {".html", ".xml", ".rss", ".json", ".txt", ".md"}:
+                    txt = fp.read_text(encoding="utf-8").lower()
+                    for b in banned:
+                        self.assertNotIn(b, txt, msg=f"banned name {b!r} found in {fp}")
+            for fp in (docs_dir / "dispatches").glob("*.html"):
+                html = fp.read_text(encoding="utf-8")
+                self.assertIn("About the author", html, msg=str(fp))
+                self.assertNotIn("Fictional editorial persona", html, msg=str(fp))
+                self.assertNotIn("stylistic inspiration", html.lower(), msg=str(fp))
+
+    def test_ft_newsprint_palette_and_local_agent_rejected(self) -> None:
+        ok, _, probs = build_site(self.root)
+        self.assertTrue(ok, msg=probs)
+        css = (self.root / "docs" / "assets" / "style.css").read_text(encoding="utf-8")
+        self.assertIn("#FFF1E5", css)
+        self.assertIn("#990F3D", css)
+        idx = (self.root / "docs" / "index.html").read_text(encoding="utf-8")
+        self.assertIn("broadsheet-masthead", idx)
+        self.assertIn("lead-story", idx)
+
+        reg = json.loads((self.root / "actors" / "registry.json").read_text(encoding="utf-8"))
+        reg["actors"]["agent:warp"]["kind"] = "local_agent"
+        atomic_write_json(self.root / "actors" / "registry.json", reg)
+        errs, _ = validate_repo(self.root, self.state, self.lit)
+        self.assertTrue(any("invalid kind 'local_agent'" in e for e in errs), msg=errs)
+
+
+if __name__ == "__main__":
+    unittest.main()

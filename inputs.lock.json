@@ -1,0 +1,20 @@
+{
+  "colabfold_agents_head": "3c48515b1d898194cd79e1d206851f16de7cfe46",
+  "colabfold_lit": {
+    "cited_ids": {
+      "lit:arxiv-2509.10918": {
+        "status": "active",
+        "title": "ToMA: Token Merge with Attention for Diffusion Models",
+        "type": "lit"
+      }
+    },
+    "content_hash": "be5298d89c8105059c54d3b218c88a1d3a4aa75dc3dc704afd5e168ceb3df17a",
+    "contract_version": "1.0",
+    "counts": {
+      "lit": 102,
+      "obs": 203,
+      "trick": 208
+    }
+  },
+  "pinned_at": "2026-12-29T20:33:35Z"
+}

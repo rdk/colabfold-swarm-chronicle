@@ -1,0 +1,26 @@
+name: Factual correction
+description: Report a factual error, misattribution, timestamp mismatch, or broken citation in colabfold-chronicle.
+title: "[Correction] "
+labels: ["correction"]
+body:
+  - type: input
+    id: record_id
+    attributes:
+      label: Record ID or file path
+      placeholder: "event:2026-12-27-issue5-cap-rollover or chapters/01-issue1-to-issue5-cap.md"
+    validations:
+      required: true
+  - type: textarea
+    id: issue
+    attributes:
+      label: What is incorrect?
+      description: Describe the current claim and what the primary source shows.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Primary-source public GitHub link(s)
+      description: Link to the exact issue comment, PR, commit, or CSV row (no private Discord logs).
+    validations:
+      required: true

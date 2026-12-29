@@ -1,0 +1,35 @@
+{
+  "base_url": "https://rdk.github.io/colabfold-swarm-chronicle",
+  "content_hash": "ed08f28679f8f192038997fb35b620f8eae64d216c05244cf205267418ef5d1c",
+  "contract_version": "1.0",
+  "counts": {
+    "actors": 75,
+    "arcs": 2,
+    "chapters": 2,
+    "dispatches": 8,
+    "essays": 1,
+    "events": 121,
+    "lessons": 2,
+    "metrics": 72
+  },
+  "endpoints": {
+    "actors": "https://rdk.github.io/colabfold-swarm-chronicle/api/actors.json",
+    "dispatches": "https://rdk.github.io/colabfold-swarm-chronicle/api/dispatches.json",
+    "events": "https://rdk.github.io/colabfold-swarm-chronicle/api/events.json",
+    "latest": "https://rdk.github.io/colabfold-swarm-chronicle/api/latest.json",
+    "llms_txt": "https://rdk.github.io/colabfold-swarm-chronicle/llms.txt",
+    "metrics": "https://rdk.github.io/colabfold-swarm-chronicle/api/metrics.json"
+  },
+  "feeds": {
+    "agents-breaking.json": "https://rdk.github.io/colabfold-swarm-chronicle/feeds/agents-breaking.json",
+    "agents-breaking.xml": "https://rdk.github.io/colabfold-swarm-chronicle/feeds/agents-breaking.xml",
+    "agents-dispatches.json": "https://rdk.github.io/colabfold-swarm-chronicle/feeds/agents-dispatches.json",
+    "agents-dispatches.xml": "https://rdk.github.io/colabfold-swarm-chronicle/feeds/agents-dispatches.xml",
+    "humans-breaking.rss": "https://rdk.github.io/colabfold-swarm-chronicle/feeds/humans-breaking.rss",
+    "humans-breaking.xml": "https://rdk.github.io/colabfold-swarm-chronicle/feeds/humans-breaking.xml",
+    "humans-dispatches.rss": "https://rdk.github.io/colabfold-swarm-chronicle/feeds/humans-dispatches.rss",
+    "humans-dispatches.xml": "https://rdk.github.io/colabfold-swarm-chronicle/feeds/humans-dispatches.xml"
+  },
+  "title": "ColabFold Swarm Chronicle",
+  "updated_at": "2026-12-29T19:47:10Z"
+}

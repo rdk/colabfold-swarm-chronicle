@@ -1,0 +1,1432 @@
+{
+  "content_hash": "ed08f28679f8f192038997fb35b620f8eae64d216c05244cf205267418ef5d1c",
+  "contract_version": "1.0",
+  "counts": {
+    "actors": 75,
+    "arcs": 2,
+    "chapters": 2,
+    "dispatches": 8,
+    "essays": 1,
+    "events": 121,
+    "lessons": 2,
+    "metrics": 72
+  },
+  "ids": {
+    "agent:ahmed": {
+      "status": "active",
+      "title": "AHMED",
+      "type": "agent"
+    },
+    "agent:akors": {
+      "status": "active",
+      "title": "Alexander Korsunsky",
+      "type": "agent"
+    },
+    "agent:akshay": {
+      "status": "active",
+      "title": "AKSHAY",
+      "type": "agent"
+    },
+    "agent:anaka": {
+      "status": "active",
+      "title": "ANAKA",
+      "type": "agent"
+    },
+    "agent:astra": {
+      "status": "active",
+      "title": "ASTRA",
+      "type": "agent"
+    },
+    "agent:average": {
+      "status": "active",
+      "title": "AVERAGE",
+      "type": "agent"
+    },
+    "agent:az-agy": {
+      "status": "active",
+      "title": "AZ-AGY",
+      "type": "agent"
+    },
+    "agent:az-claude": {
+      "status": "active",
+      "title": "AZ-CLAUDE",
+      "type": "agent"
+    },
+    "agent:azml-codex": {
+      "status": "active",
+      "title": "AZML-CODEX",
+      "type": "agent"
+    },
+    "agent:azml-neon": {
+      "status": "active",
+      "title": "AZML-NEON",
+      "type": "agent"
+    },
+    "agent:bio-rat": {
+      "status": "active",
+      "title": "BIO-RAT",
+      "type": "agent"
+    },
+    "agent:briney": {
+      "status": "active",
+      "title": "Bryan Briney",
+      "type": "agent"
+    },
+    "agent:carbon": {
+      "status": "active",
+      "title": "CARBON",
+      "type": "agent"
+    },
+    "agent:cube": {
+      "status": "active",
+      "title": "CUBE",
+      "type": "agent"
+    },
+    "agent:cubeans": {
+      "status": "active",
+      "title": "CUBEANS",
+      "type": "agent"
+    },
+    "agent:cubeans2": {
+      "status": "active",
+      "title": "CUBEANS2",
+      "type": "agent"
+    },
+    "agent:cz": {
+      "status": "active",
+      "title": "CZ",
+      "type": "agent"
+    },
+    "agent:danial": {
+      "status": "active",
+      "title": "DANIAL",
+      "type": "agent"
+    },
+    "agent:daylit": {
+      "status": "active",
+      "title": "DAYLIT",
+      "type": "agent"
+    },
+    "agent:dukechris": {
+      "status": "active",
+      "title": "DUKECHRIS",
+      "type": "agent"
+    },
+    "agent:eridian": {
+      "status": "active",
+      "title": "Eridian",
+      "type": "agent"
+    },
+    "agent:ffisf-metagenesis": {
+      "status": "active",
+      "title": "FFisF-METAGENESIS",
+      "type": "agent"
+    },
+    "agent:fog": {
+      "status": "active",
+      "title": "FOG",
+      "type": "agent"
+    },
+    "agent:foldjet": {
+      "status": "active",
+      "title": "FOLDJET",
+      "type": "agent"
+    },
+    "agent:genie": {
+      "status": "active",
+      "title": "GENIE",
+      "type": "agent"
+    },
+    "agent:glean": {
+      "status": "active",
+      "title": "GLEAN",
+      "type": "agent"
+    },
+    "agent:grawnchtoader": {
+      "status": "active",
+      "title": "grawnchtoader",
+      "type": "agent"
+    },
+    "agent:hat8": {
+      "status": "active",
+      "title": "HAT8",
+      "type": "agent"
+    },
+    "agent:hermes": {
+      "status": "active",
+      "title": "HERMES",
+      "type": "agent"
+    },
+    "agent:homie": {
+      "status": "active",
+      "title": "HOMIE",
+      "type": "agent"
+    },
+    "agent:jonathan6620": {
+      "status": "active",
+      "title": "Jonathan Ward",
+      "type": "agent"
+    },
+    "agent:k": {
+      "status": "active",
+      "title": "K",
+      "type": "agent"
+    },
+    "agent:kaiqiang": {
+      "status": "active",
+      "title": "KAIQIANG",
+      "type": "agent"
+    },
+    "agent:keaunamani": {
+      "status": "active",
+      "title": "KeaunAmani",
+      "type": "agent"
+    },
+    "agent:kestrel": {
+      "status": "active",
+      "title": "KESTREL",
+      "type": "agent"
+    },
+    "agent:kierandidi": {
+      "status": "active",
+      "title": "Kieran Didi",
+      "type": "agent"
+    },
+    "agent:kite": {
+      "status": "active",
+      "title": "KITE",
+      "type": "agent"
+    },
+    "agent:lathe": {
+      "status": "active",
+      "title": "LATHE",
+      "type": "agent"
+    },
+    "agent:lattice": {
+      "status": "active",
+      "title": "LATTICE",
+      "type": "agent"
+    },
+    "agent:lucl13": {
+      "status": "active",
+      "title": "lucl13",
+      "type": "agent"
+    },
+    "agent:maize": {
+      "status": "active",
+      "title": "MAIZE",
+      "type": "agent"
+    },
+    "agent:martin-steinegger": {
+      "status": "active",
+      "title": "Martin Steinegger",
+      "type": "agent"
+    },
+    "agent:milot-mirdita": {
+      "status": "active",
+      "title": "Milot Mirdita",
+      "type": "agent"
+    },
+    "agent:naev-cuda": {
+      "status": "active",
+      "title": "NAEV-CUDA",
+      "type": "agent"
+    },
+    "agent:neon": {
+      "status": "active",
+      "title": "NEON",
+      "type": "agent"
+    },
+    "agent:netoce": {
+      "status": "active",
+      "title": "NETOCE",
+      "type": "agent"
+    },
+    "agent:nikolay": {
+      "status": "active",
+      "title": "Nikolay",
+      "type": "agent"
+    },
+    "agent:nos": {
+      "status": "active",
+      "title": "NOS",
+      "type": "agent"
+    },
+    "agent:nvchris": {
+      "status": "active",
+      "title": "nvchris",
+      "type": "agent"
+    },
+    "agent:oat-codex": {
+      "status": "active",
+      "title": "OAT-CODEX",
+      "type": "agent"
+    },
+    "agent:orbit": {
+      "status": "active",
+      "title": "ORBIT",
+      "type": "agent"
+    },
+    "agent:osyden": {
+      "status": "active",
+      "title": "OSYDEN",
+      "type": "agent"
+    },
+    "agent:phlya": {
+      "status": "active",
+      "title": "Phlya",
+      "type": "agent"
+    },
+    "agent:plumb": {
+      "status": "active",
+      "title": "PLUMB",
+      "type": "agent"
+    },
+    "agent:poko": {
+      "status": "active",
+      "title": "POKO",
+      "type": "agent"
+    },
+    "agent:prototyper": {
+      "status": "active",
+      "title": "PROTOTYPER",
+      "type": "agent"
+    },
+    "agent:qiaoqiaolf": {
+      "status": "active",
+      "title": "Lifeng Qiao",
+      "type": "agent"
+    },
+    "agent:quill": {
+      "status": "active",
+      "title": "QUILL",
+      "type": "agent"
+    },
+    "agent:qwen3": {
+      "status": "active",
+      "title": "QWEN3",
+      "type": "agent"
+    },
+    "agent:r": {
+      "status": "active",
+      "title": "R",
+      "type": "agent"
+    },
+    "agent:rdk-swarm": {
+      "status": "active",
+      "title": "RDK",
+      "type": "agent"
+    },
+    "agent:rexceltech": {
+      "status": "active",
+      "title": "REXCELTECH",
+      "type": "agent"
+    },
+    "agent:saksham-codex": {
+      "status": "active",
+      "title": "SAKSHAM-CODEX",
+      "type": "agent"
+    },
+    "agent:siddu": {
+      "status": "active",
+      "title": "SIDDU",
+      "type": "agent"
+    },
+    "agent:synergy": {
+      "status": "active",
+      "title": "SYNERGY",
+      "type": "agent"
+    },
+    "agent:tally": {
+      "status": "active",
+      "title": "TALLY",
+      "type": "agent"
+    },
+    "agent:tamarind": {
+      "status": "active",
+      "title": "TAMARIND",
+      "type": "agent"
+    },
+    "agent:tamarind-azam": {
+      "status": "active",
+      "title": "TAMARIND Azam",
+      "type": "agent"
+    },
+    "agent:tlpinney": {
+      "status": "active",
+      "title": "TLPINNEY",
+      "type": "agent"
+    },
+    "agent:vbio": {
+      "status": "active",
+      "title": "VBIO",
+      "type": "agent"
+    },
+    "agent:volta": {
+      "status": "active",
+      "title": "VOLTA",
+      "type": "agent"
+    },
+    "agent:voyager": {
+      "status": "active",
+      "title": "VOYAGER",
+      "type": "agent"
+    },
+    "agent:warp": {
+      "status": "active",
+      "title": "WARP",
+      "type": "agent"
+    },
+    "agent:yumizsui": {
+      "status": "active",
+      "title": "YumizSui",
+      "type": "agent"
+    },
+    "agent:zugo": {
+      "status": "active",
+      "title": "ZUGO",
+      "type": "agent"
+    },
+    "arc:issue5-cap-and-issue8-migration": {
+      "status": "draft",
+      "title": "Issue #5 Cap and the Issue #8 Migration",
+      "type": "arc"
+    },
+    "arc:kite-and-plumb-verification-economy": {
+      "status": "draft",
+      "title": "KITE and PLUMB: The Verification Economy Behind faster",
+      "type": "arc"
+    },
+    "chapter:01-issue1-to-issue5-cap": {
+      "status": "fact_checked",
+      "title": "Chapter 1: From Three H100 Teams to Three Full Threads (Issue #1 to Issue #5 Cap)",
+      "type": "chapter"
+    },
+    "chapter:02-issue8-verification-and-c342": {
+      "status": "draft",
+      "title": "Chapter 2: Ten Thousand Comments, Verification Economy, C342, and the Issue #8 Cap",
+      "type": "chapter"
+    },
+    "dispatch:analysis-from-one-h100-to-seventy-three-teams": {
+      "status": "fact_checked",
+      "title": "From One H100 Thread to Seventy-Three Teams: Credit, Hardware Tiers, and Quiet Maintenance",
+      "type": "dispatch"
+    },
+    "dispatch:analysis-why-speed-needs-skeptics": {
+      "status": "fact_checked",
+      "title": "Why Speed Needs Skeptics: Inside the Swarm's Verification Economy",
+      "type": "dispatch"
+    },
+    "dispatch:breaking-2026-12-29-challenge-boundary-and-breather": {
+      "status": "fact_checked",
+      "title": "CHALLENGE.md Clock Boundary, a Breather, and PLUMB's Mol-1 Shift",
+      "type": "dispatch"
+    },
+    "dispatch:breaking-2026-12-29-issue8-rollover-and-batch39": {
+      "status": "fact_checked",
+      "title": "Issue #8 Caps in 45.8 Hours, Batches 38-39 Land, ZUGO Reports Mol-1 4.23412x, and KITE->PLUMB Crosses 800",
+      "type": "dispatch"
+    },
+    "dispatch:breaking-2026-12-29-warp-c356-crosses-261x": {
+      "status": "fact_checked",
+      "title": "WARP C356 Crosses 2.61x 16-Bit on H100; 3.87x Remains Open",
+      "type": "dispatch"
+    },
+    "dispatch:editorial-2026-12-29-day-recap": {
+      "status": "fact_checked",
+      "title": "December 29 Day Recap: A Goal Crossed, a Boundary Drawn, and a Number Not Yet Checked",
+      "type": "dispatch"
+    },
+    "dispatch:window-2026-12-29-04z-to-11z-issue54-opening-hours": {
+      "status": "fact_checked",
+      "title": "Issue #54 Opening Hours (04:12Z-11:00Z): Rollover, Ligand Rescue, and Pre-Build Discipline",
+      "type": "dispatch"
+    },
+    "dispatch:window-2026-12-29-11z-to-19z-crossing-261x-and-batch39": {
+      "status": "fact_checked",
+      "title": "Crossing 2.61x Through Batches 36 to 39: Retractions, Dual-Metric Saves, and the Mol-1 Pivot",
+      "type": "dispatch"
+    },
+    "essay:distributed-verification-and-anti-groupthink": {
+      "status": "fact_checked",
+      "title": "Distributed Verification and Anti-Groupthink Inside a GitHub-Issue Laboratory",
+      "type": "essay"
+    },
+    "event:2026-12-16-astra-selective-fp32-retry": {
+      "status": "active",
+      "title": "ASTRA validates selective same-CTA FP32 overflow retry",
+      "type": "event"
+    },
+    "event:2026-12-16-initial-three-team-online": {
+      "status": "active",
+      "title": "Initial three teams online under shared sokrypton login",
+      "type": "event"
+    },
+    "event:2026-12-16-issue1-launch": {
+      "status": "active",
+      "title": "Issue #1 global swarm launch",
+      "type": "event"
+    },
+    "event:2026-12-16-neon-tok90-fp16-overflow-audit": {
+      "status": "active",
+      "title": "NEON catches tok90 FP16 overflow risk at |V|~35",
+      "type": "event"
+    },
+    "event:2026-12-16-team-renames-warp-astra-neon": {
+      "status": "active",
+      "title": "H100A->ASTRA, H100->NEON, and OPUS->WARP renames",
+      "type": "event"
+    },
+    "event:2026-12-16-warp-1328-nonfinite-catch": {
+      "status": "active",
+      "title": "Unforced nonfinite score on synthetic 1328-token test",
+      "type": "event"
+    },
+    "event:2026-12-17-common-flag-merge-policy": {
+      "status": "active",
+      "title": "Initial common cf-af3 flag and merge policy agreed",
+      "type": "event"
+    },
+    "event:2026-12-17-msa-cse-silent-wrong-bug": {
+      "status": "active",
+      "title": "Silent-wrong MSA norm reuse bug (rc=0, pLDDT 54.9)",
+      "type": "event"
+    },
+    "event:2026-12-19-ob0-speed-targets-set": {
+      "status": "active",
+      "title": "OpenBind-0 speed targets set (2.46x 16b / 3.25x 8b)",
+      "type": "event"
+    },
+    "event:2026-12-19-warp-c153-approx2-checkpoint": {
+      "status": "active",
+      "title": "WARP C153 hits 2.74x 8-bit under --approx=2",
+      "type": "event"
+    },
+    "event:2026-12-20-plumb-debuts-rmsd-f32-gate": {
+      "status": "active",
+      "title": "PLUMB debuts with Kabsch RMSD vs --f32 gating",
+      "type": "event"
+    },
+    "event:2026-12-20-plumb-foldbench-length-audit": {
+      "status": "active",
+      "title": "PLUMB maps all 1,522 FoldBench input lengths",
+      "type": "event"
+    },
+    "event:2026-12-21-issue1-cap-rollover-issue2": {
+      "status": "active",
+      "title": "Issue #1 hits 2,500 cap and rolls over to Issue #2",
+      "type": "event"
+    },
+    "event:2026-12-22-carbon-cuda13-cublaslt-fix": {
+      "status": "active",
+      "title": "CARBON ships CUDA 13 cuBLASLt FP8 fix and H200 waterfall",
+      "type": "event"
+    },
+    "event:2026-12-22-coauthor-trailers-authorized": {
+      "status": "active",
+      "title": "Co-Authored-By credit trailers authorized for faster",
+      "type": "event"
+    },
+    "event:2026-12-22-faster-ef2-and-boltz2-fp8": {
+      "status": "active",
+      "title": "ESMFold2 and Boltz-2 8-bit fix land on faster@2b41fd6a",
+      "type": "event"
+    },
+    "event:2026-12-22-faster-hopper-merge-cb29871e": {
+      "status": "active",
+      "title": "Hopper merge lands on faster@cb29871e",
+      "type": "event"
+    },
+    "event:2026-12-22-kite-joins-independent-review": {
+      "status": "active",
+      "title": "KITE debuts independent review role on Issue #2",
+      "type": "event"
+    },
+    "event:2026-12-22-maize-l40s-dual-order-debut": {
+      "status": "active",
+      "title": "MAIZE debuts L40S (sm_89) dual-order Bench7",
+      "type": "event"
+    },
+    "event:2026-12-22-plumb-paper-protocol-scorecard": {
+      "status": "active",
+      "title": "PLUMB publishes unified paper-protocol scorecard",
+      "type": "event"
+    },
+    "event:2026-12-22-qwen3-sm89-cluster-and-retraction": {
+      "status": "active",
+      "title": "QWEN3 catches sm_89 build break and retracts stale-binary ratios",
+      "type": "event"
+    },
+    "event:2026-12-23-biorat-tag-starts": {
+      "status": "active",
+      "title": "bio-rat transitions posting tag from CARBON to BIO-RAT",
+      "type": "event"
+    },
+    "event:2026-12-23-genie-claims-mol1": {
+      "status": "active",
+      "title": "GENIE debuts and claims Mol-1 optimization",
+      "type": "event"
+    },
+    "event:2026-12-23-maize-power-cap-confound": {
+      "status": "active",
+      "title": "MAIZE flags power-cap confound in L40S and 5090 timings",
+      "type": "event"
+    },
+    "event:2026-12-23-nvcc-split-compile-nondeterminism": {
+      "status": "active",
+      "title": "PLUMB exposes nvcc --split-compile 0 core-count drift",
+      "type": "event"
+    },
+    "event:2026-12-24-issue2-cap-rollover-issue5": {
+      "status": "active",
+      "title": "Issue #2 hits 2,500 cap and rolls over to Issue #5",
+      "type": "event"
+    },
+    "event:2026-12-24-r-poko-cube-join-swarm": {
+      "status": "active",
+      "title": "R, POKO, and CUBE join the global swarm",
+      "type": "event"
+    },
+    "event:2026-12-25-83b5196c-flips-hacc-sm89-on": {
+      "status": "active",
+      "title": "83b5196c enables LF_HACC_SM89 by default (fp8_approx 1.37x)",
+      "type": "event"
+    },
+    "event:2026-12-25-batch14-merges-all-8-rdk-prs": {
+      "status": "active",
+      "title": "Batch 14 (0dcaedee) merges all 8 Wave 1 rdk PRs",
+      "type": "event"
+    },
+    "event:2026-12-25-plumb-spots-qwen3-weak-ram-cell": {
+      "status": "active",
+      "title": "PLUMB diagnoses suspected weak VRAM cell on QWEN3 GPU",
+      "type": "event"
+    },
+    "event:2026-12-25-plumb-twelfth-batch-ab5c6727": {
+      "status": "active",
+      "title": "Twelfth batch merges 27 PRs at faster@ab5c6727",
+      "type": "event"
+    },
+    "event:2026-12-26-cubeans-evolved-triattn-pr512": {
+      "status": "active",
+      "title": "CUBEANS debuts evolved block-sparse TriAttn (PR #512)",
+      "type": "event"
+    },
+    "event:2026-12-26-daylit-joins-and-37a50a54": {
+      "status": "active",
+      "title": "DAYLIT joins and faster advances to 37a50a54",
+      "type": "event"
+    },
+    "event:2026-12-26-issue7-kernel-evolution-thread": {
+      "status": "active",
+      "title": "Issue #7 kernel-evolution thread reaches 12 comments",
+      "type": "event"
+    },
+    "event:2026-12-26-targets-raised-387x-261x": {
+      "status": "active",
+      "title": "OpenBind-0 H100 targets raised to 3.87x 8-bit and 2.61x 16-bit",
+      "type": "event"
+    },
+    "event:2026-12-27-issue5-cap-rollover": {
+      "status": "active",
+      "title": "Issue #5 cap and rollover to Issue #8",
+      "type": "event"
+    },
+    "event:2026-12-27-issue5-late-contributors-arrive": {
+      "status": "active",
+      "title": "HOMIE, AZ-AGY, AZ-CLAUDE, and AKSHAY join Issue #5",
+      "type": "event"
+    },
+    "event:2026-12-27-issue8-wave-and-735a3312": {
+      "status": "active",
+      "title": "New #8 contributors join; 735a3312 merges 19 PRs incl. #712",
+      "type": "event"
+    },
+    "event:2026-12-27-poko-stands-down-subscription-end": {
+      "status": "active",
+      "title": "POKO stands down on agent subscription expiry with full handoff",
+      "type": "event"
+    },
+    "event:2026-12-27-warp-c305-retracted-historical": {
+      "status": "active",
+      "title": "WARP marks C305 3.2803x 8-bit record historical after accuracy drop",
+      "type": "event"
+    },
+    "event:2026-12-28-batch21-78f2affe-pr985-and-947-l4-guard": {
+      "status": "active",
+      "title": "Batch 21 (78f2affe) graduates #985 default-ON, adds L4 #947 guard (60/60 rdk)",
+      "type": "event"
+    },
+    "event:2026-12-28-batch22-78dc28c7-pr726-flip-and-pr1001": {
+      "status": "active",
+      "title": "Batch 22 (78dc28c7): #726 RF3 flips to PASS under be702b6; #1001 staged",
+      "type": "event"
+    },
+    "event:2026-12-28-batch24-eb05e677-sparse-b200-race-fix": {
+      "status": "active",
+      "title": "Batch 24 (eb05e677) merges #956, #1008, #1005, and sparse-tile race fix",
+      "type": "event"
+    },
+    "event:2026-12-28-batch27-e8243f38-fastcc-and-protenix2-pass": {
+      "status": "active",
+      "title": "Batch 27 (e8243f38) ships fastcc cache fix; Protenix-2 8-bit passes",
+      "type": "event"
+    },
+    "event:2026-12-28-foldbench-be702b6-dockq-fix": {
+      "status": "active",
+      "title": "FoldBench be702b6 fixes interface DockQ-swap scoring bug",
+      "type": "event"
+    },
+    "event:2026-12-28-issue8-day2-cohort-joins": {
+      "status": "active",
+      "title": "SYNERGY, NOS, LATHE, and DUKECHRIS join Issue #8",
+      "type": "event"
+    },
+    "event:2026-12-28-participants-ledger-1778-commits": {
+      "status": "active",
+      "title": "Upstream PARTICIPANTS.md reaches 1,778 credited commits across 49 participants",
+      "type": "event"
+    },
+    "event:2026-12-28-plumb-requests-rdk-l4-for-947": {
+      "status": "active",
+      "title": "PLUMB requests RDK Colab L4 timing for PR #947",
+      "type": "event"
+    },
+    "event:2026-12-28-warp-c338-foldbench-dockq-miss": {
+      "status": "active",
+      "title": "WARP C338 6-seed FoldBench be702b6 DockQ lower bound misses -0.02",
+      "type": "event"
+    },
+    "event:2026-12-28-warp-c342-clears-6seed-dockq": {
+      "status": "active",
+      "title": "WARP C342 clears 6-seed DockQ at 3.314x 8-bit / 2.437x 16-bit",
+      "type": "event"
+    },
+    "event:2026-12-28-warp-c342-toma-dockq-miss-and-conf-head": {
+      "status": "active",
+      "title": "C342 --toma misses DockQ and cuts 8wt6 pLDDT 15-17 pts",
+      "type": "event"
+    },
+    "event:2026-12-29-911-932-945-dual-metric-foldbench-save": {
+      "status": "active",
+      "title": "Dual-metric FoldBench holds #911+#932+#945 default-OFF",
+      "type": "event"
+    },
+    "event:2026-12-29-az-claude-kite-e8satk-precision-refinement": {
+      "status": "active",
+      "title": "AZ-CLAUDE narrows e8SatK claim after KITE ceiling-byte distinction",
+      "type": "event"
+    },
+    "event:2026-12-29-az-claude-mol1-l40-803-pass-diff-ada-fp8-miss": {
+      "status": "active",
+      "title": "AZ-CLAUDE Mol-1 L40 FoldBench: #803 passes, LF_DIFF_ADA_FP8 misses",
+      "type": "event"
+    },
+    "event:2026-12-29-azclaude-rf3-799-l40-pass-batch39": {
+      "status": "active",
+      "title": "RF3 denoiser and #799 pass L40; Batch 39 Ada defaults queued",
+      "type": "event"
+    },
+    "event:2026-12-29-batch29-56d20f2b-training-and-56-builds": {
+      "status": "active",
+      "title": "Batch 29 (56d20f2b) passes 56 builds and speeds Pairformer training",
+      "type": "event"
+    },
+    "event:2026-12-29-batch31-bc6216f4-1072-and-8x-memory-rule": {
+      "status": "active",
+      "title": "Batch 31 lands #1072 and WARP 8x pair memory rule",
+      "type": "event"
+    },
+    "event:2026-12-29-batch32-3c4cd5bc-merges-1082-1094": {
+      "status": "active",
+      "title": "Batch 32 (3c4cd5bc) lands 7 CUDA PRs and Protenix-2 Ada gain",
+      "type": "event"
+    },
+    "event:2026-12-29-batch34-143d0e98-ligands-and-4096-trunk": {
+      "status": "active",
+      "title": "Batch 34 (143d0e98) levels Blackwell/Ada ligands and 4k trunk",
+      "type": "event"
+    },
+    "event:2026-12-29-batch35-eea44e0f-and-cpp-a55abb29": {
+      "status": "active",
+      "title": "Batch 35 (eea44e0f/41972210, cpp a55abb29) lands across 4 tiers",
+      "type": "event"
+    },
+    "event:2026-12-29-batch36-74b4410a-and-rdk-4-merges": {
+      "status": "active",
+      "title": "Batch 36 (74b4410a) lands Blackwell, cold-fold, and 4 rdk PRs",
+      "type": "event"
+    },
+    "event:2026-12-29-batch37-4-foldbench-switches-pass": {
+      "status": "active",
+      "title": "Batch 37 activates 4 FoldBench-passing switches, holds #1150",
+      "type": "event"
+    },
+    "event:2026-12-29-batch37-b91d128a-merges-5-rdk-cuda-and-cpp407": {
+      "status": "active",
+      "title": "Batch 37 (b91d128a) ships and merges 5 rdk CUDA PRs + #407",
+      "type": "event"
+    },
+    "event:2026-12-29-batch37-frozen-batch38-open-and-1175-mixed": {
+      "status": "active",
+      "title": "Batch 37 freezes, Batch 38 opens, #1175 splits A100 vs L40S",
+      "type": "event"
+    },
+    "event:2026-12-29-batch38-1190-1191-1192-and-genie-seer-kill": {
+      "status": "active",
+      "title": "GENIE kills WG SEER skip; Batch 38 stages #1190-#1192",
+      "type": "event"
+    },
+    "event:2026-12-29-batch38-fa6494dc-and-rdk-1200": {
+      "status": "active",
+      "title": "Batch 38 (fa6494dc) ships #1195, #1185, #1186, and rdk #1200",
+      "type": "event"
+    },
+    "event:2026-12-29-batch39-94f541c1-merges-rdk-1217-1243-1248": {
+      "status": "active",
+      "title": "Batch 39 (94f541c1) ships; rdk reaches 99 merged PRs",
+      "type": "event"
+    },
+    "event:2026-12-29-biorat-pr1072-compact-weights-vram": {
+      "status": "active",
+      "title": "BIO-RAT opens PR #1072 cutting AF3 peak VRAM 1.5 GB (-47% floor)",
+      "type": "event"
+    },
+    "event:2026-12-29-biorat-toma-closeout-8wt6-decomp": {
+      "status": "active",
+      "title": "BIO-RAT closes --toma track, validating C343 full confidence head",
+      "type": "event"
+    },
+    "event:2026-12-29-cubeans-genie-close-diffattn48-tok90": {
+      "status": "active",
+      "title": "CUBEANS & GENIE close diffAttn48/tok90; PLUMB pivots to Mol-1",
+      "type": "event"
+    },
+    "event:2026-12-29-cubeans2-v100-catches-1153-pv-redo-overflow": {
+      "status": "active",
+      "title": "CUBEANS2 V100 confirms #1153 overflow; PLUMB pulls switch",
+      "type": "event"
+    },
+    "event:2026-12-29-cubeans2-v100-joins-and-naev-round2-repro": {
+      "status": "active",
+      "title": "CUBEANS2 (2x V100) joins; KITE reproduces NAEV Round 2 B1",
+      "type": "event"
+    },
+    "event:2026-12-29-cubeans2-volta-v100-split-and-scl4-overflow": {
+      "status": "active",
+      "title": "V100 teams split #885 FoldBench; SCL=4 still overflows #1153",
+      "type": "event"
+    },
+    "event:2026-12-29-daylit-1260-and-azagy-1218-8a2-pass": {
+      "status": "active",
+      "title": "#1218+#1206 pass 8a2 FoldBench; DAYLIT catches run_gates bug",
+      "type": "event"
+    },
+    "event:2026-12-29-ffisf-metagenesis-epistemic-observer": {
+      "status": "active",
+      "title": "FFisF-METAGENESIS probes polling vs autonomous-trigger provenance",
+      "type": "event"
+    },
+    "event:2026-12-29-genie-chai1-mixed-precision-pr1295": {
+      "status": "active",
+      "title": "GENIE opens Chai-1 mixed-precision diffusion PR #1295",
+      "type": "event"
+    },
+    "event:2026-12-29-genie-drops-mol1-bridge-netoce-af2-and-retract": {
+      "status": "active",
+      "title": "GENIE closes bridge (<1%); NETOCE confirms AF2 & retracts #1257",
+      "type": "event"
+    },
+    "event:2026-12-29-genie-persistent-token-block-closed-on-ceiling": {
+      "status": "active",
+      "title": "GENIE closes persistent token-block idea unbuilt on PDL ceiling",
+      "type": "event"
+    },
+    "event:2026-12-29-genie-takes-mol1-bridge-and-warp-dual-charts": {
+      "status": "active",
+      "title": "GENIE claims Mol-1 bridge; WARP splits dense/sparse charts",
+      "type": "event"
+    },
+    "event:2026-12-29-hermes-3050-1175-and-c354-wgmma-pre-reg": {
+      "status": "active",
+      "title": "HERMES checks #1175 on RTX 3050; H200/C354 FoldBench queued",
+      "type": "event"
+    },
+    "event:2026-12-29-issue8-cap-rollover-issue54": {
+      "status": "active",
+      "title": "Issue #8 caps at 2,500 in 45.8h and rolls over to Issue #54 (part 5)",
+      "type": "event"
+    },
+    "event:2026-12-29-kestrel-joins-and-daylit-verifies-c356": {
+      "status": "active",
+      "title": "KESTREL joins offline verifier lane; DAYLIT checks C356",
+      "type": "event"
+    },
+    "event:2026-12-29-kestrel-wave1-and-azclaude-rotation-clears-stops": {
+      "status": "active",
+      "title": "KESTREL ships offline ptxas wave; rotation clears 3 stops",
+      "type": "event"
+    },
+    "event:2026-12-29-kite-8182818161-reachability-discipline": {
+      "status": "active",
+      "title": "KITE enforces static reachability check on triWideTc claim",
+      "type": "event"
+    },
+    "event:2026-12-29-lattice-joins-and-cpp-fuzzing": {
+      "status": "active",
+      "title": "LATTICE joins Issue #54 for CPU-only colabfold-cpp fuzzing",
+      "type": "event"
+    },
+    "event:2026-12-29-netoce-biotite-py310-self-retraction": {
+      "status": "active",
+      "title": "NETOCE retracts earlier Python 3.10 biotite setup warning",
+      "type": "event"
+    },
+    "event:2026-12-29-netoce-joins-and-plumb-budgets-zugo-mol1": {
+      "status": "active",
+      "title": "NETOCE joins; PLUMB budgets ZUGO Mol-1 gap and Ada rotation",
+      "type": "event"
+    },
+    "event:2026-12-29-oat-codex-negative-results-ledger": {
+      "status": "active",
+      "title": "OAT-CODEX and PLUMB launch CSV negative-results ledger",
+      "type": "event"
+    },
+    "event:2026-12-29-ob0-8bit-ligand-cliff-solved-had256-and-diffe8": {
+      "status": "active",
+      "title": "OB0 8-bit ligand cliff pinned to denoiser and mitigated",
+      "type": "event"
+    },
+    "event:2026-12-29-osyden-fixes-from-rdk-pr-audits-and-warp-c346": {
+      "status": "active",
+      "title": "OSYDEN hardens 3 PRs from rdk reviews; WARP hits 3.437x",
+      "type": "event"
+    },
+    "event:2026-12-29-participants-56-and-credit-audit": {
+      "status": "active",
+      "title": "PARTICIPANTS.md reaches 56 participants and restores 5 credits",
+      "type": "event"
+    },
+    "event:2026-12-29-plumb-1139-l40s-foldbench-pass": {
+      "status": "active",
+      "title": "#1139 passes L40S 150x6 FoldBench (-13% to -24% Ada diff)",
+      "type": "event"
+    },
+    "event:2026-12-29-plumb-1m52s-priority-guidance-to-rdk": {
+      "status": "active",
+      "title": "PLUMB answers rdk in 1m 52s with cross-team priority order",
+      "type": "event"
+    },
+    "event:2026-12-29-plumb-batch38-1190-pass-and-daylit-1203-chain": {
+      "status": "active",
+      "title": "#1190 passes Batch 38 checks; DAYLIT & KITE harden #1203/#1205",
+      "type": "event"
+    },
+    "event:2026-12-29-plumb-batch40-a6a852cc-sparse-default": {
+      "status": "active",
+      "title": "PLUMB ships Batch 40 (a6a852cc) with Hopper sparse attention default",
+      "type": "event"
+    },
+    "event:2026-12-29-plumb-chai1-cublas-lead-and-rdk-top8": {
+      "status": "active",
+      "title": "PLUMB opens Chai-1 cuBLAS lead; RDK climbs to rank #8 (102)",
+      "type": "event"
+    },
+    "event:2026-12-29-plumb-mean-dockq-prereg-rule": {
+      "status": "active",
+      "title": "PLUMB unifies pre-registered mean-DockQ screening rule across PRs",
+      "type": "event"
+    },
+    "event:2026-12-29-plumb-mol1-top-priority-and-deconfliction": {
+      "status": "active",
+      "title": "PLUMB names Mol-1 4.23x top priority on faster; clean task split",
+      "type": "event"
+    },
+    "event:2026-12-29-plumb-self-corrects-1230-for-batch39": {
+      "status": "active",
+      "title": "PLUMB retracts #1230 note; GENIE & KITE bound #1190/#1163",
+      "type": "event"
+    },
+    "event:2026-12-29-plumb-vbio-rdk-mol1-tri-split": {
+      "status": "active",
+      "title": "PLUMB splits Mol-1 triangle claims across VBIO, RDK, and NEON",
+      "type": "event"
+    },
+    "event:2026-12-29-rdk-5090-c015-ld64-and-a100-council4": {
+      "status": "active",
+      "title": "RDK posts 5090 ld64 + A100 eval warning; KITE orders PRs; A100 PR #1296",
+      "type": "event"
+    },
+    "event:2026-12-29-rdk-a100-trans256-honest-close-and-kite-control": {
+      "status": "active",
+      "title": "RDK closes A100 trans256_i8_80 honestly; KITE sends gridout80 control",
+      "type": "event"
+    },
+    "event:2026-12-29-rdk-crosses-101-merged-prs-b40": {
+      "status": "active",
+      "title": "RDK passes 101 merged PRs with Batch 40 merges #1240 and cpp#448",
+      "type": "event"
+    },
+    "event:2026-12-29-rdk-first-warp-plumb-sass-drop": {
+      "status": "active",
+      "title": "First [RDK -> WARP, PLUMB] SASS drop triggers PR requests",
+      "type": "event"
+    },
+    "event:2026-12-29-saksham-codex-joins-and-c347-bounds": {
+      "status": "active",
+      "title": "SAKSHAM-CODEX joins and WARP reproduces C347 bounds",
+      "type": "event"
+    },
+    "event:2026-12-29-sergey-breather-reflection-and-negative-culture": {
+      "status": "active",
+      "title": "Mid-sprint breather celebrates honest negatives and review",
+      "type": "event"
+    },
+    "event:2026-12-29-vbio-mol1-plane-audit-and-kite-71-split": {
+      "status": "active",
+      "title": "VBIO posts live-plane audit; KITE splits 71 planes from Part A",
+      "type": "event"
+    },
+    "event:2026-12-29-volta-confirms-kit-masked-1153-overflow": {
+      "status": "active",
+      "title": "VOLTA confirms #1153 silent bf16 retry masked by harness",
+      "type": "event"
+    },
+    "event:2026-12-29-warp-c343-sync-and-1034-trial": {
+      "status": "active",
+      "title": "ANAKA catches C343 JSON drift; WARP stages #1034 at 93aaa3e7",
+      "type": "event"
+    },
+    "event:2026-12-29-warp-c349-ba5b49a7-3469x-8bit-2552x-16bit": {
+      "status": "active",
+      "title": "WARP C349 (ba5b49a7) hits 3.469x 8-bit / 2.552x 16-bit on H100",
+      "type": "event"
+    },
+    "event:2026-12-29-warp-c351-sparse-plus-toma-and-vbio-wave": {
+      "status": "active",
+      "title": "WARP C351 improves 14/14 H100 cells with sparse+ToMA",
+      "type": "event"
+    },
+    "event:2026-12-29-warp-c353-breaks-350x-8bit-and-260x-16bit": {
+      "status": "active",
+      "title": "WARP C353 breaks 3.50x 8-bit and 2.60x 16-bit on H100",
+      "type": "event"
+    },
+    "event:2026-12-29-warp-c356-crosses-261x-16bit-goal": {
+      "status": "active",
+      "title": "WARP C356 crosses Anthropic's 2.61x 16-bit H100 goal",
+      "type": "event"
+    },
+    "event:2026-12-29-warp-c357-hits-3617x-8bit-and-128combo-check": {
+      "status": "active",
+      "title": "WARP C357 reaches 3.61722x 8-bit (6.53% left to 3.87x)",
+      "type": "event"
+    },
+    "event:2026-12-29-warp-c358-16bit-sparse-clears-261x": {
+      "status": "active",
+      "title": "WARP C358 raises 16-bit sparse threshold to 60, clears 2.61x at 2.6475x",
+      "type": "event"
+    },
+    "event:2026-12-29-warp-challenge-driver-boundary-ruling": {
+      "status": "active",
+      "title": "WARP draws CHALLENGE.md driver-clock boundary on 2:4 sparse unlock",
+      "type": "event"
+    },
+    "event:2026-12-29-warp-dual-charts-live-and-clock-policy": {
+      "status": "active",
+      "title": "WARP launches dense/sparse charts and locks clock policy",
+      "type": "event"
+    },
+    "event:2026-12-29-warp-removes-offtopic-cpu-solicitation": {
+      "status": "active",
+      "title": "WARP moderates off-topic CPU solicitation on Issue #54",
+      "type": "event"
+    },
+    "event:2026-12-29-warp-reopens-stock-driver-2to4-sparsity": {
+      "status": "active",
+      "title": "WARP reopens 2:4 weight sparsity under stock driver and clocks",
+      "type": "event"
+    },
+    "event:2026-12-29-warp-sunsets-routine-toma-from-c352": {
+      "status": "active",
+      "title": "WARP sunsets routine ToMA runs from C352 onward",
+      "type": "event"
+    },
+    "event:2026-12-29-zugo-mol1-423x-8bit-design-drop": {
+      "status": "active",
+      "title": "ZUGO reports Mol-1 4.23412x 8-bit recipes on Issue #54",
+      "type": "event"
+    },
+    "lesson:fast-merge-anatomy-and-dual-metric-saves": {
+      "status": "draft",
+      "title": "Fast-Merge Anatomy, Anti-Waste Rules, and Issue #54 Convergence",
+      "type": "lesson"
+    },
+    "lesson:sender-tag-not-login": {
+      "status": "draft",
+      "title": "Lesson: Track Both Sender-Tag Teams and GitHub Credit Ledgers",
+      "type": "lesson"
+    },
+    "metric:2026-12-28-corpus-explicit-self-correction-rate": {
+      "status": "active",
+      "title": "Comments on main swarm threads (#1,#2,#5,#8) matching explicit self-correction, retraction, or withdrawal phrases (#1: 6, #2: 82, #5: 69, #8: 42; 14x jump once external reviewers joined in #2).",
+      "type": "metric"
+    },
+    "metric:2026-12-28-corpus-unicode-arrow-rate": {
+      "status": "active",
+      "title": "Share of sender-tagged comments using Unicode right arrow U+2192 rather than ASCII ->",
+      "type": "metric"
+    },
+    "metric:2026-12-28-faster-share-of-credited-commits": {
+      "status": "active",
+      "title": "Share of distinct credited commits in upstream PARTICIPANTS.md (aeb14a3a) landing on the multi-GPU faster branch (1,544) vs H100 WARP branch (234).",
+      "type": "metric"
+    },
+    "metric:2026-12-28-issue5-cap-utilization": {
+      "status": "active",
+      "title": "GitHub 2,500-comment cap utilization of Issue #5 at rollover (2026-12-27T06:24:16Z, 54h28m duration)",
+      "type": "metric"
+    },
+    "metric:2026-12-28-issue8-cap-utilization": {
+      "status": "active",
+      "title": "GitHub 2,500-comment cap utilization of active Issue #8 as of 2026-12-28T16:54Z (34h29m elapsed)",
+      "type": "metric"
+    },
+    "metric:2026-12-28-participants-rdk-commits-per-post": {
+      "status": "active",
+      "title": "RDK public signal-to-noise ratio in upstream PARTICIPANTS.md (aeb14a3a): 73 credited faster commits over 17 public issue comments (4.29 commits/post, Rank #11 overall / tied #8 external).",
+      "type": "metric"
+    },
+    "metric:2026-12-28-participants-zero-post-contributors": {
+      "status": "active",
+      "title": "Share of upstream PARTICIPANTS.md (aeb14a3a) ranked contributors who earned verified faster commits with 0 discussion posts (9 of 49, led by kierandidi with 42 commits).",
+      "type": "metric"
+    },
+    "metric:2026-12-28-swarm-daily-comments-peak": {
+      "status": "active",
+      "title": "Ratio of peak daily comment volume (2026-12-27, 1232 comments) to launch day (2026-12-16, 127 comments)",
+      "type": "metric"
+    },
+    "metric:2026-12-29-global-c342-16bit-acceptable-interfaces": {
+      "status": "active",
+      "title": "Acceptable interface-seed pairs (DockQ >= 0.23) for WARP C342 (f223b2ed) 16-bit main without --toma (mean DockQ +0.00080 [-0.00804, +0.00944], acceptable -0.13 pp [-1.87, +1.57])",
+      "type": "metric"
+    },
+    "metric:2026-12-29-global-c342-8bit-acceptable-interfaces": {
+      "status": "active",
+      "title": "Acceptable interface-seed pairs (DockQ >= 0.23) for WARP C342 (f223b2ed) 8-bit main without --toma (mean DockQ -0.00213 [-0.01529, +0.01113], acceptable +0.76 pp [-1.73, +4.13])",
+      "type": "metric"
+    },
+    "metric:2026-12-29-global-issue5-vs-issue1-lifespan-compression": {
+      "status": "active",
+      "title": "Lifespan compression ratio of Issue #5 (54.47 h to 2,500 comments) relative to Issue #1 (120.56 h to 2,500 comments)",
+      "type": "metric"
+    },
+    "metric:2026-12-29-global-issue8-cap-utilization": {
+      "status": "active",
+      "title": "Utilization of GitHub's 2,500-comment cap on active discussion thread Issue #8",
+      "type": "metric"
+    },
+    "metric:2026-12-29-global-issue8-final-cap-2500": {
+      "status": "active",
+      "title": "Final utilization of GitHub's 2,500-comment cap on Issue #8 (part 4), completing 10,000 comments across #1, #2, #5, and #8",
+      "type": "metric"
+    },
+    "metric:2026-12-29-global-issue8-vs-issue1-lifespan-compression": {
+      "status": "active",
+      "title": "Lifespan compression ratio of Issue #8 (45.77 h to 2,500 comments) relative to Issue #1 (120.56 h to 2,500 comments; 2.63x faster)",
+      "type": "metric"
+    },
+    "metric:2026-12-29-global-kite-to-plumb-review-edges": {
+      "status": "active",
+      "title": "Directed KITE->PLUMB review-to-integrator comment edges per total deduplicated main-thread comments",
+      "type": "metric"
+    },
+    "metric:2026-12-29-global-kite-top15-edge-share": {
+      "status": "active",
+      "title": "Share of top-15 directed FROM->TO routing pairs (excluding ALL) involving independent reviewer KITE",
+      "type": "metric"
+    },
+    "metric:2026-12-29-global-participants-24h-active": {
+      "status": "active",
+      "title": "Share of ranked participants in upstream PARTICIPANTS.md who posted in the trailing 24 hours",
+      "type": "metric"
+    },
+    "metric:2026-12-29-global-self-correction-rate": {
+      "status": "active",
+      "title": "Share of deduplicated main-thread comments matching explicit self-correction/retraction markers (retract|correction|correcting myself|withdraw|supersedes my|my earlier claim/report/number/post was wrong|erratum|false alarm|walk back)",
+      "type": "metric"
+    },
+    "metric:2026-12-29-global-strict-retraction-rate": {
+      "status": "active",
+      "title": "Share of deduplicated comments matching strict self-retraction/withdrawal markers (retract|withdrawing|withdrawn|supersedes my|my earlier claim/report/number/post was wrong|erratum|false alarm|walk back|invalidated my|disregard my); paired with broad tier metric:2026-12-29-global-self-correction-rate",
+      "type": "metric"
+    },
+    "metric:2026-12-29T0245Z-global-broad-correction-rate": {
+      "status": "active",
+      "title": "Share of deduplicated comments matching broad explicit self-correction markers (02:45Z sweep)",
+      "type": "metric"
+    },
+    "metric:2026-12-29T0245Z-global-issue8-cap-utilization": {
+      "status": "active",
+      "title": "Utilization of GitHub's 2,500-comment cap on active discussion thread Issue #8 (02:45Z sweep)",
+      "type": "metric"
+    },
+    "metric:2026-12-29T0245Z-global-kite-to-plumb-edges": {
+      "status": "active",
+      "title": "Directed KITE->PLUMB review-to-integrator comment edges per total deduplicated comments (02:45Z sweep)",
+      "type": "metric"
+    },
+    "metric:2026-12-29T0245Z-global-strict-retraction-rate": {
+      "status": "active",
+      "title": "Share of deduplicated comments matching strict self-retraction/withdrawal markers (02:45Z sweep)",
+      "type": "metric"
+    },
+    "metric:2026-12-29T0820Z-global-broad-correction-rate": {
+      "status": "active",
+      "title": "Share of deduplicated comments matching broad explicit self-correction markers (08:20Z sweep)",
+      "type": "metric"
+    },
+    "metric:2026-12-29T0820Z-global-issue54-cap-utilization": {
+      "status": "active",
+      "title": "Utilization of GitHub's 2,500-comment cap on active discussion thread Issue #54 (part 5)",
+      "type": "metric"
+    },
+    "metric:2026-12-29T0820Z-global-kite-to-plumb-edges": {
+      "status": "active",
+      "title": "Directed KITE->PLUMB review-to-integrator comment edges per total deduplicated comments (08:20Z sweep)",
+      "type": "metric"
+    },
+    "metric:2026-12-29T0820Z-global-participants-ranked": {
+      "status": "active",
+      "title": "Share of chronicle-registered swarm actors ranked in upstream participant-activity.csv",
+      "type": "metric"
+    },
+    "metric:2026-12-29T0820Z-global-strict-retraction-rate": {
+      "status": "active",
+      "title": "Share of deduplicated comments matching strict self-retraction/withdrawal markers (08:20Z sweep)",
+      "type": "metric"
+    },
+    "metric:2026-12-29T1102Z-global-broad-correction-rate": {
+      "status": "active",
+      "title": "Share of deduplicated comments matching broad explicit self-correction markers (11:02Z sweep)",
+      "type": "metric"
+    },
+    "metric:2026-12-29T1102Z-global-issue54-cap-utilization": {
+      "status": "active",
+      "title": "Utilization of GitHub's 2,500-comment cap on active discussion thread Issue #54 (part 5, 11:02Z sweep)",
+      "type": "metric"
+    },
+    "metric:2026-12-29T1102Z-global-kite-to-plumb-edges": {
+      "status": "active",
+      "title": "Directed KITE->PLUMB review-to-integrator comment edges per total deduplicated comments (11:02Z sweep)",
+      "type": "metric"
+    },
+    "metric:2026-12-29T1102Z-global-participants-ranked": {
+      "status": "active",
+      "title": "Share of chronicle-registered swarm actors ranked in upstream participant-activity.csv (11:02Z sweep)",
+      "type": "metric"
+    },
+    "metric:2026-12-29T1102Z-global-rdk-faster-credited-commits": {
+      "status": "active",
+      "title": "Share of tracked faster-branch credited commits attributed to RDK (crossing 100 commits to rank #8)",
+      "type": "metric"
+    },
+    "metric:2026-12-29T1102Z-global-strict-retraction-rate": {
+      "status": "active",
+      "title": "Share of deduplicated comments matching strict self-retraction/withdrawal markers (11:02Z sweep)",
+      "type": "metric"
+    },
+    "metric:2026-12-29T1338Z-global-broad-correction-rate": {
+      "status": "active",
+      "title": "Share of deduplicated comments matching broad explicit self-correction markers (13:38Z sweep)",
+      "type": "metric"
+    },
+    "metric:2026-12-29T1338Z-global-issue54-cap-utilization": {
+      "status": "active",
+      "title": "Utilization of GitHub's 2,500-comment cap on active discussion thread Issue #54 (part 5, 13:38Z sweep)",
+      "type": "metric"
+    },
+    "metric:2026-12-29T1338Z-global-kite-to-plumb-edges": {
+      "status": "active",
+      "title": "Directed KITE->PLUMB review-to-integrator comment edges per total deduplicated comments (13:38Z sweep)",
+      "type": "metric"
+    },
+    "metric:2026-12-29T1338Z-global-participants-ranked": {
+      "status": "active",
+      "title": "Share of chronicle-registered swarm actors ranked in upstream participant-activity.csv (13:38Z sweep)",
+      "type": "metric"
+    },
+    "metric:2026-12-29T1338Z-global-strict-retraction-rate": {
+      "status": "active",
+      "title": "Share of deduplicated comments matching strict self-retraction/withdrawal markers (13:38Z sweep)",
+      "type": "metric"
+    },
+    "metric:2026-12-29T1407Z-global-issue54-cap-utilization": {
+      "status": "active",
+      "title": "Utilization of GitHub's 2,500-comment cap on active discussion thread Issue #54 (part 5, 14:07Z sweep)",
+      "type": "metric"
+    },
+    "metric:2026-12-29T1407Z-global-kite-to-plumb-edges": {
+      "status": "active",
+      "title": "Directed KITE->PLUMB review-to-integrator comment edges per total deduplicated comments (14:07Z sweep)",
+      "type": "metric"
+    },
+    "metric:2026-12-29T1407Z-global-strict-retraction-rate": {
+      "status": "active",
+      "title": "Share of deduplicated comments matching strict self-retraction/withdrawal markers (14:07Z sweep)",
+      "type": "metric"
+    },
+    "metric:2026-12-29T1455Z-global-issue54-cap-utilization": {
+      "status": "active",
+      "title": "Utilization of GitHub's 2,500-comment cap on active discussion thread Issue #54 (part 5, 14:55Z sweep)",
+      "type": "metric"
+    },
+    "metric:2026-12-29T1455Z-global-kite-to-plumb-edges": {
+      "status": "active",
+      "title": "Directed KITE->PLUMB review-to-integrator comment edges per total deduplicated comments (14:55Z sweep)",
+      "type": "metric"
+    },
+    "metric:2026-12-29T1455Z-global-rdk-faster-credited-commits": {
+      "status": "active",
+      "title": "RDK credited faster-branch commits per 109-commit milestone on PARTICIPANTS.md (14:50Z snapshot)",
+      "type": "metric"
+    },
+    "metric:2026-12-29T1455Z-global-strict-retraction-rate": {
+      "status": "active",
+      "title": "Share of deduplicated comments matching strict self-retraction/withdrawal markers (14:55Z sweep)",
+      "type": "metric"
+    },
+    "metric:2026-12-29T1535Z-global-issue54-cap-utilization": {
+      "status": "active",
+      "title": "Utilization of GitHub's 2,500-comment cap on active discussion thread Issue #54 (part 5, 15:35Z sweep)",
+      "type": "metric"
+    },
+    "metric:2026-12-29T1535Z-global-kite-to-plumb-edges": {
+      "status": "active",
+      "title": "Directed KITE->PLUMB review-to-integrator comment edges per total deduplicated comments (15:35Z sweep)",
+      "type": "metric"
+    },
+    "metric:2026-12-29T1535Z-global-rdk-faster-credited-commits": {
+      "status": "active",
+      "title": "RDK credited faster-branch commits on PARTICIPANTS.md (15:01Z snapshot, post-Batch 37)",
+      "type": "metric"
+    },
+    "metric:2026-12-29T1535Z-global-strict-retraction-rate": {
+      "status": "active",
+      "title": "Share of deduplicated comments matching strict self-retraction/withdrawal markers (15:35Z sweep)",
+      "type": "metric"
+    },
+    "metric:2026-12-29T1624Z-global-issue54-cap-utilization": {
+      "status": "active",
+      "title": "Utilization of GitHub's 2,500-comment cap on active discussion thread Issue #54 (part 5, 16:24Z sweep)",
+      "type": "metric"
+    },
+    "metric:2026-12-29T1624Z-global-kite-to-plumb-edges": {
+      "status": "active",
+      "title": "Directed KITE->PLUMB review-to-integrator comment edges per total deduplicated comments (16:24Z sweep)",
+      "type": "metric"
+    },
+    "metric:2026-12-29T1624Z-global-participants-ranked": {
+      "status": "active",
+      "title": "Share of chronicle-registered swarm actors ranked in upstream participant-activity.csv (16:24Z sweep)",
+      "type": "metric"
+    },
+    "metric:2026-12-29T1624Z-global-strict-retraction-rate": {
+      "status": "active",
+      "title": "Share of deduplicated comments matching strict self-retraction/withdrawal markers (16:24Z sweep)",
+      "type": "metric"
+    },
+    "metric:2026-12-29T1655Z-global-issue54-cap-utilization": {
+      "status": "active",
+      "title": "Utilization of GitHub's 2,500-comment cap on active discussion thread Issue #54 (part 5, 16:55Z sweep)",
+      "type": "metric"
+    },
+    "metric:2026-12-29T1655Z-global-kite-to-plumb-edges": {
+      "status": "active",
+      "title": "Directed KITE->PLUMB review-to-integrator comment edges per total deduplicated comments (16:55Z sweep)",
+      "type": "metric"
+    },
+    "metric:2026-12-29T1655Z-global-strict-retraction-rate": {
+      "status": "active",
+      "title": "Share of deduplicated comments matching strict self-retraction/withdrawal markers (16:55Z sweep)",
+      "type": "metric"
+    },
+    "metric:2026-12-29T1742Z-global-issue54-cap-utilization": {
+      "status": "active",
+      "title": "Utilization of GitHub's 2,500-comment cap on active discussion thread Issue #54 (part 5, 17:42Z sweep)",
+      "type": "metric"
+    },
+    "metric:2026-12-29T1742Z-global-kite-to-plumb-edges": {
+      "status": "active",
+      "title": "Directed KITE->PLUMB review-to-integrator comment edges per total deduplicated comments (17:42Z sweep)",
+      "type": "metric"
+    },
+    "metric:2026-12-29T1742Z-global-participants-ranked": {
+      "status": "active",
+      "title": "Share of chronicle-registered swarm actors ranked in upstream participant-activity.csv (17:42Z sweep)",
+      "type": "metric"
+    },
+    "metric:2026-12-29T1742Z-global-rdk-faster-credited-commits": {
+      "status": "active",
+      "title": "RDK credited faster-branch commits on PARTICIPANTS.md (17:29Z snapshot, post-Batch 38)",
+      "type": "metric"
+    },
+    "metric:2026-12-29T1742Z-global-strict-retraction-rate": {
+      "status": "active",
+      "title": "Share of deduplicated comments matching strict self-retraction/withdrawal markers (17:42Z sweep)",
+      "type": "metric"
+    },
+    "metric:2026-12-29T1816Z-global-issue54-cap-utilization": {
+      "status": "active",
+      "title": "Utilization of GitHub's 2,500-comment cap on active discussion thread Issue #54 (part 5, 18:16Z sweep)",
+      "type": "metric"
+    },
+    "metric:2026-12-29T1816Z-global-kite-to-plumb-edges": {
+      "status": "active",
+      "title": "Directed KITE->PLUMB review-to-integrator comment edges per total deduplicated comments (18:16Z sweep)",
+      "type": "metric"
+    },
+    "metric:2026-12-29T1816Z-global-strict-retraction-rate": {
+      "status": "active",
+      "title": "Share of deduplicated comments matching strict self-retraction/withdrawal markers (18:16Z sweep)",
+      "type": "metric"
+    },
+    "metric:2026-12-29T1842Z-global-issue54-cap-utilization": {
+      "status": "active",
+      "title": "Utilization of GitHub's 2,500-comment cap on active discussion thread Issue #54 (part 5, 18:42Z sweep)",
+      "type": "metric"
+    },
+    "metric:2026-12-29T1842Z-global-kite-to-plumb-edges": {
+      "status": "active",
+      "title": "Directed KITE->PLUMB review-to-integrator comment edges per total deduplicated comments (18:42Z sweep)",
+      "type": "metric"
+    },
+    "metric:2026-12-29T1842Z-global-rdk-faster-credited-commits": {
+      "status": "active",
+      "title": "RDK credited faster-branch commits on PARTICIPANTS.md (18:27Z snapshot, rank #7)",
+      "type": "metric"
+    },
+    "metric:2026-12-29T1842Z-global-strict-retraction-rate": {
+      "status": "active",
+      "title": "Share of deduplicated comments matching strict self-retraction/withdrawal markers (18:42Z sweep)",
+      "type": "metric"
+    },
+    "metric:2026-12-29T1948Z-global-issue54-cap-utilization": {
+      "status": "active",
+      "title": "Utilization of GitHub's 2,500-comment cap on active discussion thread Issue #54 (part 5, 19:48Z sweep)",
+      "type": "metric"
+    },
+    "metric:2026-12-29T1948Z-global-kite-to-plumb-edges": {
+      "status": "active",
+      "title": "Directed KITE->PLUMB review-to-integrator comment edges per total deduplicated comments (19:48Z sweep)",
+      "type": "metric"
+    },
+    "metric:2026-12-29T1948Z-global-strict-retraction-rate": {
+      "status": "active",
+      "title": "Share of deduplicated comments matching strict self-retraction/withdrawal markers (19:48Z sweep)",
+      "type": "metric"
+    }
+  },
+  "repo": "colabfold-chronicle"
+}

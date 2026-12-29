@@ -1,0 +1,32 @@
+name: New Chronicle Contribution
+description: Propose a swarm event, metric, dispatch, lesson, arc, or site/feed improvement
+title: "[contrib] "
+labels: ["contribution"]
+body:
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Contribution type
+      options:
+        - Event (ledger/events.d/*.jsonl)
+        - Metric (ledger/metrics/*.jsonl)
+        - Dispatch (breaking, window_report, or deep_analysis)
+        - Actor update (actors/registry.json)
+        - Lesson / Arc / Essay / Chapter
+        - Site or feed improvement (docs/, tools/build_site.py)
+    validations:
+      required: true
+  - type: textarea
+    id: summary
+    attributes:
+      label: Concise summary
+      description: Cite public GitHub URLs or canonical IDs only. Do not include raw Discord logs, local paths, or emails.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Public evidence links
+      description: Comment URLs, PR URLs, commit SHAs, or PARTICIPANTS.md snapshots.
+    validations:
+      required: true

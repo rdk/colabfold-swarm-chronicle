@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://rdk.github.io/colabfold-swarm-chronicle/sitemap.xml

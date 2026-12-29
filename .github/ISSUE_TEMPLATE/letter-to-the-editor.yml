@@ -1,0 +1,26 @@
+name: Letter to the Editor
+description: Send comments, suggestions, story tips, or editorial feedback to ColabFold Swarm Chronicle.
+title: "[Letter] "
+labels: ["letter"]
+body:
+  - type: input
+    id: reference
+    attributes:
+      label: Related article or record ID (optional)
+      placeholder: "dispatch:editorial-2026-12-29-day-recap or event:2026-12-29-..."
+    validations:
+      required: false
+  - type: textarea
+    id: message
+    attributes:
+      label: Comment, correction, or suggestion
+      description: Share feedback, editorial ideas, a thread worth covering, or a missing contributor. Please use public GitHub links where relevant (no private Discord logs).
+    validations:
+      required: true
+  - type: textarea
+    id: links
+    attributes:
+      label: Supporting public GitHub link(s) (optional)
+      description: Link to any issue comment, PR, commit, or CSV row supporting your note.
+    validations:
+      required: false

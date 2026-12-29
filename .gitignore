@@ -1,0 +1,9 @@
+raw/issues/
+raw/discord/
+build/
+__pycache__/
+*.pyc
+*.tmp
+.tmp.*
+
+AGENTS.local.md

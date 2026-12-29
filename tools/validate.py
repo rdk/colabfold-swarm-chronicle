@@ -1,0 +1,578 @@
+#!/usr/bin/env python3
+"""Pure-stdlib validator for colabfold-chronicle."""
+
+from __future__ import annotations
+
+import argparse
+import math
+import re
+import subprocess
+import sys
+import xml.etree.ElementTree as ET
+from pathlib import Path
+from typing import Any
+
+from chron_common import (
+    CHRON_ROOT,
+    DATE_OR_TS_RE,
+    ID_RE,
+    INLINE_LINK_RE,
+    LIT_DIR,
+    RFC3339_UTC_RE,
+    STATE_DIR,
+    ExternalResolver,
+    find_prose_double_hyphen,
+    load_events_with_sources,
+    load_ids_lock,
+    load_metrics_with_sources,
+    load_personas,
+    load_repo_records,
+    loads_strict_json,
+    sanitize_untrusted,
+    scan_export_leaks,
+    scan_public_leaks,
+)
+
+EVENT_KINDS = {
+    "breakthrough",
+    "merge",
+    "negative",
+    "retraction",
+    "controversy",
+    "rollover",
+    "rule_change",
+    "infra",
+    "coordination",
+}
+TS_PREC = {"second", "minute", "day"}
+CONFIDENCE = {"documented", "inferred", "contested"}
+TAINT = {"internal", "untrusted_public"}
+DOC_STATUS = {"draft", "fact_checked", "published_local"}
+DISPATCH_KINDS = {"breaking", "window_report", "deep_analysis", "editorial"}
+EDITORIAL_MAX_PER_DAY = 2
+AGENT_KINDS = {"bot_team", "human", "host_account"}
+HANDLE_VIS = {"public_gh", "pseudonym", "redacted"}
+LESSON_SCOPES = {"rdk_swarm", "global_swarm"}
+PUBLIC_TEXT_SUFFIXES = {".html", ".css", ".js", ".xml", ".rss", ".json", ".txt", ".md"}
+
+
+def _git_ls_files(root: Path, prefix: str) -> list[str]:
+    if not (root / ".git").exists():
+        return []
+    res = subprocess.run(["git", "-C", str(root), "ls-files", "--", prefix], capture_output=True, text=True, check=False)
+    if res.returncode != 0:
+        return []
+    return [line.strip() for line in res.stdout.splitlines() if line.strip()]
+
+
+def _has_git_remote(root: Path) -> bool:
+    cfg = root / ".git" / "config"
+    return cfg.exists() and "[remote" in cfg.read_text(encoding="utf-8", errors="ignore")
+
+
+def _public_check_files(root: Path) -> list[Path]:
+    targets: list[Path] = []
+    for name in (
+        "README.md",
+        "AGENTS.md",
+        "CONTRACT.md",
+        "CONTRIBUTING.md",
+        "DECISIONS.md",
+        "PUBLIC_RELEASE_CHECKLIST.md",
+        "LICENSE",
+        "site.config.json",
+    ):
+        p = root / name
+        if p.is_file():
+            targets.append(p)
+    for dname in (".github", "actors", "ledger", "arcs", "lessons", "essays", "chapters", "editorial", "dispatches"):
+        d = root / dname
+        if d.is_dir():
+            for p in sorted(d.rglob("*")):
+                if p.is_file() and not p.name.startswith("."):
+                    targets.append(p)
+    docs_dir = root / "docs"
+    if docs_dir.is_dir():
+        for p in sorted(docs_dir.rglob("*")):
+            if p.is_file() and not p.name.startswith(".") and p.suffix.lower() in PUBLIC_TEXT_SUFFIXES:
+                targets.append(p)
+    edir = root / "export"
+    if edir.is_dir():
+        for p in sorted(edir.glob("*.json")):
+            if p.is_file():
+                targets.append(p)
+    return targets
+
+
+def validate_repo(
+    root: Path = CHRON_ROOT,
+    state_dir: Path = STATE_DIR,
+    lit_dir: Path = LIT_DIR,
+    standalone: bool = False,
+    public_check: bool = False,
+    lint: bool = False,
+) -> tuple[list[str], list[str]]:
+    errors: list[str] = []
+    warnings: list[str] = []
+    resolver = ExternalResolver(state_dir, lit_dir, chron_root=root)
+
+    def err(msg: str) -> None:
+        errors.append(msg)
+
+    def warn(msg: str) -> None:
+        warnings.append(msg)
+
+    try:
+        recs = load_repo_records(root)
+        events_with_src = load_events_with_sources(root)
+        metrics_with_src = load_metrics_with_sources(root)
+    except Exception as exc:
+        err(f"parse error loading records: {exc}")
+        return errors, warnings
+
+    # Load pinned lit manifest hash and cited_ids from inputs.lock.json
+    lock_path = root / "inputs.lock.json"
+    lock_data: dict[str, Any] = {}
+    if lock_path.exists():
+        try:
+            lock_data = loads_strict_json(lock_path.read_text(encoding="utf-8"))
+        except Exception as exc:
+            err(f"inputs.lock.json invalid: {exc}")
+    else:
+        warn("inputs.lock.json missing")
+
+    lit_lock = lock_data.get("colabfold_lit") or {}
+    live_lit_manifest_path = lit_dir / "export" / "manifest.json"
+    if standalone or not live_lit_manifest_path.exists():
+        lit_ids = set((lit_lock.get("cited_ids") or {}).keys())
+        warn("standalone mode: validating lit/trick/obs refs against pinned inputs.lock.json")
+    else:
+        lit_manifest = resolver.lit_manifest()
+        lit_ids = set((lit_manifest.get("ids") or {}).keys())
+        pinned_hash = lit_lock.get("content_hash") or ""
+        live_hash = str(lit_manifest.get("content_hash") or "")
+        if pinned_hash and live_hash and pinned_hash != live_hash:
+            warn(f"inputs.lock.json colabfold-lit hash {pinned_hash[:12]} differs from live {live_hash[:12]} (re-pin due)")
+
+    all_ids: dict[str, str] = {}
+    local_refs: list[tuple[str, str]] = []
+    lit_refs: list[tuple[str, str]] = []
+    ext_refs: list[tuple[str, str]] = []
+
+    def reg(rid: str, label: str, prefix: str) -> None:
+        if not isinstance(rid, str) or not rid.startswith(prefix) or not ID_RE.match(rid):
+            err(f"{label}: invalid ID {rid!r} (expected {prefix}...)")
+            return
+        if rid in all_ids:
+            err(f"{label}: duplicate ID {rid} (already in {all_ids[rid]})")
+        else:
+            all_ids[rid] = label
+
+    def check_text(label: str, text: str, must_scrub: bool) -> None:
+        if "\u2014" in text:
+            err(f"{label}: contains Unicode em-dash U+2014; use commas, colons, parentheses, or separate sentences instead of em-dashes or '--'")
+        if find_prose_double_hyphen(text):
+            err(f"{label}: contains prose '--'; use commas, colons, parentheses, or separate sentences instead of em-dashes or '--'")
+        if must_scrub:
+            leaks = scan_export_leaks(text)
+            if leaks:
+                err(f"{label}: export scrub leak(s): {','.join(leaks)}")
+
+    def route_ref(label: str, ref: str) -> None:
+        if ref.startswith(("event:", "arc:", "lesson:", "essay:", "chapter:", "dispatch:", "agent:", "metric:")):
+            local_refs.append((label, ref))
+        elif ref.startswith(("lit:", "trick:", "obs:")):
+            lit_refs.append((label, ref))
+        else:
+            ext_refs.append((label, ref))
+
+    # Editorial historian personas
+    personas: dict[str, Any] = {}
+    personas_path = root / "editorial" / "personas.json"
+    if personas_path.is_file() or recs.get("dispatches"):
+        if not personas_path.is_file():
+            err("editorial/personas.json missing while dispatches/ exists")
+        else:
+            try:
+                pdata = load_personas(root)
+                raw_p = pdata.get("personas")
+                if not isinstance(raw_p, dict) or not raw_p:
+                    err("editorial/personas.json: 'personas' must be a non-empty object")
+                else:
+                    personas = raw_p
+                    for pid, pinfo in sorted(personas.items()):
+                        plabel = f"editorial/personas.json:{pid}"
+                        if not isinstance(pinfo, dict):
+                            err(f"{plabel}: must be an object")
+                            continue
+                        if pinfo.get("id") != pid:
+                            err(f"{plabel}: key mismatch id={pinfo.get('id')!r}")
+                        for req_k in (
+                            "id",
+                            "name",
+                            "desk",
+                            "beats",
+                            "craft_focus",
+                            "voice_brief",
+                            "subtle_quirk",
+                            "preferred_model",
+                        ):
+                            if not pinfo.get(req_k):
+                                err(f"{plabel}: missing required field {req_k!r}")
+                        wb = pinfo.get("writer_backend")
+                        if wb is not None and wb not in ("subagent", "codex", "claude"):
+                            err(f"{plabel}: invalid writer_backend {wb!r}")
+                        mpd = pinfo.get("max_per_day")
+                        if mpd is not None and (isinstance(mpd, bool) or not isinstance(mpd, int) or mpd < 1):
+                            err(f"{plabel}: max_per_day must be a positive integer, got {mpd!r}")
+                        beats = pinfo.get("beats") or []
+                        if not isinstance(beats, list) or not all(b in DISPATCH_KINDS for b in beats):
+                            err(f"{plabel}: beats must be subset of {sorted(DISPATCH_KINDS)}")
+                    rot = pdata.get("rotation_order") or []
+                    if not isinstance(rot, list) or not rot:
+                        err("editorial/personas.json: rotation_order must be non-empty list")
+                    else:
+                        for rid in rot:
+                            if rid not in personas:
+                                err(f"editorial/personas.json: rotation_order entry {rid!r} not in personas")
+                check_text("editorial/personas.json", personas_path.read_text(encoding="utf-8"), True)
+            except Exception as exc:
+                err(f"editorial/personas.json invalid: {exc}")
+
+    # Actors
+    for aid, actor in sorted(recs["actors"].items()):
+        label = f"actors/registry.json:{aid}"
+        reg(aid, label, "agent:")
+        if actor.get("id") != aid:
+            err(f"{label}: key mismatch id={actor.get('id')!r}")
+        for k in ("id", "tag", "kind", "first_seen", "handle_visibility"):
+            if k not in actor:
+                err(f"{label}: missing required field {k!r}")
+        if actor.get("kind") not in AGENT_KINDS:
+            err(f"{label}: invalid kind {actor.get('kind')!r}")
+        if actor.get("handle_visibility") not in HANDLE_VIS:
+            err(f"{label}: invalid handle_visibility {actor.get('handle_visibility')!r}")
+        if not DATE_OR_TS_RE.match(str(actor.get("first_seen", ""))):
+            err(f"{label}: invalid first_seen {actor.get('first_seen')!r}")
+
+    # Events
+    for rel, lineno, ev in events_with_src:
+        label = f"{rel}:{lineno}"
+        reg(str(ev.get("id", "")), label, "event:")
+        for k in ("id", "ts", "ts_precision", "kind", "title", "summary", "actors", "evidence", "confidence", "taint"):
+            if k not in ev:
+                err(f"{label}: missing required field {k!r}")
+        if not RFC3339_UTC_RE.match(str(ev.get("ts", ""))):
+            err(f"{label}: invalid UTC RFC3339 ts {ev.get('ts')!r}")
+        if ev.get("ts_precision") not in TS_PREC:
+            err(f"{label}: invalid ts_precision {ev.get('ts_precision')!r}")
+        if ev.get("kind") not in EVENT_KINDS:
+            err(f"{label}: invalid kind {ev.get('kind')!r}")
+        if len(str(ev.get("summary", ""))) > 240:
+            err(f"{label}: summary > 240 chars")
+        if ev.get("confidence") not in CONFIDENCE:
+            err(f"{label}: invalid confidence {ev.get('confidence')!r}")
+        if ev.get("taint") not in TAINT:
+            err(f"{label}: invalid taint {ev.get('taint')!r}")
+        actors = ev.get("actors") or []
+        if not isinstance(actors, list) or not actors:
+            err(f"{label}: actors must be a non-empty list")
+        else:
+            for a in actors:
+                route_ref(label, str(a))
+        evidence = ev.get("evidence") or []
+        if not isinstance(evidence, list) or not evidence:
+            err(f"{label}: evidence must be a non-empty list")
+        else:
+            for x in evidence:
+                route_ref(label, str(x))
+        for c in ev.get("cites") or []:
+            route_ref(label, str(c))
+        for a in ev.get("arcs") or []:
+            route_ref(label, str(a))
+        check_text(label, str(ev.get("summary", "")), False)
+        quotes = ev.get("quotes") or []
+        if len(quotes) > 3:
+            err(f"{label}: quotes count {len(quotes)} > 3")
+        for qi, q in enumerate(quotes):
+            if not isinstance(q, dict) or "text" not in q or "loc" not in q:
+                err(f"{label}: quotes[{qi}] needs text and loc")
+                continue
+            qt = str(q["text"])
+            if len(qt) > 400:
+                err(f"{label}: quotes[{qi}] > 400 chars")
+            _, hits = sanitize_untrusted(qt)
+            if hits:
+                if not ev.get("injection_reviewed", False):
+                    warn(f"{label}: quotes[{qi}] flagged by injection scan: {hits}")
+
+    # Metrics
+    for rel, lineno, m in metrics_with_src:
+        label = f"{rel}:{lineno}"
+        reg(str(m.get("id", "")), label, "metric:")
+        for k in ("id", "definition", "population", "window", "numerator", "denominator", "unit", "coverage", "source_digest"):
+            if k not in m:
+                err(f"{label}: missing required field {k!r}")
+        for nk in ("numerator", "denominator"):
+            nv = m.get(nk)
+            if isinstance(nv, bool) or not isinstance(nv, (int, float)) or not math.isfinite(nv):
+                err(f"{label}: {nk} must be finite number, got {nv!r}")
+
+    # Markdown collections
+    for coll_name, prefix, extra_req, always_scrub in (
+        ("arcs", "arc:", ("events",), False),
+        ("lessons", "lesson:", ("claim", "support", "scope"), False),
+        ("essays", "essay:", ("covers",), True),
+        ("chapters", "chapter:", ("covers",), True),
+        ("dispatches", "dispatch:", ("published_at", "kind", "persona", "covers", "agent_digest"), True),
+    ):
+        for rid, item in sorted(recs.get(coll_name, {}).items()):
+            meta = item["meta"]
+            body = item["body"]
+            rel = str(item["path"].relative_to(root))
+            reg(rid, rel, prefix)
+            for k in ("id", "title", "status", "export_ok", "created_at", "updated_at", "summary") + extra_req:
+                if k not in meta:
+                    err(f"{rel}: missing required field {k!r}")
+            if meta.get("status") not in DOC_STATUS:
+                err(f"{rel}: invalid status {meta.get('status')!r}")
+            export_ok = meta.get("export_ok")
+            if not isinstance(export_ok, bool):
+                err(f"{rel}: export_ok must be boolean")
+                export_ok = False
+            if meta.get("source_channel") == "discord" and export_ok:
+                err(f"{rel}: discord-derived record must have export_ok=false")
+            if coll_name == "lessons" and meta.get("scope") not in LESSON_SCOPES:
+                err(f"{rel}: invalid lesson scope {meta.get('scope')!r}")
+            if coll_name == "dispatches":
+                dk = meta.get("kind")
+                if dk not in DISPATCH_KINDS:
+                    err(f"{rel}: invalid dispatch kind {dk!r}")
+                pid = str(meta.get("persona", ""))
+                if pid not in personas:
+                    err(f"{rel}: unknown dispatch persona {pid!r}")
+                if not RFC3339_UTC_RE.match(str(meta.get("published_at", ""))):
+                    err(f"{rel}: invalid UTC RFC3339 published_at {meta.get('published_at')!r}")
+                covers = meta.get("covers")
+                if not isinstance(covers, list) or not covers:
+                    err(f"{rel}: covers must be a non-empty list")
+                digest = meta.get("agent_digest")
+                if not isinstance(digest, str) or not digest.strip():
+                    err(f"{rel}: agent_digest must be a non-empty string")
+                elif len(digest) > 1200:
+                    err(f"{rel}: agent_digest length {len(digest)} > 1200 chars")
+                if dk == "window_report":
+                    win = meta.get("window")
+                    if not isinstance(win, dict):
+                        err(f"{rel}: window_report requires 'window' object {{start, end, label}}")
+                    else:
+                        for wk in ("start", "end", "label"):
+                            if not win.get(wk):
+                                err(f"{rel}: window.{wk} missing")
+                        for wk in ("start", "end"):
+                            if win.get(wk) and not DATE_OR_TS_RE.match(str(win[wk])):
+                                err(f"{rel}: invalid window.{wk}={win[wk]!r}")
+            if len(str(meta.get("summary", ""))) > 240:
+                err(f"{rel}: summary > 240 chars")
+            for tk in ("created_at", "updated_at"):
+                if not DATE_OR_TS_RE.match(str(meta.get(tk, ""))):
+                    err(f"{rel}: invalid {tk}={meta.get(tk)!r}")
+            scrub_text = str(meta.get("summary", "")) + "\n" + body
+            if coll_name == "dispatches":
+                scrub_text += "\n" + str(meta.get("agent_digest", ""))
+            check_text(rel, scrub_text, bool(export_ok or always_scrub))
+            _, hits = sanitize_untrusted(body)
+            if hits and (meta.get("status") == "fact_checked" or export_ok) and not meta.get("injection_reviewed", False):
+                err(f"{rel}: injection scan hit ({hits}) blocks fact_checked/export_ok without injection_reviewed=true")
+            for list_key in ("events", "support", "covers", "cites", "actors", "key_metrics"):
+                for ref in meta.get(list_key) or []:
+                    route_ref(rel, str(ref))
+            for m in INLINE_LINK_RE.findall(body):
+                route_ref(rel, m)
+            if coll_name == "dispatches":
+                for m in INLINE_LINK_RE.findall(str(meta.get("agent_digest", ""))):
+                    route_ref(rel, m)
+
+    # Check IDs lock
+    locked = load_ids_lock(root)
+    for mid in sorted(locked - set(all_ids)):
+        err(f"export/ids.lock: deleted/renamed ID {mid!r}")
+
+    # Enforce daily editorial cadence cap and per-persona max_per_day
+    editorial_daily: dict[str, int] = {}
+    persona_daily: dict[tuple[str, str], int] = {}
+    for _, item in sorted(recs.get("dispatches", {}).items()):
+        meta = item["meta"]
+        pub = str(meta.get("published_at", ""))
+        if not RFC3339_UTC_RE.match(pub):
+            continue
+        day = pub[:10]
+        if meta.get("kind") == "editorial":
+            editorial_daily[day] = editorial_daily.get(day, 0) + 1
+        pid = str(meta.get("persona", ""))
+        if pid in personas:
+            persona_daily[(pid, day)] = persona_daily.get((pid, day), 0) + 1
+    for day, cnt in sorted(editorial_daily.items()):
+        if cnt > EDITORIAL_MAX_PER_DAY:
+            err(f"dispatches/: editorial cadence cap exceeded on {day}: {cnt} > {EDITORIAL_MAX_PER_DAY}")
+    for (pid, day), cnt in sorted(persona_daily.items()):
+        cap = personas.get(pid, {}).get("max_per_day")
+        if isinstance(cap, int) and not isinstance(cap, bool) and cnt > cap:
+            err(f"dispatches/: persona {pid} cadence cap exceeded on {day}: {cnt} > {cap}")
+
+    # Local refs
+    for label, ref in local_refs:
+        if ref not in all_ids:
+            err(f"{label}: unresolved local ref {ref!r}")
+
+    # Cross-repo lit refs
+    for label, ref in lit_refs:
+        if ref not in lit_ids:
+            err(f"{label}: unresolved colabfold-lit ref {ref!r} (add request to xref_wanted.jsonl if new)")
+
+    # External refs (warn if untracked in state/comments; summarized in standalone mode)
+    if standalone and not state_dir.is_dir():
+        if ext_refs:
+            warn(f"standalone mode: sibling state_dir absent; skipped local state existence checks for {len(ext_refs)} external ref(s)")
+    else:
+        for label, ref in ext_refs:
+            ok, detail = resolver.resolve_external(ref)
+            if not ok:
+                warn(f"{label}: external_untracked {ref!r} ({detail})")
+
+    # Raw privacy/git guard
+    for prefix in ("raw/issues", "raw/discord"):
+        for tracked in _git_ls_files(root, prefix):
+            err(f"git raw isolation violation: {tracked} must stay gitignored")
+
+    # Export JSON hygiene scan
+    export_dir = root / "export"
+    if export_dir.is_dir():
+        for ef in sorted(export_dir.glob("*.json")):
+            leaks = scan_export_leaks(ef.read_text(encoding="utf-8"))
+            if leaks:
+                err(f"export/{ef.name}: leak(s) detected: {','.join(leaks)}")
+
+    # Public-readiness scrub across public-facing files (excludes tools/, tests/, local AGENTS.local.md)
+    if public_check:
+        for pf in _public_check_files(root):
+            leaks = scan_public_leaks(pf.read_text(encoding="utf-8", errors="ignore"))
+            if leaks:
+                err(f"{pf.relative_to(root)}: public_check leak(s): {','.join(leaks)}")
+
+    # Generated static site XML/JSON well-formedness
+    docs_dir = root / "docs"
+    if docs_dir.is_dir():
+        xml_targets: list[Path] = []
+        feeds_dir = docs_dir / "feeds"
+        if feeds_dir.is_dir():
+            xml_targets.extend(sorted(feeds_dir.glob("*.xml")))
+            xml_targets.extend(sorted(feeds_dir.glob("*.rss")))
+            for jp in sorted(feeds_dir.glob("*.json")):
+                try:
+                    loads_strict_json(jp.read_text(encoding="utf-8"))
+                except Exception as exc:
+                    err(f"{jp.relative_to(root)}: invalid JSON: {exc}")
+        sitemap_p = docs_dir / "sitemap.xml"
+        if sitemap_p.is_file():
+            xml_targets.append(sitemap_p)
+        for xp in xml_targets:
+            try:
+                ET.fromstring(xp.read_text(encoding="utf-8"))
+            except ET.ParseError as exc:
+                err(f"{xp.relative_to(root)}: malformed XML: {exc}")
+        api_dir = docs_dir / "api"
+        if api_dir.is_dir():
+            for jp in sorted(api_dir.glob("*.json")):
+                try:
+                    loads_strict_json(jp.read_text(encoding="utf-8"))
+                except Exception as exc:
+                    err(f"{jp.relative_to(root)}: invalid JSON: {exc}")
+
+    if _has_git_remote(root):
+        warn(".git/config contains a remote; colabfold-chronicle is configured as local-only")
+
+    if lint:
+        ev_arcs_map: dict[str, set[str]] = {}
+        for _, _, ev in events_with_src:
+            eid = str(ev.get("id", ""))
+            for aid in ev.get("arcs") or []:
+                ev_arcs_map.setdefault(str(aid), set()).add(eid)
+        for aid, item in sorted(recs["arcs"].items()):
+            doc_evs = {str(x) for x in (item["meta"].get("events") or [])}
+            back_evs = ev_arcs_map.get(aid, set())
+            only_in_arc = sorted(doc_evs - back_evs)
+            only_in_ev = sorted(back_evs - doc_evs)
+            if only_in_arc:
+                warn(f"lint arc asymmetry {aid}: listed in arc.events but missing in event.arcs: {','.join(only_in_arc)}")
+            if only_in_ev:
+                warn(f"lint arc asymmetry {aid}: listed in event.arcs but missing in arc.events: {','.join(only_in_ev)}")
+        for coll_name in ("chapters", "essays", "dispatches"):
+            for rid, item in sorted(recs.get(coll_name, {}).items()):
+                body = item["body"].strip()
+                rel = str(item["path"].relative_to(root))
+                if coll_name == "chapters":
+                    wc = len(body.split())
+                    if wc > 1800:
+                        warn(f"lint {rel}: word count {wc} > 1800")
+                in_fence = False
+                prose_paras: list[str] = []
+                cur_para: list[str] = []
+                for line in body.splitlines():
+                    stripped = line.strip()
+                    if stripped.startswith("```"):
+                        if cur_para:
+                            prose_paras.append("\n".join(cur_para))
+                            cur_para = []
+                        in_fence = not in_fence
+                        continue
+                    if in_fence:
+                        continue
+                    if not stripped:
+                        if cur_para:
+                            prose_paras.append("\n".join(cur_para))
+                            cur_para = []
+                        continue
+                    if stripped.startswith(("#", "|", ">", "---")):
+                        if cur_para:
+                            prose_paras.append("\n".join(cur_para))
+                            cur_para = []
+                        continue
+                    cur_para.append(stripped)
+                if cur_para:
+                    prose_paras.append("\n".join(cur_para))
+                for idx, p in enumerate(prose_paras, start=1):
+                    if "[[" not in p:
+                        warn(f"lint {rel}: paragraph {idx} lacks inline [[...]] citation")
+
+    return errors, warnings
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description="Validate colabfold-chronicle repository")
+    ap.add_argument("--root", type=Path, default=CHRON_ROOT)
+    ap.add_argument("--state-dir", type=Path, default=STATE_DIR)
+    ap.add_argument("--lit-dir", type=Path, default=LIT_DIR)
+    ap.add_argument("--standalone", action="store_true", help="Validate using pinned inputs.lock.json without requiring sibling repos")
+    ap.add_argument("--public-check", action="store_true", help="Scan public-facing files for paths, IPs, emails, em-dashes, and internal UUIDs")
+    ap.add_argument("--lint", action="store_true", help="Warn on arc/event asymmetry, uncited chapter/essay paragraphs, and chapter length > 1800 words")
+    args = ap.parse_args()
+
+    errors, warnings = validate_repo(
+        args.root,
+        args.state_dir,
+        args.lit_dir,
+        standalone=args.standalone,
+        public_check=args.public_check,
+        lint=args.lint,
+    )
+    for w in warnings:
+        print(f"WARN: {w}", file=sys.stderr)
+    for e in errors:
+        print(f"ERROR: {e}", file=sys.stderr)
+    print(f"colabfold-chronicle validate: {len(errors)} error(s), {len(warnings)} warning(s)")
+    return 1 if errors else 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
