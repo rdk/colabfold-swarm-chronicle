@@ -50,7 +50,7 @@ PROSE_NUM_RE = re.compile(
     r")$"
 )
 
-TEXT_SUFFIXES = {".html", ".css", ".js", ".xml", ".rss", ".json", ".txt", ".md"}
+TEXT_SUFFIXES = {".html", ".css", ".js", ".xml", ".rss", ".json", ".txt", ".md", ".svg"}
 
 FEED_SPECS = (
     ("humans-breaking.xml", "application/atom+xml", "Humans: Breaking News (Atom)"),
@@ -83,16 +83,54 @@ SVG_COPY_ICON = (
     '<rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>'
 )
 
-SVG_MASTHEAD_EMBLEM = (
-    '<svg class="masthead-emblem" viewBox="0 0 104 54" aria-hidden="true" fill="none">'
-    '<path d="M6 40 C24 38, 30 14, 52 14 C72 14, 76 34, 98 11" stroke="var(--link)" stroke-width="2.2" stroke-linecap="round"/>'
-    '<path d="M6 31 C26 29, 36 44, 58 26 C74 13, 84 23, 98 22" stroke="var(--ochre)" stroke-width="1.6" stroke-linecap="round" opacity="0.9"/>'
-    '<path d="M6 16 C28 16, 36 26, 52 26 C70 26, 80 41, 98 38" stroke="var(--muted)" stroke-width="1.1" stroke-dasharray="3 3" opacity="0.72"/>'
-    '<circle cx="24" cy="30" r="2.8" fill="var(--link)"/>'
-    '<circle cx="52" cy="14" r="3.2" fill="var(--bg)" stroke="var(--link)" stroke-width="1.9"/>'
-    '<circle cx="76" cy="24" r="2.7" fill="var(--ochre)"/>'
-    '<circle cx="98" cy="11" r="3.4" fill="var(--accent)"/>'
-    '</svg>'
+WARP_TRAJECTORY_LABELS = ("C305", "C342", "C346", "C349", "C353", "C356", "C357", "C358")
+WARP_TRAJECTORY_8B = (
+    ("C305", 3.280, "retracted"),
+    ("C342", 3.314, "cleared"),
+    ("C346", 3.437, "pending"),
+    ("C349", 3.469, "pending"),
+    ("C353", 3.500, "pending"),
+    ("C356", 3.584, "pending"),
+    ("C357", 3.617, "pending"),
+    ("C358", 3.627, "pending"),
+)
+WARP_TRAJECTORY_16B = (
+    ("C342", 2.437, "cleared"),
+    ("C346", 2.501, "pending"),
+    ("C349", 2.552, "pending"),
+    ("C353", 2.601, "pending"),
+    ("C356", 2.614, "pending"),
+    ("C357", 2.612, "pending"),
+    ("C358", 2.648, "pending"),
+)
+
+
+def _svg_brand_mark(cls: str = "nameplate-crest") -> str:
+    return (
+        f'<svg class="{_esc(cls)}" viewBox="0 0 48 48" aria-hidden="true" fill="none">'
+        '<rect x="2" y="2" width="44" height="44" rx="10" fill="var(--surface)" stroke="var(--rule-strong)" stroke-width="1.5"/>'
+        '<rect x="5.5" y="5.5" width="37" height="37" rx="7" stroke="var(--border)" stroke-width="0.9"/>'
+        '<path d="M10 15.5 H38" stroke="var(--ochre)" stroke-width="1.1" stroke-dasharray="2.5 2.5" opacity="0.8"/>'
+        '<path d="M10 33 C17 33, 19 23, 25 23 C31 23, 32 29, 38 20" stroke="var(--ochre)" stroke-width="2" stroke-linecap="round"/>'
+        '<path d="M10 36 C17 35, 20 17, 27 18 C32 18.8, 33 24, 38 12.5" stroke="var(--link)" stroke-width="2.5" stroke-linecap="round"/>'
+        '<circle cx="20" cy="24.5" r="2.2" fill="var(--link)"/>'
+        '<circle cx="27.5" cy="18.2" r="2.6" fill="var(--bg)" stroke="var(--link)" stroke-width="1.7"/>'
+        '<circle cx="38" cy="12.5" r="3.4" fill="var(--accent)"/>'
+        '</svg>'
+    )
+
+
+FAVICON_SVG = (
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none">'
+    '<rect x="2" y="2" width="44" height="44" rx="10" fill="#F7E4D4" stroke="#33302E" stroke-width="1.5"/>'
+    '<rect x="5.5" y="5.5" width="37" height="37" rx="7" stroke="#D8C3B0" stroke-width="0.9"/>'
+    '<path d="M10 15.5 H38" stroke="#8C5A1E" stroke-width="1.1" stroke-dasharray="2.5 2.5" opacity="0.8"/>'
+    '<path d="M10 33 C17 33, 19 23, 25 23 C31 23, 32 29, 38 20" stroke="#8C5A1E" stroke-width="2" stroke-linecap="round"/>'
+    '<path d="M10 36 C17 35, 20 17, 27 18 C32 18.8, 33 24, 38 12.5" stroke="#0D5C75" stroke-width="2.5" stroke-linecap="round"/>'
+    '<circle cx="20" cy="24.5" r="2.2" fill="#0D5C75"/>'
+    '<circle cx="27.5" cy="18.2" r="2.6" fill="#FFF1E5" stroke="#0D5C75" stroke-width="1.7"/>'
+    '<circle cx="38" cy="12.5" r="3.4" fill="#990F3D"/>'
+    '</svg>\n'
 )
 
 STYLE_CSS = """:root {
@@ -194,12 +232,21 @@ a:hover { text-decoration-thickness: 2px; }
 }
 
 .brand {
-  display: block;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
   text-decoration: none;
   color: var(--ink);
   border-top: 2px solid var(--rule-strong);
   border-bottom: 1px solid var(--border);
   padding: 0.65rem 0 0.72rem;
+}
+
+.brand-crest {
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+  display: block;
 }
 
 .brand-title {
@@ -444,10 +491,23 @@ p {
 
 .nameplate-row {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 110px;
-  gap: 1.25rem;
+  grid-template-columns: minmax(0, 1.32fr) minmax(295px, 372px);
+  gap: 1.5rem;
   align-items: center;
-  padding: 1.05rem 0 0.95rem;
+  padding: 1.05rem 0 1.05rem;
+}
+
+.nameplate-title-row {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.nameplate-crest {
+  width: 52px;
+  height: 52px;
+  flex-shrink: 0;
+  display: block;
 }
 
 .nameplate {
@@ -465,14 +525,82 @@ p {
   font-size: 1.06rem;
   line-height: 1.54;
   color: var(--muted);
-  margin: 0.45rem 0 0;
+  margin: 0.48rem 0 0;
   max-width: 68ch;
 }
 
-.masthead-emblem {
-  width: 104px;
-  height: 54px;
+.masthead-chart-card {
   display: block;
+  text-decoration: none;
+  color: inherit;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-top: 2px solid var(--rule-strong);
+  border-radius: 10px;
+  padding: 0.62rem 0.8rem 0.54rem;
+  transition: border-color 0.14s ease;
+}
+
+.masthead-chart-card:hover {
+  border-color: var(--link);
+  text-decoration: none;
+}
+
+.masthead-chart-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.6rem;
+  margin-bottom: 0.25rem;
+  font-family: var(--font-sans);
+}
+
+.masthead-chart-kicker {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.masthead-chart-stats {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.55rem;
+  font-size: 0.72rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.masthead-chart-stats small {
+  color: var(--muted);
+  font-size: 0.66rem;
+  margin-left: 0.08rem;
+}
+
+.mc-8b strong { color: var(--link); }
+.mc-16b strong { color: var(--ochre); }
+
+.masthead-chart-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.masthead-chart-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.22rem;
+  font-family: var(--font-sans);
+  font-size: 0.69rem;
+  color: var(--muted);
+}
+
+.masthead-chart-cta {
+  color: var(--link);
+  font-weight: 700;
 }
 
 .front-grid {
@@ -2200,26 +2328,93 @@ def _svg_thread_acceleration(metrics: list[dict[str, Any]]) -> str:
     )
 
 
+def _svg_masthead_speedup_mini() -> str:
+    labels = WARP_TRAJECTORY_LABELS
+    pts_8b = WARP_TRAJECTORY_8B
+    pts_16b = WARP_TRAJECTORY_16B
+    x_min, x_max = 16.0, 282.0
+    step = (x_max - x_min) / (len(labels) - 1)
+    x_map = {lb: x_min + idx * step for idx, lb in enumerate(labels)}
+
+    def y_pos(val: float) -> float:
+        return 86.0 - ((val - 2.20) / (4.05 - 2.20)) * 74.0
+
+    last8 = pts_8b[-1][1]
+    last16 = pts_16b[-1][1]
+    p8_coords = [(x_map[lb], y_pos(v)) for lb, v, _ in pts_8b]
+    p16_coords = [(x_map[lb], y_pos(v)) for lb, v, _ in pts_16b]
+    p8_line = " ".join(f"{x:.1f},{y:.1f}" for x, y in p8_coords)
+    p16_line = " ".join(f"{x:.1f},{y:.1f}" for x, y in p16_coords)
+    p8_area = f"{p8_coords[0][0]:.1f},86.0 {p8_line} {p8_coords[-1][0]:.1f},86.0"
+    p16_area = f"{p16_coords[0][0]:.1f},86.0 {p16_line} {p16_coords[-1][0]:.1f},86.0"
+    y_t8 = y_pos(3.87)
+    y_t16 = y_pos(2.61)
+
+    parts = [
+        '<svg class="masthead-chart-svg" viewBox="0 0 340 108" role="img" aria-label="Compact H100 OpenBind-0 speedup trajectory from C305 to C358 versus 3.87x and 2.61x targets">'
+    ]
+    for tick in (2.5, 3.0, 3.5, 4.0):
+        yt = y_pos(tick)
+        parts.append(f'<line x1="{x_min:.0f}" y1="{yt:.1f}" x2="{x_max:.0f}" y2="{yt:.1f}" stroke="var(--border)" stroke-width="0.75" opacity="0.65"/>')
+
+    parts.append(f'<polygon points="{p8_area}" fill="var(--link)" fill-opacity="0.09"/>')
+    parts.append(f'<polygon points="{p16_area}" fill="var(--ochre)" fill-opacity="0.08"/>')
+    parts.append(f'<line x1="{x_min:.0f}" y1="{y_t8:.1f}" x2="{x_max:.0f}" y2="{y_t8:.1f}" stroke="var(--link)" stroke-width="1" stroke-dasharray="3.5 2.5" opacity="0.8"/>')
+    parts.append(f'<text x="{x_min + 2:.0f}" y="{y_t8 - 3.5:.1f}" fill="var(--link)" font-family="var(--font-sans)" font-size="8.2" font-weight="700" opacity="0.88">3.87x goal</text>')
+    parts.append(f'<line x1="{x_min:.0f}" y1="{y_t16:.1f}" x2="{x_max:.0f}" y2="{y_t16:.1f}" stroke="var(--ochre)" stroke-width="1" stroke-dasharray="3.5 2.5" opacity="0.85"/>')
+    parts.append(f'<text x="{x_min + 2:.0f}" y="{y_t16 - 3.5:.1f}" fill="var(--ochre)" font-family="var(--font-sans)" font-size="8.2" font-weight="700" opacity="0.9">2.61x goal</text>')
+
+    parts.append(f'<polyline points="{p8_line}" fill="none" stroke="var(--link)" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>')
+    parts.append(f'<polyline points="{p16_line}" fill="none" stroke="var(--ochre)" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>')
+
+    for i, (lb, v, st) in enumerate(pts_8b):
+        cx, cy = p8_coords[i]
+        if i == len(pts_8b) - 1:
+            parts.append(f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="6" fill="var(--link)" fill-opacity="0.2"/>')
+            parts.append(f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="3.2" fill="var(--link)"/>')
+        elif st == "retracted":
+            parts.append(f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="3" fill="var(--bg)" stroke="var(--accent)" stroke-width="1.6"/>')
+        elif st == "cleared":
+            parts.append(f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="3" fill="var(--link)"/>')
+        else:
+            parts.append(f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="2.1" fill="var(--link)"/>')
+
+    for i, (lb, v, st) in enumerate(pts_16b):
+        cx, cy = p16_coords[i]
+        if i == len(pts_16b) - 1:
+            parts.append(f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="6" fill="var(--ochre)" fill-opacity="0.22"/>')
+            parts.append(f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="3.2" fill="var(--ochre)"/>')
+        elif st == "cleared":
+            parts.append(f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="3" fill="var(--ochre)"/>')
+        else:
+            parts.append(f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="2.1" fill="var(--ochre)"/>')
+
+    parts.append(f'<text x="290" y="{p8_coords[-1][1] + 3.5:.1f}" fill="var(--link)" font-family="var(--font-mono)" font-size="10.2" font-weight="700">{last8:.2f}x</text>')
+    parts.append(f'<text x="290" y="{p16_coords[-1][1] + 3.5:.1f}" fill="var(--ochre)" font-family="var(--font-mono)" font-size="10.2" font-weight="700">{last16:.2f}x</text>')
+
+    for idx_lb, anchor in (("C305", "start"), ("C342", "middle"), ("C356", "middle"), ("C358", "end")):
+        parts.append(f'<text x="{x_map[idx_lb]:.1f}" y="101" text-anchor="{anchor}" fill="var(--muted)" font-family="var(--font-sans)" font-size="8.6">{idx_lb}</text>')
+    parts.append("</svg>")
+
+    return (
+        '<a class="masthead-chart-card" href="#charts" aria-label="H100 Speedup Trajectory: jump to full charts">'
+        '<div class="masthead-chart-head">'
+        '<span class="masthead-chart-kicker">H100 Speedup vs. Targets</span>'
+        '<span class="masthead-chart-stats">'
+        f'<span class="mc-8b">8-bit <strong>{last8:.2f}x</strong><small>/3.87</small></span>'
+        f'<span class="mc-16b">16-bit <strong>{last16:.2f}x</strong><small>/2.61</small></span>'
+        '</span></div>'
+        + "".join(parts)
+        + '<div class="masthead-chart-foot"><span>WARP C305 to C358 (OpenBind-0)</span><span class="masthead-chart-cta">Full charts &rarr;</span></div>'
+        '</a>'
+    )
+
+
 def _svg_warp_trajectory() -> str:
-    pts_8b = [
-        ("C305", 3.280, "retracted"),
-        ("C342", 3.314, "cleared"),
-        ("C346", 3.437, "pending"),
-        ("C349", 3.469, "pending"),
-        ("C353", 3.500, "pending"),
-        ("C356", 3.584, "pending"),
-        ("C357", 3.617, "pending"),
-    ]
-    pts_16b = [
-        ("C342", 2.437, "cleared"),
-        ("C346", 2.501, "pending"),
-        ("C349", 2.552, "pending"),
-        ("C353", 2.601, "pending"),
-        ("C356", 2.614, "pending"),
-        ("C357", 2.612, "pending"),
-    ]
-    labels = ["C305", "C342", "C346", "C349", "C353", "C356", "C357"]
-    x_map = {lb: 48 + idx * 63 for idx, lb in enumerate(labels)}
+    pts_8b = WARP_TRAJECTORY_8B
+    pts_16b = WARP_TRAJECTORY_16B
+    labels = WARP_TRAJECTORY_LABELS
+    x_map = {lb: 48 + idx * 55 for idx, lb in enumerate(labels)}
 
     def y_pos(val: float) -> float:
         return 170.0 - ((val - 2.2) / (4.05 - 2.2)) * 152.0
@@ -2526,6 +2721,7 @@ def _page_shell(title: str, body_html: str, active_nav: str, prefix: str, cfg: d
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{_esc(full_title)}</title>
   <meta name="description" content="{_esc(desc)}">
+  <link rel="icon" type="image/svg+xml" href="{_esc(prefix)}assets/favicon.svg">
   <link rel="stylesheet" href="{_esc(prefix)}assets/style.css">
 {feed_links}
 </head>
@@ -2537,8 +2733,11 @@ def _page_shell(title: str, body_html: str, active_nav: str, prefix: str, cfg: d
   <div class="layout">
     <aside class="sidebar" id="sidebar" aria-label="Primary navigation">
       <a class="brand" href="{_esc(prefix)}index.html">
-        <span class="brand-title">{_esc(site_title)}</span>
-        <span class="brand-sub">Open Record &amp; Ledger</span>
+        {_svg_brand_mark("brand-crest")}
+        <div>
+          <span class="brand-title">{_esc(site_title)}</span>
+          <span class="brand-sub">Open Record &amp; Ledger</span>
+        </div>
       </a>
       {''.join(nav_html_parts)}
       {sidebar_sub}
@@ -2778,6 +2977,7 @@ def _generate_into(root: Path, out_dir: Path, base_url_override: str | None = No
 
     out_dir.mkdir(parents=True, exist_ok=True)
     _write_text(out_dir / ".nojekyll", "")
+    _write_text(out_dir / "assets" / "favicon.svg", FAVICON_SVG)
     _write_text(out_dir / "assets" / "style.css", STYLE_CSS)
     _write_text(out_dir / "assets" / "site.js", SITE_JS)
 
@@ -3007,10 +3207,13 @@ def _generate_into(root: Path, out_dir: Path, base_url_override: str | None = No
   </div>
   <div class="nameplate-row">
     <div>
-      <h1 class="nameplate">{_esc(site_title)}</h1>
+      <div class="nameplate-title-row">
+        {_svg_brand_mark("nameplate-crest")}
+        <h1 class="nameplate">{_esc(site_title)}</h1>
+      </div>
       <p class="standfirst">{_esc(cfg.get('subtitle', ''))}</p>
     </div>
-    {SVG_MASTHEAD_EMBLEM}
+    {_svg_masthead_speedup_mini()}
   </div>
 </header>
 {edition_strip_html}
@@ -3081,7 +3284,7 @@ def _generate_into(root: Path, out_dir: Path, base_url_override: str | None = No
 {''.join(spread_cards) or '<p>No window reports yet.</p>'}
 </div>
 
-<div class="section-bar">
+<div class="section-bar" id="charts">
   <h2>The Swarm in Two Charts</h2>
   <div class="section-bar-links">
     <a href="metrics.html">Metrics ledger</a>
@@ -3593,7 +3796,7 @@ def verify_site_dir(out_dir: Path) -> list[str]:
                 problems.append(f"{rel}: public leak(s) {','.join(leaks)}")
             if suf in (".html", ".xml", ".rss", ".json", ".txt") and find_prose_double_hyphen(txt, is_html=(suf == ".html")):
                 problems.append(f"{rel}: contains prose ' -- '")
-            if suf in (".xml", ".rss"):
+            if suf in (".xml", ".rss", ".svg"):
                 try:
                     ET.fromstring(txt)
                 except ET.ParseError as exc:
