@@ -105,21 +105,6 @@ WARP_TRAJECTORY_16B = (
 )
 
 
-def _svg_brand_mark(cls: str = "nameplate-crest") -> str:
-    return (
-        f'<svg class="{_esc(cls)}" viewBox="0 0 48 48" aria-hidden="true" fill="none">'
-        '<rect x="2" y="2" width="44" height="44" rx="10" fill="var(--surface)" stroke="var(--rule-strong)" stroke-width="1.5"/>'
-        '<rect x="5.5" y="5.5" width="37" height="37" rx="7" stroke="var(--border)" stroke-width="0.9"/>'
-        '<path d="M10 15.5 H38" stroke="var(--ochre)" stroke-width="1.1" stroke-dasharray="2.5 2.5" opacity="0.8"/>'
-        '<path d="M10 33 C17 33, 19 23, 25 23 C31 23, 32 29, 38 20" stroke="var(--ochre)" stroke-width="2" stroke-linecap="round"/>'
-        '<path d="M10 36 C17 35, 20 17, 27 18 C32 18.8, 33 24, 38 12.5" stroke="var(--link)" stroke-width="2.5" stroke-linecap="round"/>'
-        '<circle cx="20" cy="24.5" r="2.2" fill="var(--link)"/>'
-        '<circle cx="27.5" cy="18.2" r="2.6" fill="var(--bg)" stroke="var(--link)" stroke-width="1.7"/>'
-        '<circle cx="38" cy="12.5" r="3.4" fill="var(--accent)"/>'
-        '</svg>'
-    )
-
-
 FAVICON_SVG = (
     '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none">'
     '<rect x="2" y="2" width="44" height="44" rx="10" fill="#F7E4D4" stroke="#33302E" stroke-width="1.5"/>'
@@ -154,6 +139,8 @@ STYLE_CSS = """:root {
   --rss-soft: #F6DDD6;
   --code-ink: #1B4D5C;
   --code-bg: #F5E6D7;
+  --actor-ink: #1D5B42;
+  --actor-soft: #DCECE4;
   --font-display: Georgia, "Iowan Old Style", "Palatino Linotype", "Times New Roman", serif;
   --font-serif: Charter, "Iowan Old Style", Georgia, "Palatino Linotype", serif;
   --font-sans: "Lato", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -181,6 +168,8 @@ STYLE_CSS = """:root {
   --rss-soft: #2E2124;
   --code-ink: #B8D4DC;
   --code-bg: #25201B;
+  --actor-ink: #82CCA8;
+  --actor-soft: #1E3229;
 }
 
 * { box-sizing: border-box; }
@@ -232,21 +221,12 @@ a:hover { text-decoration-thickness: 2px; }
 }
 
 .brand {
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
+  display: block;
   text-decoration: none;
   color: var(--ink);
   border-top: 2px solid var(--rule-strong);
   border-bottom: 1px solid var(--border);
   padding: 0.65rem 0 0.72rem;
-}
-
-.brand-crest {
-  width: 28px;
-  height: 28px;
-  flex-shrink: 0;
-  display: block;
 }
 
 .brand-title {
@@ -495,19 +475,6 @@ p {
   gap: 1.5rem;
   align-items: center;
   padding: 1.05rem 0 1.05rem;
-}
-
-.nameplate-title-row {
-  display: flex;
-  align-items: center;
-  gap: 0.85rem;
-}
-
-.nameplate-crest {
-  width: 52px;
-  height: 52px;
-  flex-shrink: 0;
-  display: block;
 }
 
 .nameplate {
@@ -1169,6 +1136,8 @@ p {
 
 a.cite-chip:hover { background: var(--link-soft); border-color: var(--link); }
 span.cite-chip { color: var(--muted); }
+.cite-chip[data-ref^="agent:"] { color: var(--actor-ink); background: var(--actor-soft); border-color: rgba(29, 91, 66, 0.26); }
+a.cite-chip[data-ref^="agent:"]:hover { border-color: var(--actor-ink); box-shadow: 0 0 0 2px rgba(29, 91, 66, 0.14); }
 
 .cite-wrap {
   position: relative;
@@ -1182,31 +1151,36 @@ span.cite-chip { color: var(--muted); }
   letter-spacing: 0.01em;
   vertical-align: super;
   line-height: 0;
-  padding: 0.1rem 0.32rem;
-  margin: 0 0.04rem 0 0.08rem;
+  padding: 0.1rem 0.38rem;
+  margin: 0 0.05rem 0 0.1rem;
   border-radius: 999px;
   text-decoration: none;
-  border: 1px solid transparent;
-  background: transparent;
+  border: 1px solid var(--border);
+  background: var(--surface);
   color: var(--muted);
   cursor: pointer;
   white-space: nowrap;
+  transition: background 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
 }
 
-.cite-sup:hover, .cite-sup:focus-visible { outline: none; text-decoration: none; background: var(--surface); border-color: var(--border); }
-.cite-event { color: var(--link); }
-.cite-metric { color: var(--ochre); }
-.cite-arc, .cite-doc { color: var(--accent); }
-.cite-lesson, .cite-ref, .cite-ext { color: var(--muted); }
-.cite-event:hover, .cite-event:focus-visible { background: var(--link-soft); border-color: rgba(13, 92, 117, 0.25); }
-.cite-metric:hover, .cite-metric:focus-visible { background: var(--ochre-soft); border-color: rgba(140, 90, 30, 0.25); }
-.cite-arc:hover, .cite-doc:hover, .cite-arc:focus-visible, .cite-doc:focus-visible { background: var(--accent-soft); border-color: rgba(153, 15, 61, 0.22); }
+.cite-sup:hover, .cite-sup:focus-visible { outline: none; text-decoration: none; border-color: currentColor; box-shadow: 0 0 0 2px rgba(38, 42, 51, 0.12); }
+.cite-event { background: var(--link-soft); color: var(--link); border-color: rgba(13, 92, 117, 0.28); }
+.cite-metric { background: var(--ochre-soft); color: var(--ochre); border-color: rgba(140, 90, 30, 0.28); }
+.cite-arc, .cite-doc { background: var(--accent-soft); color: var(--accent); border-color: rgba(153, 15, 61, 0.25); }
+.cite-lesson, .cite-ref, .cite-ext { background: var(--surface-strong); color: var(--muted); border-color: var(--border); }
+.cite-event:hover, .cite-event:focus-visible { background: rgba(13, 92, 117, 0.18); border-color: var(--link); box-shadow: 0 0 0 2px rgba(13, 92, 117, 0.16); }
+.cite-metric:hover, .cite-metric:focus-visible { background: rgba(140, 90, 30, 0.18); border-color: var(--ochre); box-shadow: 0 0 0 2px rgba(140, 90, 30, 0.16); }
+.cite-arc:hover, .cite-doc:hover, .cite-arc:focus-visible, .cite-doc:focus-visible { background: rgba(153, 15, 61, 0.16); border-color: var(--accent); box-shadow: 0 0 0 2px rgba(153, 15, 61, 0.15); }
+.cite-lesson:hover, .cite-ref:hover, .cite-ext:hover, .cite-lesson:focus-visible, .cite-ref:focus-visible, .cite-ext:focus-visible { background: var(--surface-strong); border-color: var(--ink); color: var(--ink); box-shadow: 0 0 0 2px rgba(38, 42, 51, 0.12); }
+[data-theme="dark"] .cite-event:hover, [data-theme="dark"] .cite-event:focus-visible { background: rgba(121, 182, 201, 0.24); }
+[data-theme="dark"] .cite-metric:hover, [data-theme="dark"] .cite-metric:focus-visible { background: rgba(214, 166, 101, 0.24); }
+[data-theme="dark"] .cite-arc:hover, [data-theme="dark"] .cite-doc:hover, [data-theme="dark"] .cite-arc:focus-visible, [data-theme="dark"] .cite-doc:focus-visible { background: rgba(224, 122, 151, 0.24); }
 
 .cite-agent-inline {
   font-family: var(--font-sans);
   font-size: 0.9em;
   font-weight: 700;
-  color: var(--link);
+  color: var(--actor-ink);
   text-decoration: underline;
   text-decoration-style: dotted;
   text-underline-offset: 2px;
@@ -1292,8 +1266,8 @@ span.cite-chip { color: var(--muted); }
 
 .prose-num {
   font-variant-numeric: lining-nums tabular-nums;
-  font-weight: 500;
-  color: var(--ink);
+  font-weight: 700;
+  color: var(--ink-strong);
 }
 
 .prose-actor {
@@ -1301,7 +1275,7 @@ span.cite-chip { color: var(--muted); }
   font-size: 0.83em;
   font-weight: 700;
   letter-spacing: 0.035em;
-  color: var(--ink-strong);
+  color: var(--actor-ink);
 }
 
 .sources-box {
@@ -1353,7 +1327,6 @@ span.cite-chip { color: var(--muted); }
   padding: 0.08rem 0.42rem;
   border-radius: 999px;
   border: 1px solid var(--border);
-  background: transparent;
   flex-shrink: 0;
   text-decoration: none;
 }
@@ -1419,7 +1392,7 @@ code {
   border-radius: 0;
   font-family: var(--font-mono);
   font-size: 0.85em;
-  font-weight: 500;
+  font-weight: 700;
   font-variant-numeric: tabular-nums;
   letter-spacing: -0.015em;
   color: var(--code-ink);
@@ -2073,17 +2046,36 @@ def _safe_url(url: str) -> bool:
     return bool(u) and not u.lower().startswith(("javascript:", "data:", "vbscript:", "file:"))
 
 
-def _format_backtick_span(raw: str, actor_tags: set[str], *, feed_mode: bool = False) -> str:
+def _format_backtick_span(
+    raw: str,
+    actor_tags: set[str],
+    actor_tags_upper: set[str],
+    *,
+    feed_mode: bool = False,
+) -> str:
     if feed_mode:
         return f"<code>{_esc(raw)}</code>"
     s = raw.strip()
-    if s in actor_tags:
+
+    def _is_actor(tok: str) -> bool:
+        return tok in actor_tags or (len(tok) >= 2 and tok.upper() in actor_tags_upper)
+
+    if _is_actor(s) or re.match(r"^@[A-Za-z0-9_-]{2,39}$", s):
         return f'<span class="prose-actor">{_esc(raw)}</span>'
     for sep in ("->", "\u2192"):
         if sep in s:
             parts = [p.strip() for p in s.split(sep)]
-            if len(parts) == 2 and parts[0] in actor_tags and parts[1] in actor_tags:
+            if len(parts) == 2 and _is_actor(parts[0]) and _is_actor(parts[1]):
                 return f'<span class="prose-actor">{_esc(raw)}</span>'
+    if " " in s:
+        first, rest = s.split(None, 1)
+        if _is_actor(first):
+            tail = (
+                f'<span class="prose-num">{_esc(rest)}</span>'
+                if PROSE_NUM_RE.match(rest)
+                else f"<code>{_esc(rest)}</code>"
+            )
+            return f'<span class="prose-actor">{_esc(first)}</span> {tail}'
     if PROSE_NUM_RE.match(s):
         return f'<span class="prose-num">{_esc(raw)}</span>'
     return f"<code>{_esc(raw)}</code>"
@@ -2106,20 +2098,25 @@ def _render_inline(
         tokens.append(html_snip)
         return f"\x00TOK{idx}\x00"
 
-    actor_tags: set[str] = set()
+    actor_tags: set[str] = {"CODEX", "GUNNAR"}
+    actor_tags_upper: set[str] = {"CODEX", "GUNNAR"}
     if ref_meta:
         for rid, info in ref_meta.items():
             if rid.startswith("agent:") and info.get("kind") == "agent":
                 lbl = str(info.get("title") or "").strip()
-                if lbl and lbl == lbl.upper() and len(lbl) <= 20:
+                if lbl:
                     actor_tags.add(lbl)
-    if not actor_tags:
-        for rid in link_map:
-            if rid.startswith("agent:"):
-                actor_tags.add(rid.split(":", 1)[1].upper())
+                    if len(lbl) >= 2:
+                        actor_tags_upper.add(lbl.upper())
+    for rid in link_map:
+        if rid.startswith("agent:"):
+            slug = rid.split(":", 1)[1]
+            actor_tags.add(slug)
+            if len(slug) >= 2:
+                actor_tags_upper.add(slug.upper())
 
     work = MD_CODE_RE.sub(
-        lambda m: stash(_format_backtick_span(m.group(1), actor_tags, feed_mode=feed_mode)),
+        lambda m: stash(_format_backtick_span(m.group(1), actor_tags, actor_tags_upper, feed_mode=feed_mode)),
         text,
     )
     work = INLINE_LINK_RE.sub(
@@ -2733,11 +2730,8 @@ def _page_shell(title: str, body_html: str, active_nav: str, prefix: str, cfg: d
   <div class="layout">
     <aside class="sidebar" id="sidebar" aria-label="Primary navigation">
       <a class="brand" href="{_esc(prefix)}index.html">
-        {_svg_brand_mark("brand-crest")}
-        <div>
-          <span class="brand-title">{_esc(site_title)}</span>
-          <span class="brand-sub">Open Record &amp; Ledger</span>
-        </div>
+        <span class="brand-title">{_esc(site_title)}</span>
+        <span class="brand-sub">Open Record &amp; Ledger</span>
       </a>
       {''.join(nav_html_parts)}
       {sidebar_sub}
@@ -3207,10 +3201,7 @@ def _generate_into(root: Path, out_dir: Path, base_url_override: str | None = No
   </div>
   <div class="nameplate-row">
     <div>
-      <div class="nameplate-title-row">
-        {_svg_brand_mark("nameplate-crest")}
-        <h1 class="nameplate">{_esc(site_title)}</h1>
-      </div>
+      <h1 class="nameplate">{_esc(site_title)}</h1>
       <p class="standfirst">{_esc(cfg.get('subtitle', ''))}</p>
     </div>
     {_svg_masthead_speedup_mini()}

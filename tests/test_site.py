@@ -509,8 +509,8 @@ class SiteAndDispatchTests(unittest.TestCase):
         self.assertIn("H100 Speedup Trajectory", idx)
         self.assertIn("masthead-chart-card", idx)
         self.assertIn("masthead-chart-svg", idx)
-        self.assertIn("nameplate-crest", idx)
-        self.assertIn("brand-crest", idx)
+        self.assertNotIn("nameplate-crest", idx)
+        self.assertNotIn("brand-crest", idx)
         self.assertIn('href="#charts"', idx)
         self.assertIn("3.63x", idx)
         self.assertIn("2.65x", idx)
@@ -680,14 +680,20 @@ class SiteAndDispatchTests(unittest.TestCase):
         atomic_write_text(
             self.root / "dispatches" / "typo-check.md",
             f"---\n{json.dumps(meta, indent=2)}\n---\n\n"
-            "At `18:40:45Z` on `#54`, `WARP` hit `2.61x` with `--fp8` and `LF_QKV_HAD256_SM89=2`, **bold** and *italic* [[event:2026-12-29-ev1]].\n",
+            "At `18:40:45Z` on `#54`, `WARP` and `WARP C356` (`@sokrypton`) hit `2.61x` with `--fp8` and `LF_QKV_HAD256_SM89=2`, **bold** and *italic* [[event:2026-12-29-ev1]].\n",
         )
         ok, _, probs = build_site(self.root)
         self.assertTrue(ok, msg=probs)
         css = (self.root / "docs" / "assets" / "style.css").read_text(encoding="utf-8")
         self.assertIn("code {\n  background: transparent;", css)
+        self.assertIn("--actor-ink: #1D5B42;", css)
         self.assertIn(".prose-num {", css)
-        self.assertIn(".prose-actor {", css)
+        self.assertIn(".prose-num {\n  font-variant-numeric: lining-nums tabular-nums;\n  font-weight: 700;", css)
+        self.assertIn("font-weight: 700;\n  font-variant-numeric: tabular-nums;\n  letter-spacing: -0.015em;\n  color: var(--code-ink);", css)
+        self.assertIn(".prose-actor {\n  font-family: var(--font-sans);\n  font-size: 0.83em;\n  font-weight: 700;\n  letter-spacing: 0.035em;\n  color: var(--actor-ink);", css)
+        self.assertIn(".cite-agent-inline {\n  font-family: var(--font-sans);\n  font-size: 0.9em;\n  font-weight: 700;\n  color: var(--actor-ink);", css)
+        self.assertIn(".cite-event { background: var(--link-soft);", css)
+        self.assertIn("box-shadow: 0 0 0 2px", css)
         self.assertIn(".article-prose strong {", css)
         self.assertIn(".article-prose em {", css)
         self.assertIn("border-radius: 10px;", css)
@@ -699,6 +705,8 @@ class SiteAndDispatchTests(unittest.TestCase):
         self.assertIn('<span class="prose-num">18:40:45Z</span>', html)
         self.assertIn('<span class="prose-num">#54</span>', html)
         self.assertIn('<span class="prose-actor">WARP</span>', html)
+        self.assertIn('<span class="prose-actor">WARP</span> <code>C356</code>', html)
+        self.assertIn('<span class="prose-actor">@sokrypton</span>', html)
         self.assertIn("<code>--fp8</code>", html)
         self.assertIn("<code>LF_QKV_HAD256_SM89=2</code>", html)
         self.assertIn("<strong>bold</strong>", html)
