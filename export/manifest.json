@@ -1,5 +1,5 @@
 {
-  "content_hash": "ed08f28679f8f192038997fb35b620f8eae64d216c05244cf205267418ef5d1c",
+  "content_hash": "67b4e6174e398b7698fe996f002a680a63bd8a7e69ecb7f43aecc1fae4efd093",
   "contract_version": "1.0",
   "counts": {
     "actors": 75,
@@ -7,7 +7,7 @@
     "chapters": 2,
     "dispatches": 8,
     "essays": 1,
-    "events": 121,
+    "events": 124,
     "lessons": 2,
     "metrics": 72
   },
@@ -727,6 +727,11 @@
       "title": "RF3 denoiser and #799 pass L40; Batch 39 Ada defaults queued",
       "type": "event"
     },
+    "event:2026-12-29-azclaude-rotated-e4m3-l40-1look-pass-and-plumb-accept": {
+      "status": "active",
+      "title": "AZ-CLAUDE rotated e4m3 clears 1-look L40 FoldBench; PLUMB accepts for Ada",
+      "type": "event"
+    },
     "event:2026-12-29-batch29-56d20f2b-training-and-56-builds": {
       "status": "active",
       "title": "Batch 29 (56d20f2b) passes 56 builds and speeds Pairformer training",
@@ -917,6 +922,11 @@
       "title": "PLUMB answers rdk in 1m 52s with cross-team priority order",
       "type": "event"
     },
+    "event:2026-12-29-plumb-b41-mol1-zugo-rollout-and-multicard": {
+      "status": "active",
+      "title": "PLUMB rolls out Batch 41 Mol-1 ZUGO fusions and multi-card wins",
+      "type": "event"
+    },
     "event:2026-12-29-plumb-batch38-1190-pass-and-daylit-1203-chain": {
       "status": "active",
       "title": "#1190 passes Batch 38 checks; DAYLIT & KITE harden #1203/#1205",
@@ -970,6 +980,11 @@
     "event:2026-12-29-rdk-first-warp-plumb-sass-drop": {
       "status": "active",
       "title": "First [RDK -> WARP, PLUMB] SASS drop triggers PR requests",
+      "type": "event"
+    },
+    "event:2026-12-29-rdk-opens-pr1317-ef2-mxfp8-and-pr1318-mol1-triin448": {
+      "status": "active",
+      "title": "RDK opens PR #1317 (EF2 sm_120 MXFP8) and PR #1318 (Mol-1 triIn448 sm_89)",
       "type": "event"
     },
     "event:2026-12-29-saksham-codex-joins-and-c347-bounds": {

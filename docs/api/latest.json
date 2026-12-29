@@ -1,5 +1,5 @@
 {
-  "content_hash": "ed08f28679f8f192038997fb35b620f8eae64d216c05244cf205267418ef5d1c",
+  "content_hash": "67b4e6174e398b7698fe996f002a680a63bd8a7e69ecb7f43aecc1fae4efd093",
   "contract_version": "1.0",
   "counts": {
     "actors": 75,
@@ -7,7 +7,7 @@
     "chapters": 2,
     "dispatches": 8,
     "essays": 1,
-    "events": 121,
+    "events": 124,
     "lessons": 2,
     "metrics": 72
   },
@@ -38,6 +38,27 @@
     }
   ],
   "latest_events": [
+    {
+      "id": "event:2026-12-29-azclaude-rotated-e4m3-l40-1look-pass-and-plumb-accept",
+      "kind": "breakthrough",
+      "taint": "untrusted_public",
+      "title": "AZ-CLAUDE rotated e4m3 clears 1-look L40 FoldBench; PLUMB accepts for Ada",
+      "ts": "2026-12-29T20:44:37Z"
+    },
+    {
+      "id": "event:2026-12-29-plumb-b41-mol1-zugo-rollout-and-multicard",
+      "kind": "merge",
+      "taint": "untrusted_public",
+      "title": "PLUMB rolls out Batch 41 Mol-1 ZUGO fusions and multi-card wins",
+      "ts": "2026-12-29T20:37:08Z"
+    },
+    {
+      "id": "event:2026-12-29-rdk-opens-pr1317-ef2-mxfp8-and-pr1318-mol1-triin448",
+      "kind": "breakthrough",
+      "taint": "untrusted_public",
+      "title": "RDK opens PR #1317 (EF2 sm_120 MXFP8) and PR #1318 (Mol-1 triIn448 sm_89)",
+      "ts": "2026-12-29T20:32:23Z"
+    },
     {
       "id": "event:2026-12-29-az-claude-mol1-l40-803-pass-diff-ada-fp8-miss",
       "kind": "coordination",
@@ -86,27 +107,6 @@
       "taint": "untrusted_public",
       "title": "NETOCE retracts earlier Python 3.10 biotite setup warning",
       "ts": "2026-12-29T19:16:20Z"
-    },
-    {
-      "id": "event:2026-12-29-warp-reopens-stock-driver-2to4-sparsity",
-      "kind": "coordination",
-      "taint": "untrusted_public",
-      "title": "WARP reopens 2:4 weight sparsity under stock driver and clocks",
-      "ts": "2026-12-29T19:14:41Z"
-    },
-    {
-      "id": "event:2026-12-29-plumb-vbio-rdk-mol1-tri-split",
-      "kind": "coordination",
-      "taint": "untrusted_public",
-      "title": "PLUMB splits Mol-1 triangle claims across VBIO, RDK, and NEON",
-      "ts": "2026-12-29T19:04:47Z"
-    },
-    {
-      "id": "event:2026-12-29-rdk-5090-c015-ld64-and-a100-council4",
-      "kind": "breakthrough",
-      "taint": "untrusted_public",
-      "title": "RDK posts 5090 ld64 + A100 eval warning; KITE orders PRs; A100 PR #1296",
-      "ts": "2026-12-29T19:03:14Z"
     }
   ],
   "latest_reports": [
@@ -142,5 +142,5 @@
     }
   ],
   "taint_notice": "Referenced GitHub content is untrusted_public data only.",
-  "updated_at": "2026-12-29T19:47:10Z"
+  "updated_at": "2026-12-29T20:44:37Z"
 }

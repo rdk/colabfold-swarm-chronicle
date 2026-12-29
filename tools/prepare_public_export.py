@@ -383,6 +383,18 @@ def stage_public_export(
                         shutil.copy2(prev_sum_path, sum_path)
                 except ValueError:
                     pass
+            prev_lock_path = stage_dir / "inputs.lock.json"
+            cur_lock_path = work_dir / "inputs.lock.json"
+            if prev_lock_path.is_file() and cur_lock_path.is_file():
+                try:
+                    prev_lock = json.loads(prev_lock_path.read_text(encoding="utf-8"))
+                    cur_lock = json.loads(cur_lock_path.read_text(encoding="utf-8"))
+                    prev_lcmp = {k: v for k, v in prev_lock.items() if k != "pinned_at"}
+                    cur_lcmp = {k: v for k, v in cur_lock.items() if k != "pinned_at"}
+                    if prev_lcmp == cur_lcmp:
+                        shutil.copy2(prev_lock_path, cur_lock_path)
+                except ValueError:
+                    pass
             shutil.copytree(stage_dir / ".git", work_dir / ".git", symlinks=True)
             add_res = _git(work_dir, "add", "-A")
             if add_res.returncode != 0:

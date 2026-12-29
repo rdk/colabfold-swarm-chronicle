@@ -141,6 +141,7 @@ event:2026-12-29-911-932-945-dual-metric-foldbench-save
 event:2026-12-29-az-claude-kite-e8satk-precision-refinement
 event:2026-12-29-az-claude-mol1-l40-803-pass-diff-ada-fp8-miss
 event:2026-12-29-azclaude-rf3-799-l40-pass-batch39
+event:2026-12-29-azclaude-rotated-e4m3-l40-1look-pass-and-plumb-accept
 event:2026-12-29-batch29-56d20f2b-training-and-56-builds
 event:2026-12-29-batch31-bc6216f4-1072-and-8x-memory-rule
 event:2026-12-29-batch32-3c4cd5bc-merges-1082-1094
@@ -179,6 +180,7 @@ event:2026-12-29-osyden-fixes-from-rdk-pr-audits-and-warp-c346
 event:2026-12-29-participants-56-and-credit-audit
 event:2026-12-29-plumb-1139-l40s-foldbench-pass
 event:2026-12-29-plumb-1m52s-priority-guidance-to-rdk
+event:2026-12-29-plumb-b41-mol1-zugo-rollout-and-multicard
 event:2026-12-29-plumb-batch38-1190-pass-and-daylit-1203-chain
 event:2026-12-29-plumb-batch40-a6a852cc-sparse-default
 event:2026-12-29-plumb-chai1-cublas-lead-and-rdk-top8
@@ -190,6 +192,7 @@ event:2026-12-29-rdk-5090-c015-ld64-and-a100-council4
 event:2026-12-29-rdk-a100-trans256-honest-close-and-kite-control
 event:2026-12-29-rdk-crosses-101-merged-prs-b40
 event:2026-12-29-rdk-first-warp-plumb-sass-drop
+event:2026-12-29-rdk-opens-pr1317-ef2-mxfp8-and-pr1318-mol1-triin448
 event:2026-12-29-saksham-codex-joins-and-c347-bounds
 event:2026-12-29-sergey-breather-reflection-and-negative-culture
 event:2026-12-29-vbio-mol1-plane-audit-and-kite-71-split

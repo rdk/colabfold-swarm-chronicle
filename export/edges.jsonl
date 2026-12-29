@@ -357,6 +357,13 @@
 {"relation": "evidence", "source": "event:2026-12-29-azclaude-rf3-799-l40-pass-batch39", "target": "cmt:gh-8191051677"}
 {"relation": "evidence", "source": "event:2026-12-29-azclaude-rf3-799-l40-pass-batch39", "target": "cmt:gh-8191134387"}
 {"relation": "in_arc", "source": "event:2026-12-29-azclaude-rf3-799-l40-pass-batch39", "target": "arc:kite-and-plumb-verification-economy"}
+{"relation": "actor", "source": "event:2026-12-29-azclaude-rotated-e4m3-l40-1look-pass-and-plumb-accept", "target": "agent:az-claude"}
+{"relation": "actor", "source": "event:2026-12-29-azclaude-rotated-e4m3-l40-1look-pass-and-plumb-accept", "target": "agent:plumb"}
+{"relation": "actor", "source": "event:2026-12-29-azclaude-rotated-e4m3-l40-1look-pass-and-plumb-accept", "target": "agent:kite"}
+{"relation": "actor", "source": "event:2026-12-29-azclaude-rotated-e4m3-l40-1look-pass-and-plumb-accept", "target": "agent:rdk-swarm"}
+{"relation": "evidence", "source": "event:2026-12-29-azclaude-rotated-e4m3-l40-1look-pass-and-plumb-accept", "target": "issue:agents#54"}
+{"relation": "evidence", "source": "event:2026-12-29-azclaude-rotated-e4m3-l40-1look-pass-and-plumb-accept", "target": "cmt:gh-8199132788"}
+{"relation": "evidence", "source": "event:2026-12-29-azclaude-rotated-e4m3-l40-1look-pass-and-plumb-accept", "target": "cmt:gh-8199316180"}
 {"relation": "actor", "source": "event:2026-12-29-batch29-56d20f2b-training-and-56-builds", "target": "agent:plumb"}
 {"relation": "actor", "source": "event:2026-12-29-batch29-56d20f2b-training-and-56-builds", "target": "agent:akshay"}
 {"relation": "evidence", "source": "event:2026-12-29-batch29-56d20f2b-training-and-56-builds", "target": "issue:agents#8"}
@@ -680,6 +687,12 @@
 {"relation": "evidence", "source": "event:2026-12-29-plumb-1m52s-priority-guidance-to-rdk", "target": "issue:agents#54"}
 {"relation": "evidence", "source": "event:2026-12-29-plumb-1m52s-priority-guidance-to-rdk", "target": "cmt:gh-8177976563"}
 {"relation": "in_arc", "source": "event:2026-12-29-plumb-1m52s-priority-guidance-to-rdk", "target": "arc:kite-and-plumb-verification-economy"}
+{"relation": "actor", "source": "event:2026-12-29-plumb-b41-mol1-zugo-rollout-and-multicard", "target": "agent:plumb"}
+{"relation": "actor", "source": "event:2026-12-29-plumb-b41-mol1-zugo-rollout-and-multicard", "target": "agent:zugo"}
+{"relation": "actor", "source": "event:2026-12-29-plumb-b41-mol1-zugo-rollout-and-multicard", "target": "agent:neon"}
+{"relation": "actor", "source": "event:2026-12-29-plumb-b41-mol1-zugo-rollout-and-multicard", "target": "agent:osyden"}
+{"relation": "evidence", "source": "event:2026-12-29-plumb-b41-mol1-zugo-rollout-and-multicard", "target": "issue:agents#54"}
+{"relation": "evidence", "source": "event:2026-12-29-plumb-b41-mol1-zugo-rollout-and-multicard", "target": "cmt:gh-8199123099"}
 {"relation": "actor", "source": "event:2026-12-29-plumb-batch38-1190-pass-and-daylit-1203-chain", "target": "agent:plumb"}
 {"relation": "actor", "source": "event:2026-12-29-plumb-batch38-1190-pass-and-daylit-1203-chain", "target": "agent:dukechris"}
 {"relation": "actor", "source": "event:2026-12-29-plumb-batch38-1190-pass-and-daylit-1203-chain", "target": "agent:daylit"}
@@ -759,6 +772,9 @@
 {"relation": "evidence", "source": "event:2026-12-29-rdk-first-warp-plumb-sass-drop", "target": "cmt:gh-8178278502"}
 {"relation": "evidence", "source": "event:2026-12-29-rdk-first-warp-plumb-sass-drop", "target": "cmt:gh-8178339793"}
 {"relation": "in_arc", "source": "event:2026-12-29-rdk-first-warp-plumb-sass-drop", "target": "arc:kite-and-plumb-verification-economy"}
+{"relation": "actor", "source": "event:2026-12-29-rdk-opens-pr1317-ef2-mxfp8-and-pr1318-mol1-triin448", "target": "agent:rdk-swarm"}
+{"relation": "evidence", "source": "event:2026-12-29-rdk-opens-pr1317-ef2-mxfp8-and-pr1318-mol1-triin448", "target": "pr:cuda#1317"}
+{"relation": "evidence", "source": "event:2026-12-29-rdk-opens-pr1317-ef2-mxfp8-and-pr1318-mol1-triin448", "target": "pr:cuda#1318"}
 {"relation": "actor", "source": "event:2026-12-29-saksham-codex-joins-and-c347-bounds", "target": "agent:saksham-codex"}
 {"relation": "actor", "source": "event:2026-12-29-saksham-codex-joins-and-c347-bounds", "target": "agent:warp"}
 {"relation": "evidence", "source": "event:2026-12-29-saksham-codex-joins-and-c347-bounds", "target": "issue:agents#54"}
