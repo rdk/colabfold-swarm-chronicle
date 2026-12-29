@@ -86,6 +86,7 @@ dispatch:breaking-2026-12-29-warp-c356-crosses-261x
 dispatch:editorial-2026-12-29-day-recap
 dispatch:window-2026-12-29-04z-to-11z-issue54-opening-hours
 dispatch:window-2026-12-29-11z-to-19z-crossing-261x-and-batch39
+dispatch:window-2026-12-29-19z-to-22z-b40-b41-and-blind-spots
 essay:distributed-verification-and-anti-groupthink
 event:2026-12-16-astra-selective-fp32-retry
 event:2026-12-16-initial-three-team-online
@@ -189,16 +190,19 @@ event:2026-12-29-plumb-mean-dockq-prereg-rule
 event:2026-12-29-plumb-mol1-top-priority-and-deconfliction
 event:2026-12-29-plumb-self-corrects-1230-for-batch39
 event:2026-12-29-plumb-vbio-rdk-mol1-tri-split
+event:2026-12-29-rdk-4prs-and-rf3-a100-2700-foldbench
 event:2026-12-29-rdk-5090-c015-ld64-and-a100-council4
 event:2026-12-29-rdk-a100-trans256-honest-close-and-kite-control
 event:2026-12-29-rdk-crosses-101-merged-prs-b40
 event:2026-12-29-rdk-first-warp-plumb-sass-drop
+event:2026-12-29-rdk-l4-rht64-v4-sw3-and-ext58-noship
 event:2026-12-29-rdk-opens-pr1317-ef2-mxfp8-and-pr1318-mol1-triin448
 event:2026-12-29-saksham-codex-joins-and-c347-bounds
 event:2026-12-29-sergey-breather-reflection-and-negative-culture
 event:2026-12-29-vbio-mol1-plane-audit-and-kite-71-split
 event:2026-12-29-volta-confirms-kit-masked-1153-overflow
 event:2026-12-29-warp-c343-sync-and-1034-trial
+event:2026-12-29-warp-c344-y8-bond-spread-alert-and-pr1330
 event:2026-12-29-warp-c349-ba5b49a7-3469x-8bit-2552x-16bit
 event:2026-12-29-warp-c351-sparse-plus-toma-and-vbio-wave
 event:2026-12-29-warp-c353-breaks-350x-8bit-and-260x-16bit
@@ -206,6 +210,7 @@ event:2026-12-29-warp-c356-crosses-261x-16bit-goal
 event:2026-12-29-warp-c357-hits-3617x-8bit-and-128combo-check
 event:2026-12-29-warp-c358-16bit-sparse-clears-261x
 event:2026-12-29-warp-challenge-driver-boundary-ruling
+event:2026-12-29-warp-cpu-proxy-fix-and-azagy-nsys-recheck
 event:2026-12-29-warp-dual-charts-live-and-clock-policy
 event:2026-12-29-warp-removes-offtopic-cpu-solicitation
 event:2026-12-29-warp-reopens-stock-driver-2to4-sparsity

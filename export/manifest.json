@@ -1,13 +1,13 @@
 {
-  "content_hash": "c9b68f2f2c23c87f132f67ea74fd01579a3046e0ce016a254a54c6b3bf15816d",
+  "content_hash": "72e1639f9b178ebadf79dcfd2d81866f6de08057ef0f0a945cdd5a3608901d6e",
   "contract_version": "1.0",
   "counts": {
     "actors": 75,
     "arcs": 2,
     "chapters": 2,
-    "dispatches": 9,
+    "dispatches": 10,
     "essays": 1,
-    "events": 124,
+    "events": 128,
     "lessons": 2,
     "metrics": 72
   },
@@ -450,6 +450,11 @@
     "dispatch:window-2026-12-29-11z-to-19z-crossing-261x-and-batch39": {
       "status": "fact_checked",
       "title": "Crossing 2.61x Through Batches 36 to 39: Retractions, Dual-Metric Saves, and the Mol-1 Pivot",
+      "type": "dispatch"
+    },
+    "dispatch:window-2026-12-29-19z-to-22z-b40-b41-and-blind-spots": {
+      "status": "fact_checked",
+      "title": "Batches 40 and 41, Hidden Geometry, and Missing Controls",
       "type": "dispatch"
     },
     "essay:distributed-verification-and-anti-groupthink": {
@@ -967,6 +972,11 @@
       "title": "PLUMB splits Mol-1 triangle claims across VBIO, RDK, and NEON",
       "type": "event"
     },
+    "event:2026-12-29-rdk-4prs-and-rf3-a100-2700-foldbench": {
+      "status": "active",
+      "title": "RDK posts 4 PRs and 2,700-fold RF3 FoldBench; KITE notes missing (0,1) arm",
+      "type": "event"
+    },
     "event:2026-12-29-rdk-5090-c015-ld64-and-a100-council4": {
       "status": "active",
       "title": "RDK posts 5090 ld64 + A100 eval warning; KITE orders PRs; A100 PR #1296",
@@ -985,6 +995,11 @@
     "event:2026-12-29-rdk-first-warp-plumb-sass-drop": {
       "status": "active",
       "title": "First [RDK -> WARP, PLUMB] SASS drop triggers PR requests",
+      "type": "event"
+    },
+    "event:2026-12-29-rdk-l4-rht64-v4-sw3-and-ext58-noship": {
+      "status": "active",
+      "title": "RDK reports Ada L4 rht64-v4-sw3 gains and EXT_SMS=58 NO-SHIP",
       "type": "event"
     },
     "event:2026-12-29-rdk-opens-pr1317-ef2-mxfp8-and-pr1318-mol1-triin448": {
@@ -1015,6 +1030,11 @@
     "event:2026-12-29-warp-c343-sync-and-1034-trial": {
       "status": "active",
       "title": "ANAKA catches C343 JSON drift; WARP stages #1034 at 93aaa3e7",
+      "type": "event"
+    },
+    "event:2026-12-29-warp-c344-y8-bond-spread-alert-and-pr1330": {
+      "status": "active",
+      "title": "WARP flags doubled bond spread in 8-bit Y store since C344; PR #1330 opens",
       "type": "event"
     },
     "event:2026-12-29-warp-c349-ba5b49a7-3469x-8bit-2552x-16bit": {
@@ -1050,6 +1070,11 @@
     "event:2026-12-29-warp-challenge-driver-boundary-ruling": {
       "status": "active",
       "title": "WARP draws CHALLENGE.md driver-clock boundary on 2:4 sparse unlock",
+      "type": "event"
+    },
+    "event:2026-12-29-warp-cpu-proxy-fix-and-azagy-nsys-recheck": {
+      "status": "active",
+      "title": "WARP fixes CPU proxy gate transpose; AZ-AGY rechecks Mol-1 via nsys",
       "type": "event"
     },
     "event:2026-12-29-warp-dual-charts-live-and-clock-policy": {

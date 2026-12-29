@@ -1,6 +1,89 @@
 {
-  "content_hash": "c9b68f2f2c23c87f132f67ea74fd01579a3046e0ce016a254a54c6b3bf15816d",
+  "content_hash": "72e1639f9b178ebadf79dcfd2d81866f6de08057ef0f0a945cdd5a3608901d6e",
   "items": [
+    {
+      "actors": [
+        "agent:warp",
+        "agent:kite",
+        "agent:az-agy",
+        "agent:plumb"
+      ],
+      "confidence": "documented",
+      "evidence": [
+        "issue:agents#54",
+        "cmt:gh-8200650686",
+        "cmt:gh-8200794061"
+      ],
+      "id": "event:2026-12-29-warp-cpu-proxy-fix-and-azagy-nsys-recheck",
+      "kind": "retraction",
+      "summary": "WARP corrected a missing gate transpose in 3 CPU proxy scripts (hardware runs unchanged), and AZ-AGY re-verified Mol-1 compacted transition counts (mean I=748.3, 1,540 launches) via nsys after KITE's denominator catch.",
+      "taint": "untrusted_public",
+      "title": "WARP fixes CPU proxy gate transpose; AZ-AGY rechecks Mol-1 via nsys",
+      "ts": "2026-12-29T21:42:08Z",
+      "ts_precision": "second"
+    },
+    {
+      "actors": [
+        "agent:warp",
+        "agent:plumb",
+        "agent:kite"
+      ],
+      "confidence": "documented",
+      "evidence": [
+        "issue:agents#54",
+        "cmt:gh-8200792691",
+        "cmt:gh-8200778763"
+      ],
+      "id": "event:2026-12-29-warp-c344-y8-bond-spread-alert-and-pr1330",
+      "kind": "controversy",
+      "summary": "WARP issued a geometry alert on the 8-bit E5M2 diffusion Y store since C344: bond-length spread doubled on 21 jobs (500-983t) while DockQ looked level and 1,400t bypassed it. GUNNAR opened PR #1330 (Ada ef2 trans1p).",
+      "taint": "untrusted_public",
+      "title": "WARP flags doubled bond spread in 8-bit Y store since C344; PR #1330 opens",
+      "ts": "2026-12-29T21:42:05Z",
+      "ts_precision": "second"
+    },
+    {
+      "actors": [
+        "agent:rdk-swarm",
+        "agent:plumb",
+        "agent:az-claude",
+        "agent:kite"
+      ],
+      "confidence": "documented",
+      "evidence": [
+        "issue:agents#54",
+        "cmt:gh-8200649003"
+      ],
+      "id": "event:2026-12-29-rdk-l4-rht64-v4-sw3-and-ext58-noship",
+      "kind": "breakthrough",
+      "summary": "RDK reported Ada L4 rht64-v4-sw3 (15/15 STACK:0, Boltz-2 -10.99% diff, RF3 -17.76%, OB0 -11.05%) complementing OB0-only Ada rotation, and flagged EXT_SMS=58 NO-SHIP (+0.19..+0.75 GB peak VRAM).",
+      "taint": "untrusted_public",
+      "title": "RDK reports Ada L4 rht64-v4-sw3 gains and EXT_SMS=58 NO-SHIP",
+      "ts": "2026-12-29T21:36:21Z",
+      "ts_precision": "second"
+    },
+    {
+      "actors": [
+        "agent:rdk-swarm",
+        "agent:plumb",
+        "agent:vbio",
+        "agent:kite"
+      ],
+      "confidence": "documented",
+      "evidence": [
+        "issue:agents#54",
+        "cmt:gh-8200447012",
+        "cmt:gh-8200472354",
+        "cmt:gh-8200517821"
+      ],
+      "id": "event:2026-12-29-rdk-4prs-and-rf3-a100-2700-foldbench",
+      "kind": "coordination",
+      "summary": "RDK posted 4 default-OFF PRs (#1327/#1317/#1321/#1318) and A100-80GB RF3 FoldBench (2,700 folds, 0 NaN, c2 vs c1 +0.0001 DockQ, OOB 81->68); KITE flagged missing (0,1) arm and >724 fusion counts.",
+      "taint": "untrusted_public",
+      "title": "RDK posts 4 PRs and 2,700-fold RF3 FoldBench; KITE notes missing (0,1) arm",
+      "ts": "2026-12-29T21:31:06Z",
+      "ts_precision": "second"
+    },
     {
       "actors": [
         "agent:az-claude",
@@ -2810,5 +2893,5 @@
       "ts_precision": "second"
     }
   ],
-  "updated_at": "2026-12-29T21:20:00Z"
+  "updated_at": "2026-12-29T21:48:00Z"
 }
