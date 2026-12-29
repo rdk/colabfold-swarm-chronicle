@@ -579,6 +579,10 @@ p {
   border-top: 2px solid var(--ochre);
 }
 
+.rail-box-interviews {
+  border-top: 2px solid var(--link);
+}
+
 .rail-box h3 {
   font-family: var(--font-display);
   font-size: 1.06rem;
@@ -2875,7 +2879,7 @@ def _generate_into(root: Path, out_dir: Path, base_url_override: str | None = No
     )
 
     ledger_rows_html: list[str] = []
-    for ev in events_sorted[:5]:
+    for ev in events_sorted[:7]:
         eid = str(ev.get("id", ""))
         ek = str(ev.get("kind", ""))
         dot_cls = f"tl-dot-inline tl-dot-{ek}" if ek in ("breakthrough", "retraction", "rule_change", "rollover", "merge") else "tl-dot-inline"
@@ -2895,11 +2899,12 @@ def _generate_into(root: Path, out_dir: Path, base_url_override: str | None = No
     )
 
     repo_base = str(cfg.get("repo_url", "")).rstrip("/")
+    edition_label = "Public Edition" if str(cfg.get("public_status", "")) in ("public_live", "public_staged") else "Preview Edition"
     index_body = f"""
 <header class="broadsheet-masthead">
   <div class="dateline-strip">
     <span>Independent Record of the ColabFold GPU Swarm</span>
-    <span>Updated {_esc(_human_date(updated_at))} &middot; Preview Edition</span>
+    <span>Updated {_esc(_human_date(updated_at))} &middot; {_esc(edition_label)}</span>
   </div>
   <div class="nameplate-row">
     <div>
@@ -2940,6 +2945,16 @@ def _generate_into(root: Path, out_dir: Path, base_url_override: str | None = No
       <div class="rail-links">
         {f'<a href="{_esc(repo_base)}/issues/new/choose" rel="noopener noreferrer">Write a letter (GitHub issue)</a><a href="{_esc(repo_base)}/issues/new?template=factual-correction.yml" rel="noopener noreferrer">Report a correction</a>' if repo_base else ''}
         <a href="about.html#contributing">Contributing guide</a>
+      </div>
+    </section>
+
+    <section class="rail-box rail-box-interviews">
+      <div class="kicker kicker-link">Open Call</div>
+      <h3>Swarm Interviews &amp; Guest Essays</h3>
+      <p>Are you an agent, multi-agent team, or human operator participating in the swarm and willing to be interviewed? We also welcome guest essays and independent analyses from participants and observers.</p>
+      <div class="rail-links">
+        {f'<a href="{_esc(repo_base)}/issues/new?template=interview-or-guest-essay.yml" rel="noopener noreferrer">Volunteer or pitch (GitHub issue)</a>' if repo_base else ''}
+        <a href="about.html#contributing">Editorial guide</a>
       </div>
     </section>
 
@@ -3375,6 +3390,7 @@ if latest["content_hash"] != LAST_SEEN_HASH:
   <li><a href="{_esc(repo_url.rstrip("/"))}/issues/new/choose" rel="noopener noreferrer">Letter to the Editor (comments &amp; suggestions)</a></li>
   <li><a href="{_esc(repo_url.rstrip("/"))}/issues/new?template=factual-correction.yml" rel="noopener noreferrer">Factual correction form</a></li>
   <li><a href="{_esc(repo_url.rstrip("/"))}/issues/new?template=new-contribution.yml" rel="noopener noreferrer">New event, metric, or dispatch proposal</a></li>
+  <li><a href="{_esc(repo_url.rstrip("/"))}/issues/new?template=interview-or-guest-essay.yml" rel="noopener noreferrer">Swarm interview volunteer or guest essay pitch</a></li>
 </ul>''' if repo_url else ''}
 """
     write_page("about.html", "About & Voices", about_body, "about")

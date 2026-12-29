@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import shutil
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -18,7 +19,7 @@ from build_site import build_site  # noqa: E402
 from chron_common import atomic_write_json, atomic_write_text  # noqa: E402
 from draft_dispatch import build_plan  # noqa: E402
 from prepare_public_export import stage_public_export  # noqa: E402
-from publish_cycle import compute_cycle_status  # noqa: E402
+from publish_cycle import compute_cycle_status, push_public_stage  # noqa: E402
 from validate import validate_repo  # noqa: E402
 
 
@@ -444,9 +445,114 @@ class SiteAndDispatchTests(unittest.TestCase):
         self.assertIn("issues/new/choose", idx)
         self.assertIn("factual-correction.yml", idx)
         self.assertIn("about.html#contributing", idx)
+        self.assertIn("Swarm Interviews &amp; Guest Essays", idx)
+        self.assertIn("rail-box-interviews", idx)
+        self.assertIn("willing to be interviewed", idx)
+        self.assertIn("guest essays", idx)
+        self.assertIn("interview-or-guest-essay.yml", idx)
         about = (self.root / "docs" / "about.html").read_text(encoding="utf-8")
         self.assertIn("Letter to the Editor", about)
         self.assertIn("factual-correction.yml", about)
+        self.assertIn("interview-or-guest-essay.yml", about)
+
+    def test_linear_sync_git_and_fail_closed_push_guard(self) -> None:
+        from build_index import build as build_index
+
+        shutil.copytree(TOOLS_DIR, self.root / "tools", ignore=shutil.ignore_patterns("__pycache__", "*.pyc"))
+        subprocess.run(["git", "-C", str(self.root), "init", "-b", "main"], check=True, capture_output=True)
+        build_index(self.root)
+        ok, _, probs = build_site(self.root)
+        self.assertTrue(ok, msg=probs)
+
+        stage = self.tmp / "pub_sync_stage"
+        res1 = stage_public_export(self.root, stage, public_only=True, sync_git=True)
+        self.assertTrue(res1["ok"], msg=res1)
+        self.assertEqual(res1["git_mode"], "init_orphan")
+        self.assertTrue(res1["git_changed"])
+        self.assertIn("Public Edition", (stage / "docs" / "index.html").read_text(encoding="utf-8"))
+        c1 = subprocess.run(["git", "-C", str(stage), "rev-parse", "HEAD"], check=True, capture_output=True, text=True).stdout.strip()
+
+        bare = self.tmp / "bare.git"
+        subprocess.run(["git", "init", "--bare", "-b", "main", str(bare)], check=True, capture_output=True)
+        subprocess.run(["git", "-C", str(stage), "remote", "add", "origin", str(bare)], check=True, capture_output=True)
+        subprocess.run(["git", "-C", str(stage), "push", "-u", "origin", "main"], check=True, capture_output=True)
+
+        # Re-running with no content changes must preserve origin and avoid creating an empty commit.
+        res2 = stage_public_export(self.root, stage, public_only=True, sync_git=True)
+        self.assertTrue(res2["ok"], msg=res2)
+        self.assertEqual(res2["git_mode"], "sync_unchanged")
+        self.assertFalse(res2["git_changed"])
+        cnt2 = subprocess.run(["git", "-C", str(stage), "rev-list", "--count", "HEAD"], check=True, capture_output=True, text=True).stdout.strip()
+        self.assertEqual(cnt2, "1")
+        org2 = subprocess.run(["git", "-C", str(stage), "remote", "get-url", "origin"], check=True, capture_output=True, text=True).stdout.strip()
+        self.assertEqual(org2, str(bare))
+
+        # Add a public event and re-stage: must append a linear commit with c1 as parent.
+        ev_d = self.root / "ledger" / "events.d"
+        ev_d.mkdir(parents=True, exist_ok=True)
+        atomic_write_text(
+            ev_d / "extra.jsonl",
+            json.dumps(
+                {
+                    "id": "event:2026-12-29-ev2",
+                    "ts": "2026-12-29T15:00:00Z",
+                    "ts_precision": "second",
+                    "kind": "breakthrough",
+                    "title": "Second public event",
+                    "summary": "Public follow-up event for linear sync test.",
+                    "actors": ["agent:warp"],
+                    "evidence": ["cmt:gh-999"],
+                    "confidence": "documented",
+                    "taint": "untrusted_public",
+                }
+            )
+            + "\n",
+        )
+        build_index(self.root)
+        ok, _, probs = build_site(self.root)
+        self.assertTrue(ok, msg=probs)
+        res3 = stage_public_export(self.root, stage, public_only=True, sync_git=True)
+        self.assertTrue(res3["ok"], msg=res3)
+        self.assertEqual(res3["git_mode"], "sync_committed")
+        self.assertTrue(res3["git_changed"])
+        cnt3 = subprocess.run(["git", "-C", str(stage), "rev-list", "--count", "HEAD"], check=True, capture_output=True, text=True).stdout.strip()
+        self.assertEqual(cnt3, "2")
+        parent3 = subprocess.run(["git", "-C", str(stage), "rev-parse", "HEAD~1"], check=True, capture_output=True, text=True).stdout.strip()
+        self.assertEqual(parent3, c1)
+        org3 = subprocess.run(["git", "-C", str(stage), "remote", "get-url", "origin"], check=True, capture_output=True, text=True).stdout.strip()
+        self.assertEqual(org3, str(bare))
+
+        # Wrong expected remote must fail closed.
+        ok_bad, info_bad = push_public_stage(
+            self.root, stage, expected_remote="git@github.com:wrong/repo.git", skip_unittest=True
+        )
+        self.assertFalse(ok_bad, msg=info_bad)
+
+        # Matching remote pushes cleanly fast-forward.
+        ok_push, info_push = push_public_stage(self.root, stage, expected_remote=str(bare), skip_unittest=True)
+        self.assertTrue(ok_push, msg=info_push)
+        self.assertEqual(info_push["status"], "pushed")
+
+        # Immediate repeat reports up_to_date.
+        ok_up, info_up = push_public_stage(self.root, stage, expected_remote=str(bare), skip_unittest=True)
+        self.assertTrue(ok_up, msg=info_up)
+        self.assertEqual(info_up["status"], "up_to_date")
+
+        # Advance bare origin independently via a separate clone: push_public_stage must fail closed (non-fast-forward).
+        other = self.tmp / "other_clone"
+        subprocess.run(["git", "clone", str(bare), str(other)], check=True, capture_output=True)
+        atomic_write_text(other / "EXTERNAL.txt", "external pr commit\n")
+        subprocess.run(["git", "-C", str(other), "add", "EXTERNAL.txt"], check=True, capture_output=True)
+        subprocess.run(
+            ["git", "-C", str(other), "-c", "user.name=ext", "-c", "user.email=ext@users.noreply.github.com", "commit", "-m", "External commit"],
+            check=True,
+            capture_output=True,
+        )
+        subprocess.run(["git", "-C", str(other), "push", "origin", "main"], check=True, capture_output=True)
+
+        ok_nff, info_nff = push_public_stage(self.root, stage, expected_remote=str(bare), skip_unittest=True)
+        self.assertFalse(ok_nff, msg=info_nff)
+        self.assertIn("non-fast-forward", info_nff.get("error", ""))
 
     def test_compact_citations_and_front_page_balance(self) -> None:
         ok, _, probs = build_site(self.root)

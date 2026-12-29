@@ -266,8 +266,8 @@ def audit_repo(root: Path = CHRON_ROOT, include_reports: bool = False) -> dict[s
         "warnings": warnings,
         "notes": notes,
         "release_commands_preview": [
-            "python3 tools/prepare_public_export.py --stage-dir build/public-stage --public-only --repo-url https://github.com/rdk/colabfold-swarm-chronicle --base-url https://rdk.github.io/colabfold-swarm-chronicle --init-orphan-git",
-            "# Inspect build/public-stage, verify git log has 1 clean commit and 0 remotes, then push manually.",
+            "python3 tools/prepare_public_export.py --stage-dir build/public-stage --public-only --repo-url https://github.com/rdk/colabfold-swarm-chronicle --base-url https://rdk.github.io/colabfold-swarm-chronicle --sync-git",
+            "# Inspect build/public-stage, verify linear commit lineage and private_leaks == [], then push fast-forward only.",
         ],
     }
 
@@ -280,6 +280,7 @@ def stage_public_export(
     include_reports: bool = False,
     public_only: bool = True,
     init_orphan_git: bool = False,
+    sync_git: bool = False,
 ) -> dict[str, Any]:
     if stage_dir is None:
         raise ValueError("stage_dir required")
@@ -323,7 +324,7 @@ def stage_public_export(
         if repo_url:
             cfg["repo_url"] = repo_url.rstrip("/")
         if public_only or base_url or repo_url:
-            cfg["public_status"] = "public_staged"
+            cfg["public_status"] = "public_live"
         (work_dir / "site.config.json").write_text(json.dumps(cfg, indent=2) + "\n", encoding="utf-8")
 
     errors: list[str] = []
@@ -353,32 +354,83 @@ def stage_public_export(
     if private_leaks:
         errors.append(f"private leak(s) detected: {private_leaks[:12]}")
 
-    orphan_commit: str | None = None
-    if not errors and init_orphan_git:
-        init_res = _git(work_dir, "init", "-b", "main")
-        add_res = _git(work_dir, "add", "-A")
-        cmt_res = _git(
-            work_dir,
-            "-c",
-            "user.name=rdk",
-            "-c",
-            "user.email=rdk@users.noreply.github.com",
-            "commit",
-            "-m",
-            "Initial public release of ColabFold Swarm Chronicle",
-        )
-        if init_res.returncode != 0 or add_res.returncode != 0 or cmt_res.returncode != 0:
-            errors.append(f"orphan git init failed: {(init_res.stderr + add_res.stderr + cmt_res.stderr).strip()}")
-        else:
-            orphan_commit = _git(work_dir, "rev-parse", "--short", "HEAD").stdout.strip()
-
     counts: dict[str, Any] = {}
+    short_hash = "edition"
     sum_path = work_dir / "export" / "summary.json"
     if sum_path.is_file():
         try:
-            counts = json.loads(sum_path.read_text(encoding="utf-8")).get("counts") or {}
+            sum_data = json.loads(sum_path.read_text(encoding="utf-8"))
+            counts = sum_data.get("counts") or {}
+            raw_hash = str(sum_data.get("content_hash") or "").strip()
+            if raw_hash:
+                short_hash = raw_hash[:12]
         except ValueError:
             pass
+
+    commit_sha: str | None = None
+    git_mode: str | None = None
+    git_changed = False
+    if not errors and (sync_git or init_orphan_git):
+        if sync_git and (stage_dir / ".git").is_dir():
+            prev_sum_path = stage_dir / "export" / "summary.json"
+            if prev_sum_path.is_file() and sum_path.is_file():
+                try:
+                    prev_sum = json.loads(prev_sum_path.read_text(encoding="utf-8"))
+                    cur_sum = json.loads(sum_path.read_text(encoding="utf-8"))
+                    prev_cmp = {k: v for k, v in prev_sum.items() if k != "generated_at"}
+                    cur_cmp = {k: v for k, v in cur_sum.items() if k != "generated_at"}
+                    if prev_cmp == cur_cmp:
+                        shutil.copy2(prev_sum_path, sum_path)
+                except ValueError:
+                    pass
+            shutil.copytree(stage_dir / ".git", work_dir / ".git", symlinks=True)
+            add_res = _git(work_dir, "add", "-A")
+            if add_res.returncode != 0:
+                errors.append(f"sync git add failed: {(add_res.stdout + add_res.stderr).strip()}")
+            else:
+                diff_res = _git(work_dir, "diff", "--cached", "--quiet")
+                if diff_res.returncode == 0:
+                    git_mode = "sync_unchanged"
+                    git_changed = False
+                    commit_sha = _git(work_dir, "rev-parse", "--short", "HEAD").stdout.strip()
+                elif diff_res.returncode == 1:
+                    cmt_res = _git(
+                        work_dir,
+                        "-c",
+                        "user.name=rdk",
+                        "-c",
+                        "user.email=rdk@users.noreply.github.com",
+                        "commit",
+                        "-m",
+                        f"Sync public edition ({short_hash})",
+                    )
+                    if cmt_res.returncode != 0:
+                        errors.append(f"sync git commit failed: {(cmt_res.stdout + cmt_res.stderr).strip()}")
+                    else:
+                        git_mode = "sync_committed"
+                        git_changed = True
+                        commit_sha = _git(work_dir, "rev-parse", "--short", "HEAD").stdout.strip()
+                else:
+                    errors.append(f"sync git diff check failed: {(diff_res.stdout + diff_res.stderr).strip()}")
+        else:
+            init_res = _git(work_dir, "init", "-b", "main")
+            add_res = _git(work_dir, "add", "-A")
+            cmt_res = _git(
+                work_dir,
+                "-c",
+                "user.name=rdk",
+                "-c",
+                "user.email=rdk@users.noreply.github.com",
+                "commit",
+                "-m",
+                "Initial public release of ColabFold Swarm Chronicle",
+            )
+            if init_res.returncode != 0 or add_res.returncode != 0 or cmt_res.returncode != 0:
+                errors.append(f"orphan git init failed: {(init_res.stderr + add_res.stderr + cmt_res.stderr).strip()}")
+            else:
+                git_mode = "init_orphan"
+                git_changed = True
+                commit_sha = _git(work_dir, "rev-parse", "--short", "HEAD").stdout.strip()
 
     if not errors:
         if stage_dir.exists():
@@ -397,7 +449,10 @@ def stage_public_export(
         "copied": copied,
         "counts": counts,
         "private_leaks": private_leaks,
-        "orphan_commit": orphan_commit,
+        "orphan_commit": commit_sha if git_mode == "init_orphan" else None,
+        "commit": commit_sha,
+        "git_mode": git_mode,
+        "git_changed": git_changed,
         "errors": errors,
     }
 
@@ -413,6 +468,11 @@ def main() -> int:
     ap.add_argument("--public-only", action="store_true", default=True, help="Scrub all private/internal lab events, CU spend, and sibling refs (default ON)")
     ap.add_argument("--include-internal", action="store_true", help="Disable public-only scrubbing and mirror internal lab records")
     ap.add_argument("--init-orphan-git", action="store_true", help="Initialize a fresh 1-commit orphan git repo inside --stage-dir (0 remotes)")
+    ap.add_argument(
+        "--sync-git",
+        action="store_true",
+        help="Preserve existing git history/origin in --stage-dir and append a linear commit only when scrubbed public files change; initializes a 1-commit main branch if missing",
+    )
     args = ap.parse_args()
 
     public_only = not args.include_internal
@@ -426,6 +486,7 @@ def main() -> int:
             include_reports=args.include_reports,
             public_only=public_only,
             init_orphan_git=args.init_orphan_git,
+            sync_git=args.sync_git,
         )
         print(json.dumps({"audit": audit, "stage": staged}, indent=2))
         return 0 if (audit["ok"] and staged["ok"]) else 1

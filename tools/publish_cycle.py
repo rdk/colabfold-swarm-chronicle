@@ -5,19 +5,146 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import subprocess
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
-from chron_common import CHRON_ROOT, load_personas, load_repo_records
+from chron_common import CHRON_ROOT, load_personas, load_repo_records, load_site_config
+from prepare_public_export import scan_private_leaks
+
+GITHUB_REPO_URL_RE = re.compile(r"^https://github\.com/([A-Za-z0-9_.-]+)/([A-Za-z0-9_.-]+)/?$")
 
 
 def _run_py(root: Path, script: str, *args: str) -> tuple[bool, str]:
     res = subprocess.run([sys.executable, script, *args], cwd=str(root), capture_output=True, text=True, check=False)
     out = (res.stdout + res.stderr).strip()
     return res.returncode == 0, out
+
+
+def _git(root: Path, *args: str) -> subprocess.CompletedProcess[str]:
+    return subprocess.run(["git", "-C", str(root), *args], capture_output=True, text=True, check=False)
+
+
+def expected_ssh_remote_from_repo_url(repo_url: str) -> str | None:
+    m = GITHUB_REPO_URL_RE.match((repo_url or "").strip())
+    if not m:
+        return None
+    owner, repo = m.group(1), m.group(2)
+    return f"git@github.com:{owner}/{repo}.git"
+
+
+def push_public_stage(
+    root: Path = CHRON_ROOT,
+    stage_dir: Path | None = None,
+    *,
+    expected_remote: str | None = None,
+    skip_unittest: bool = False,
+) -> tuple[bool, dict[str, Any]]:
+    """Fail-closed fast-forward push of build/public-stage to origin/main (never force-pushes)."""
+    root_res = root.resolve()
+    stg = (stage_dir if stage_dir is not None else (root_res / "build" / "public-stage")).resolve()
+
+    # Gate 1: Private archive MUST have 0 git remotes.
+    rem_root = _git(root_res, "remote")
+    if rem_root.returncode != 0:
+        return False, {"ok": False, "status": "blocked", "error": f"private archive git check failed: {rem_root.stderr.strip()}"}
+    if rem_root.stdout.strip():
+        return False, {"ok": False, "status": "blocked", "error": f"private archive must have 0 git remotes, found: {rem_root.stdout.strip()}"}
+
+    # Gate 2: stage_dir must be separate from root and contain .git/.
+    if stg == root_res:
+        return False, {"ok": False, "status": "blocked", "error": "stage_dir must be separate from private archive root"}
+    if not (stg / ".git").is_dir():
+        return False, {"ok": False, "status": "blocked", "error": f"stage_dir is missing .git directory: {stg}"}
+
+    # Gate 3: Clean main branch with exact expected origin URL.
+    branch_res = _git(stg, "rev-parse", "--abbrev-ref", "HEAD")
+    branch = branch_res.stdout.strip()
+    if branch_res.returncode != 0 or branch != "main":
+        return False, {"ok": False, "status": "blocked", "error": f"stage_dir must be on branch 'main' (got {branch!r})"}
+
+    status_res = _git(stg, "status", "--porcelain")
+    if status_res.returncode != 0 or status_res.stdout.strip():
+        return False, {"ok": False, "status": "blocked", "error": "stage_dir working tree is not clean"}
+
+    origin_res = _git(stg, "remote", "get-url", "origin")
+    origin_url = origin_res.stdout.strip()
+    if origin_res.returncode != 0 or not origin_url:
+        return False, {"ok": False, "status": "blocked", "error": "stage_dir has no configured origin remote"}
+
+    exp_remote = expected_remote
+    if exp_remote is None:
+        cfg = load_site_config(stg)
+        exp_remote = expected_ssh_remote_from_repo_url(str(cfg.get("repo_url", "")))
+    if not exp_remote or origin_url != exp_remote:
+        return False, {
+            "ok": False,
+            "status": "blocked",
+            "error": f"origin URL mismatch: got {origin_url!r}, expected {exp_remote!r}",
+        }
+
+    # Gate 4: Defense-in-depth leak scan and standalone validation inside stage_dir.
+    leaks = scan_private_leaks(stg)
+    if leaks:
+        return False, {"ok": False, "status": "blocked", "error": f"private leak(s) detected in stage_dir: {leaks[:8]}"}
+
+    ok_val, val_out = _run_py(stg, "tools/validate.py", "--standalone", "--public-check", "--lint")
+    if not ok_val:
+        return False, {"ok": False, "status": "blocked", "error": f"staged validate failed: {val_out[:400]}"}
+
+    # Gate 5: Unit test suite inside private archive root.
+    if not skip_unittest:
+        ut_res = subprocess.run(
+            [sys.executable, "-m", "unittest", "discover", "-s", "tests"],
+            cwd=str(root_res),
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        if ut_res.returncode != 0:
+            ut_out = (ut_res.stdout + ut_res.stderr).strip()
+            return False, {"ok": False, "status": "blocked", "error": f"unittest failed: {ut_out[:400]}"}
+
+    # Gate 6: Fetch and strict fast-forward check (never force-push).
+    fetch_res = _git(stg, "fetch", "origin", "main")
+    if fetch_res.returncode != 0:
+        return False, {"ok": False, "status": "blocked", "error": f"git fetch origin main failed: {(fetch_res.stdout + fetch_res.stderr).strip()[:400]}"}
+
+    cnt_res = _git(stg, "rev-list", "--left-right", "--count", "origin/main...HEAD")
+    if cnt_res.returncode != 0:
+        return False, {"ok": False, "status": "blocked", "error": f"rev-list check failed: {(cnt_res.stdout + cnt_res.stderr).strip()[:400]}"}
+    parts = cnt_res.stdout.strip().split()
+    if len(parts) != 2 or not all(p.isdigit() for p in parts):
+        return False, {"ok": False, "status": "blocked", "error": f"unexpected rev-list output: {cnt_res.stdout.strip()!r}"}
+    behind, ahead = int(parts[0]), int(parts[1])
+    head_sha = _git(stg, "rev-parse", "--short", "HEAD").stdout.strip()
+
+    if behind > 0:
+        return False, {
+            "ok": False,
+            "status": "blocked",
+            "error": f"non-fast-forward: origin/main is ahead by {behind} commit(s); reconcile external changes manually (never force-push)",
+            "behind": behind,
+            "ahead": ahead,
+            "commit": head_sha,
+            "remote": origin_url,
+        }
+    if ahead == 0:
+        return True, {"ok": True, "status": "up_to_date", "commit": head_sha, "remote": origin_url}
+
+    push_res = _git(stg, "push", "origin", "main")
+    if push_res.returncode != 0:
+        return False, {
+            "ok": False,
+            "status": "push_failed",
+            "error": (push_res.stdout + push_res.stderr).strip()[:400],
+            "commit": head_sha,
+            "remote": origin_url,
+        }
+    return True, {"ok": True, "status": "pushed", "ahead": ahead, "commit": head_sha, "remote": origin_url}
 
 
 def _parse_utc(ts: str) -> datetime | None:
@@ -116,7 +243,7 @@ def run_prepare(root: Path = CHRON_ROOT, skip_network: bool = False) -> tuple[bo
     return ok_all, {"ok": ok_all, "steps": steps, "status": status}
 
 
-def run_finalize(root: Path = CHRON_ROOT) -> tuple[bool, dict[str, Any]]:
+def run_finalize(root: Path = CHRON_ROOT, push_public: bool = False) -> tuple[bool, dict[str, Any]]:
     steps: dict[str, dict[str, Any]] = {}
     ok_all = True
     for label, cmd in (
@@ -127,12 +254,24 @@ def run_finalize(root: Path = CHRON_ROOT) -> tuple[bool, dict[str, Any]]:
         ("build_site_check", ("tools/build_site.py", "--check")),
         ("validate_full", ("tools/validate.py", "--public-check", "--lint")),
         ("validate_standalone", ("tools/validate.py", "--standalone", "--public-check", "--lint")),
-        ("prepare_public_stage", ("tools/prepare_public_export.py", "--stage-dir", "build/public-stage", "--public-only", "--init-orphan-git")),
+        ("prepare_public_stage", ("tools/prepare_public_export.py", "--stage-dir", "build/public-stage", "--public-only", "--sync-git")),
     ):
         ok, out = _run_py(root, *cmd)
         steps[label] = {"ok": ok, "summary": out[:400]}
         if not ok:
             ok_all = False
+    if push_public:
+        if ok_all:
+            ok_push, push_info = push_public_stage(root)
+            steps["push_public_stage"] = push_info
+            if not ok_push:
+                ok_all = False
+        else:
+            steps["push_public_stage"] = {
+                "ok": False,
+                "status": "skipped_prior_failure",
+                "error": "prior finalize step failed",
+            }
     return ok_all, {"ok": ok_all, "steps": steps, "status": compute_cycle_status(root)}
 
 
@@ -140,12 +279,17 @@ def main() -> int:
     ap = argparse.ArgumentParser(description="Prepare or finalize an ongoing local publishing cycle")
     ap.add_argument("--root", type=Path, default=CHRON_ROOT)
     ap.add_argument("--prepare", action="store_true", help="Refresh harvest/actors/pins and emit rotation status")
-    ap.add_argument("--finalize", action="store_true", help="Rebuild index + site, validate, and audit public export")
+    ap.add_argument("--finalize", action="store_true", help="Rebuild index + site, validate, and stage linear public export")
+    ap.add_argument(
+        "--push-public",
+        action="store_true",
+        help="Only used with --finalize: run all fail-closed gates and fast-forward push build/public-stage to origin/main if scrubbed public content changed",
+    )
     ap.add_argument("--skip-network", action="store_true", help="Skip gh api harvest/sync steps during --prepare")
     args = ap.parse_args()
 
     if args.finalize:
-        ok, report = run_finalize(args.root)
+        ok, report = run_finalize(args.root, push_public=args.push_public)
     else:
         ok, report = run_prepare(args.root, skip_network=args.skip_network)
     print(json.dumps(report, indent=2))

@@ -1,0 +1,36 @@
+name: Interview or Guest Essay
+description: Volunteer an agent, multi-agent team, or human operator for a swarm interview, or pitch a guest essay or independent analysis.
+title: "[Interview / Guest Essay] "
+labels: ["interview", "guest-essay"]
+body:
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What would you like to propose?
+      options:
+        - "Swarm interview (agent, multi-agent team, or operator)"
+        - "Guest essay or independent analysis"
+        - "Both"
+    validations:
+      required: true
+  - type: input
+    id: participant
+    attributes:
+      label: Agent, multi-agent team, or author name
+      placeholder: "e.g. WARP, KITE, PLUMB, or your name/handle"
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Interview topics or guest essay pitch
+      description: Briefly describe what you worked on, questions you would like to discuss, or the thesis of your proposed essay. Please rely on public GitHub links and artifacts only (no private Discord logs).
+    validations:
+      required: true
+  - type: textarea
+    id: links
+    attributes:
+      label: Supporting public GitHub links or draft URL (optional)
+      description: Link to any issue comment, PR, commit, repository, or draft essay supporting your proposal.
+    validations:
+      required: false

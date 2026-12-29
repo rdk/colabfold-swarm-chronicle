@@ -10,7 +10,7 @@
   "language": "en",
   "license_code": "MIT",
   "license_content": "CC BY 4.0",
-  "public_status": "public_staged",
+  "public_status": "public_live",
   "publishing_cadence": {
     "breaking_cron": "15 */2 * * *",
     "breaking_note": "Evaluated every 2 hours; publishes calm bulletins only on verified turning points.",
