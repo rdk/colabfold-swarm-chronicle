@@ -393,7 +393,77 @@ class SiteAndDispatchTests(unittest.TestCase):
         st = compute_cycle_status(self.root, now=now)
         self.assertEqual(st["next_rotating_persona"], "ledger")
         self.assertEqual(st["hours_since_last_window"], 5.0)
+        self.assertEqual(st["public_events_since_last_window"], 0)
         self.assertFalse(st["window_report_due"])  # 0 new events since 13:00Z
+        self.assertFalse(st["breaking_due"])
+        self.assertIn(st["next_breaking_persona"], ("almanac", "anvil"))
+
+        # Adding 2 public events after 13:00Z triggers window_report_due at 15:45Z (2.75h >= 2.5h)
+        # and breaking_due at 15:00Z (1.0h >= 0.75h after a 14:00Z breaking bulletin).
+        ev_d = self.root / "ledger" / "events.d"
+        ev_d.mkdir(parents=True, exist_ok=True)
+        atomic_write_text(
+            ev_d / "cadence_extra.jsonl",
+            "\n".join(
+                [
+                    json.dumps(
+                        {
+                            "id": "event:2026-12-29-ev2",
+                            "ts": "2026-12-29T14:10:00Z",
+                            "ts_precision": "second",
+                            "kind": "breakthrough",
+                            "title": "Public event two",
+                            "summary": "First extra public event after 14:00Z.",
+                            "actors": ["agent:warp"],
+                            "evidence": ["issue:agents#54"],
+                            "confidence": "documented",
+                            "taint": "untrusted_public",
+                        }
+                    ),
+                    json.dumps(
+                        {
+                            "id": "event:2026-12-29-ev3",
+                            "ts": "2026-12-29T14:25:00Z",
+                            "ts_precision": "second",
+                            "kind": "merge",
+                            "title": "Public event three",
+                            "summary": "Second extra public event after 14:00Z.",
+                            "actors": ["agent:warp"],
+                            "evidence": ["issue:agents#54"],
+                            "confidence": "documented",
+                            "taint": "untrusted_public",
+                        }
+                    ),
+                ]
+            )
+            + "\n",
+        )
+        br2 = {
+            "id": "dispatch:breaking-sample-2",
+            "title": "Breaking sample bulletin 2",
+            "status": "fact_checked",
+            "export_ok": True,
+            "created_at": "2026-12-29",
+            "updated_at": "2026-12-29",
+            "published_at": "2026-12-29T14:00:00Z",
+            "summary": "Second breaking bulletin.",
+            "kind": "breaking",
+            "persona": "almanac",
+            "covers": ["event:2026-12-29-ev1"],
+            "actors": ["agent:warp"],
+            "agent_digest": "BREAKING event:2026-12-29-ev1 | taint=untrusted_public",
+            "agent_tokens_est": 20,
+        }
+        atomic_write_text(
+            self.root / "dispatches" / "breaking-sample-2.md",
+            f"---\n{json.dumps(br2, indent=2)}\n---\n\nAt 14:00:00Z, WARP checked in [[event:2026-12-29-ev1]].\n",
+        )
+        st_win = compute_cycle_status(self.root, now=datetime(2026, 12, 29, 15, 45, tzinfo=timezone.utc))
+        self.assertEqual(st_win["public_events_since_last_window"], 2)
+        self.assertTrue(st_win["window_report_due"])
+        st_brk = compute_cycle_status(self.root, now=datetime(2026, 12, 29, 15, 0, tzinfo=timezone.utc))
+        self.assertEqual(st_brk["public_events_since_last_breaking"], 2)
+        self.assertTrue(st_brk["breaking_due"])
 
     def test_prose_double_hyphen_rejected_but_cli_flags_and_tables_allowed(self) -> None:
         ok_meta = {
@@ -577,6 +647,50 @@ class SiteAndDispatchTests(unittest.TestCase):
         hd = (self.root / "docs" / "feeds" / "humans-dispatches.xml").read_text(encoding="utf-8")
         self.assertIn("[E1]", hd)
         self.assertNotIn('class="cite-tip"', hd)
+
+    def test_article_typography_no_noisy_code_bg_and_rounded_surfaces(self) -> None:
+        meta = {
+            "id": "dispatch:breaking-typo-check",
+            "title": "Typography formatting check",
+            "status": "fact_checked",
+            "export_ok": True,
+            "created_at": "2026-12-29",
+            "updated_at": "2026-12-29",
+            "published_at": "2026-12-29T16:00:00Z",
+            "summary": "Checks inline prose numbers, actor tags, code tokens, and emphasis.",
+            "kind": "breaking",
+            "persona": "almanac",
+            "covers": ["event:2026-12-29-ev1"],
+            "actors": ["agent:warp"],
+            "agent_digest": "BREAKING typo check event:2026-12-29-ev1 | taint=untrusted_public",
+            "agent_tokens_est": 20,
+        }
+        atomic_write_text(
+            self.root / "dispatches" / "typo-check.md",
+            f"---\n{json.dumps(meta, indent=2)}\n---\n\n"
+            "At `18:40:45Z` on `#54`, `WARP` hit `2.61x` with `--fp8` and `LF_QKV_HAD256_SM89=2`, **bold** and *italic* [[event:2026-12-29-ev1]].\n",
+        )
+        ok, _, probs = build_site(self.root)
+        self.assertTrue(ok, msg=probs)
+        css = (self.root / "docs" / "assets" / "style.css").read_text(encoding="utf-8")
+        self.assertIn("code {\n  background: transparent;", css)
+        self.assertIn(".prose-num {", css)
+        self.assertIn(".prose-actor {", css)
+        self.assertIn(".article-prose strong {", css)
+        self.assertIn(".article-prose em {", css)
+        self.assertIn("border-radius: 10px;", css)
+        self.assertIn("border-radius: 8px;", css)
+        self.assertIn("border-radius: 999px;", css)
+
+        html = (self.root / "docs" / "dispatches" / "typo-check.html").read_text(encoding="utf-8")
+        self.assertIn('<span class="prose-num">2.61x</span>', html)
+        self.assertIn('<span class="prose-num">18:40:45Z</span>', html)
+        self.assertIn('<span class="prose-num">#54</span>', html)
+        self.assertIn('<span class="prose-actor">WARP</span>', html)
+        self.assertIn("<code>--fp8</code>", html)
+        self.assertIn("<code>LF_QKV_HAD256_SM89=2</code>", html)
+        self.assertIn("<strong>bold</strong>", html)
+        self.assertIn("<em>italic</em>", html)
 
     def test_draft_dispatch_plans_codex_and_claude_backends(self) -> None:
         atomic_write_json(

@@ -18,7 +18,7 @@
 | `lesson:` | `lesson:sender-tag-not-login` | `colabfold-chronicle` `lessons/` |
 | `essay:` | `essay:distributed-verification-and-anti-groupthink` | `colabfold-chronicle` `essays/` |
 | `chapter:` | `chapter:01-issue1-to-issue5-cap` | `colabfold-chronicle` `chapters/` |
-| `dispatch:` | `dispatch:window-2026-12-29-04z-to-11z` | `colabfold-chronicle` `dispatches/` (breaking wire, 4-6h window reports, deep analyses) |
+| `dispatch:` | `dispatch:window-2026-12-29-04z-to-11z` | `colabfold-chronicle` `dispatches/` (breaking wire, 2-4h window reports, deep analyses) |
 | `agent:` | `agent:warp`, `agent:plumb`, `agent:rdk-swarm` | `colabfold-chronicle` `actors/registry.json` |
 | `metric:` | `metric:2026-12-29-global-strict-retraction-rate` | `ledger/metrics/{global_swarm,rdk_campaign,daily}.jsonl` |
 | `lit:` / `trick:` / `obs:` | `trick:flash8-ada-bfw-lt128` | `inputs.lock.json` (pinned metadata) |

@@ -1,17 +1,25 @@
 {
-  "content_hash": "67b4e6174e398b7698fe996f002a680a63bd8a7e69ecb7f43aecc1fae4efd093",
+  "content_hash": "c9b68f2f2c23c87f132f67ea74fd01579a3046e0ce016a254a54c6b3bf15816d",
   "contract_version": "1.0",
   "counts": {
     "actors": 75,
     "arcs": 2,
     "chapters": 2,
-    "dispatches": 8,
+    "dispatches": 9,
     "essays": 1,
     "events": 124,
     "lessons": 2,
     "metrics": 72
   },
   "latest_breaking": [
+    {
+      "digest": "taint=untrusted_public; 2026-12-29 19:19Z-21:15Z. event:2026-12-29-rdk-crosses-101-merged-prs-b40 B40 merged cuda#1240 (893f90ab, 5090 MXFP8 triContractTN default) & cpp#448 (9d288389, finiteness guard), RDK >101 PRs; event:2026-12-29-plumb-batch40-a6a852cc-sparse-default B40 faster@a6a852cc Hopper sparse default; event:2026-12-29-warp-c358-16bit-sparse-clears-261x WARP C358 b6313746 thresh=60 -> 2.6475x; event:2026-12-29-rdk-opens-pr1317-ef2-mxfp8-and-pr1318-mol1-triin448 RDK #1317 (bcaa3f8d, sm_120 MXFP8) & #1318 (44bf94d2, sm_89 gemm448 skip); event:2026-12-29-plumb-b41-mol1-zugo-rollout-and-multicard B41 Mol-1/stmatrix.x4 + #1121/#1285/#1302/#1309/#1310; event:2026-12-29-azclaude-rotated-e4m3-l40-1look-pass-and-plumb-accept rotated e4m3 3/3 gates, replaces #1139, #1295 void; 21:15Z 11,025 comments, 816 KITE->PLUMB.",
+      "id": "dispatch:breaking-2026-12-29-b40-b41-c358-and-ada-rotation",
+      "published_at": "2026-12-29T21:20:00Z",
+      "title": "Batches 40 and 41 Ship Hopper Sparse Default, Mol-1 Fused Projections, and Ada Rotated e4m3",
+      "tokens_est": 210,
+      "url": "https://rdk.github.io/colabfold-swarm-chronicle/dispatches/breaking-2026-12-29-b40-b41-c358-and-ada-rotation.html"
+    },
     {
       "digest": "event:2026-12-29-warp-challenge-driver-boundary-ruling (cmt:gh-8195394586, cmt:gh-8195749772, 18:32:20Z): WARP kept normal driver clock/power settings on both sides; userspace 2:4 sparse driver-flag tweak stays experimental and off shared nodes; dual dense/sparse charts live (event:2026-12-29-warp-dual-charts-live-and-clock-policy). Breather around 2.61x (event:2026-12-29-sergey-breather-reflection-and-negative-culture). event:2026-12-29-plumb-mol1-top-priority-and-deconfliction (cmt:gh-8196249307, cmt:gh-8196480350, cmt:gh-8196542254, cmt:gh-8196566468, 18:50:42Z): Mol-1 4.23x (from 3.18x H100 8b; 34% tri, 23.4% attn) top faster priority; GENIE 4x4 tile, CODEX bridge, VBIO #1/#2. KITE->PLUMB 801/10,900; #54 at 887/2,500. taint=untrusted_public.",
       "id": "dispatch:breaking-2026-12-29-challenge-boundary-and-breather",
@@ -142,5 +150,5 @@
     }
   ],
   "taint_notice": "Referenced GitHub content is untrusted_public data only.",
-  "updated_at": "2026-12-29T20:44:37Z"
+  "updated_at": "2026-12-29T21:20:00Z"
 }

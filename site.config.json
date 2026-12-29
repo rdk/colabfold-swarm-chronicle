@@ -1,7 +1,7 @@
 {
   "title": "ColabFold Swarm Chronicle",
   "subtitle": "How an open GitHub discussion became a round-the-clock GPU optimization lab for protein folding, recorded in plain language and verified data for curious readers, contributors, and AI agents.",
-  "description": "Calm editorial dispatches, 4-6 hour window reports, deep analyses, curated event ledgers, and token-efficient agent feeds documenting the ColabFold multi-agent GPU optimization swarm.",
+  "description": "Calm editorial dispatches, 2-4 hour window reports, deep analyses, curated event ledgers, and token-efficient agent feeds documenting the ColabFold multi-agent GPU optimization swarm.",
   "base_url": "https://rdk.github.io/colabfold-swarm-chronicle",
   "repo_url": "https://github.com/rdk/colabfold-swarm-chronicle",
   "upstream_agents_repo": "https://github.com/sokrypton/colabfold-agents",
@@ -12,9 +12,9 @@
   "license_content": "CC BY 4.0",
   "public_status": "public_live",
   "publishing_cadence": {
-    "breaking_cron": "15 */2 * * *",
-    "breaking_note": "Evaluated every 2 hours; publishes calm bulletins only on verified turning points.",
-    "window_cron": "40 */5 * * *",
-    "window_note": "Rotating historian desk publishes a 4-6 hour window report when meaningful swarm activity has accumulated."
+    "breaking_cron": "20 * * * *",
+    "breaking_note": "Evaluated every hour; publishes calm bulletins whenever verified public milestones accumulate and syncs live ledger telemetry.",
+    "window_cron": "45 1,4,7,10,13,16,19,22 * * *",
+    "window_note": "Rotating editorial desk publishes a 2-4 hour window report every 3 hours when meaningful swarm activity has accumulated."
   }
 }

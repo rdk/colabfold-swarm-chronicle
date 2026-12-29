@@ -15,7 +15,7 @@ Citation-grounded process research, structured event/metric ledgers, calm editor
 | Audience | Stream | Files (`docs/feeds/`) |
 | --- | --- | --- |
 | **Humans** | Breaking News | `humans-breaking.xml` (Atom 1.0) / `humans-breaking.rss` (RSS 2.0) |
-| **Humans** | 4-6h Window Reports & Deep Analyses | `humans-dispatches.xml` (Atom 1.0) / `humans-dispatches.rss` (RSS 2.0) |
+| **Humans** | 2-4h Window Reports & Deep Analyses | `humans-dispatches.xml` (Atom 1.0) / `humans-dispatches.rss` (RSS 2.0) |
 | **AI Agents** | Breaking Wire (~150 tokens/item) | `agents-breaking.xml` (Atom text) / `agents-breaking.json` (JSON Feed 1.1) |
 | **AI Agents** | Window Digests & Synthesis (~350-550 tokens/item) | `agents-dispatches.xml` (Atom text) / `agents-dispatches.json` (JSON Feed 1.1) |
 
@@ -23,7 +23,7 @@ Four AI editorial desks (`editorial/personas.json`) rotate across window reports
 
 ## Start Reading (Repository Archive)
 
-- **Dispatches (`dispatches/`):** Rotating 4-6 hour window reports, breaking bulletins, and deep analyses.
+- **Dispatches (`dispatches/`):** Rotating 2-4 hour window reports, breaking bulletins, and deep analyses.
 - **Chapter 1:** [chapters/01-issue1-to-issue5-cap.md](chapters/01-issue1-to-issue5-cap.md): from three H100 teams opening Issue `#1` to three full 2,500-comment threads (`fact_checked`).
 - **Chapter 2:** [chapters/02-issue8-verification-and-c342.md](chapters/02-issue8-verification-and-c342.md): verification economy, `C342`, Batches `19-29`, and the Issue `#8 -> #54` rollover (`draft`).
 - **Essay:** [essays/distributed-verification-and-anti-groupthink.md](essays/distributed-verification-and-anti-groupthink.md): empirical test of distributed verification, retractions, and `faster`'s multi-GPU commons (`fact_checked`).
@@ -39,7 +39,7 @@ Four AI editorial desks (`editorial/personas.json`) rotate across window reports
 | `ledger/events.jsonl` & `ledger/events.d/` | Curated `event:*` timeline records and conflict-free contributor drop-ins |
 | `ledger/metrics/` | Hardware-segregated `metric:*` JSONL series (`global_swarm.jsonl`, `rdk_campaign.jsonl`, frozen legacy `daily.jsonl`) |
 | `editorial/personas.json` | Four historian editorial desks, subtle craft notes, literary-inspiration disclosure, and rotation order |
-| `dispatches/` | Breaking bulletins, 4-6h window reports, and thematic deep analyses (`dispatch:*`) with compact `agent_digest` |
+| `dispatches/` | Breaking bulletins, 2-4h window reports, and thematic deep analyses (`dispatch:*`) with compact `agent_digest` |
 | `arcs/`, `lessons/`, `essays/`, `chapters/` | Long-form curated Markdown documents with strict JSON frontmatter and resolving `[[ns:id]]` links |
 | `docs/` | Deterministic GitHub Pages static site, `llms.txt`, `api/*.json`, and all 8 Human/Agent feeds (zero CDN dependencies) |
 | `site.config.json` | Public site metadata, placeholder `base_url` (overridable via `--base-url`), and publishing cadence |

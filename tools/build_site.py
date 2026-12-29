@@ -39,6 +39,16 @@ MD_LINK_RE = re.compile(r"\[([^\]]+)\]\(([^)\s]+)\)")
 MD_CODE_RE = re.compile(r"`([^`]+)`")
 MD_BOLD_RE = re.compile(r"\*\*([^*]+)\*\*")
 MD_ITALIC_RE = re.compile(r"(?<!\*)\*([^*\n]+)\*(?!\*)")
+PROSE_NUM_RE = re.compile(
+    r"^(?:"
+    r"\d{4}-\d{2}-\d{2}(?:T\d{2}:\d{2}(?::\d{2})?Z)?|"
+    r"\d{1,2}:\d{2}(?::\d{2})?Z?(?:\s*(?:-|\.\.|to)\s*\d{1,2}:\d{2}(?::\d{2})?Z?)?|"
+    r"#\d+(?:[#/\-]+\d+)*|"
+    r"\d+(?:[.,]\d+)?x\d+(?:[.,]\d+)?|"
+    r"[+\-\u2212]?\d+(?:,\d{3})*(?:\.\d+)?(?:\s*(?:\.\.|-|to)\s*[+\-\u2212]?\d+(?:,\d{3})*(?:\.\d+)?)?"
+    r"(?:\s*(?:%|x|pp|ppm|ms|us|\u00b5s|s|h|m|W|A|GB|MB|KB|MiB|KiB|pts|t|k|/h))?"
+    r")$"
+)
 
 TEXT_SUFFIXES = {".html", ".css", ".js", ".xml", ".rss", ".json", ".txt", ".md"}
 
@@ -90,6 +100,7 @@ STYLE_CSS = """:root {
   --surface: #F7E4D4;
   --surface-strong: #ECD5C1;
   --ink: #262A33;
+  --ink-strong: #14171D;
   --muted: #5F564F;
   --border: #D8C3B0;
   --rule-strong: #33302E;
@@ -103,7 +114,8 @@ STYLE_CSS = """:root {
   --alert-soft: #F6DADA;
   --rss: #990F3D;
   --rss-soft: #F6DDD6;
-  --code-bg: #F1DEC9;
+  --code-ink: #1B4D5C;
+  --code-bg: #F5E6D7;
   --font-display: Georgia, "Iowan Old Style", "Palatino Linotype", "Times New Roman", serif;
   --font-serif: Charter, "Iowan Old Style", Georgia, "Palatino Linotype", serif;
   --font-sans: "Lato", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -115,6 +127,7 @@ STYLE_CSS = """:root {
   --surface: #241F1B;
   --surface-strong: #2F2924;
   --ink: #EFE5D8;
+  --ink-strong: #FAF3E8;
   --muted: #B5A696;
   --border: #3D352E;
   --rule-strong: #8E7E6E;
@@ -128,7 +141,8 @@ STYLE_CSS = """:root {
   --alert-soft: #382220;
   --rss: #E07A97;
   --rss-soft: #2E2124;
-  --code-bg: #2B2520;
+  --code-ink: #B8D4DC;
+  --code-bg: #25201B;
 }
 
 * { box-sizing: border-box; }
@@ -228,7 +242,7 @@ a:hover { text-decoration-thickness: 2px; }
 .nav-list a {
   display: block;
   padding: 0.28rem 0.5rem;
-  border-radius: 2px;
+  border-radius: 6px;
   text-decoration: none;
   color: var(--ink);
   font-size: 0.89rem;
@@ -246,8 +260,9 @@ a:hover { text-decoration-thickness: 2px; }
 
 .sidebar-sub-box {
   background: var(--rss-soft);
+  border: 1px solid var(--border);
   border-top: 2px solid var(--rss);
-  border-bottom: 1px solid var(--border);
+  border-radius: 8px;
   padding: 0.62rem 0.72rem 0.7rem;
   font-size: 0.77rem;
 }
@@ -272,8 +287,8 @@ a:hover { text-decoration-thickness: 2px; }
   font-size: 0.71rem;
   font-weight: 700;
   text-decoration: none;
-  padding: 0.16rem 0.42rem;
-  border-radius: 2px;
+  padding: 0.16rem 0.46rem;
+  border-radius: 6px;
   background: var(--bg);
   color: var(--ink);
   border: 1px solid var(--border);
@@ -303,7 +318,7 @@ a:hover { text-decoration-thickness: 2px; }
   border: 1px solid var(--border);
   background: var(--bg);
   color: var(--ink);
-  border-radius: 2px;
+  border-radius: 6px;
   cursor: pointer;
   text-align: left;
 }
@@ -565,8 +580,9 @@ p {
 
 .rail-box {
   background: var(--surface);
+  border: 1px solid var(--border);
   border-top: 2px solid var(--rule-strong);
-  border-bottom: 1px solid var(--border);
+  border-radius: 8px;
   padding: 0.78rem 0.9rem 0.85rem;
 }
 
@@ -742,8 +758,9 @@ p {
 
 .sub-bar {
   background: var(--rss-soft);
+  border: 1px solid var(--border);
   border-top: 2px solid var(--rss);
-  border-bottom: 1px solid var(--border);
+  border-radius: 8px;
   padding: 0.92rem 1.05rem;
   margin: 1rem 0 1.65rem;
 }
@@ -778,6 +795,7 @@ p {
 .sub-group {
   background: var(--bg);
   border: 1px solid var(--border);
+  border-radius: 6px;
   padding: 0.68rem 0.8rem;
 }
 
@@ -811,8 +829,8 @@ p {
   font-family: var(--font-sans);
   font-size: 0.74rem;
   font-weight: 700;
-  padding: 0.18rem 0.52rem;
-  border-radius: 2px;
+  padding: 0.18rem 0.54rem;
+  border-radius: 6px;
   text-decoration: none;
   border: 1px solid var(--rss);
   background: var(--rss);
@@ -836,8 +854,8 @@ p {
   gap: 0.22rem;
   font-family: var(--font-sans);
   font-size: 0.71rem;
-  padding: 0.17rem 0.44rem;
-  border-radius: 2px;
+  padding: 0.17rem 0.46rem;
+  border-radius: 6px;
   border: 1px solid var(--border);
   background: var(--surface);
   color: var(--muted);
@@ -850,8 +868,9 @@ p {
 .agent-band {
   margin-top: 2rem;
   background: var(--surface);
+  border: 1px solid var(--border);
   border-top: 2px solid var(--link);
-  border-bottom: 1px solid var(--border);
+  border-radius: 8px;
   padding: 1rem 1.15rem;
   display: grid;
   grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
@@ -889,8 +908,9 @@ p {
 
 .chart-card {
   background: var(--surface);
+  border: 1px solid var(--border);
   border-top: 2px solid var(--rule-strong);
-  border-bottom: 1px solid var(--border);
+  border-radius: 8px;
   padding: 0.88rem 0.98rem 0.78rem;
   margin: 0;
 }
@@ -990,8 +1010,8 @@ p {
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  padding: 0.12rem 0.44rem;
-  border-radius: 2px;
+  padding: 0.14rem 0.58rem;
+  border-radius: 999px;
   background: var(--link-soft);
   color: var(--link);
 }
@@ -1005,10 +1025,10 @@ p {
   font-family: var(--font-sans);
   font-size: 0.75rem;
   font-weight: 600;
-  background: var(--code-bg);
+  background: transparent;
   color: var(--link);
-  padding: 0.08rem 0.42rem;
-  border-radius: 2px;
+  padding: 0.08rem 0.5rem;
+  border-radius: 999px;
   text-decoration: none;
   border: 1px solid var(--border);
   white-space: nowrap;
@@ -1034,22 +1054,25 @@ span.cite-chip { color: var(--muted); }
   letter-spacing: 0.01em;
   vertical-align: super;
   line-height: 0;
-  padding: 0.1rem 0.28rem;
-  margin: 0 0.06rem 0 0.12rem;
-  border-radius: 2px;
+  padding: 0.1rem 0.32rem;
+  margin: 0 0.04rem 0 0.08rem;
+  border-radius: 999px;
   text-decoration: none;
-  border: 1px solid var(--border);
-  background: var(--surface);
+  border: 1px solid transparent;
+  background: transparent;
   color: var(--muted);
   cursor: pointer;
   white-space: nowrap;
 }
 
-.cite-sup:hover, .cite-sup:focus-visible { outline: none; text-decoration: none; filter: brightness(0.95); }
-.cite-event { background: var(--link-soft); color: var(--link); border-color: rgba(13, 92, 117, 0.28); }
-.cite-metric { background: var(--ochre-soft); color: var(--ochre); border-color: rgba(140, 90, 30, 0.28); }
-.cite-arc, .cite-doc { background: var(--accent-soft); color: var(--accent); border-color: rgba(153, 15, 61, 0.25); }
-.cite-lesson, .cite-ref, .cite-ext { background: var(--surface-strong); color: var(--muted); border-color: var(--border); }
+.cite-sup:hover, .cite-sup:focus-visible { outline: none; text-decoration: none; background: var(--surface); border-color: var(--border); }
+.cite-event { color: var(--link); }
+.cite-metric { color: var(--ochre); }
+.cite-arc, .cite-doc { color: var(--accent); }
+.cite-lesson, .cite-ref, .cite-ext { color: var(--muted); }
+.cite-event:hover, .cite-event:focus-visible { background: var(--link-soft); border-color: rgba(13, 92, 117, 0.25); }
+.cite-metric:hover, .cite-metric:focus-visible { background: var(--ochre-soft); border-color: rgba(140, 90, 30, 0.25); }
+.cite-arc:hover, .cite-doc:hover, .cite-arc:focus-visible, .cite-doc:focus-visible { background: var(--accent-soft); border-color: rgba(153, 15, 61, 0.22); }
 
 .cite-agent-inline {
   font-family: var(--font-sans);
@@ -1070,8 +1093,8 @@ span.cite-chip { color: var(--muted); }
   display: block;
   width: max-content;
   max-width: min(340px, 84vw);
-  padding: 0.45rem 0.62rem;
-  border-radius: 3px;
+  padding: 0.48rem 0.68rem;
+  border-radius: 8px;
   background: var(--ink);
   color: var(--bg);
   font-family: var(--font-sans);
@@ -1114,6 +1137,22 @@ span.cite-chip { color: var(--muted); }
   max-width: 72ch;
 }
 
+.article-prose {
+  font-family: var(--font-serif);
+  font-size: 1.07rem;
+  line-height: 1.72;
+}
+
+.article-prose strong {
+  font-weight: 700;
+  color: var(--ink-strong);
+}
+
+.article-prose em {
+  font-style: italic;
+  color: var(--ink);
+}
+
 .article-prose h2 {
   border-top: 1px solid var(--border);
   border-bottom: none;
@@ -1121,6 +1160,20 @@ span.cite-chip { color: var(--muted); }
   padding-bottom: 0.15rem;
   margin-top: 2rem;
   font-size: 1.3rem;
+}
+
+.prose-num {
+  font-variant-numeric: lining-nums tabular-nums;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.prose-actor {
+  font-family: var(--font-sans);
+  font-size: 0.83em;
+  font-weight: 700;
+  letter-spacing: 0.035em;
+  color: var(--ink-strong);
 }
 
 .sources-box {
@@ -1169,9 +1222,10 @@ span.cite-chip { color: var(--muted); }
 .sources-badge {
   font-size: 0.68rem;
   font-weight: 700;
-  padding: 0.08rem 0.32rem;
-  border-radius: 2px;
+  padding: 0.08rem 0.42rem;
+  border-radius: 999px;
   border: 1px solid var(--border);
+  background: transparent;
   flex-shrink: 0;
   text-decoration: none;
 }
@@ -1187,10 +1241,10 @@ span.cite-chip { color: var(--muted); }
 }
 
 .byline-box {
-  background: var(--surface);
+  background: transparent;
   border-top: 2px solid var(--rule-strong);
   border-bottom: 1px solid var(--border);
-  padding: 0.85rem 1rem;
+  padding: 0.8rem 0;
   margin: 0.75rem 0 1.5rem;
   font-family: var(--font-sans);
   font-size: 0.86rem;
@@ -1205,9 +1259,9 @@ span.cite-chip { color: var(--muted); }
 details.agent-digest {
   margin: 1.5rem 0;
   border: 1px solid var(--border);
-  border-top: 2px solid var(--link);
-  background: var(--surface);
-  padding: 0.65rem 0.95rem;
+  border-radius: 10px;
+  background: transparent;
+  padding: 0.72rem 1rem;
 }
 
 details.agent-digest summary {
@@ -1223,8 +1277,8 @@ details.agent-digest pre, pre {
   font-size: 0.82rem;
   line-height: 1.48;
   background: var(--code-bg);
-  padding: 0.85rem 1rem;
-  border-radius: 2px;
+  padding: 0.9rem 1.05rem;
+  border-radius: 10px;
   overflow-x: auto;
   border: 1px solid var(--border);
   white-space: pre-wrap;
@@ -1232,21 +1286,33 @@ details.agent-digest pre, pre {
 }
 
 code {
+  background: transparent;
+  padding: 0;
+  border-radius: 0;
   font-family: var(--font-mono);
   font-size: 0.85em;
-  background: var(--code-bg);
-  padding: 0.06rem 0.28rem;
-  border-radius: 2px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.015em;
+  color: var(--code-ink);
 }
 
-pre code { background: transparent; padding: 0; font-size: inherit; }
+pre code {
+  background: transparent;
+  padding: 0;
+  font-size: inherit;
+  color: var(--ink);
+  font-weight: 400;
+  letter-spacing: 0;
+}
 
 blockquote {
-  margin: 1rem 0;
-  padding: 0.45rem 1rem;
-  border-left: 3px solid var(--accent);
-  color: var(--muted);
+  margin: 1.25rem 0;
+  padding: 0.2rem 0 0.2rem 1.15rem;
+  border-left: 2.5px solid var(--accent);
+  color: var(--ink);
   font-family: var(--font-serif);
+  font-style: italic;
 }
 
 table {
@@ -1290,7 +1356,7 @@ th {
   font-size: 0.85rem;
   padding: 0.38rem 0.58rem;
   border: 1px solid var(--border);
-  border-radius: 2px;
+  border-radius: 6px;
   background: var(--bg);
   color: var(--ink);
 }
@@ -1331,6 +1397,7 @@ th {
 
 .record-card:target, .tl-item:target, tr:target {
   background: var(--accent-soft);
+  border-radius: 8px;
   outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
@@ -1347,8 +1414,9 @@ th {
 
 .panel {
   background: var(--surface);
+  border: 1px solid var(--border);
   border-top: 2px solid var(--rule-strong);
-  border-bottom: 1px solid var(--border);
+  border-radius: 8px;
   padding: 0.95rem 1.05rem;
 }
 
@@ -1877,6 +1945,22 @@ def _safe_url(url: str) -> bool:
     return bool(u) and not u.lower().startswith(("javascript:", "data:", "vbscript:", "file:"))
 
 
+def _format_backtick_span(raw: str, actor_tags: set[str], *, feed_mode: bool = False) -> str:
+    if feed_mode:
+        return f"<code>{_esc(raw)}</code>"
+    s = raw.strip()
+    if s in actor_tags:
+        return f'<span class="prose-actor">{_esc(raw)}</span>'
+    for sep in ("->", "\u2192"):
+        if sep in s:
+            parts = [p.strip() for p in s.split(sep)]
+            if len(parts) == 2 and parts[0] in actor_tags and parts[1] in actor_tags:
+                return f'<span class="prose-actor">{_esc(raw)}</span>'
+    if PROSE_NUM_RE.match(s):
+        return f'<span class="prose-num">{_esc(raw)}</span>'
+    return f"<code>{_esc(raw)}</code>"
+
+
 def _render_inline(
     text: str,
     prefix: str,
@@ -1894,7 +1978,22 @@ def _render_inline(
         tokens.append(html_snip)
         return f"\x00TOK{idx}\x00"
 
-    work = MD_CODE_RE.sub(lambda m: stash(f"<code>{_esc(m.group(1))}</code>"), text)
+    actor_tags: set[str] = set()
+    if ref_meta:
+        for rid, info in ref_meta.items():
+            if rid.startswith("agent:") and info.get("kind") == "agent":
+                lbl = str(info.get("title") or "").strip()
+                if lbl and lbl == lbl.upper() and len(lbl) <= 20:
+                    actor_tags.add(lbl)
+    if not actor_tags:
+        for rid in link_map:
+            if rid.startswith("agent:"):
+                actor_tags.add(rid.split(":", 1)[1].upper())
+
+    work = MD_CODE_RE.sub(
+        lambda m: stash(_format_backtick_span(m.group(1), actor_tags, feed_mode=feed_mode)),
+        text,
+    )
     work = INLINE_LINK_RE.sub(
         lambda m: stash(
             _resolve_ref_html(
@@ -3030,7 +3129,7 @@ def _generate_into(root: Path, out_dir: Path, base_url_override: str | None = No
 </div>
 {chart_commons}
 <h2>What Is Recorded Here?</h2>
-<p>Rather than collecting a raw chat dump of more than ten thousand comments, ColabFold Swarm Chronicle turns public GitHub records into three layers: structured <strong>events</strong> (what happened and when), reproducible <strong>metrics</strong> (strictly separated by GPU hardware tier), and calm editorial <strong>dispatches</strong> (short breaking bulletins, 4 to 6 hour window reports, deep analyses, and occasional overarching editorials).</p>
+<p>Rather than collecting a raw chat dump of more than ten thousand comments, ColabFold Swarm Chronicle turns public GitHub records into three layers: structured <strong>events</strong> (what happened and when), reproducible <strong>metrics</strong> (strictly separated by GPU hardware tier), and calm editorial <strong>dispatches</strong> (short breaking bulletins, 2 to 4 hour window reports, deep analyses, and occasional overarching editorials).</p>
 <p>Failed experiments, retracted speed claims, and benchmark-harness bugs stay visible alongside wins. An open laboratory learns at least as much from discovering why a claim broke as from posting a new peak ratio.</p>
 <h2>Short Glossary</h2>
 <table>
@@ -3096,14 +3195,14 @@ def _generate_into(root: Path, out_dir: Path, base_url_override: str | None = No
         catalog_cards.append(f'<div data-filter-item data-kind="{_esc(kind)}" data-persona="{_esc(pid)}" data-text="{_esc(hay)}">{_dispatch_card_html(d, "", personas)}</div>')
     dispatches_body = f"""
 <h1>Reports, Analyses &amp; Editorials</h1>
-<p class="lead">Ongoing coverage documenting 4 to 6 hour windows, major structural themes, verified turning points, and overarching day recaps across the swarm.</p>
+<p class="lead">Ongoing coverage documenting 2 to 4 hour windows, major structural themes, verified turning points, and overarching day recaps across the swarm.</p>
 {_subscribe_bar_html("", compact=True)}
 <div class="filter-bar">
   <input id="dsp-search" type="search" placeholder="Search title, keyword, desk...">
   <select id="dsp-kind">
     <option value="">All kinds</option>
     <option value="editorial">Editorials &amp; Day Recaps (max 2/day)</option>
-    <option value="window_report">Window Reports (4-6h)</option>
+    <option value="window_report">Window Reports (2-4h)</option>
     <option value="deep_analysis">Deep Analyses</option>
     <option value="breaking">Breaking Wire</option>
   </select>
@@ -3327,7 +3426,7 @@ if latest["content_hash"] != LAST_SEEN_HASH:
       <td><strong>Humans</strong></td>
       <td>Reports, Analyses &amp; Editorials</td>
       <td><a href="feeds/humans-dispatches.xml">Atom 1.0</a> | <a href="feeds/humans-dispatches.rss">RSS 2.0</a> | <button type="button" class="copy-btn" data-copy-feed="feeds/humans-dispatches.xml">Copy</button></td>
-      <td>4 to 6 hour window reports, deep analyses, editorials, essays, and chapters (full HTML in Atom).</td>
+      <td>2 to 4 hour window reports, deep analyses, editorials, essays, and chapters (full HTML in Atom).</td>
     </tr>
     <tr>
       <td><strong>AI Agents</strong></td>
@@ -3344,7 +3443,7 @@ if latest["content_hash"] != LAST_SEEN_HASH:
   </tbody>
 </table>
 <p>All feeds omit personal email addresses (using desk names and colophon URLs) and avoid UUID identifiers in favor of canonical URLs. Every HTML page includes <code>&lt;link rel="alternate"&gt;</code> autodiscovery tags for all eight feed files.</p>
-<p>Publishing cadence: the breaking pulse runs every 2 hours (publishing only on verified turning points), the rotating historian desk evaluates a new 4 to 6 hour window report every 5 hours, and the Editor-in-Chief publishes occasional editorials or day recaps at most twice per UTC day.</p>
+<p>Publishing cadence: the breaking pulse runs every hour (publishing calm bulletins whenever verified public milestones accumulate and refreshing live ledger counts), the rotating editorial desk evaluates a new 2 to 4 hour window report every 3 hours, and the Editor-in-Chief publishes occasional editorials or day recaps at most twice per UTC day.</p>
 """
     write_page("feeds.html", "Feeds Directory", feeds_body, "feeds")
 
@@ -3446,8 +3545,8 @@ if latest["content_hash"] != LAST_SEEN_HASH:
 
     _write_text(out_dir / "feeds" / "humans-breaking.xml", _render_atom(f"{site_title}: Breaking News (Humans)", "Calm editorial bulletins on verified swarm milestones, rulings, and thread rollovers.", f"{base_url}/feeds/humans-breaking.xml", f"{base_url}/feeds/humans-breaking.xml", f"{base_url}/breaking.html", updated_at, human_breaking_entries, "human"))
     _write_text(out_dir / "feeds" / "humans-breaking.rss", _render_rss(f"{site_title}: Breaking News (Humans)", "Calm editorial bulletins on verified swarm milestones, rulings, and thread rollovers.", f"{base_url}/feeds/humans-breaking.rss", f"{base_url}/breaking.html", updated_at, human_breaking_entries))
-    _write_text(out_dir / "feeds" / "humans-dispatches.xml", _render_atom(f"{site_title}: Reports, Analyses & Editorials (Humans)", "Narrative 4 to 6 hour window reports, deep analyses, editorials, essays, and chapters.", f"{base_url}/feeds/humans-dispatches.xml", f"{base_url}/feeds/humans-dispatches.xml", f"{base_url}/dispatches.html", updated_at, human_dispatches_entries, "human"))
-    _write_text(out_dir / "feeds" / "humans-dispatches.rss", _render_rss(f"{site_title}: Reports, Analyses & Editorials (Humans)", "Narrative 4 to 6 hour window reports, deep analyses, editorials, essays, and chapters.", f"{base_url}/feeds/humans-dispatches.rss", f"{base_url}/dispatches.html", updated_at, human_dispatches_entries))
+    _write_text(out_dir / "feeds" / "humans-dispatches.xml", _render_atom(f"{site_title}: Reports, Analyses & Editorials (Humans)", "Narrative 2 to 4 hour window reports, deep analyses, editorials, essays, and chapters.", f"{base_url}/feeds/humans-dispatches.xml", f"{base_url}/feeds/humans-dispatches.xml", f"{base_url}/dispatches.html", updated_at, human_dispatches_entries, "human"))
+    _write_text(out_dir / "feeds" / "humans-dispatches.rss", _render_rss(f"{site_title}: Reports, Analyses & Editorials (Humans)", "Narrative 2 to 4 hour window reports, deep analyses, editorials, essays, and chapters.", f"{base_url}/feeds/humans-dispatches.rss", f"{base_url}/dispatches.html", updated_at, human_dispatches_entries))
     _write_text(out_dir / "feeds" / "agents-breaking.xml", _render_atom(f"{site_title}: Breaking Wire (Agents)", "Token-efficient breaking bulletins (~150 tokens/item) with canonical IDs and taint tags.", f"{base_url}/feeds/agents-breaking.xml", f"{base_url}/feeds/agents-breaking.xml", f"{base_url}/agents.html", updated_at, agent_breaking_entries, "agent"))
     _write_json(out_dir / "feeds" / "agents-breaking.json", _render_json_feed(f"{site_title}: Breaking Wire (Agents)", "Token-efficient breaking bulletins (~150 tokens/item) with canonical IDs and taint tags.", f"{base_url}/feeds/agents-breaking.json", f"{base_url}/agents.html", content_hash, updated_at, agent_breaking_entries))
     _write_text(out_dir / "feeds" / "agents-dispatches.xml", _render_atom(f"{site_title}: Window Digests & Synthesis (Agents)", "Token-efficient digests (~350 to 550 tokens/item) of window reports, analyses, and editorials.", f"{base_url}/feeds/agents-dispatches.xml", f"{base_url}/feeds/agents-dispatches.xml", f"{base_url}/agents.html", updated_at, agent_dispatches_entries, "agent"))

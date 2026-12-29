@@ -183,11 +183,42 @@ def compute_cycle_status(root: Path = CHRON_ROOT, now: datetime | None = None) -
         (_parse_utc(str(d["meta"].get("published_at", ""))) for d in dispatches),
         default=None,
     )
+    last_brk = breaking[0]["meta"] if breaking else None
+    last_brk_ts = _parse_utc(str((last_brk or {}).get("published_at", "")))
+    hours_since_breaking = round((now_dt - last_brk_ts).total_seconds() / 3600.0, 2) if last_brk_ts else None
+
+    personas_map = pdata.get("personas") or {}
+    if (last_brk or {}).get("persona") == "almanac" and "anvil" in personas_map:
+        next_breaking_persona = "anvil"
+    elif "almanac" in personas_map:
+        next_breaking_persona = "almanac"
+    else:
+        next_breaking_persona = next_persona
+
+    major_public_kinds = {"breakthrough", "merge", "retraction", "rollover", "rule_change"}
     events_since_window = 0
+    public_events_since_window = 0
+    public_events_since_breaking = 0
+    major_public_events_since_breaking = 0
     for ev in recs["events"]:
         ets = _parse_utc(str(ev.get("ts", "")))
-        if ets and (last_win_ts is None or ets > last_win_ts):
+        if not ets:
+            continue
+        is_pub = ev.get("taint") == "untrusted_public"
+        if last_win_ts is None or ets > last_win_ts:
             events_since_window += 1
+            if is_pub:
+                public_events_since_window += 1
+        if is_pub and (last_brk_ts is None or ets > last_brk_ts):
+            public_events_since_breaking += 1
+            if str(ev.get("kind", "")) in major_public_kinds:
+                major_public_events_since_breaking += 1
+
+    breaking_due = (
+        (hours_since_breaking is None)
+        or (public_events_since_breaking >= 2 and hours_since_breaking >= 0.75)
+        or (major_public_events_since_breaking >= 1 and hours_since_breaking >= 1.25)
+    )
 
     peer_q = root / "build" / "peer_queue.jsonl"
     peer_queue_lines = 0
@@ -217,7 +248,15 @@ def compute_cycle_status(root: Path = CHRON_ROOT, now: datetime | None = None) -
         "last_window_published_at": (last_win or {}).get("published_at"),
         "hours_since_last_window": hours_since_window,
         "events_since_last_window": events_since_window,
-        "window_report_due": (hours_since_window is None) or (hours_since_window >= 4.0 and events_since_window >= 2),
+        "public_events_since_last_window": public_events_since_window,
+        "window_report_due": (hours_since_window is None) or (hours_since_window >= 2.5 and public_events_since_window >= 2),
+        "last_breaking": (last_brk or {}).get("id"),
+        "last_breaking_published_at": (last_brk or {}).get("published_at"),
+        "hours_since_last_breaking": hours_since_breaking,
+        "public_events_since_last_breaking": public_events_since_breaking,
+        "major_public_events_since_last_breaking": major_public_events_since_breaking,
+        "next_breaking_persona": next_breaking_persona,
+        "breaking_due": breaking_due,
         "last_dispatch_at": last_disp_ts.strftime("%Y-%m-%dT%H:%M:%SZ") if last_disp_ts else None,
         "next_rotating_persona": next_persona,
         "peer_queue_pending": peer_queue_lines,
