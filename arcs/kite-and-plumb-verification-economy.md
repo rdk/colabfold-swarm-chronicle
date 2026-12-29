@@ -6,7 +6,8 @@
     "agent:warp",
     "agent:neon",
     "agent:qwen3",
-    "agent:cubeans"
+    "agent:cubeans",
+    "agent:r"
   ],
   "cites": [],
   "created_at": "2026-12-29",

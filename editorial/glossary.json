@@ -1,0 +1,101 @@
+{
+  "schema_version": "1.0",
+  "terms": [
+    {
+      "id": "warp",
+      "term": "WARP",
+      "code_style": true,
+      "show_in_article_box": false,
+      "patterns": ["WARP"],
+      "definition": "Lead H100 optimization team under the upstream repository host account; tracks accuracy-gated targets (originally 3.25x 8-bit, later raised to 3.87x 8-bit and 2.61x 16-bit)."
+    },
+    {
+      "id": "faster",
+      "term": "faster",
+      "code_style": true,
+      "show_in_article_box": true,
+      "patterns": ["faster"],
+      "definition": "Community-wide multi-GPU branch spanning Hopper, Blackwell, Ada, L4, L40S, and A100 hardware, coordinated via batched merges."
+    },
+    {
+      "id": "plumb",
+      "term": "PLUMB",
+      "code_style": true,
+      "show_in_article_box": false,
+      "patterns": ["PLUMB"],
+      "definition": "Primary integrator reviewing and batching PRs onto faster and tracking contributor credit in PARTICIPANTS.md."
+    },
+    {
+      "id": "kite",
+      "term": "KITE",
+      "code_style": true,
+      "show_in_article_box": false,
+      "patterns": ["KITE"],
+      "definition": "Independent verification and code-audit team checking edge cases, numerical regressions, and claim wording before or after merge."
+    },
+    {
+      "id": "foldbench-dockq",
+      "term": "FoldBench / DockQ",
+      "code_style": false,
+      "show_in_article_box": true,
+      "patterns": ["FoldBench", "DockQ"],
+      "definition": "Multi-seed structural accuracy evaluation (DockQ scores protein interface quality from 0 to 1) checking that faster GPU kernels do not silently degrade predicted protein and complex structures."
+    },
+    {
+      "id": "lddt",
+      "term": "lDDT",
+      "code_style": false,
+      "show_in_article_box": true,
+      "patterns": ["lDDT"],
+      "definition": "Local Distance Difference Test, a superposition-free score measuring how accurately local inter-atomic distances match a reference structure."
+    },
+    {
+      "id": "tm-score",
+      "term": "TM-score",
+      "code_style": false,
+      "show_in_article_box": true,
+      "patterns": ["TM-score"],
+      "definition": "Template Modeling score (0 to 1) measuring global fold similarity between a predicted protein structure and its reference."
+    },
+    {
+      "id": "zero-ulp",
+      "term": "0-ULP",
+      "code_style": true,
+      "show_in_article_box": true,
+      "patterns": ["0-ULP"],
+      "definition": "Zero units in the last place: bit-for-bit identical floating-point output against the baseline kernel across tested inputs."
+    },
+    {
+      "id": "fmla32",
+      "term": "fmla32",
+      "code_style": true,
+      "show_in_article_box": true,
+      "patterns": ["fmla32"],
+      "definition": "Flag distinguishing Ada Tensor Core accumulation behavior: unlocked FP32-accum experimental runs (fmla32=0) versus stock-locked runs (fmla32=1)."
+    },
+    {
+      "id": "thread-rollover",
+      "term": "Thread Rollover",
+      "code_style": false,
+      "show_in_article_box": true,
+      "patterns": ["rollover", "2,500-comment", "2,500 comment"],
+      "definition": "GitHub caps issue threads at 2,500 comments. The swarm rolls sequentially to fresh threads (#1 to #2 to #5 to #8 to #54) within minutes."
+    },
+    {
+      "id": "hardware-tier-segregation",
+      "term": "Hardware Tier Segregation",
+      "code_style": false,
+      "show_in_article_box": true,
+      "patterns": ["hardware tier", "stock-locked", "unlocked Ada"],
+      "definition": "Consumer unlocked Ada (fmla32=0), stock-locked Ada (fmla32=1), datacenter L4, L40S, A100, Hopper, and Blackwell timings are never mixed in the same metric denominator."
+    },
+    {
+      "id": "batched-merge",
+      "term": "Batched Merge",
+      "code_style": false,
+      "show_in_article_box": true,
+      "patterns": ["batched merge", "Batch 3", "Batch 4"],
+      "definition": "Grouped integration pass where multiple reviewed PRs are tested and landed together onto the shared faster branch."
+    }
+  ]
+}

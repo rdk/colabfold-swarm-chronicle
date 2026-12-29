@@ -118,21 +118,72 @@
     apply();
   }
 
-  document.querySelectorAll(".cite-wrap").forEach(function(wrap) {
-    function clampTip() {
-      var tip = wrap.querySelector(".cite-tip");
-      if (!tip) return;
-      tip.style.setProperty("--tip-shift", "0px");
-      var r = tip.getBoundingClientRect();
-      var pad = 12;
-      var shift = 0;
-      if (r.left < pad) shift = pad - r.left;
-      else if (r.right > window.innerWidth - pad) shift = (window.innerWidth - pad) - r.right;
-      if (shift !== 0) tip.style.setProperty("--tip-shift", shift.toFixed(1) + "px");
+  var isTouch = window.matchMedia && window.matchMedia("(hover: none)").matches;
+  var wraps = Array.prototype.slice.call(document.querySelectorAll(".cite-wrap"));
+  function positionTip(wrap) {
+    var tip = wrap.querySelector(".cite-tip");
+    if (!tip) return;
+    tip.style.setProperty("--tip-shift", "0px");
+    tip.classList.remove("tip-below");
+    var r = tip.getBoundingClientRect();
+    var pad = 12;
+    if (r.top < pad) {
+      tip.classList.add("tip-below");
+      r = tip.getBoundingClientRect();
     }
-    wrap.addEventListener("mouseenter", clampTip);
-    wrap.addEventListener("focusin", clampTip);
+    var shift = 0;
+    if (r.left < pad) shift = pad - r.left;
+    else if (r.right > window.innerWidth - pad) shift = (window.innerWidth - pad) - r.right;
+    if (shift !== 0) tip.style.setProperty("--tip-shift", shift.toFixed(1) + "px");
+  }
+  function closeAllTips() {
+    wraps.forEach(function(w) { w.classList.remove("tip-open"); });
+  }
+  wraps.forEach(function(wrap) {
+    wrap.addEventListener("mouseenter", function() {
+      wrap.classList.remove("tip-dismissed");
+      positionTip(wrap);
+    });
+    wrap.addEventListener("mouseleave", function() {
+      wrap.classList.remove("tip-dismissed");
+    });
+    wrap.addEventListener("focusin", function() {
+      wrap.classList.remove("tip-dismissed");
+      positionTip(wrap);
+    });
+    wrap.addEventListener("focusout", function() {
+      wrap.classList.remove("tip-dismissed");
+    });
+    if (isTouch) {
+      var trig = wrap.querySelector("a, span[tabindex]");
+      if (trig) {
+        trig.addEventListener("click", function(ev) {
+          if (!wrap.classList.contains("tip-open")) {
+            ev.preventDefault();
+            closeAllTips();
+            wrap.classList.remove("tip-dismissed");
+            wrap.classList.add("tip-open");
+            positionTip(wrap);
+          }
+        });
+      }
+    }
   });
+  document.addEventListener("keydown", function(ev) {
+    if (ev.key === "Escape") {
+      wraps.forEach(function(w) {
+        if (w.matches(":hover") || w.matches(":focus-within") || w.classList.contains("tip-open")) {
+          w.classList.add("tip-dismissed");
+          w.classList.remove("tip-open");
+        }
+      });
+    }
+  });
+  if (isTouch) {
+    document.addEventListener("click", function(ev) {
+      if (!ev.target.closest || !ev.target.closest(".cite-wrap")) closeAllTips();
+    });
+  }
 
   bindFilters("timeline-list", {
     search: document.getElementById("tl-search"),

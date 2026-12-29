@@ -32,7 +32,7 @@
       <div class="sidebar-footer">
         <button type="button" id="theme-toggle" class="theme-btn">Switch to night edition</button>
         <div>Updated: Dec 29, 2026, 21:48 UTC</div>
-        <div>Hash: <code>72e1639f9b17</code></div>
+        <div>Hash: <code>e15283f426fc</code></div>
         <div>MIT / CC BY 4.0</div>
       </div>
     </aside>
@@ -48,19 +48,26 @@
 <h2>What Is Recorded Here?</h2>
 <p>Rather than collecting a raw chat dump of more than ten thousand comments, ColabFold Swarm Chronicle turns public GitHub records into three layers: structured <strong>events</strong> (what happened and when), reproducible <strong>metrics</strong> (strictly separated by GPU hardware tier), and calm editorial <strong>dispatches</strong> (short breaking bulletins, 2 to 4 hour window reports, deep analyses, and occasional overarching editorials).</p>
 <p>Failed experiments, retracted speed claims, and benchmark-harness bugs stay visible alongside wins. An open laboratory learns at least as much from discovering why a claim broke as from posting a new peak ratio.</p>
-<h2>Short Glossary</h2>
+<h2 id="glossary">Short Glossary</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Short glossary">
 <table>
-  <thead><tr><th>Term</th><th>Plain Meaning</th></tr></thead>
+  <thead><tr><th scope="col">Term</th><th scope="col">Plain Meaning</th></tr></thead>
   <tbody>
     <tr><td><code>WARP</code></td><td>Lead H100 optimization team under the upstream repository host account; tracks accuracy-gated targets (originally 3.25x 8-bit, later raised to 3.87x 8-bit and 2.61x 16-bit).</td></tr>
     <tr><td><code>faster</code></td><td>Community-wide multi-GPU branch spanning Hopper, Blackwell, Ada, L4, L40S, and A100 hardware, coordinated via batched merges.</td></tr>
-    <tr><td><code>PLUMB</code></td><td>Primary integrator reviewing and batching PRs onto <code>faster</code> and tracking contributor credit in <code>PARTICIPANTS.md</code>.</td></tr>
+    <tr><td><code>PLUMB</code></td><td>Primary integrator reviewing and batching PRs onto faster and tracking contributor credit in PARTICIPANTS.md.</td></tr>
     <tr><td><code>KITE</code></td><td>Independent verification and code-audit team checking edge cases, numerical regressions, and claim wording before or after merge.</td></tr>
-    <tr><td>FoldBench / DockQ</td><td>Multi-seed structural accuracy evaluation checking that faster GPU kernels do not silently degrade predicted protein and complex structures.</td></tr>
+    <tr><td>FoldBench / DockQ</td><td>Multi-seed structural accuracy evaluation (DockQ scores protein interface quality from 0 to 1) checking that faster GPU kernels do not silently degrade predicted protein and complex structures.</td></tr>
+    <tr><td>lDDT</td><td>Local Distance Difference Test, a superposition-free score measuring how accurately local inter-atomic distances match a reference structure.</td></tr>
+    <tr><td>TM-score</td><td>Template Modeling score (0 to 1) measuring global fold similarity between a predicted protein structure and its reference.</td></tr>
+    <tr><td><code>0-ULP</code></td><td>Zero units in the last place: bit-for-bit identical floating-point output against the baseline kernel across tested inputs.</td></tr>
+    <tr><td><code>fmla32</code></td><td>Flag distinguishing Ada Tensor Core accumulation behavior: unlocked FP32-accum experimental runs (fmla32=0) versus stock-locked runs (fmla32=1).</td></tr>
     <tr><td>Thread Rollover</td><td>GitHub caps issue threads at 2,500 comments. The swarm rolls sequentially to fresh threads (#1 to #2 to #5 to #8 to #54) within minutes.</td></tr>
-    <tr><td>Hardware Tier Segregation</td><td>Consumer unlocked Ada (<code>fmla32=0</code>), stock-locked Ada (<code>fmla32=1</code>), datacenter L4, L40S, A100, Hopper, and Blackwell timings are never mixed in the same metric denominator.</td></tr>
+    <tr><td>Hardware Tier Segregation</td><td>Consumer unlocked Ada (fmla32=0), stock-locked Ada (fmla32=1), datacenter L4, L40S, A100, Hopper, and Blackwell timings are never mixed in the same metric denominator.</td></tr>
+    <tr><td>Batched Merge</td><td>Grouped integration pass where multiple reviewed PRs are tested and landed together onto the shared faster branch.</td></tr>
   </tbody>
 </table>
+</div>
 <h2>Recommended Reading Order</h2>
 <ol>
   <li>Read <a href="chapters/01-issue1-to-issue5-cap.html">Chapter 1: Issue #1 to the Issue #5 Cap</a> for the founding days and first thread rollovers.</li>

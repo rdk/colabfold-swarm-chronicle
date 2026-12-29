@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import re
 import shutil
 import subprocess
 import sys
@@ -15,7 +16,7 @@ from pathlib import Path
 TOOLS_DIR = Path(__file__).resolve().parent.parent / "tools"
 sys.path.insert(0, str(TOOLS_DIR))
 
-from build_site import build_site  # noqa: E402
+from build_site import build_site, render_markdown_with_refs, verify_site_dir  # noqa: E402
 from chron_common import atomic_write_json, atomic_write_text  # noqa: E402
 from draft_dispatch import build_plan  # noqa: E402
 from prepare_public_export import stage_public_export  # noqa: E402
@@ -687,12 +688,12 @@ class SiteAndDispatchTests(unittest.TestCase):
         css = (self.root / "docs" / "assets" / "style.css").read_text(encoding="utf-8")
         self.assertIn("code {\n  background: transparent;", css)
         self.assertIn("--actor-ink: #1D5B42;", css)
-        self.assertIn(".prose-num {", css)
+        self.assertIn("--cite-metric-ink: #633909;", css)
         self.assertIn(".prose-num {\n  font-variant-numeric: lining-nums tabular-nums;\n  font-weight: 700;", css)
-        self.assertIn("font-weight: 700;\n  font-variant-numeric: tabular-nums;\n  letter-spacing: -0.015em;\n  color: var(--code-ink);", css)
-        self.assertIn(".prose-actor {\n  font-family: var(--font-sans);\n  font-size: 0.83em;\n  font-weight: 700;\n  letter-spacing: 0.035em;\n  color: var(--actor-ink);", css)
-        self.assertIn(".cite-agent-inline {\n  font-family: var(--font-sans);\n  font-size: 0.9em;\n  font-weight: 700;\n  color: var(--actor-ink);", css)
-        self.assertIn(".cite-event { background: var(--link-soft);", css)
+        self.assertIn("font-weight: 500;\n  font-variant-numeric: tabular-nums;\n  letter-spacing: -0.01em;\n  color: var(--code-ink);", css)
+        self.assertIn(".prose-actor {\n  font-family: var(--font-sans);\n  font-size: 0.86em;\n  font-weight: 600;\n  letter-spacing: 0.02em;\n  color: var(--actor-ink);", css)
+        self.assertIn(".cite-agent-inline {\n  font-family: var(--font-sans);\n  font-size: 0.88em;\n  font-weight: 600;\n  letter-spacing: 0.015em;\n  color: var(--actor-ink);", css)
+        self.assertIn(".cite-event { background: var(--link-soft); color: var(--cite-event-ink);", css)
         self.assertIn("box-shadow: 0 0 0 2px", css)
         self.assertIn(".article-prose strong {", css)
         self.assertIn(".article-prose em {", css)
@@ -702,15 +703,193 @@ class SiteAndDispatchTests(unittest.TestCase):
 
         html = (self.root / "docs" / "dispatches" / "typo-check.html").read_text(encoding="utf-8")
         self.assertIn('<span class="prose-num">2.61x</span>', html)
-        self.assertIn('<span class="prose-num">18:40:45Z</span>', html)
-        self.assertIn('<span class="prose-num">#54</span>', html)
-        self.assertIn('<span class="prose-actor">WARP</span>', html)
+        self.assertIn('<span class="prose-time">18:40:45Z</span>', html)
+        self.assertIn('<span class="prose-ref">#54</span>', html)
+        self.assertIn('<a class="cite-agent-inline" href="../actors.html#agent:warp" data-ref="agent:warp" aria-describedby=', html)
         self.assertIn('<span class="prose-actor">WARP</span> <code>C356</code>', html)
         self.assertIn('<span class="prose-actor">@sokrypton</span>', html)
         self.assertIn("<code>--fp8</code>", html)
         self.assertIn("<code>LF_QKV_HAD256_SM89=2</code>", html)
         self.assertIn("<strong>bold</strong>", html)
         self.assertIn("<em>italic</em>", html)
+
+    def test_wcag_contrast_ratios_light_and_dark(self) -> None:
+        ok, _, probs = build_site(self.root)
+        self.assertTrue(ok, msg=probs)
+        css = (self.root / "docs" / "assets" / "style.css").read_text(encoding="utf-8")
+
+        def parse_vars(block_selector: str) -> dict[str, str]:
+            m = re.search(re.escape(block_selector) + r"\s*\{([^}]+)\}", css)
+            self.assertIsNotNone(m, msg=f"missing CSS block {block_selector}")
+            return dict(re.findall(r"(--[a-z0-9-]+):\s*(#[0-9A-Fa-f]{6})\s*;", m.group(1)))
+
+        def lum(hex_color: str) -> float:
+            h = hex_color.lstrip("#")
+            rgb = [int(h[i : i + 2], 16) / 255.0 for i in (0, 2, 4)]
+            lin = [c / 12.92 if c <= 0.03928 else ((c + 0.055) / 1.055) ** 2.4 for c in rgb]
+            return 0.2126 * lin[0] + 0.7152 * lin[1] + 0.0722 * lin[2]
+
+        def ratio(fg: str, bg: str) -> float:
+            hi, lo = sorted((lum(fg), lum(bg)), reverse=True)
+            return (hi + 0.05) / (lo + 0.05)
+
+        aaa_pairs = (
+            ("--ink", "--bg"),
+            ("--actor-ink", "--bg"),
+            ("--code-ink", "--bg"),
+            ("--cite-event-ink", "--link-soft"),
+            ("--cite-metric-ink", "--ochre-soft"),
+            ("--cite-arc-ink", "--accent-soft"),
+            ("--cite-neutral-ink", "--surface-strong"),
+        )
+        for sel in (":root", '[data-theme="dark"]'):
+            toks = parse_vars(sel)
+            for fg_k, bg_k in aaa_pairs:
+                cr = ratio(toks[fg_k], toks[bg_k])
+                self.assertGreaterEqual(cr, 7.0, msg=f"{sel} {fg_k}/{bg_k} = {cr:.2f}:1 < 7.0:1")
+            self.assertGreaterEqual(ratio(toks["--muted"], toks["--bg"]), 4.5)
+            self.assertGreaterEqual(ratio(toks["--bg"], toks["--ink"]), 4.5)
+
+    def test_token_classifier_and_single_letter_actor_guard(self) -> None:
+        reg = json.loads((self.root / "actors" / "registry.json").read_text(encoding="utf-8"))
+        reg["actors"]["agent:k"] = {
+            "id": "agent:k",
+            "tag": "K",
+            "kind": "human",
+            "first_seen": "2026-12-20",
+            "handle_visibility": "public_gh",
+        }
+        reg["actors"]["agent:r"] = {
+            "id": "agent:r",
+            "tag": "R",
+            "kind": "human",
+            "first_seen": "2026-12-20",
+            "handle_visibility": "public_gh",
+        }
+        atomic_write_json(self.root / "actors" / "registry.json", reg)
+
+        cfg = {
+            "upstream_cuda_repo": "https://github.com/sokrypton/colabfold-cuda",
+            "upstream_cpp_repo": "https://github.com/sokrypton/colabfold-cpp",
+        }
+        link_map = {
+            "agent:warp": ("actors.html#agent:warp", "local"),
+            "agent:quiet": ("actors.html#agent:quiet", "local"),
+            "agent:k": ("actors.html#agent:k", "local"),
+            "agent:r": ("actors.html#agent:r", "local"),
+        }
+        ref_meta = {
+            "agent:warp": {"kind": "agent", "title": "WARP", "detail": "H100 lead"},
+            "agent:quiet": {"kind": "agent", "title": "QUIET", "detail": "Quiet shipper"},
+            "agent:k": {"kind": "agent", "title": "K", "detail": "Single-letter actor K"},
+            "agent:r": {"kind": "agent", "title": "R", "detail": "Single-letter actor R"},
+        }
+        sample = (
+            "Math `K >= C` and `K`, ID `8193050478`, dim `150x6`, range `003..006`, "
+            "speed `2.6475x`, delta `-10.99%`, err `-0.0022`, arrow `1,272.2 -> 681.1 ms`, "
+            "sha `b6313746` and `faster@a6a852cc` and `faster@11330744`, "
+            "refs `colabfold-cuda#1240`, `cpp#448`, `#54`, pragma `#pragma unroll 1`, "
+            "pair `WARP->QUIET`, compound `R #1204/#1213/#1214`, nested link [`WARP`](https://example.org)."
+        )
+        out, _ = render_markdown_with_refs(
+            sample,
+            "../",
+            link_map,
+            cfg,
+            ref_meta=ref_meta,
+            doc_actors={"agent:r"},
+        )
+        self.assertIn("<code>K &gt;= C</code>", out)
+        self.assertIn("<code>K</code>", out)
+        self.assertNotIn('prose-actor">K<', out)
+        self.assertNotIn('data-ref="agent:k"', out)
+        self.assertIn('<span class="prose-count">8193050478</span>', out)
+        self.assertIn('<span class="prose-count">150x6</span>', out)
+        self.assertIn('<span class="prose-count">003..006</span>', out)
+        self.assertIn('<span class="prose-num">2.6475x</span>', out)
+        self.assertIn('<span class="prose-num">-10.99%</span>', out)
+        self.assertIn('<span class="prose-num">-0.0022</span>', out)
+        self.assertIn('<span class="prose-num">1,272.2 -&gt; 681.1 ms</span>', out)
+        self.assertIn('<code class="prose-sha">b6313746</code>', out)
+        self.assertIn('<code class="prose-sha">faster@a6a852cc</code>', out)
+        self.assertIn('<code class="prose-sha">faster@11330744</code>', out)
+        self.assertIn('href="https://github.com/sokrypton/colabfold-cuda/issues/1240"', out)
+        self.assertIn('href="https://github.com/sokrypton/colabfold-cpp/issues/448"', out)
+        self.assertIn('<span class="prose-ref">#54</span>', out)
+        self.assertIn("<code>#pragma unroll 1</code>", out)
+        self.assertIn('data-ref="agent:warp"', out)
+        self.assertIn('data-ref="agent:quiet"', out)
+        self.assertIn('data-ref="agent:r"', out)
+        self.assertIn('<span class="prose-ref">#1204/#1213/#1214</span>', out)
+        self.assertIn('<a href="https://example.org" rel="noopener noreferrer"><span class="prose-actor">WARP</span></a>', out)
+
+    def test_accessible_tooltips_toc_tables_and_fragment_validation(self) -> None:
+        long_meta = {
+            "id": "dispatch:window-rich-check",
+            "title": "Rich structure check",
+            "status": "fact_checked",
+            "export_ok": True,
+            "created_at": "2026-12-29",
+            "updated_at": "2026-12-29",
+            "published_at": "2026-12-29T17:00:00Z",
+            "summary": "Verifies grouped citations, tooltip details, TOC, tables, glossary, and fragment checks.",
+            "kind": "window_report",
+            "persona": "almanac",
+            "window": {
+                "start": "2026-12-29T12:00:00Z",
+                "end": "2026-12-29T17:00:00Z",
+                "label": "12:00Z-17:00Z",
+            },
+            "covers": ["event:2026-12-29-ev1"],
+            "actors": ["agent:warp"],
+            "key_metrics": ["metric:2026-12-29-m1"],
+            "agent_digest": "WINDOW 12Z-17Z event:2026-12-29-ev1 | taint=untrusted_public",
+            "agent_tokens_est": 22,
+        }
+        atomic_write_text(
+            self.root / "dispatches" / "rich-check.md",
+            f"---\n{json.dumps(long_meta, indent=2)}\n---\n\n"
+            "## Overview\n\n"
+            "FoldBench and DockQ on `faster` stayed clean [[event:2026-12-29-ev1]] [[metric:2026-12-29-m1]].\n\n"
+            "## Overview\n\n"
+            "| Metric | Speed |\n|---|---|\n| H100 | 2.65x |\n\n"
+            "## Verification\n\nDetails [[event:2026-12-29-ev1]].\n\n"
+            "## Next Steps\n\nFollow-up [[metric:2026-12-29-m1]].\n",
+        )
+        ok, _, probs = build_site(self.root)
+        self.assertTrue(ok, msg=probs)
+
+        html = (self.root / "docs" / "dispatches" / "rich-check.html").read_text(encoding="utf-8")
+        self.assertIn('<span class="cite-group">', html)
+        self.assertIn('<span class="cite-tip-detail">Sample ratio</span>', html)
+        self.assertIn('aria-describedby="tip-', html)
+        self.assertNotRegex(html, r'class="cite-sup [^"]*"[^>]*title=')
+        self.assertIn('<h2 id="overview">', html)
+        self.assertIn('<h2 id="overview-2">', html)
+        self.assertIn('<details class="article-toc"><summary>In this article</summary>', html)
+        self.assertIn('<details class="article-glossary"><summary>Key terms in this article', html)
+        self.assertIn('<div class="table-wrap" tabindex="0" role="region" aria-label="Data table">', html)
+        self.assertIn('<th scope="col" class="num">Speed</th>', html)
+        self.assertIn('<td class="num">2.65x</td>', html)
+        self.assertIn('<time datetime="2026-12-29T12:00:00Z">', html)
+        self.assertIn('id="sources"', html)
+
+        # Feed HTML must stay free of site-only decoration.
+        hd = (self.root / "docs" / "feeds" / "humans-dispatches.xml").read_text(encoding="utf-8")
+        self.assertNotIn("cite-group", hd)
+        self.assertNotIn("cite-tip", hd)
+        self.assertNotIn("prose-num", hd)
+        self.assertNotIn("table-wrap", hd)
+        self.assertNotIn('id="overview"', hd)
+
+        # verify_site_dir must catch broken fragment anchors.
+        broken_page = self.root / "docs" / "dispatches" / "rich-check.html"
+        broken_page.write_text(
+            broken_page.read_text(encoding="utf-8").replace('href="#overview"', 'href="#does-not-exist"', 1),
+            encoding="utf-8",
+        )
+        vprobs = verify_site_dir(self.root / "docs")
+        self.assertTrue(any("broken fragment link: #does-not-exist" in x for x in vprobs), msg=vprobs)
 
     def test_draft_dispatch_plans_codex_and_claude_backends(self) -> None:
         atomic_write_json(
