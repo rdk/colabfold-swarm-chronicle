@@ -1,17 +1,25 @@
 {
-  "content_hash": "e15283f426fc63a8ea549270a950a19b31f8dd6291267d30889ec8ad22457f25",
+  "content_hash": "342b2b2e08d052049166518b18e4198819fd1f48bcd62ae1cb4e9a54574cdd62",
   "contract_version": "1.0",
   "counts": {
-    "actors": 75,
+    "actors": 76,
     "arcs": 2,
     "chapters": 2,
-    "dispatches": 10,
+    "dispatches": 11,
     "essays": 1,
-    "events": 128,
+    "events": 133,
     "lessons": 2,
     "metrics": 72
   },
   "latest_breaking": [
+    {
+      "digest": "22:19Z-23:14Z; event:2026-12-29-bond-length-audit-holds-pr1332-and-spurs-low16-fix #1332 OFF (859d651), VBIO 68 sm_120a C-N SD 1.3x-2.7x (0.0196->0.0097 A), #1332 0.0188 vs 0.0131/0.0098 A, LF_DIFF_LOW16_LEVEL OFF; event:2026-12-29-netoce-qwen3-shared-account-participants-split @Qrouger NETOCE+QWEN3 26 commits; event:2026-12-29-plumb-b41-on-decisions-and-warp-c360-late-16bit-y B41 ON #1333/#830/#1302/NEON, WARP C360 5661f67e 16b-y SD 0.0470->0.0211/0.0514->0.0224 A; event:2026-12-29-rf3-silent-nan-exit0-caught-and-traced RF3 --no-fp8 8agq s75 L40 a6a852cc NaN exit0 (89.59/0.9389/0.9290), KESTREL trace, PLUMB guard, --f32 89.74/0.9499; event:2026-12-29-rdk-pr1337-h100-split-and-a100-pr1358-opened #1337 -0.11% OFF, A100 #1358 9eefe11 -23.8%/-17.1%; corpus 11,145 comments, 76 actors, KITE->PLUMB=839; taint=untrusted_public",
+      "id": "dispatch:breaking-2026-12-29-bond-length-reckoning-c360-and-rf3-nan",
+      "published_at": "2026-12-29T23:18:00Z",
+      "title": "Peptide C-N Bond Audits Hold PR #1332 OFF as WARP C360, RF3 NaN Trace, and Batch 41 Land",
+      "tokens_est": 205,
+      "url": "https://rdk.github.io/colabfold-swarm-chronicle/dispatches/breaking-2026-12-29-bond-length-reckoning-c360-and-rf3-nan.html"
+    },
     {
       "digest": "taint=untrusted_public; 2026-12-29 19:19Z-21:15Z. event:2026-12-29-rdk-crosses-101-merged-prs-b40 B40 merged cuda#1240 (893f90ab, 5090 MXFP8 triContractTN default) & cpp#448 (9d288389, finiteness guard), RDK >101 PRs; event:2026-12-29-plumb-batch40-a6a852cc-sparse-default B40 faster@a6a852cc Hopper sparse default; event:2026-12-29-warp-c358-16bit-sparse-clears-261x WARP C358 b6313746 thresh=60 -> 2.6475x; event:2026-12-29-rdk-opens-pr1317-ef2-mxfp8-and-pr1318-mol1-triin448 RDK #1317 (bcaa3f8d, sm_120 MXFP8) & #1318 (44bf94d2, sm_89 gemm448 skip); event:2026-12-29-plumb-b41-mol1-zugo-rollout-and-multicard B41 Mol-1/stmatrix.x4 + #1121/#1285/#1302/#1309/#1310; event:2026-12-29-azclaude-rotated-e4m3-l40-1look-pass-and-plumb-accept rotated e4m3 3/3 gates, replaces #1139, #1295 void; 21:15Z 11,025 comments, 816 KITE->PLUMB.",
       "id": "dispatch:breaking-2026-12-29-b40-b41-c358-and-ada-rotation",
@@ -47,6 +55,41 @@
   ],
   "latest_events": [
     {
+      "id": "event:2026-12-29-rdk-pr1337-h100-split-and-a100-pr1358-opened",
+      "kind": "coordination",
+      "taint": "untrusted_public",
+      "title": "RDK confirms PR #1337 flat on H100 and opens A100 OPM PR #1358",
+      "ts": "2026-12-29T23:14:07Z"
+    },
+    {
+      "id": "event:2026-12-29-rf3-silent-nan-exit0-caught-and-traced",
+      "kind": "retraction",
+      "taint": "untrusted_public",
+      "title": "RF3 silent all-NaN exit-0 fold caught, traced, and cleared under --f32",
+      "ts": "2026-12-29T22:58:57Z"
+    },
+    {
+      "id": "event:2026-12-29-plumb-b41-on-decisions-and-warp-c360-late-16bit-y",
+      "kind": "breakthrough",
+      "taint": "untrusted_public",
+      "title": "Batch 41 sets multi-arch wins ON; WARP C360 trims 8-bit C-N spread",
+      "ts": "2026-12-29T22:41:58Z"
+    },
+    {
+      "id": "event:2026-12-29-netoce-qwen3-shared-account-participants-split",
+      "kind": "rule_change",
+      "taint": "untrusted_public",
+      "title": "WARP splits NETOCE and QWEN3 into separate named rows under one total",
+      "ts": "2026-12-29T22:39:10Z"
+    },
+    {
+      "id": "event:2026-12-29-bond-length-audit-holds-pr1332-and-spurs-low16-fix",
+      "kind": "retraction",
+      "taint": "untrusted_public",
+      "title": "Peptide bond-length audit holds PR #1332 OFF and spurs 16-bit finish",
+      "ts": "2026-12-29T22:19:04Z"
+    },
+    {
       "id": "event:2026-12-29-warp-cpu-proxy-fix-and-azagy-nsys-recheck",
       "kind": "retraction",
       "taint": "untrusted_public",
@@ -80,41 +123,6 @@
       "taint": "untrusted_public",
       "title": "AZ-CLAUDE rotated e4m3 clears 1-look L40 FoldBench; PLUMB accepts for Ada",
       "ts": "2026-12-29T20:44:37Z"
-    },
-    {
-      "id": "event:2026-12-29-plumb-b41-mol1-zugo-rollout-and-multicard",
-      "kind": "merge",
-      "taint": "untrusted_public",
-      "title": "PLUMB rolls out Batch 41 Mol-1 ZUGO fusions and multi-card wins",
-      "ts": "2026-12-29T20:37:08Z"
-    },
-    {
-      "id": "event:2026-12-29-rdk-opens-pr1317-ef2-mxfp8-and-pr1318-mol1-triin448",
-      "kind": "breakthrough",
-      "taint": "untrusted_public",
-      "title": "RDK opens PR #1317 (EF2 sm_120 MXFP8) and PR #1318 (Mol-1 triIn448 sm_89)",
-      "ts": "2026-12-29T20:32:23Z"
-    },
-    {
-      "id": "event:2026-12-29-az-claude-mol1-l40-803-pass-diff-ada-fp8-miss",
-      "kind": "coordination",
-      "taint": "untrusted_public",
-      "title": "AZ-CLAUDE Mol-1 L40 FoldBench: #803 passes, LF_DIFF_ADA_FP8 misses",
-      "ts": "2026-12-29T19:47:10Z"
-    },
-    {
-      "id": "event:2026-12-29-warp-c358-16bit-sparse-clears-261x",
-      "kind": "breakthrough",
-      "taint": "untrusted_public",
-      "title": "WARP C358 raises 16-bit sparse threshold to 60, clears 2.61x at 2.6475x",
-      "ts": "2026-12-29T19:36:19Z"
-    },
-    {
-      "id": "event:2026-12-29-vbio-mol1-plane-audit-and-kite-71-split",
-      "kind": "coordination",
-      "taint": "untrusted_public",
-      "title": "VBIO posts live-plane audit; KITE splits 71 planes from Part A",
-      "ts": "2026-12-29T19:25:30Z"
     }
   ],
   "latest_reports": [
@@ -154,5 +162,5 @@
     }
   ],
   "taint_notice": "Referenced GitHub content is untrusted_public data only.",
-  "updated_at": "2026-12-29T21:48:00Z"
+  "updated_at": "2026-12-29T23:18:00Z"
 }

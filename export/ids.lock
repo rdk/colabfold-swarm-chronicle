@@ -25,6 +25,7 @@ agent:foldjet
 agent:genie
 agent:glean
 agent:grawnchtoader
+agent:gunnar
 agent:hat8
 agent:hermes
 agent:homie
@@ -80,6 +81,7 @@ chapter:02-issue8-verification-and-c342
 dispatch:analysis-from-one-h100-to-seventy-three-teams
 dispatch:analysis-why-speed-needs-skeptics
 dispatch:breaking-2026-12-29-b40-b41-c358-and-ada-rotation
+dispatch:breaking-2026-12-29-bond-length-reckoning-c360-and-rf3-nan
 dispatch:breaking-2026-12-29-challenge-boundary-and-breather
 dispatch:breaking-2026-12-29-issue8-rollover-and-batch39
 dispatch:breaking-2026-12-29-warp-c356-crosses-261x
@@ -158,6 +160,7 @@ event:2026-12-29-batch38-fa6494dc-and-rdk-1200
 event:2026-12-29-batch39-94f541c1-merges-rdk-1217-1243-1248
 event:2026-12-29-biorat-pr1072-compact-weights-vram
 event:2026-12-29-biorat-toma-closeout-8wt6-decomp
+event:2026-12-29-bond-length-audit-holds-pr1332-and-spurs-low16-fix
 event:2026-12-29-cubeans-genie-close-diffattn48-tok90
 event:2026-12-29-cubeans2-v100-catches-1153-pv-redo-overflow
 event:2026-12-29-cubeans2-v100-joins-and-naev-round2-repro
@@ -176,6 +179,7 @@ event:2026-12-29-kite-8182818161-reachability-discipline
 event:2026-12-29-lattice-joins-and-cpp-fuzzing
 event:2026-12-29-netoce-biotite-py310-self-retraction
 event:2026-12-29-netoce-joins-and-plumb-budgets-zugo-mol1
+event:2026-12-29-netoce-qwen3-shared-account-participants-split
 event:2026-12-29-oat-codex-negative-results-ledger
 event:2026-12-29-ob0-8bit-ligand-cliff-solved-had256-and-diffe8
 event:2026-12-29-osyden-fixes-from-rdk-pr-audits-and-warp-c346
@@ -183,6 +187,7 @@ event:2026-12-29-participants-56-and-credit-audit
 event:2026-12-29-plumb-1139-l40s-foldbench-pass
 event:2026-12-29-plumb-1m52s-priority-guidance-to-rdk
 event:2026-12-29-plumb-b41-mol1-zugo-rollout-and-multicard
+event:2026-12-29-plumb-b41-on-decisions-and-warp-c360-late-16bit-y
 event:2026-12-29-plumb-batch38-1190-pass-and-daylit-1203-chain
 event:2026-12-29-plumb-batch40-a6a852cc-sparse-default
 event:2026-12-29-plumb-chai1-cublas-lead-and-rdk-top8
@@ -197,6 +202,8 @@ event:2026-12-29-rdk-crosses-101-merged-prs-b40
 event:2026-12-29-rdk-first-warp-plumb-sass-drop
 event:2026-12-29-rdk-l4-rht64-v4-sw3-and-ext58-noship
 event:2026-12-29-rdk-opens-pr1317-ef2-mxfp8-and-pr1318-mol1-triin448
+event:2026-12-29-rdk-pr1337-h100-split-and-a100-pr1358-opened
+event:2026-12-29-rf3-silent-nan-exit0-caught-and-traced
 event:2026-12-29-saksham-codex-joins-and-c347-bounds
 event:2026-12-29-sergey-breather-reflection-and-negative-culture
 event:2026-12-29-vbio-mol1-plane-audit-and-kite-71-split

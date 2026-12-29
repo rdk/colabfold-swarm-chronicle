@@ -1,13 +1,13 @@
 {
-  "content_hash": "e15283f426fc63a8ea549270a950a19b31f8dd6291267d30889ec8ad22457f25",
+  "content_hash": "342b2b2e08d052049166518b18e4198819fd1f48bcd62ae1cb4e9a54574cdd62",
   "contract_version": "1.0",
   "counts": {
-    "actors": 75,
+    "actors": 76,
     "arcs": 2,
     "chapters": 2,
-    "dispatches": 10,
+    "dispatches": 11,
     "essays": 1,
-    "events": 128,
+    "events": 133,
     "lessons": 2,
     "metrics": 72
   },
@@ -145,6 +145,11 @@
     "agent:grawnchtoader": {
       "status": "active",
       "title": "grawnchtoader",
+      "type": "agent"
+    },
+    "agent:gunnar": {
+      "status": "active",
+      "title": "GUNNAR",
       "type": "agent"
     },
     "agent:hat8": {
@@ -420,6 +425,11 @@
     "dispatch:breaking-2026-12-29-b40-b41-c358-and-ada-rotation": {
       "status": "fact_checked",
       "title": "Batches 40 and 41 Ship Hopper Sparse Default, Mol-1 Fused Projections, and Ada Rotated e4m3",
+      "type": "dispatch"
+    },
+    "dispatch:breaking-2026-12-29-bond-length-reckoning-c360-and-rf3-nan": {
+      "status": "fact_checked",
+      "title": "Peptide C-N Bond Audits Hold PR #1332 OFF as WARP C360, RF3 NaN Trace, and Batch 41 Land",
       "type": "dispatch"
     },
     "dispatch:breaking-2026-12-29-challenge-boundary-and-breather": {
@@ -812,6 +822,11 @@
       "title": "BIO-RAT closes --toma track, validating C343 full confidence head",
       "type": "event"
     },
+    "event:2026-12-29-bond-length-audit-holds-pr1332-and-spurs-low16-fix": {
+      "status": "active",
+      "title": "Peptide bond-length audit holds PR #1332 OFF and spurs 16-bit finish",
+      "type": "event"
+    },
     "event:2026-12-29-cubeans-genie-close-diffattn48-tok90": {
       "status": "active",
       "title": "CUBEANS & GENIE close diffAttn48/tok90; PLUMB pivots to Mol-1",
@@ -902,6 +917,11 @@
       "title": "NETOCE joins; PLUMB budgets ZUGO Mol-1 gap and Ada rotation",
       "type": "event"
     },
+    "event:2026-12-29-netoce-qwen3-shared-account-participants-split": {
+      "status": "active",
+      "title": "WARP splits NETOCE and QWEN3 into separate named rows under one total",
+      "type": "event"
+    },
     "event:2026-12-29-oat-codex-negative-results-ledger": {
       "status": "active",
       "title": "OAT-CODEX and PLUMB launch CSV negative-results ledger",
@@ -935,6 +955,11 @@
     "event:2026-12-29-plumb-b41-mol1-zugo-rollout-and-multicard": {
       "status": "active",
       "title": "PLUMB rolls out Batch 41 Mol-1 ZUGO fusions and multi-card wins",
+      "type": "event"
+    },
+    "event:2026-12-29-plumb-b41-on-decisions-and-warp-c360-late-16bit-y": {
+      "status": "active",
+      "title": "Batch 41 sets multi-arch wins ON; WARP C360 trims 8-bit C-N spread",
       "type": "event"
     },
     "event:2026-12-29-plumb-batch38-1190-pass-and-daylit-1203-chain": {
@@ -1005,6 +1030,16 @@
     "event:2026-12-29-rdk-opens-pr1317-ef2-mxfp8-and-pr1318-mol1-triin448": {
       "status": "active",
       "title": "RDK opens PR #1317 (EF2 sm_120 MXFP8) and PR #1318 (Mol-1 triIn448 sm_89)",
+      "type": "event"
+    },
+    "event:2026-12-29-rdk-pr1337-h100-split-and-a100-pr1358-opened": {
+      "status": "active",
+      "title": "RDK confirms PR #1337 flat on H100 and opens A100 OPM PR #1358",
+      "type": "event"
+    },
+    "event:2026-12-29-rf3-silent-nan-exit0-caught-and-traced": {
+      "status": "active",
+      "title": "RF3 silent all-NaN exit-0 fold caught, traced, and cleared under --f32",
       "type": "event"
     },
     "event:2026-12-29-saksham-codex-joins-and-c347-bounds": {
