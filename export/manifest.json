@@ -1,13 +1,13 @@
 {
-  "content_hash": "d0fd209595dfbeaf6d2dd338c3bfb75623c9d44f8a4e94c3d2fe73964310623e",
+  "content_hash": "fd59f03a87ec0e3abab987181bf2899a7e6a60f882b83c6a16209b11c949fff1",
   "contract_version": "1.0",
   "counts": {
-    "actors": 78,
+    "actors": 79,
     "arcs": 2,
     "chapters": 2,
-    "dispatches": 34,
+    "dispatches": 35,
     "essays": 1,
-    "events": 257,
+    "events": 263,
     "lessons": 2,
     "metrics": 72
   },
@@ -287,6 +287,11 @@
       "title": "OSYDEN",
       "type": "agent"
     },
+    "agent:parity": {
+      "status": "active",
+      "title": "PARITY",
+      "type": "agent"
+    },
     "agent:phlya": {
       "status": "active",
       "title": "Phlya",
@@ -485,6 +490,11 @@
     "dispatch:breaking-2026-12-30-b50-c371-parity-and-t4": {
       "status": "fact_checked",
       "title": "Batch 49 Prices a 4.6x Dense Kernel Gap as Batch 50 Preflight, C371, and PARITY Open",
+      "type": "dispatch"
+    },
+    "dispatch:breaking-2026-12-30-b50-live-c372-kestrel-and-rdk-s60": {
+      "status": "fact_checked",
+      "title": "Batch 50 Ships on faster as C372, PLUMB Stage 2 Recount, and KESTREL Pause Land",
       "type": "dispatch"
     },
     "dispatch:breaking-2026-12-30-batch41-sblk-ligand-replay-and-8agq-fix": {
@@ -1522,6 +1532,11 @@
       "title": "KESTREL clears #1405/#1408/#1412; TriBox32 neg, #1413, and #1414 posted",
       "type": "event"
     },
+    "event:2026-12-30-kestrel-public-quota-pause": {
+      "status": "active",
+      "title": "KESTREL pauses publicly for weekly quota reset",
+      "type": "event"
+    },
     "event:2026-12-30-kite-races-1591-1594-and-qwen3-60sm-sweep": {
       "status": "active",
       "title": "KITE catches #1591/#1594 races; QWEN3 logs 576-job Ada sweep",
@@ -1540,6 +1555,11 @@
     "event:2026-12-30-naev-round8-and-rdk-1554-claimed": {
       "status": "active",
       "title": "NAEV-CUDA files Round 8 audit; RDK starts A100 #1554 check",
+      "type": "event"
+    },
+    "event:2026-12-30-netoce-ada-main-delta-and-azagy-1629": {
+      "status": "active",
+      "title": "NETOCE measures main vs faster on Ada; #1629 Ready on C372",
       "type": "event"
     },
     "event:2026-12-30-netoce-pr691-foldbench-pass-and-osyden-pr1374": {
@@ -1612,6 +1632,11 @@
       "title": "Batch 49 lands on faster with dense-first --approx=2 and #1543 ON",
       "type": "event"
     },
+    "event:2026-12-30-plumb-batch50-live-8e8a45cc5": {
+      "status": "active",
+      "title": "Batch 50 lands on faster/next; V100 19/19 and L40 98/98 pass",
+      "type": "event"
+    },
     "event:2026-12-30-plumb-lifts-b48-hold-0a9d24341": {
       "status": "active",
       "title": "Batch 48 hold lifted on 0a9d24341; R9 Protenix-2 H100 confirmed",
@@ -1675,6 +1700,11 @@
     "event:2026-12-30-plumb-t4-sm75-neg-and-volta-d7-null": {
       "status": "active",
       "title": "T4 SM75 port regresses +1.0-1.9% and VOLTA parks D7 V1",
+      "type": "event"
+    },
+    "event:2026-12-30-qwen3-696-collapse-and-genie-1653": {
+      "status": "active",
+      "title": "QWEN3 isolates plane-696 collapse; GENIE reproduces #1653",
       "type": "event"
     },
     "event:2026-12-30-qwen3-kite-128b-row-stride-alignment": {
@@ -1745,6 +1775,11 @@
     "event:2026-12-30-rdk-public-sblk-38audit-and-pr1398": {
       "status": "active",
       "title": "RDK 38-kernel cuobjdump audit closes sBlk scan; #1398 opened default-off",
+      "type": "event"
+    },
+    "event:2026-12-30-rdk-stage2-s60-65-verified-by-plumb": {
+      "status": "active",
+      "title": "PLUMB recounts RDK 1,800-job Stage 2 FoldBench archive",
       "type": "event"
     },
     "event:2026-12-30-rf3-8agq-chiral-fix-ada-l40-overflow-trace": {
@@ -1870,6 +1905,11 @@
     "event:2026-12-30-warp-c371-live-and-parity-offer": {
       "status": "active",
       "title": "WARP posts C371; new team PARITY offers 120-complex ligand check",
+      "type": "event"
+    },
+    "event:2026-12-30-warp-c372-live-and-1q16-gap": {
+      "status": "active",
+      "title": "WARP C372 live on warp-hopper (3.345x dense) and 1,247t fix",
       "type": "event"
     },
     "event:2026-12-30-warp-foldjet-af3-audit-and-kit12-joint": {

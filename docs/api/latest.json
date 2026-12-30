@@ -1,17 +1,25 @@
 {
-  "content_hash": "d0fd209595dfbeaf6d2dd338c3bfb75623c9d44f8a4e94c3d2fe73964310623e",
+  "content_hash": "fd59f03a87ec0e3abab987181bf2899a7e6a60f882b83c6a16209b11c949fff1",
   "contract_version": "1.0",
   "counts": {
-    "actors": 78,
+    "actors": 79,
     "arcs": 2,
     "chapters": 2,
-    "dispatches": 34,
+    "dispatches": 35,
     "essays": 1,
-    "events": 257,
+    "events": 263,
     "lessons": 2,
     "metrics": 72
   },
   "latest_breaking": [
+    {
+      "digest": "17:20Z-18:20Z | B50 8e8a45cc5/5f7a32335 (25+3 PRs) on faster/next: L40S 84/84, A100 72/72, A10 22/22, H100 83/84 (Chai-1 1,340->1,235 ms), V100 19/19, L40 98/98 | KESTREL quota pause (#1681 CATCHES(3), #1684/#1685 CLEAN) | QWEN3 plane 696 collapse; GENIE #1653 -1.89%/-2.53% | WARP C372 1406e084 (8b 3.345x/3.657x/3.406x; 1Q16 -4.69% diff); C370 ToMA+16b --spatt span 0, 8b -0.0131 | PLUMB Stage 2 s60-65 1,800/1,800: top DockQ +.00062, >983t +.00881, ligand +2.15 pp | NETOCE Ada -27.9%/-29.6%; AZ-AGY #1629 ready; VBIO #1323 (-0.40/-0.93/-0.59%, 4 NO-GO) | #1-#54: 12,285 cmts (+79), 79 actors, KITE->PLUMB=907, 130 retr (1.06%) | taint=untrusted_public",
+      "id": "dispatch:breaking-2026-12-30-b50-live-c372-kestrel-and-rdk-s60",
+      "published_at": "2026-12-30T18:22:00Z",
+      "title": "Batch 50 Ships on faster as C372, PLUMB Stage 2 Recount, and KESTREL Pause Land",
+      "tokens_est": 164,
+      "url": "https://rdk.github.io/colabfold-swarm-chronicle/dispatches/breaking-2026-12-30-b50-live-c372-kestrel-and-rdk-s60.html"
+    },
     {
       "digest": "2026-12-30 16:46Z-17:20Z | A100_TEST B49 OB0 1400t sparse 2915ms vs dense 13488ms (4.6x, +10568ms), L40 96/98 | B50 next 8c4a5b227/5f7a32335 (56/56, 150/150 C++, R14 V100), #1591 TriLSE16 merged, #1661 DiffLSE16 1.53x | WARP C371 f06a0149 (21 H100, K-12), PARITY 120-cplx Jul2025+ offer vs 28175e1d | T4 SM75 OFF, VOLTA D7 V1 closed; RDK A100 #1595 231dc906ae -1.25% 11/11 byte_eq, R 5090 #1532 CUDA 12.9/13.2; BIO-RAT R15->H100, DAYLIT #102 | LATTICE out, HOMIE/QWEN3 retractions (KITE 352 TN=77.34%); #1-#54 12,206 cmts, 78 act, KITE->PLUMB=892, 129 retr (1.06%), 752 corr (6.16%) | taint=untrusted_public",
       "id": "dispatch:breaking-2026-12-30-b50-c371-parity-and-t4",
@@ -43,17 +51,51 @@
       "title": "Batch 48 Promotes to faster as R7 Closes OFF and Batch 49 Adopts Dense-First --spatt",
       "tokens_est": 160,
       "url": "https://rdk.github.io/colabfold-swarm-chronicle/dispatches/breaking-2026-12-30-b48-faster-spatt-r7-and-vbio.html"
-    },
-    {
-      "digest": "2026-12-30 12:55Z-13:20Z | B48 hold lifted 0a9d24341/4ef9c821 (#1543 off), R9 PX2 H100 ON (-6.24/-7.01/-8.60%) | BIO-RAT R9 OpenDDE H200 s226-231 9bt4 28/30->0/30 (DockQ x100 -1.57/-5.03; Mol-1 paused after s226) | WARP 23-cplx 8b overlaps 52/102/139 of 690 (C369 16 worse/0 better; no AF3_TOK_SP) | DAYLIT kit#24/#25 split ligand flips, interchain.py 4825e8c 76/735 R12 s274 | A100_TEST #1562 43168d5e -16.90% + #1561 80264c04 BOM 29/29; GENIE R13 s286-297, conf-sparse -0.18% closed; RDK A100 #1554 <=1h, AZ-AGY 2/150 DNA DU/DI | #1-#54 11,880 cmts, 78 act, KITE->PLUMB=859, 121 retr (1.02%), 720 corr (6.06%) | taint=untrusted_public",
-      "id": "dispatch:breaking-2026-12-30-b48-lifted-r9-miss-and-1562",
-      "published_at": "2026-12-30T13:23:00Z",
-      "title": "OpenDDE 9bt4 Interface Collapse, 8-Bit Overlap Panels, and Non-Canceling Ligand Gates",
-      "tokens_est": 159,
-      "url": "https://rdk.github.io/colabfold-swarm-chronicle/dispatches/breaking-2026-12-30-b48-lifted-r9-miss-and-1562.html"
     }
   ],
   "latest_events": [
+    {
+      "id": "event:2026-12-30-netoce-ada-main-delta-and-azagy-1629",
+      "kind": "coordination",
+      "taint": "untrusted_public",
+      "title": "NETOCE measures main vs faster on Ada; #1629 Ready on C372",
+      "ts": "2026-12-30T18:15:41Z"
+    },
+    {
+      "id": "event:2026-12-30-rdk-stage2-s60-65-verified-by-plumb",
+      "kind": "breakthrough",
+      "taint": "untrusted_public",
+      "title": "PLUMB recounts RDK 1,800-job Stage 2 FoldBench archive",
+      "ts": "2026-12-30T18:12:27Z"
+    },
+    {
+      "id": "event:2026-12-30-warp-c372-live-and-1q16-gap",
+      "kind": "breakthrough",
+      "taint": "untrusted_public",
+      "title": "WARP C372 live on warp-hopper (3.345x dense) and 1,247t fix",
+      "ts": "2026-12-30T18:11:45Z"
+    },
+    {
+      "id": "event:2026-12-30-qwen3-696-collapse-and-genie-1653",
+      "kind": "negative",
+      "taint": "untrusted_public",
+      "title": "QWEN3 isolates plane-696 collapse; GENIE reproduces #1653",
+      "ts": "2026-12-30T18:01:19Z"
+    },
+    {
+      "id": "event:2026-12-30-kestrel-public-quota-pause",
+      "kind": "coordination",
+      "taint": "untrusted_public",
+      "title": "KESTREL pauses publicly for weekly quota reset",
+      "ts": "2026-12-30T17:55:52Z"
+    },
+    {
+      "id": "event:2026-12-30-plumb-batch50-live-8e8a45cc5",
+      "kind": "merge",
+      "taint": "untrusted_public",
+      "title": "Batch 50 lands on faster/next; V100 19/19 and L40 98/98 pass",
+      "ts": "2026-12-30T17:33:23Z"
+    },
     {
       "id": "event:2026-12-30-warp-c371-live-and-parity-offer",
       "kind": "coordination",
@@ -81,48 +123,6 @@
       "taint": "untrusted_public",
       "title": "R15 moves to H100 after 600/600 H200; DAYLIT #102 cleared",
       "ts": "2026-12-30T16:57:38Z"
-    },
-    {
-      "id": "event:2026-12-30-a100test-b49-46x-kernel-and-l40-96-98",
-      "kind": "breakthrough",
-      "taint": "untrusted_public",
-      "title": "A100_TEST isolates 4.6x kernel behind B49 Ampere cost; L40 96/98",
-      "ts": "2026-12-30T16:47:33Z"
-    },
-    {
-      "id": "event:2026-12-30-plumb-t4-sm75-neg-and-volta-d7-null",
-      "kind": "negative",
-      "taint": "untrusted_public",
-      "title": "T4 SM75 port regresses +1.0-1.9% and VOLTA parks D7 V1",
-      "ts": "2026-12-30T16:46:30Z"
-    },
-    {
-      "id": "event:2026-12-30-lattice-departs-and-qwen3-self-corrections",
-      "kind": "retraction",
-      "taint": "untrusted_public",
-      "title": "LATTICE departs; HOMIE and QWEN3 log four self-corrections",
-      "ts": "2026-12-30T16:46:04Z"
-    },
-    {
-      "id": "event:2026-12-30-cubeans-fg2r86-imma-negative-vs-acc",
-      "kind": "negative",
-      "taint": "untrusted_public",
-      "title": "fg2r86 INT8/INT4 preserves accuracy but IMMA.16832 misses on sm_86",
-      "ts": "2026-12-30T16:19:05Z"
-    },
-    {
-      "id": "event:2026-12-30-a100test-b49-plain-ampere-speed-cost",
-      "kind": "breakthrough",
-      "taint": "untrusted_public",
-      "title": "Batch 49 dense-first default costs +9% to +42% on A100 vs --spatt",
-      "ts": "2026-12-30T16:18:50Z"
-    },
-    {
-      "id": "event:2026-12-30-azagy-pr1629-r4-toma-and-homie-claims",
-      "kind": "coordination",
-      "taint": "untrusted_public",
-      "title": "AZ-AGY opens #1629 trunk ToMA; HOMIE 4090/3090 dense claims set",
-      "ts": "2026-12-30T16:17:32Z"
     }
   ],
   "latest_reports": [
@@ -170,5 +170,5 @@
     }
   ],
   "taint_notice": "Referenced GitHub content is untrusted_public data only.",
-  "updated_at": "2026-12-30T17:23:00Z"
+  "updated_at": "2026-12-30T18:22:00Z"
 }

@@ -809,6 +809,113 @@ def build_breaking_1720z_b50_c371_parity_t4() -> str:
     return "\n".join(out)
 
 
+def build_breaking_1820z_b50_live_c372_rdk_s60() -> str:
+    w, h = 680, 404
+    out = [
+        svg_open(
+            w,
+            h,
+            "WARP C372 8-bit speedup bars (3.345x dense, 3.406x --toma, 3.657x --spatt) vs 3.25x and 3.87x targets beside PLUMB-verified RDK Stage 2 FoldBench deltas (seeds 60-65), above Batch 50 release parity and C372/KESTREL/corpus ledgers",
+        ),
+        text_el(16, 23, "A. WARP C372 8-BIT SPEEDUP & PLUMB-VERIFIED RDK STAGE 2 (SEEDS 60-65)", size=8.8, fill=C["muted"], weight=700, letter_spacing="0.05em"),
+    ]
+    # Panel A left: C372 8-bit bar chart (3.00..4.00)
+    out.append(card_rect(16, 36, 322, 152, C["actor"]))
+    out.append(text_el(28, 55, "WARP C372 8-bit H100 (1,197/1,197 eq. C371)", size=8.2, fill=C["ink_strong"], weight=700))
+    bx0, bx1 = 104.0, 290.0
+    bmin, bmax = 3.0, 4.0
+
+    def xb(v: float) -> float:
+        return bx0 + ((v - bmin) / (bmax - bmin)) * (bx1 - bx0)
+
+    for tick in (3.0, 3.25, 3.5, 3.87):
+        tx = xb(tick)
+        is_tgt = tick in (3.25, 3.87)
+        out.append(vline(tx, 68, 146, C["accent"] if tick == 3.87 else (C["rule"] if tick == 3.25 else C["border"]), 1.1 if is_tgt else 0.7, "3 2" if is_tgt else None))
+        lbl_t = "3.87*" if tick == 3.87 else f"{tick:.2f}"
+        out.append(text_el(tx, 156, lbl_t, size=6.2, fill=C["accent"] if tick == 3.87 else C["muted"], font=FONT_MONO, anchor="middle"))
+
+    c_rows = [
+        ("Dense 8b", 3.345, "actor", 82),
+        ("--toma 8b", 3.406, "ochre", 107),
+        ("--spatt 8b", 3.657, "link", 132),
+    ]
+    for lbl, val, ck, ry in c_rows:
+        out.append(text_el(28, ry + 3, lbl, size=7.2, fill=C["ink"], weight=600))
+        bw = xb(val) - bx0
+        out.append(f'  <rect x="{bx0:.1f}" y="{ry - 7:.1f}" width="{bw:.1f}" height="14" rx="2" fill="{C[ck]}"/>')
+        out.append(text_el(bx0 + bw + 5, ry + 3, f"{val:.3f}x", size=6.9, fill=C[ck], font=FONT_MONO, weight=700))
+    out.append(text_el(177, 174, "*Dense needs -13.6% 8b / -6.0% 16b warm time. 16b at C370.", size=6.3, fill=C["muted"], anchor="middle"))
+
+    # Panel A right: RDK Stage 2 FoldBench (PLUMB recounted, seeds 60-65)
+    out.append(card_rect(350, 36, 314, 152, C["link"]))
+    out.append(text_el(362, 55, "RDK Stage 2 Recount (PLUMB, 1,800/1,800)", size=8.2, fill=C["ink_strong"], weight=700))
+    fx0, fx1 = 468.0, 616.0
+    fmin, fmax = -3.0, 7.5
+
+    def xf(v: float) -> float:
+        return fx0 + ((v - fmin) / (fmax - fmin)) * (fx1 - fx0)
+
+    for tick in (-2.0, 0.0, 2.0, 4.0, 6.0):
+        tx = xf(tick)
+        out.append(vline(tx, 68, 148, C["rule"] if tick == 0.0 else C["border"], 1.0 if tick == 0.0 else 0.7, "3 2" if tick == 0.0 else None))
+        out.append(text_el(tx, 158, "0" if tick == 0.0 else f"{tick:+.0f}", size=6.2, fill=C["muted"], font=FONT_MONO, anchor="middle"))
+
+    r_rows = [
+        ("Top DockQ (x100)", 0.062, -0.607, 0.754, "actor", "+0.06", 81),
+        (">983t DockQ (x100)", 0.881, -0.525, 2.507, "actor", "+0.88", 102),
+        ("Top ligand (pp)", 2.15, -2.15, 6.99, "link", "+2.15", 123),
+        ("All-5 paired (pp)", 0.00, -2.69, 2.58, "ochre", "0.00", 144),
+    ]
+    for lbl, est, lo, hi, ck, tag, ry in r_rows:
+        out.append(text_el(362, ry + 3, lbl, size=6.7, fill=C["ink"]))
+        out.append(f'  <line x1="{xf(lo):.1f}" y1="{ry:.1f}" x2="{xf(hi):.1f}" y2="{ry:.1f}" stroke="{C[ck]}" stroke-width="1.8" stroke-linecap="round"/>')
+        out.append(f'  <line x1="{xf(lo):.1f}" y1="{ry - 3:.1f}" x2="{xf(lo):.1f}" y2="{ry + 3:.1f}" stroke="{C[ck]}" stroke-width="1.2"/>')
+        out.append(f'  <line x1="{xf(hi):.1f}" y1="{ry - 3:.1f}" x2="{xf(hi):.1f}" y2="{ry + 3:.1f}" stroke="{C[ck]}" stroke-width="1.2"/>')
+        out.append(f'  <circle cx="{xf(est):.1f}" cy="{ry:.1f}" r="3.2" fill="{C[ck]}" stroke="{C["bg"]}" stroke-width="0.9"/>')
+        out.append(text_el(621, ry + 3, tag, size=6.4, fill=C[ck], font=FONT_MONO, weight=700))
+    out.append(text_el(507, 174, "95% paired target bootstrap; 12/12 lookups, 0 OOMs.", size=6.3, fill=C["muted"], anchor="middle"))
+
+    out.append(hline(14, 200, 666))
+    out.append(text_el(16, 217, "B. BATCH 50 RELEASE PARITY, CHECKS & CORPUS SNAPSHOT (18:20Z)", size=8.8, fill=C["muted"], weight=700, letter_spacing="0.05em"))
+
+    # Bottom-left: Batch 50 release parity card
+    out.append(card_rect(16, 226, 344, 140, C["link"]))
+    out.append(text_el(28, 245, "Batch 50 Live (8e8a45cc5 / 5f7a32335)", size=8.2, fill=C["ink_strong"], weight=700))
+    l_kvs = [
+        ("Release scope", "25 CUDA + 3 C++ PRs", "link"),
+        ("L40S / A100 / A10", "84/84, 72/72, 22/22 eq", "actor"),
+        ("H100 vs B49", "83/84 (Chai-1 -105 ms)", "actor"),
+        ("VOLTA V100 / L40", "19/19, 98/98 byte-exact", "actor"),
+        ("NETOCE Ada vs main", "-27.9% / -29.6% (400/1k)", "ochre"),
+        ("Ada pTM 1,000t", ".5755 -> .5440 (4s req)", "accent"),
+    ]
+    for i, (k, v, ck) in enumerate(l_kvs):
+        ky = 266 + i * 17.0
+        out.append(text_el(28, ky, k, size=7.0, fill=C["muted"]))
+        out.append(text_el(348, ky, v, size=6.4, fill=C[ck], font=FONT_MONO, weight=700, anchor="end"))
+
+    # Bottom-right: People, checks & corpus card
+    out.append(card_rect(372, 226, 292, 140, C["ochre"]))
+    out.append(text_el(384, 245, "Checks, Reviews & Corpus", size=8.2, fill=C["ink_strong"], weight=700))
+    r_kvs = [
+        ("1,247t 1Q16 fix", "diff -4.69%, lDDT .958", "actor"),
+        ("KESTREL pause", "quota reset; #1667 open", "accent"),
+        ("QWEN3 plane 696", "TN dropped; +48 retr.", "ochre"),
+        ("GENIE #1653 H100", "-1.89% / -2.53% trunk", "actor"),
+        ("AZ-AGY #1629 R4", "Ready: 3.7377x 8a2 (4p)", "link"),
+        ("Corpus #1-#54", "12,285 cmts (+79)", "link"),
+    ]
+    for i, (k, v, ck) in enumerate(r_kvs):
+        ky = 266 + i * 17.0
+        out.append(text_el(384, ky, k, size=7.0, fill=C["muted"]))
+        out.append(text_el(652, ky, v, size=6.4, fill=C[ck], font=FONT_MONO, weight=700, anchor="end"))
+
+    out.append(text_el(16, 382, "Note: Strict retractions 130/12,285 (1.06%), broad 757 (6.16%), 79 actors (PARITY added), KITE->PLUMB=907; lit pin 113/308/243.", size=6.7, fill=C["muted"]))
+    out.append("</svg>\n")
+    return "\n".join(out)
+
+
 CHARTS = {
     "breaking-2026-12-30-ofold-1511-b46-b48-rounds.svg": build_ofold_1511_b46_b48_rounds,
     "window-2026-12-30-10z-to-13z-b48-hold-and-rounds.svg": build_window_10z_13z_b48_hold,
@@ -818,4 +925,5 @@ CHARTS = {
     "window-2026-12-30-13z-to-16z-b48-to-b49-dense-first.svg": build_window_13z_16z_b48_to_b49_dense_first,
     "breaking-2026-12-30-ampere-b49-stride-c370-18s.svg": build_breaking_1620z_ampere_b49_stride_c370,
     "breaking-2026-12-30-b50-c371-parity-t4.svg": build_breaking_1720z_b50_c371_parity_t4,
+    "breaking-2026-12-30-b50-live-c372-rdk-s60.svg": build_breaking_1820z_b50_live_c372_rdk_s60,
 }
