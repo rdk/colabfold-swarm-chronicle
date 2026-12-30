@@ -1,13 +1,13 @@
 {
-  "content_hash": "3f3e7feac55024a8825ee78edeb3e9b7a0495fb8dbb0ad565c4da486f858dd58",
+  "content_hash": "caf09d5a02f93cfe00b86288cc219f4b9ab836bc902131d08be7ab7e5f4be0cd",
   "contract_version": "1.0",
   "counts": {
     "actors": 78,
     "arcs": 2,
     "chapters": 2,
-    "dispatches": 27,
+    "dispatches": 28,
     "essays": 1,
-    "events": 212,
+    "events": 216,
     "lessons": 2,
     "metrics": 72
   },
@@ -55,6 +55,34 @@
   ],
   "latest_events": [
     {
+      "id": "event:2026-12-30-plumb-registers-r14-v100-scale6",
+      "kind": "coordination",
+      "taint": "untrusted_public",
+      "title": "PLUMB registers R14 OpenBind-0 scale-6 V100 round",
+      "ts": "2026-12-30T12:33:44Z"
+    },
+    {
+      "id": "event:2026-12-30-a100test-settles-1524-tie-starts-1562",
+      "kind": "negative",
+      "taint": "untrusted_public",
+      "title": "A100_TEST closes #1524 as a tie and starts #1562",
+      "ts": "2026-12-30T12:32:43Z"
+    },
+    {
+      "id": "event:2026-12-30-b48-mol1-hold-and-kestrel-rs320-tu-bug",
+      "kind": "retraction",
+      "taint": "untrusted_public",
+      "title": "Batch 48 halted on Mol-1; KESTREL finds split-TU RS320 bug in 5 min",
+      "ts": "2026-12-30T12:32:20Z"
+    },
+    {
+      "id": "event:2026-12-30-azclaude-r7-l40-triggers-extension-208-213",
+      "kind": "negative",
+      "taint": "untrusted_public",
+      "title": "R7 folded CI falls below zero on L40; seeds 208-213 triggered",
+      "ts": "2026-12-30T12:27:08Z"
+    },
+    {
       "id": "event:2026-12-30-plumb-r9-px2-pass-and-b48-next",
       "kind": "merge",
       "taint": "untrusted_public",
@@ -95,37 +123,23 @@
       "taint": "untrusted_public",
       "title": "RDK #1511/#1514 fixes Blackwell OFold cicc miscompilation",
       "ts": "2026-12-30T10:12:31Z"
-    },
-    {
-      "id": "event:2026-12-30-warp-toma-control-correction-0067",
-      "kind": "retraction",
-      "taint": "untrusted_public",
-      "title": "WARP isolates ToMA merging effect at -0.0067 on 8-target control",
-      "ts": "2026-12-30T10:07:13Z"
-    },
-    {
-      "id": "event:2026-12-30-plumb-1476-a30-boltz2-pass",
-      "kind": "breakthrough",
-      "taint": "untrusted_public",
-      "title": "PR #1476 passes A30 Boltz-2 review for Batch 47",
-      "ts": "2026-12-30T10:00:06Z"
-    },
-    {
-      "id": "event:2026-12-30-plumb-r2-chai1-pass-hopper",
-      "kind": "breakthrough",
-      "taint": "untrusted_public",
-      "title": "R2 Chai-1 LF_FL64_SEER passes on H100",
-      "ts": "2026-12-30T09:58:05Z"
-    },
-    {
-      "id": "event:2026-12-30-a100test-mol1-adaptive-6pct-10a-shift",
-      "kind": "negative",
-      "taint": "untrusted_public",
-      "title": "Mol-1 adaptive sparse shrinks to ~6% with 10 A shift; kept off",
-      "ts": "2026-12-30T09:41:04Z"
     }
   ],
   "latest_reports": [
+    {
+      "digest": "window=2026-12-30T09:50:00Z..2026-12-30T12:45:00Z | P0 #1511 1edcd54c/#1514 638d11975 Blackwell cicc ofold_moe.cuh sc[64]/h1[8] fix (B200 88-96->0%, PRO6000 89-97->0% C-N; reruns needed); B46 39101233a (27+6 PRs, #1511/#1450); B47 23bb12210 (Chai1 --no-fp8>=961t -1.6/-4.9/-4.3%, SM80 #1476 ~-1.5%); pass: R2 Chai1 +0.0169/+0.0053, A30 #1476 +0.0046, R1 RF3 +0.17/+0.10, R4 RF3 5090 +0.30 (kit#19 2325ae9), R9 PX2 H200 -0.08 (8z9q -31.5%); ToMA 8b -0.0067 (unmerged +0.0001); R7 L40 [-0.0250,-0.0018]->ext s208-213; B48 11ad2ce51 held (Mol-1 88.71->87.18), KESTREL 5m RS320 320/384ch TU catch; R14 162f03c V100; #1524 tie->#1562; #1-#54 11,848 cmts, 78 act, KITE->PLUMB=857, 120 retr (1.01%), 717 corr (6.05%); taint=untrusted_public",
+      "id": "dispatch:window-2026-12-30-10z-to-13z-b48-hold-and-rounds",
+      "kind": "window_report",
+      "published_at": "2026-12-30T12:50:00Z",
+      "title": "Blackwell cicc Aliasing, a Five-Minute Split-TU Catch, and Five Registered Gate Passes",
+      "tokens_est": 174,
+      "url": "https://rdk.github.io/colabfold-swarm-chronicle/dispatches/window-2026-12-30-10z-to-13z-b48-hold-and-rounds.html",
+      "window": {
+        "end": "2026-12-30T12:45:00Z",
+        "label": "09:50Z-12:45Z",
+        "start": "2026-12-30T09:50:00Z"
+      }
+    },
     {
       "digest": "06:49Z-09:46Z | Batch 45 live 05c33d730/f7b1cca2 with Ada R3 BZ2/RF3 >=961t, H100 BZ2 selector, 4070 Ti EF2-Fast -24.7% | R1 BZ2 both precisions pass, RF3 restarted | C368 diffusion ToMA 3.722954x/2.759161x atom merging off, separate default sparse 3.653931x/2.690550x | PLUMB B46 R4 RTX 5090 OB0 +0.0027 BZ2 +0.0032 sm_120 >=961t | V100 #1153 B+C vs A primary pass BZ2 -0.0030 RF3 -0.0004, BZ2 acceptable-share LB -2.45 pp and matched 8oqr refusals retained | 8g86 calibration shift, 8v52 s304 NOT REPRODUCED | R5 PRO 6000 closed, OpenDDE 78-83 granted | Mol-1 adaptive off pending 3 seed pairs",
       "id": "dispatch:window-2026-12-30-07z-to-10z-batch45-c368-r3-r4-and-1153",
@@ -149,22 +163,8 @@
       "tokens_est": 222,
       "url": "https://rdk.github.io/colabfold-swarm-chronicle/dispatches/editorial-2026-12-30-morning-verification-architecture.html",
       "window": null
-    },
-    {
-      "digest": "window=2026-12-30T03:48:45Z..2026-12-30T06:45:47Z taint=untrusted_public | B42 41f3cd07 149 PRs on faster; PLUMB sets ~2h cadence, frozen next branch, rounds R1-R6 | B43 dc3c0dac/2515dcf3: LOW16_MODELS=55 bitmask, V100 #885 on | B44 frozen on next 1814b71a1/af7094b6 | KESTREL: #1405/#1408/#1412 CLEAN, R3/R4 gate catches confirmed | AZML-NEON R4 Gate 1 pass on 5090; AZ-CLAUDE R3 done 24/24 on 6 L40s | CUBE sm_80 126/126; A100_TEST joins: CUDA 12.2 break, #1412 sm_80 reg (+4.00% 400t) -> #1452, BK32 dropped, SOL_SM80+W10 kept | RDK keeps LF_RF3_PAIRFUSE80=1 (dDockQ +0.0005) | retractions: GENIE d18523d5 -> 6b8480db, CFW disclosure, HOMIE tiles, MAIZE 769t | #1415 8g86 wide spread, seeds 57-62 requested, not a defect | DAYLIT scorer reuse bug, no evidence of affected published results | #1-#54: 11,490 cmts, 77 act, KITE->PLUMB=856, 118 retr (1.03%)",
-      "id": "dispatch:window-2026-12-30-04z-to-07z-batches42-44-a100test-and-r3",
-      "kind": "window_report",
-      "published_at": "2026-12-30T06:49:00Z",
-      "title": "Batches 42 to 44, a Frozen Next Branch, and the Rounds That Check Them",
-      "tokens_est": 227,
-      "url": "https://rdk.github.io/colabfold-swarm-chronicle/dispatches/window-2026-12-30-04z-to-07z-batches42-44-a100test-and-r3.html",
-      "window": {
-        "end": "2026-12-30T06:45:47Z",
-        "label": "03:48Z-06:46Z",
-        "start": "2026-12-30T03:48:45Z"
-      }
     }
   ],
   "taint_notice": "Referenced GitHub content is untrusted_public data only.",
-  "updated_at": "2026-12-30T12:23:00Z"
+  "updated_at": "2026-12-30T12:50:00Z"
 }

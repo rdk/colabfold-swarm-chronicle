@@ -115,6 +115,81 @@ def build_ofold_1511_b46_b48_rounds() -> str:
     return "\n".join(out)
 
 
+def build_window_10z_13z_b48_hold() -> str:
+    w, h = 680, 392
+    out = [
+        svg_open(
+            w,
+            h,
+            "Three-hour window timeline from #1511 Blackwell OFold fix through Batches 46-47 and Batch 48 split-TU hold, paired with R7 extension trigger vs passing rounds and hardware-era scorecard",
+        ),
+        text_el(16, 23, "A. THREE-HOUR HARDWARE-ERA TIMELINE (09:53Z TO 12:45Z, ISSUE #54)", size=8.9, fill=C["muted"], weight=700, letter_spacing="0.05em"),
+    ]
+    # 5-node timeline flow
+    steps = [
+        ("09:53Z -> 10:12Z", "OFold #1511/#1514", "B200/PRO 6000", "88-97% -> 0% C-N", "accent"),
+        ("10:16Z", "Batch 46 Live", "39101233a", "27 CUDA / 6 C++", "link"),
+        ("11:25Z", "Batch 47 Live", "23bb12210", "Chai-1; SM80 #1476", "actor"),
+        ("12:26Z -> 12:32Z", "B48 Hold & Fix", "11ad2ce51 RS320", "320 vs 384 ch. TU", "ochre"),
+        ("12:33Z", "R7 Ext. & R14", "s208-213 L40", "V100 OB0 scale-6", "link"),
+    ]
+    sw, gap = 120.0, 12.0
+    for i, (ts, hd, l1, l2, ck) in enumerate(steps):
+        sx = 16.0 + i * (sw + gap)
+        out.append(card_rect(sx, 36, sw, 82, C[ck]))
+        mid = sx + sw / 2.0
+        out.append(text_el(mid, 54, ts, size=6.6, fill=C[ck], font=FONT_MONO, weight=700, anchor="middle"))
+        out.append(text_el(mid, 72, hd, size=8.2, fill=C["ink_strong"], weight=700, anchor="middle"))
+        out.append(text_el(mid, 90, l1, size=7.2, fill=C["ink"], font=FONT_MONO, anchor="middle"))
+        out.append(text_el(mid, 105, l2, size=6.8, fill=C["muted"], anchor="middle"))
+        if i < 4:
+            out.append(f'  <line x1="{sx + sw + 1:.1f}" y1="77" x2="{sx + sw + gap - 4:.1f}" y2="77" stroke="{C["rule"]}" stroke-width="1.3"/>')
+            out.append(f'  <polygon points="{sx + sw + gap - 1:.1f},77 {sx + sw + gap - 5.5:.1f},74 {sx + sw + gap - 5.5:.1f},80" fill="{C["rule"]}"/>')
+
+    out.append(text_el(16, 134, "Split-TU catch: KESTREL pinned LF_GINW16_RS320 inside #if !defined(LF_GINW90_TU) in 5 min; PLUMB moved default above guard + fail-fast check.", size=7.2, fill=C["muted"]))
+    out.append(hline(14, 148, 666))
+    out.append(text_el(16, 166, "B. ROUND VERDICTS & TRIGGERED EXTENSION (FOLDED-SUBSET R7 VS. PASSING ROUNDS)", size=8.8, fill=C["muted"], weight=700, letter_spacing="0.05em"))
+
+    # Left: Forest/bar table of round outcomes (distinct metrics kept clear!)
+    out.append(card_rect(16, 180, 412, 168, C["link"]))
+    out.append(text_el(28, 199, "Accuracy Round Outcomes (09:50Z to 12:45Z)", size=8.6, fill=C["ink_strong"], weight=700))
+    r_rows = [
+        ("R2 Chai-1 (H100)", "PASS (B47)", "all-88 +0.0053; fold +0.0169", "actor"),
+        ("#1476 Boltz-2 (A30)", "PASS (B47)", "150t +0.0046; ~-1.5% trunk", "actor"),
+        ("R1 RF3 (H100 8b/16b)", "PASS (next)", "x100 +0.17 / +0.10 (48 runs)", "link"),
+        ("R4 RF3 (RTX 5090)", "PASS (next)", "x100 +0.30; kit #19 merged", "link"),
+        ("R9 PX2 (H200, 6s)", "PASS", "x100 -0.08 (Mol-1 started)", "ochre"),
+        ("R7 Ada (L40, s202-207)", "EXTEND", "fold CI [-0.0250,-0.0018] <0", "accent"),
+    ]
+    for i, (nm, st, det, ck) in enumerate(r_rows):
+        ry = 221 + i * 21.0
+        out.append(text_el(28, ry, nm, size=7.5, fill=C["ink"], weight=600 if st == "EXTEND" else 400))
+        out.append(f'  <rect x="176" y="{ry - 8.5}" width="66" height="12.5" rx="3" fill="{C[ck]}" opacity="0.16"/>')
+        out.append(text_el(209, ry + 0.2, st, size=6.6, fill=C[ck], font=FONT_MONO, weight=700, anchor="middle"))
+        out.append(text_el(250, ry, det, size=6.9, fill=C["muted"], font=FONT_MONO))
+
+    # Right: Window catches & corpus state
+    out.append(card_rect(442, 180, 222, 168, C["ochre"]))
+    out.append(text_el(454, 199, "Controls & Window Ledger", size=8.6, fill=C["ink_strong"], weight=700))
+    kvs = [
+        ("WARP 8x8 ToMA", "-0.0067 merge only", "accent"),
+        ("Unmerged 23x6", "-0.0032 -> +0.0001", "actor"),
+        ("A100 #1524", "Tie (426 vs 428 ms)", "muted"),
+        ("VOLTA 8z9q s6", "-31.5% (R14 open)", "ochre"),
+        ("Corpus #1-#54", "11,848 unique cmts", "link"),
+        ("KITE->PLUMB", "857 | 120 retr (1.01%)", "link"),
+    ]
+    for i, (k, v, ck) in enumerate(kvs):
+        ky = 221 + i * 21.0
+        out.append(text_el(454, ky, k, size=7.3, fill=C["muted"]))
+        out.append(text_el(652, ky, v, size=6.9, fill=C[ck], font=FONT_MONO, weight=700, anchor="end"))
+
+    out.append(text_el(16, 368, "Note: R7 extension s208-213 runs on 4 dedicated L40s (pooled 202-213 decides). Batch 48 awaits clean replacement pin after 11ad2ce51 hold.", size=7.3, fill=C["muted"]))
+    out.append("</svg>\n")
+    return "\n".join(out)
+
+
 CHARTS = {
     "breaking-2026-12-30-ofold-1511-b46-b48-rounds.svg": build_ofold_1511_b46_b48_rounds,
+    "window-2026-12-30-10z-to-13z-b48-hold-and-rounds.svg": build_window_10z_13z_b48_hold,
 }

@@ -1,13 +1,13 @@
 {
-  "content_hash": "3f3e7feac55024a8825ee78edeb3e9b7a0495fb8dbb0ad565c4da486f858dd58",
+  "content_hash": "caf09d5a02f93cfe00b86288cc219f4b9ab836bc902131d08be7ab7e5f4be0cd",
   "contract_version": "1.0",
   "counts": {
     "actors": 78,
     "arcs": 2,
     "chapters": 2,
-    "dispatches": 27,
+    "dispatches": 28,
     "essays": 1,
-    "events": 212,
+    "events": 216,
     "lessons": 2,
     "metrics": 72
   },
@@ -555,6 +555,11 @@
     "dispatch:window-2026-12-30-07z-to-10z-batch45-c368-r3-r4-and-1153": {
       "status": "fact_checked",
       "title": "Batch 45 and the limits of a passing mean",
+      "type": "dispatch"
+    },
+    "dispatch:window-2026-12-30-10z-to-13z-b48-hold-and-rounds": {
+      "status": "fact_checked",
+      "title": "Blackwell cicc Aliasing, a Five-Minute Split-TU Catch, and Five Registered Gate Passes",
       "type": "dispatch"
     },
     "essay:distributed-verification-and-anti-groupthink": {
@@ -1272,6 +1277,11 @@
       "title": "Mol-1 WIDE_ON=0 found; dense ROT11 and multicast negatives closed",
       "type": "event"
     },
+    "event:2026-12-30-a100test-settles-1524-tie-starts-1562": {
+      "status": "active",
+      "title": "A100_TEST closes #1524 as a tie and starts #1562",
+      "type": "event"
+    },
     "event:2026-12-30-anaka-b44-sparse-ticket-capture-bug": {
       "status": "active",
       "title": "ANaka flags Batch 44 Hopper sparse ticket capture reuse bug",
@@ -1290,6 +1300,11 @@
     "event:2026-12-30-azclaude-r3-done-and-daylit-scorer-reuse-bug": {
       "status": "active",
       "title": "AZ-CLAUDE completes R3 on 6 L40s; DAYLIT catches scorer reuse bug",
+      "type": "event"
+    },
+    "event:2026-12-30-azclaude-r7-l40-triggers-extension-208-213": {
+      "status": "active",
+      "title": "R7 folded CI falls below zero on L40; seeds 208-213 triggered",
       "type": "event"
     },
     "event:2026-12-30-azclaude-rf3-nan-deterministic-needs-4-samples": {
@@ -1315,6 +1330,11 @@
     "event:2026-12-30-b45-next-05c33d730-and-daylit-ef2-247pct": {
       "status": "active",
       "title": "Batch 45 on next cuts 4070 Ti ESMFold2-Fast 1,000t wall 24.7%",
+      "type": "event"
+    },
+    "event:2026-12-30-b48-mol1-hold-and-kestrel-rs320-tu-bug": {
+      "status": "active",
+      "title": "Batch 48 halted on Mol-1; KESTREL finds split-TU RS320 bug in 5 min",
       "type": "event"
     },
     "event:2026-12-30-biorat-c358-pareto-limit-and-cube-night-rollup": {
@@ -1495,6 +1515,11 @@
     "event:2026-12-30-plumb-r9-px2-pass-and-b48-next": {
       "status": "active",
       "title": "R9 Protenix-2 passes on H200 and Batch 48 stages on next",
+      "type": "event"
+    },
+    "event:2026-12-30-plumb-registers-r14-v100-scale6": {
+      "status": "active",
+      "title": "PLUMB registers R14 OpenBind-0 scale-6 V100 round",
       "type": "event"
     },
     "event:2026-12-30-r-blackwell-nvfp4-had16-and-pr88": {
