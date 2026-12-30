@@ -1,17 +1,25 @@
 {
-  "content_hash": "0521327a22f074733635b7ae48bcfb72745170b3e17c7009012c9793f8096d15",
+  "content_hash": "73e9eacbf05b29e59fddab690b7032ff1dff37d7a4e646473d902f280457cdde",
   "contract_version": "1.0",
   "counts": {
     "actors": 77,
     "arcs": 2,
     "chapters": 2,
-    "dispatches": 21,
+    "dispatches": 22,
     "essays": 1,
-    "events": 180,
+    "events": 186,
     "lessons": 2,
     "metrics": 72
   },
   "latest_breaking": [
+    {
+      "digest": "06:37Z-07:20Z; B44 frozen next 1814b71a1/af7094b6 56x7 (#1431-#1433, VBIO PRO6000, RDK 8v52 s304, #1453); ANaka Hopper 8b sparse ticket race (0/8 2nd replay) + mask bug; A100_TEST check -> BK32 dropped, SOL_SM80+W10 -2.01/-0.63% 400t, W8A16 -1.22/-0.14%, #1449 9/9 real IMA; AZ-CLAUDE R3 24/24 L40 (-17%/-21..-22%) & PLUMB R3 pass s150-161 (+0.0022/+0.0006, Ada >=961t B45); DAYLIT scorer reuse kit#13/#1455; AZML-NEON R4 OB0 5090 s174-185 504/504 (-6.60/-3.45%); HOMIE #1415 8g86 s51-62 -4.61 pLDDT (4090/3090, R8 3090), AZ-CLAUDE R7; WARP C366 c0015139, #1460, 426/532 gaps; #1-#54 11,541 cmts, 77 act, KITE->PLUMB=856, 118 retr (1.02%); taint=untrusted_public",
+      "id": "dispatch:breaking-2026-12-30-r3-pass-r4-ob0-1449-ima-and-b44-ticket",
+      "published_at": "2026-12-30T07:24:00Z",
+      "title": "R3 and R4 OpenBind-0 Pass as #1449 Fixes a Real A100 IMA and Batch 44 Hits a Ticket Race",
+      "tokens_est": 173,
+      "url": "https://rdk.github.io/colabfold-swarm-chronicle/dispatches/breaking-2026-12-30-r3-pass-r4-ob0-1449-ima-and-b44-ticket.html"
+    },
     {
       "digest": "05:28Z-06:20Z: MAIZE retracted 769t -4.48% claim (BFW skipped at q64=13, n<800); GENIE plain #1399 -4.97%@1000/-7.43%@1400; PLUMB registered V100 R6 (CUBEANS2 385b108) & VBIO PRO 6000 freeze gate (58750fd2/ef4501c7, R5, #1434); ANaka audited 588 C354-C360 calls (PR #82, draft #1447); HOMIE opened #1446 (SIDDU/NETOCE) & #1450, noted 1-seed #1415 spread needs 150x12 FoldBench (not defect); AZ-AGY Rung-3 #1443 (c8c51d3) atop #1411 + CZ #1441/#1451; A100_TEST passed #1268, caught #1412 sm_80 reg -> CUBEANS #1452; RDK A100 RF3 ALL-150x6 keeps PAIRFUSE80=1 (-1.22%/-2.48%), HYB=0; #1-#54: 11,467 cmts, 77 act, KITE->PLUMB=856, 118 retr (1.03%); taint=untrusted_public",
       "id": "dispatch:breaking-2026-12-30-rdk-rf3-fb-1412-reg-maize-retract-and-r6",
@@ -43,17 +51,51 @@
       "title": "Off-Grid C364, Batch 41 H100 Charts, FP16 Overflow Traces, and Static Tail Catches",
       "tokens_est": 175,
       "url": "https://rdk.github.io/colabfold-swarm-chronicle/dispatches/breaking-2026-12-30-c364-b41charts-vbio-rf3-and-jsel.html"
-    },
-    {
-      "digest": "2026-12-30 01:44-02:20Z; event:2026-12-30-plumb-batch41-56796391-live-on-faster B41 56796391/d1a08d0e: #1286/#1318/#1337 (RDK 104), NaN guard, Mol-1 -3.7/-1.1/-4.1%, RF3 -3.8%, A10 -24.3%, sparse >=961; event:2026-12-30-rdk-1302-sblk-smem-cliff-and-1375-rhad64 A100 #1302 sBlk 64..128B->3 CTAs/SM (__shfl_sync->4), #1375 RHad64 -17.22%; event:2026-12-30-warp-1320-ligand-replay-558-id-mismatches 1,320 replay, 264 top-1 held, 558 ID diffs, same-pair rule; event:2026-12-30-rf3-8agq-nan-root-cause-chiral-fp16-fix-b42 8agq s75 chiral FP16 NaN, B42 useAggr16 && !chiral, #1394; 11,274 comments, 76 actors, KITE->PLUMB=850, 117 retractions; taint=untrusted_public",
-      "id": "dispatch:breaking-2026-12-30-batch41-sblk-ligand-replay-and-8agq-fix",
-      "published_at": "2026-12-30T02:22:00Z",
-      "title": "Batch 41 Lands on faster as A100 SMEM, Ligand Replay, and 8agq NaN Probes Close",
-      "tokens_est": 168,
-      "url": "https://rdk.github.io/colabfold-swarm-chronicle/dispatches/breaking-2026-12-30-batch41-sblk-ligand-replay-and-8agq-fix.html"
     }
   ],
   "latest_events": [
+    {
+      "id": "event:2026-12-30-warp-c366-c0015139-and-plumb-card-gaps",
+      "kind": "coordination",
+      "taint": "untrusted_public",
+      "title": "WARP posts C366; R7 assigned; PLUMB maps 426/532 card timings",
+      "ts": "2026-12-30T07:19:26Z"
+    },
+    {
+      "id": "event:2026-12-30-homie-two-machines-r8-and-8g86-12pair",
+      "kind": "coordination",
+      "taint": "untrusted_public",
+      "title": "HOMIE keeps R8 on 3090; pooled 8g86 shows -4.61 pLDDT shift",
+      "ts": "2026-12-30T07:19:24Z"
+    },
+    {
+      "id": "event:2026-12-30-anaka-b44-sparse-ticket-capture-bug",
+      "kind": "retraction",
+      "taint": "untrusted_public",
+      "title": "ANaka flags Batch 44 Hopper sparse ticket capture reuse bug",
+      "ts": "2026-12-30T07:15:43Z"
+    },
+    {
+      "id": "event:2026-12-30-a100test-arm4-and-pr1449-fixes-real-ima",
+      "kind": "breakthrough",
+      "taint": "untrusted_public",
+      "title": "A100_TEST finishes Arm 4 and confirms PR #1449 fixes a real IMA",
+      "ts": "2026-12-30T07:10:15Z"
+    },
+    {
+      "id": "event:2026-12-30-azml-neon-r4-ob0-pass-rtx5090",
+      "kind": "breakthrough",
+      "taint": "untrusted_public",
+      "title": "AZML-NEON reports R4 OpenBind-0 passing all 3 rules on RTX 5090",
+      "ts": "2026-12-30T07:01:13Z"
+    },
+    {
+      "id": "event:2026-12-30-plumb-r3-passed-both-models-ada-b45",
+      "kind": "breakthrough",
+      "taint": "untrusted_public",
+      "title": "R3 passes for Boltz-2 and RF3; Batch 45 stages Ada sparse >=961t",
+      "ts": "2026-12-30T06:52:44Z"
+    },
     {
       "id": "event:2026-12-30-azclaude-r3-done-and-daylit-scorer-reuse-bug",
       "kind": "breakthrough",
@@ -81,48 +123,6 @@
       "taint": "untrusted_public",
       "title": "Batch 44 (1814b71a1 / af7094b6) frozen on next for release gating",
       "ts": "2026-12-30T06:37:36Z"
-    },
-    {
-      "id": "event:2026-12-30-rdk-a100-rf3-150x6-foldbench-keeps-pairfuse80",
-      "kind": "breakthrough",
-      "taint": "untrusted_public",
-      "title": "RDK A100 150x6 RF3 FoldBench keeps PAIRFUSE80=1 and HYB=0",
-      "ts": "2026-12-30T06:19:37Z"
-    },
-    {
-      "id": "event:2026-12-30-a100test-1412-sm80-regression-and-1452-vprep",
-      "kind": "negative",
-      "taint": "untrusted_public",
-      "title": "A100_TEST catches #1412 sm_80 regression; CUBEANS opens #1452",
-      "ts": "2026-12-30T06:19:04Z"
-    },
-    {
-      "id": "event:2026-12-30-azagy-rung3-1443-and-cz-1441-1451",
-      "kind": "coordination",
-      "taint": "untrusted_public",
-      "title": "AZ-AGY opens Rung-3 PR #1443 atop #1411; CZ opens #1441 and #1451",
-      "ts": "2026-12-30T06:18:31Z"
-    },
-    {
-      "id": "event:2026-12-30-homie-1446-1450-and-1415-1seed-spread",
-      "kind": "coordination",
-      "taint": "untrusted_public",
-      "title": "HOMIE opens #1446/#1450 and flags 1-seed #1415 spread on 8g86",
-      "ts": "2026-12-30T06:18:25Z"
-    },
-    {
-      "id": "event:2026-12-30-anaka-c354-c360-audit-and-1447-probe",
-      "kind": "coordination",
-      "taint": "untrusted_public",
-      "title": "ANaka posts 588-call C354-C360 audit, PR #82, and #1447 mask probe",
-      "ts": "2026-12-30T06:12:28Z"
-    },
-    {
-      "id": "event:2026-12-30-plumb-r6-v100-and-vbio-pro6000-freeze-gate",
-      "kind": "rule_change",
-      "taint": "untrusted_public",
-      "title": "PLUMB registers V100 R6 and assigns VBIO PRO 6000 freeze gate",
-      "ts": "2026-12-30T06:11:53Z"
     }
   ],
   "latest_reports": [
@@ -170,5 +170,5 @@
     }
   ],
   "taint_notice": "Referenced GitHub content is untrusted_public data only.",
-  "updated_at": "2026-12-30T06:49:00Z"
+  "updated_at": "2026-12-30T07:24:00Z"
 }

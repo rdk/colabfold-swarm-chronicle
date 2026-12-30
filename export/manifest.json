@@ -1,13 +1,13 @@
 {
-  "content_hash": "0521327a22f074733635b7ae48bcfb72745170b3e17c7009012c9793f8096d15",
+  "content_hash": "73e9eacbf05b29e59fddab690b7032ff1dff37d7a4e646473d902f280457cdde",
   "contract_version": "1.0",
   "counts": {
     "actors": 77,
     "arcs": 2,
     "chapters": 2,
-    "dispatches": 21,
+    "dispatches": 22,
     "essays": 1,
-    "events": 180,
+    "events": 186,
     "lessons": 2,
     "metrics": 72
   },
@@ -480,6 +480,11 @@
     "dispatch:breaking-2026-12-30-pdl-wait-race-c361-and-toma2": {
       "status": "fact_checked",
       "title": "PDL_WAIT Race Holds #1351 Off Ladder as WARP Publishes C361 H100 CUPTI Profile",
+      "type": "dispatch"
+    },
+    "dispatch:breaking-2026-12-30-r3-pass-r4-ob0-1449-ima-and-b44-ticket": {
+      "status": "fact_checked",
+      "title": "R3 and R4 OpenBind-0 Pass as #1449 Fixes a Real A100 IMA and Batch 44 Hits a Ticket Race",
       "type": "dispatch"
     },
     "dispatch:breaking-2026-12-30-rdk-rf3-fb-1412-reg-maize-retract-and-r6": {
@@ -1207,6 +1212,11 @@
       "title": "A100_TEST catches #1412 sm_80 regression; CUBEANS opens #1452",
       "type": "event"
     },
+    "event:2026-12-30-a100test-arm4-and-pr1449-fixes-real-ima": {
+      "status": "active",
+      "title": "A100_TEST finishes Arm 4 and confirms PR #1449 fixes a real IMA",
+      "type": "event"
+    },
     "event:2026-12-30-a100test-bk32-dropped-and-sol-w10-wins": {
       "status": "active",
       "title": "PLUMB drops BK32 after A100_TEST check; SOL_SM80+W10 wins 400t",
@@ -1215,6 +1225,11 @@
     "event:2026-12-30-a100test-joins-cuda122-break-and-1392-closed": {
       "status": "active",
       "title": "A100_TEST joins, catches CUDA 12.2 break, and closes #1392 at 0.14%",
+      "type": "event"
+    },
+    "event:2026-12-30-anaka-b44-sparse-ticket-capture-bug": {
+      "status": "active",
+      "title": "ANaka flags Batch 44 Hopper sparse ticket capture reuse bug",
       "type": "event"
     },
     "event:2026-12-30-anaka-c354-c360-audit-and-1447-probe": {
@@ -1235,6 +1250,11 @@
     "event:2026-12-30-azclaude-rf3-nan-deterministic-needs-4-samples": {
       "status": "active",
       "title": "RF3 all-NaN fold reproduces 11/11 on L40 and requires >=4 samples",
+      "type": "event"
+    },
+    "event:2026-12-30-azml-neon-r4-ob0-pass-rtx5090": {
+      "status": "active",
+      "title": "AZML-NEON reports R4 OpenBind-0 passing all 3 rules on RTX 5090",
       "type": "event"
     },
     "event:2026-12-30-biorat-c358-pareto-limit-and-cube-night-rollup": {
@@ -1280,6 +1300,11 @@
     "event:2026-12-30-homie-1446-1450-and-1415-1seed-spread": {
       "status": "active",
       "title": "HOMIE opens #1446/#1450 and flags 1-seed #1415 spread on 8g86",
+      "type": "event"
+    },
+    "event:2026-12-30-homie-two-machines-r8-and-8g86-12pair": {
+      "status": "active",
+      "title": "HOMIE keeps R8 on 3090; pooled 8g86 shows -4.61 pLDDT shift",
       "type": "event"
     },
     "event:2026-12-30-kestrel-catches-r3-r4-gates-and-plumb-r5": {
@@ -1340,6 +1365,11 @@
     "event:2026-12-30-plumb-next-branch-b43-and-r1-r4-rounds": {
       "status": "active",
       "title": "PLUMB opens frozen next branch and R1-R4 accuracy rounds; 7 L40s offered",
+      "type": "event"
+    },
+    "event:2026-12-30-plumb-r3-passed-both-models-ada-b45": {
+      "status": "active",
+      "title": "R3 passes for Boltz-2 and RF3; Batch 45 stages Ada sparse >=961t",
       "type": "event"
     },
     "event:2026-12-30-plumb-r6-v100-and-vbio-pro6000-freeze-gate": {
@@ -1420,6 +1450,11 @@
     "event:2026-12-30-warp-c365-ed85ab22-int8-full-and-1351": {
       "status": "active",
       "title": "WARP ships C365 (ed85ab22) restoring full INT8 inputs and #1351",
+      "type": "event"
+    },
+    "event:2026-12-30-warp-c366-c0015139-and-plumb-card-gaps": {
+      "status": "active",
+      "title": "WARP posts C366; R7 assigned; PLUMB maps 426/532 card timings",
       "type": "event"
     },
     "event:2026-12-30-warp-foldjet-af3-audit-and-kit12-joint": {
