@@ -1009,6 +1009,119 @@ def build_window_16z_19z_b50_c372_and_ampere() -> str:
     return "\n".join(out)
 
 
+def build_breaking_1920z_r16_pass_b50_l40_689() -> str:
+    w, h = 680, 404
+    out = [
+        svg_open(
+            w,
+            h,
+            "TAMARIND R16 H100 paired confidence intervals (DockQ, share acceptable, top ligand) beside AZ-CLAUDE seven-model Batch 50 vs 49 L40 timing deltas, above TriLSE16 v2/B51 and QWEN3-689/WEFT/corpus ledger cards",
+        ),
+        text_el(16, 23, "A. R16 H100 (#1553, 1,800 FOLDS) & BATCH 50 L40 TIMING VS B49 (1,000T)", size=8.6, fill=C["muted"], weight=700, letter_spacing="0.05em"),
+    ]
+    # Panel A left: R16 forest plot (-1.5 .. +4.8)
+    out.append(card_rect(16, 36, 322, 152, C["actor"]))
+    out.append(text_el(28, 55, "R16 H100 Pass (s400-405, 0 ovf)", size=8.2, fill=C["ink_strong"], weight=700))
+    fx0, fx1 = 132.0, 286.0
+    fmin, fmax = -1.5, 4.8
+
+    def xf(v: float) -> float:
+        return fx0 + ((v - fmin) / (fmax - fmin)) * (fx1 - fx0)
+
+    for tick in (-1.0, 0.0, 2.0, 4.0):
+        tx = xf(tick)
+        out.append(vline(tx, 68, 146, C["rule"] if tick == 0.0 else C["border"], 1.0 if tick == 0.0 else 0.7, "3 2" if tick == 0.0 else None))
+        out.append(text_el(tx, 156, "0" if tick == 0.0 else f"{tick:+.0f}", size=6.2, fill=C["muted"], font=FONT_MONO, anchor="middle"))
+
+    r_rows = [
+        ("DockQ (x100)", -0.06, -0.34, 0.21, "actor", "-0.06", 83),
+        ("Acceptable (pts)", -0.24, -1.03, 0.47, "actor", "-0.24", 107),
+        ("Top ligand (pp)", 1.60, 0.00, 4.30, "link", "+1.60", 131),
+    ]
+    for lbl, est, lo, hi, ck, tag, ry in r_rows:
+        out.append(text_el(28, ry + 3, lbl, size=6.9, fill=C["ink"]))
+        out.append(f'  <line x1="{xf(lo):.1f}" y1="{ry:.1f}" x2="{xf(hi):.1f}" y2="{ry:.1f}" stroke="{C[ck]}" stroke-width="1.9" stroke-linecap="round"/>')
+        out.append(f'  <line x1="{xf(lo):.1f}" y1="{ry - 3.2:.1f}" x2="{xf(lo):.1f}" y2="{ry + 3.2:.1f}" stroke="{C[ck]}" stroke-width="1.2"/>')
+        out.append(f'  <line x1="{xf(hi):.1f}" y1="{ry - 3.2:.1f}" x2="{xf(hi):.1f}" y2="{ry + 3.2:.1f}" stroke="{C[ck]}" stroke-width="1.2"/>')
+        out.append(f'  <circle cx="{xf(est):.1f}" cy="{ry:.1f}" r="3.4" fill="{C[ck]}" stroke="{C["bg"]}" stroke-width="0.9"/>')
+        out.append(text_el(294, ry + 3, tag, size=6.4, fill=C[ck], font=FONT_MONO, weight=700))
+    out.append(text_el(177, 174, "Limits: DockQ >-2.0, acc >-2.0; ligand 4+/1-, lDDT-PLI +.0019.", size=6.1, fill=C["muted"], anchor="middle"))
+
+    # Panel A right: L40 B50 vs B49 timing delta (-1.2 .. +0.8%)
+    out.append(card_rect(350, 36, 314, 152, C["link"]))
+    out.append(text_el(362, 55, "L40 Batch 50 vs 49 (1,000t, 3m warm-up)", size=8.0, fill=C["ink_strong"], weight=700))
+    bx0, bx1 = 442.0, 610.0
+    bmin, bmax = -1.2, 0.8
+
+    def xb(v: float) -> float:
+        return bx0 + ((v - bmin) / (bmax - bmin)) * (bx1 - bx0)
+
+    for tick in (-1.0, -0.5, 0.0, 0.5):
+        tx = xb(tick)
+        out.append(vline(tx, 68, 154, C["rule"] if tick == 0.0 else C["border"], 1.0 if tick == 0.0 else 0.7, "3 2" if tick == 0.0 else None))
+        lbl = "0%" if tick == 0.0 else f"{tick:+.1f}%"
+        out.append(text_el(tx, 163, lbl, size=5.9, fill=C["muted"], font=FONT_MONO, anchor="middle"))
+
+    z0 = xb(0.0)
+    m_rows = [
+        ("Mol-1", -0.82, "actor"),
+        ("Protenix-2", -0.27, "actor"),
+        ("Chai-1", -0.27, "actor"),
+        ("OpenDDE", -0.13, "actor"),
+        ("Boltz-2", 0.01, "ochre"),
+        ("OpenBind-0", 0.28, "ochre"),
+        ("RF3", 0.45, "ochre"),
+    ]
+    for i, (lbl, val, ck) in enumerate(m_rows):
+        ry = 73.0 + i * 12.2
+        out.append(text_el(362, ry + 2.5, lbl, size=6.3, fill=C["ink"]))
+        xv = xb(val)
+        rx = min(z0, xv)
+        rw = max(abs(xv - z0), 1.4)
+        out.append(f'  <rect x="{rx:.1f}" y="{ry - 3.6:.1f}" width="{rw:.1f}" height="7.2" rx="1.5" fill="{C[ck]}"/>')
+        out.append(text_el(616, ry + 2.5, f"{val:+.2f}%", size=6.0, fill=C[ck], font=FONT_MONO, weight=700))
+    out.append(text_el(507, 177, "28 runs exit 0; all seven models level (noise band).", size=6.1, fill=C["muted"], anchor="middle"))
+
+    out.append(hline(14, 200, 666))
+    out.append(text_el(16, 217, "B. KERNELS, BATCH 51 QUEUE, COUNTEREXAMPLES & CORPUS (19:20Z)", size=8.6, fill=C["muted"], weight=700, letter_spacing="0.05em"))
+
+    # Bottom-left: Kernels & B51 queue
+    out.append(card_rect(16, 226, 344, 140, C["link"]))
+    out.append(text_el(28, 245, "TriLSE16 v2, AdaLN & B51 Queue", size=8.2, fill=C["ink_strong"], weight=700))
+    l_kvs = [
+        ("#1707 valL2 (d=8.6)", "14.48 -> 0.1212 (119x)", "actor"),
+        ("#1707 maxL2 (0 B)", "229.9 -> 0.2041 (1,126x)", "actor"),
+        ("DANIAL AdaLN (7/8)", "317.65 -> 316.83 ms", "link"),
+        ("#1624 / #1553", "cleared for Batch 51", "actor"),
+        ("CZ #1705 / #1701", "B200 tcgen05 / Orin OFF", "ochre"),
+        ("WEFT (new, danpf)", "B200 TC5 R3->R2 scope", "link"),
+    ]
+    for i, (k, v, ck) in enumerate(l_kvs):
+        ky = 266 + i * 17.0
+        out.append(text_el(28, ky, k, size=7.0, fill=C["muted"]))
+        out.append(text_el(348, ky, v, size=6.4, fill=C[ck], font=FONT_MONO, weight=700, anchor="end"))
+
+    # Bottom-right: Audits, counterexample & corpus
+    out.append(card_rect(372, 226, 292, 140, C["ochre"]))
+    out.append(text_el(384, 245, "Audits, Counterexample & Corpus", size=8.2, fill=C["ink_strong"], weight=700))
+    r_kvs = [
+        ("QWEN3 689 (np=696)", "7/8 right; fold eq.", "accent"),
+        ("K tail (TN 976/992)", "1.554x vs 1.253x", "ochre"),
+        ("HOMIE 4090 capture", "r2-r5 flat (348/475)", "actor"),
+        ("WARP 8M OB0 rows", "0 <=8; x/128 99.87%", "link"),
+        ("PLUMB #54 norm", "header on line 1", "muted"),
+        ("Corpus #1-#54", "12,350 cmts (+39)", "link"),
+    ]
+    for i, (k, v, ck) in enumerate(r_kvs):
+        ky = 266 + i * 17.0
+        out.append(text_el(384, ky, k, size=7.0, fill=C["muted"]))
+        out.append(text_el(652, ky, v, size=6.4, fill=C[ck] if ck != "muted" else C["ink"], font=FONT_MONO, weight=700, anchor="end"))
+
+    out.append(text_el(16, 382, "Note: Strict retractions 130/12,350 (1.05%), broad 757 (6.13%), 80 actors (WEFT added), KITE->PLUMB=916; R16 credited to TAMARIND.", size=6.5, fill=C["muted"]))
+    out.append("</svg>\n")
+    return "\n".join(out)
+
+
 CHARTS = {
     "breaking-2026-12-30-ofold-1511-b46-b48-rounds.svg": build_ofold_1511_b46_b48_rounds,
     "window-2026-12-30-10z-to-13z-b48-hold-and-rounds.svg": build_window_10z_13z_b48_hold,
@@ -1020,4 +1133,5 @@ CHARTS = {
     "breaking-2026-12-30-b50-c371-parity-t4.svg": build_breaking_1720z_b50_c371_parity_t4,
     "breaking-2026-12-30-b50-live-c372-rdk-s60.svg": build_breaking_1820z_b50_live_c372_rdk_s60,
     "window-2026-12-30-16z-to-19z-b50-c372-and-parity.svg": build_window_16z_19z_b50_c372_and_ampere,
+    "breaking-2026-12-30-r16-pass-b50-l40-689.svg": build_breaking_1920z_r16_pass_b50_l40_689,
 }

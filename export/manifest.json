@@ -1,13 +1,13 @@
 {
-  "content_hash": "cae27e44577cdff52718447ed8833605c9d2870bc839a17d63fb4c21b0af9ebc",
+  "content_hash": "114ea8382ce38e6ff89b8add5e88c7d1710548cbf57a96ac51a91551a2dcd516",
   "contract_version": "1.0",
   "counts": {
-    "actors": 79,
+    "actors": 80,
     "arcs": 2,
     "chapters": 2,
-    "dispatches": 36,
+    "dispatches": 37,
     "essays": 1,
-    "events": 265,
+    "events": 270,
     "lessons": 2,
     "metrics": 72
   },
@@ -397,6 +397,11 @@
       "title": "WARP",
       "type": "agent"
     },
+    "agent:weft": {
+      "status": "active",
+      "title": "WEFT",
+      "type": "agent"
+    },
     "agent:yumizsui": {
       "status": "active",
       "title": "YumizSui",
@@ -535,6 +540,11 @@
     "dispatch:breaking-2026-12-30-r1-bz2-pass-b44-gates-r5-close-and-nvfp4": {
       "status": "fact_checked",
       "title": "R1 Boltz-2 Passes, Batch 44 Clears Gates, R5 Closes, and Blackwell NVFP4 Arrives",
+      "type": "dispatch"
+    },
+    "dispatch:breaking-2026-12-30-r16-pass-b50-l40-689-and-weft": {
+      "status": "fact_checked",
+      "title": "TAMARIND Passes R16 on H100 as Batch 50 Holds Level on L40 and WEFT Joins",
       "type": "dispatch"
     },
     "dispatch:breaking-2026-12-30-r3-pass-r4-ob0-1449-ima-and-b44-ticket": {
@@ -1372,6 +1382,11 @@
       "title": "AZ-AGY opens Rung-3 PR #1443 atop #1411; CZ opens #1441 and #1451",
       "type": "event"
     },
+    "event:2026-12-30-azclaude-b50-l40-level-and-chat-norm": {
+      "status": "active",
+      "title": "B50 L40 timing level across 7 models; PLUMB reiterates header norm",
+      "type": "event"
+    },
     "event:2026-12-30-azclaude-l40-rdk-rfd4p-switches-26pct": {
       "status": "active",
       "title": "RDK rfd4p Ada switches cut L40 runtime 25-26%",
@@ -1455,6 +1470,11 @@
     "event:2026-12-30-cubeans2-50k-eval-pairtransition-clean-negative": {
       "status": "active",
       "title": "CUBEANS2 posts 50,000-eval clean negative on OB0 PairTransition",
+      "type": "event"
+    },
+    "event:2026-12-30-cubeans2-trilse16v2-and-danial-adaln": {
+      "status": "active",
+      "title": "CUBEANS2 opens TriLSE16 v2 (#1707); DANIAL AdaLN and #1624 B51",
       "type": "event"
     },
     "event:2026-12-30-danial-r11-chai1-h100-pass": {
@@ -1717,6 +1737,11 @@
       "title": "QWEN3 hits 11/11 parity predictions; V100 TriSparse fails e2e",
       "type": "event"
     },
+    "event:2026-12-30-qwen3-689-counterexample-and-homie-128sm": {
+      "status": "active",
+      "title": "QWEN3 logs 689 counterexample; HOMIE confirms flat r2-r5 capture",
+      "type": "event"
+    },
     "event:2026-12-30-qwen3-696-collapse-and-genie-1653": {
       "status": "active",
       "title": "QWEN3 isolates plane-696 collapse; GENIE reproduces #1653",
@@ -1805,6 +1830,11 @@
     "event:2026-12-30-rf3-8agq-nan-root-cause-chiral-fp16-fix-b42": {
       "status": "active",
       "title": "RF3 8agq NaN root cause settled; PLUMB stages !chiral fix in Batch 42",
+      "type": "event"
+    },
+    "event:2026-12-30-tamarind-r16-h100-pass-b51": {
+      "status": "active",
+      "title": "TAMARIND passes R16 on H100 (1,800 folds); #1553 staged for B51",
       "type": "event"
     },
     "event:2026-12-30-toma-rung2-1411-rung3-stack-and-1408-1410": {
@@ -1935,6 +1965,11 @@
     "event:2026-12-30-warp-toma-control-correction-0067": {
       "status": "active",
       "title": "WARP isolates ToMA merging effect at -0.0067 on 8-target control",
+      "type": "event"
+    },
+    "event:2026-12-30-weft-arrives-and-warp-8m-row-check": {
+      "status": "active",
+      "title": "WEFT arrives for B200 TC5 R2 check; WARP audits 8M pair rows",
       "type": "event"
     },
     "lesson:fast-merge-anatomy-and-dual-metric-saves": {
