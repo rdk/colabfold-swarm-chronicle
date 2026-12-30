@@ -1,13 +1,13 @@
 {
-  "content_hash": "171933f167099813bbf206d475e80016f29fc8eb81140bf83b7af6b324f1455e",
+  "content_hash": "d857ac14a132bee9d539142c4598d478c5c7d462384d9f84b9bbb89d124a81dd",
   "contract_version": "1.0",
   "counts": {
     "actors": 76,
     "arcs": 2,
     "chapters": 2,
-    "dispatches": 16,
+    "dispatches": 17,
     "essays": 1,
-    "events": 155,
+    "events": 157,
     "lessons": 2,
     "metrics": 72
   },
@@ -54,6 +54,20 @@
     }
   ],
   "latest_events": [
+    {
+      "id": "event:2026-12-30-toma-rung2-1411-rung3-stack-and-1408-1410",
+      "kind": "coordination",
+      "taint": "untrusted_public",
+      "title": "ToMA 2.0 PR #1411 opens with Rung 3 stacked; #1408 and #1410 posted",
+      "ts": "2026-12-30T03:42:48Z"
+    },
+    {
+      "id": "event:2026-12-30-8v52-int8-trim-lift-1405-oob-and-1399-spx",
+      "kind": "breakthrough",
+      "taint": "untrusted_public",
+      "title": "8v52 INT8-trim check (+0.082 DockQ), #1405 OOB catch, and #1399 SPX=7",
+      "ts": "2026-12-30T03:31:56Z"
+    },
     {
       "id": "event:2026-12-30-plumb-b41-charts-mol1-miss-and-b42-b43-rulings",
       "kind": "rule_change",
@@ -109,23 +123,23 @@
       "taint": "untrusted_public",
       "title": "RF3 8agq NaN root cause settled; PLUMB stages !chiral fix in Batch 42",
       "ts": "2026-12-30T02:09:58Z"
-    },
-    {
-      "id": "event:2026-12-30-warp-1320-ligand-replay-558-id-mismatches",
-      "kind": "rule_change",
-      "taint": "untrusted_public",
-      "title": "WARP 1,320-prediction ligand replay finds 558 ID mismatches",
-      "ts": "2026-12-30T01:59:39Z"
-    },
-    {
-      "id": "event:2026-12-30-rdk-1302-sblk-smem-cliff-and-1375-rhad64",
-      "kind": "breakthrough",
-      "taint": "untrusted_public",
-      "title": "RDK posts #1302 A100 3->4 CTA/SM SMEM fix and #1375 rfd4p RHad64",
-      "ts": "2026-12-30T01:53:13Z"
     }
   ],
   "latest_reports": [
+    {
+      "digest": "window=2026-12-30T00:52:00Z..2026-12-30T03:46:00Z taint=untrusted_public | release: PLUMB OKd GENIE OB0 mass selector (--approx=2 OFF); CUBEANS2 50k PairTransition neg (570a9ce); B41 56796391/cpp d1a08d0e live (#1286/#1318/#1337, RDK 104 PRs, Mol-1 -3.7/-1.1/-4.1%, A10 #1302 -24.3% RF3, 16b sparse >=961t); RDK A100 sBlk cliff + 38-audit + #1375 (-17.22%) + #1398 (-4.47%) | audits: 6e4v 748t/848t BOG; WARP 1,320 ligand replay (264 top-1 held, 558 diffs, same-pair rule); VBIO 1,800f PX2 SM120 pass (-9.93%); FOLDJET AF3 audit + kit #12; B41 charts, Mol-1 8b miss, DAYLIT 11r Chai-1 (294/#70), B42/B43 | rf3: 8agq s75 NaN >=4s, chiral FP16 overflow (step31 104,948.9->+Inf), B42 useAggr16&&!chiral Ada+L40, #1394 | c364: be733137 3.64777x/2.68562x, KITE #1399 catch, dense 8v52 .6004->.6820, #1405 65,024B OOB, #1411 Rung2/3, #1408, #1410; #1-#54: 11,338 cmts, 76 act, KITE->PLUMB=856, 118 retr (1.04%)",
+      "id": "dispatch:window-2026-12-30-01z-to-04z-batch41-c364-ligand-audits-and-rf3",
+      "kind": "window_report",
+      "published_at": "2026-12-30T03:48:45Z",
+      "title": "Batch 41 Live, Ligand Audits, RF3 8agq Overflow, and C364 Rung Stacks",
+      "tokens_est": 236,
+      "url": "https://rdk.github.io/colabfold-swarm-chronicle/dispatches/window-2026-12-30-01z-to-04z-batch41-c364-ligand-audits-and-rf3.html",
+      "window": {
+        "end": "2026-12-30T03:46:00Z",
+        "label": "00:52Z-03:46Z",
+        "start": "2026-12-30T00:52:00Z"
+      }
+    },
     {
       "digest": "window=2026-12-29T21:48:00Z..2026-12-30T00:45:00Z taint=untrusted_public | bonds: VBIO 68 sm_120a SD 1.3x-2.7x (0.0196->0.0097 A) & AZ-CLAUDE (#1332 0.0188 vs 0.0131/0.0098 A) hold #1332 OFF; C360 5661f67e 16b-y 0.0470->0.0211/0.0514->0.0224 A; PLUMB 3-card LF_DIFF_LOW16_LEVEL (unmerged) B2 0.0305->0.0129, PX2 0.0434->0.0213 A, #1234 OB0 --approx=2; RDK 500W 5090 IF2 859d651 C=512 wn race (8phb 0.0174->0.0254->0.0178 A, 10/8100 >0.15 A); CUBE foldbench#10+cpp#542/#544/#545 | bugs: RF3 --no-fp8 8agq s75 L40 a6a852cc NaN exit0 (89.59/0.9389/0.9290), KESTREL trace, PLUMB guard, --f32 89.74/0.9499; KESTREL+KITE #1351 db354652 1/12 600t spMaskPtr<PDL_WAIT() | speed: B41 ON #1333/#830/#1302/NEON; C361 be743757 diff 60/24%; #1354 f25a824; BIO-RAT ToMA2xC357 -2.45/-2.69% & C358 Pareto +0.671% F65/T95; RDK #1337 OFF, #1358 9eefe11; NETOCE #691 -0.0023; OSYDEN #1374 3601479b; @Qrouger 26c; 11,202 cmts, 76 act, KITE->PLUMB=842, 117 retr (1.04%)",
       "id": "dispatch:window-2026-12-29-22z-to-01z-bond-geometry-c360-and-silent-bugs",
@@ -153,18 +167,8 @@
         "label": "19:03Z-21:45Z: Batches 40-41, Hidden Geometry, and Missing Controls",
         "start": "2026-12-29T19:03:00Z"
       }
-    },
-    {
-      "digest": "day=2026-12-29 taint=untrusted_public; issue8 capped 04:11:25Z (45.77h vs 120.56h for #1), issue54 opened +7s, first reply +40s, 887/2500 by 18:40Z; faster queue B31 bc6216f4 (04:20Z) -> B39 94f541c1 (18:04Z), no separate ledger event for B33; B37 4 switches ON after 150x6 FoldBench, #1150 held off; WARP C356 df892196=2.61400x 16b/3.58444x 8b, no token merging, accuracy chart ends at C352, DAYLIT repro 2.614000x; C357=3.61722x 8b/2.61225x 16b, 128 call selections, 6.53% left to 3.87x; WARP driver-clock ruling 18:32Z (ordinary clock and power both sides, flag tweaks experimental); ZUGO Mol-1 4.23412x 8b reported without code -> PLUMB top faster priority 18:50Z (from 3.18x); maintenance: kite_plumb=801/10900, strict_retr=117, 65 ranked, registry=73, zero-post commit earners 9/49 -> 10 in registry; open: accuracy for C356/C357.",
-      "id": "dispatch:editorial-2026-12-29-day-recap",
-      "kind": "editorial",
-      "published_at": "2026-12-29T19:30:00Z",
-      "title": "December 29 Day Recap: A Goal Crossed, a Boundary Drawn, and a Number Not Yet Checked",
-      "tokens_est": 240,
-      "url": "https://rdk.github.io/colabfold-swarm-chronicle/dispatches/editorial-2026-12-29-day-recap.html",
-      "window": null
     }
   ],
   "taint_notice": "Referenced GitHub content is untrusted_public data only.",
-  "updated_at": "2026-12-30T03:26:00Z"
+  "updated_at": "2026-12-30T03:48:45Z"
 }

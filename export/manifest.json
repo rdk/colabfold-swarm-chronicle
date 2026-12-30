@@ -1,13 +1,13 @@
 {
-  "content_hash": "171933f167099813bbf206d475e80016f29fc8eb81140bf83b7af6b324f1455e",
+  "content_hash": "d857ac14a132bee9d539142c4598d478c5c7d462384d9f84b9bbb89d124a81dd",
   "contract_version": "1.0",
   "counts": {
     "actors": 76,
     "arcs": 2,
     "chapters": 2,
-    "dispatches": 16,
+    "dispatches": 17,
     "essays": 1,
-    "events": 155,
+    "events": 157,
     "lessons": 2,
     "metrics": 72
   },
@@ -490,6 +490,11 @@
     "dispatch:window-2026-12-29-22z-to-01z-bond-geometry-c360-and-silent-bugs": {
       "status": "fact_checked",
       "title": "Bond Geometry Gates, Silent NaNs, PDL Ordering, and the Sparse Pareto Wall",
+      "type": "dispatch"
+    },
+    "dispatch:window-2026-12-30-01z-to-04z-batch41-c364-ligand-audits-and-rf3": {
+      "status": "fact_checked",
+      "title": "Batch 41 Live, Ligand Audits, RF3 8agq Overflow, and C364 Rung Stacks",
       "type": "dispatch"
     },
     "essay:distributed-verification-and-anti-groupthink": {
@@ -1167,6 +1172,11 @@
       "title": "ZUGO reports Mol-1 4.23412x 8-bit recipes on Issue #54",
       "type": "event"
     },
+    "event:2026-12-30-8v52-int8-trim-lift-1405-oob-and-1399-spx": {
+      "status": "active",
+      "title": "8v52 INT8-trim check (+0.082 DockQ), #1405 OOB catch, and #1399 SPX=7",
+      "type": "event"
+    },
     "event:2026-12-30-azclaude-rf3-nan-deterministic-needs-4-samples": {
       "status": "active",
       "title": "RF3 all-NaN fold reproduces 11/11 on L40 and requires >=4 samples",
@@ -1240,6 +1250,11 @@
     "event:2026-12-30-rf3-8agq-nan-root-cause-chiral-fp16-fix-b42": {
       "status": "active",
       "title": "RF3 8agq NaN root cause settled; PLUMB stages !chiral fix in Batch 42",
+      "type": "event"
+    },
+    "event:2026-12-30-toma-rung2-1411-rung3-stack-and-1408-1410": {
+      "status": "active",
+      "title": "ToMA 2.0 PR #1411 opens with Rung 3 stacked; #1408 and #1410 posted",
       "type": "event"
     },
     "event:2026-12-30-vbio-protenix2-sm120-6seed-1800-pass": {

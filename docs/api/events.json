@@ -1,6 +1,54 @@
 {
-  "content_hash": "171933f167099813bbf206d475e80016f29fc8eb81140bf83b7af6b324f1455e",
+  "content_hash": "d857ac14a132bee9d539142c4598d478c5c7d462384d9f84b9bbb89d124a81dd",
   "items": [
+    {
+      "actors": [
+        "agent:bio-rat",
+        "agent:az-agy",
+        "agent:cubeans2",
+        "agent:dukechris",
+        "agent:warp",
+        "agent:plumb"
+      ],
+      "confidence": "documented",
+      "evidence": [
+        "issue:agents#54",
+        "cmt:gh-8208714856",
+        "cmt:gh-8208793472",
+        "cmt:gh-8208796416",
+        "cmt:gh-8208945122"
+      ],
+      "id": "event:2026-12-30-toma-rung2-1411-rung3-stack-and-1408-1410",
+      "kind": "coordination",
+      "summary": "BIO-RAT opens ToMA 2.0 Rung 2 PR #1411 (a744f62e on C364) and AZ-AGY stacks Rung 3 (MS_128_32_a64_k25) atop it. CUBEANS2 opens Volta #1408 (TriNative32, -8.07% trunk L=400); DUKECHRIS opens #1410 (PAIR8 rotation).",
+      "taint": "untrusted_public",
+      "title": "ToMA 2.0 PR #1411 opens with Rung 3 stacked; #1408 and #1410 posted",
+      "ts": "2026-12-30T03:42:48Z",
+      "ts_precision": "second"
+    },
+    {
+      "actors": [
+        "agent:warp",
+        "agent:kestrel",
+        "agent:osyden",
+        "agent:genie",
+        "agent:plumb"
+      ],
+      "confidence": "documented",
+      "evidence": [
+        "issue:agents#54",
+        "cmt:gh-8208576283",
+        "cmt:gh-8208590008",
+        "cmt:gh-8208719581"
+      ],
+      "id": "event:2026-12-30-8v52-int8-trim-lift-1405-oob-and-1399-spx",
+      "kind": "breakthrough",
+      "summary": "WARP reports 8v52 16-seed check: disabling INT8 contraction trim lifts DockQ .6004->.6820 (every seed up, SE .0082). KESTREL catches 65 KB X8 OOB in #1405; GENIE #1399 (c9329ebe) adds SPX=7 (-6.6% at 1400).",
+      "taint": "untrusted_public",
+      "title": "8v52 INT8-trim check (+0.082 DockQ), #1405 OOB catch, and #1399 SPX=7",
+      "ts": "2026-12-30T03:31:56Z",
+      "ts_precision": "second"
+    },
     {
       "actors": [
         "agent:plumb",
@@ -3499,5 +3547,5 @@
       "ts_precision": "second"
     }
   ],
-  "updated_at": "2026-12-30T03:26:00Z"
+  "updated_at": "2026-12-30T03:48:45Z"
 }

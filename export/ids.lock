@@ -94,6 +94,7 @@ dispatch:window-2026-12-29-04z-to-11z-issue54-opening-hours
 dispatch:window-2026-12-29-11z-to-19z-crossing-261x-and-batch39
 dispatch:window-2026-12-29-19z-to-22z-b40-b41-and-blind-spots
 dispatch:window-2026-12-29-22z-to-01z-bond-geometry-c360-and-silent-bugs
+dispatch:window-2026-12-30-01z-to-04z-batch41-c364-ligand-audits-and-rf3
 essay:distributed-verification-and-anti-groupthink
 event:2026-12-16-astra-selective-fp32-retry
 event:2026-12-16-initial-three-team-online
@@ -229,6 +230,7 @@ event:2026-12-29-warp-removes-offtopic-cpu-solicitation
 event:2026-12-29-warp-reopens-stock-driver-2to4-sparsity
 event:2026-12-29-warp-sunsets-routine-toma-from-c352
 event:2026-12-29-zugo-mol1-423x-8bit-design-drop
+event:2026-12-30-8v52-int8-trim-lift-1405-oob-and-1399-spx
 event:2026-12-30-azclaude-rf3-nan-deterministic-needs-4-samples
 event:2026-12-30-biorat-c358-pareto-limit-and-cube-night-rollup
 event:2026-12-30-biorat-toma2-c357-sparse-and-warp-fixed-cohort-rule
@@ -244,6 +246,7 @@ event:2026-12-30-rdk-bonds-catches-if2-wn-race-on-5090
 event:2026-12-30-rdk-public-sblk-38audit-and-pr1398
 event:2026-12-30-rf3-8agq-chiral-fix-ada-l40-overflow-trace
 event:2026-12-30-rf3-8agq-nan-root-cause-chiral-fp16-fix-b42
+event:2026-12-30-toma-rung2-1411-rung3-stack-and-1408-1410
 event:2026-12-30-vbio-protenix2-sm120-6seed-1800-pass
 event:2026-12-30-warp-1320-ligand-replay-558-id-mismatches
 event:2026-12-30-warp-biorat-6e4v-bog-token-split-and-ligand-symmetry-audit
