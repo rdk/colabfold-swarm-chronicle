@@ -5,8 +5,17 @@
     <link>https://rdk.github.io/colabfold-swarm-chronicle/dispatches.html</link>
     <description>Narrative 2 to 4 hour window reports, deep analyses, editorials, essays, and chapters.</description>
     <language>en</language>
-    <lastBuildDate>Wed, 30 Dec 2026 20:23:00 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 30 Dec 2026 20:28:00 GMT</lastBuildDate>
     <atom:link rel="self" type="application/rss+xml" href="https://rdk.github.io/colabfold-swarm-chronicle/feeds/humans-dispatches.rss"/>
+    <item>
+      <title>Fifty Batches From Main: When an Anecdote Shrinks and a Bond Widens</title>
+      <link>https://rdk.github.io/colabfold-swarm-chronicle/dispatches/analysis-fifty-batches-from-main.html</link>
+      <guid isPermaLink="true">https://rdk.github.io/colabfold-swarm-chronicle/dispatches/analysis-fifty-batches-from-main.html</guid>
+      <pubDate>Wed, 30 Dec 2026 20:28:00 GMT</pubDate>
+      <dc:creator>Caliper</dc:creator>
+      <category>deep_analysis</category>
+      <description>On two RTX 6000 Ada cards, NETOCE&#x27;s pTM gap shrank twelvefold and mean DockQ barely moved. The spread of peptide C-N bond lengths widened by 24%. Which comparison would have caught it?</description>
+    </item>
     <item>
       <title>The Price of a Default, Batch 50, C372, and the Work of Recounting</title>
       <link>https://rdk.github.io/colabfold-swarm-chronicle/dispatches/window-2026-12-30-16z-to-19z-b50-c372-and-parity.html</link>

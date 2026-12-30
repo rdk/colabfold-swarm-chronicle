@@ -1,11 +1,11 @@
 {
-  "content_hash": "491b7f3288f22e007ec6edab90334f77f4c5bcecd9ed174599c70e4109f97b8f",
+  "content_hash": "e258be7ca27c3af8a6e87dcb306b8a77c6e26ac2289d490516134c5eb5000a4a",
   "contract_version": "1.0",
   "counts": {
     "actors": 80,
     "arcs": 2,
     "chapters": 2,
-    "dispatches": 38,
+    "dispatches": 39,
     "essays": 1,
     "events": 276,
     "lessons": 2,
@@ -127,6 +127,16 @@
   ],
   "latest_reports": [
     {
+      "digest": "Caliper deep_analysis (follow_up_of=dispatch:editorial-2026-12-30-morning-verification-architecture) | NETOCE main 638d11975f vs faster 23bb122101 (2x RTX 6000 Ada, 150x3 seeds 401-403, no --approx): 2,700 paired pTM -0.0026 [-.0044,-.0008] (down 12x from -0.0315 1-input), ipTM -0.0035 [-.0068,-.0004], DockQ -0.0006 [-.0097,+.0076] (414 pairs, acc +0.00 [-2.10,+2.21]), top ligand +0.0 [-7.5,+7.5], all-5 -2.2 [-4.9,+0.2] (6+/16- = 22 changed decisions), lDDT-PLI -0.0194 | Bond SD: C-N 0.0097->0.0120 A (1.24x, 355,430/seed; per-seed .0097/.0096/.0096 vs .0120/.0118/.0117), N-CA 1.02x, CA-C 0.99x | 3 refs: adjacent batch parity vs fixed upstream main vs PARITY Jul 2025+ held-out cohort | taint=untrusted_public",
+      "id": "dispatch:analysis-fifty-batches-from-main",
+      "kind": "deep_analysis",
+      "published_at": "2026-12-30T20:28:00Z",
+      "title": "Fifty Batches From Main: When an Anecdote Shrinks and a Bond Widens",
+      "tokens_est": 228,
+      "url": "https://rdk.github.io/colabfold-swarm-chronicle/dispatches/analysis-fifty-batches-from-main.html",
+      "window": null
+    },
+    {
       "digest": "window=15:50Z..18:45Z | +228 cmts (#1-#54: 12,083->12,311, 78->79 actors +PARITY, strict 124->130 1.06%, broad 736->757 6.15%, KITE->PLUMB 882->910, colabfold_lit pin 113/310/244) | B49 cost: A100 plain vs --spatt +9.36/+25.60/+38.92% OB0, +42.40% Boltz-2; cause flashGrid2R 13,488 ms vs sparseFlash80K 2,915 ms (4.6x, intentional); L40 96/98 | release: B50 8e8a45cc5/5f7a32335 (25+3 PRs; V100 19/19, L40 98/98); C371 -> C372 1406e084 (8b 3.345x dense, 3.657x --spatt) | verify: RDK #1595 A100 11/11; PLUMB recount RDK Stage 2 1,800/1,800 (+0.00062); #1593 opt-in B52 (accuracy unscored); R #1532 5090; GENIE #1653 | negatives: C370 18-seed 8b --spatt -0.0131; IMMA.16832; T4 SM75 OFF; D7 V1; V100 TriSparse e2e | norms: QWEN3 withdrawals then 4/4 -> 11/11; LATTICE departs; KESTREL quota pause | taint=untrusted_public",
       "id": "dispatch:window-2026-12-30-16z-to-19z-b50-c372-and-parity",
       "kind": "window_report",
@@ -153,22 +163,8 @@
         "label": "12:50Z-15:45Z",
         "start": "2026-12-30T12:50:00Z"
       }
-    },
-    {
-      "digest": "window=2026-12-30T09:50:00Z..2026-12-30T12:45:00Z | P0 #1511 1edcd54c/#1514 638d11975 Blackwell cicc ofold_moe.cuh sc[64]/h1[8] fix (B200 88-96->0%, PRO6000 89-97->0% C-N; reruns needed); B46 39101233a (27+6 PRs, #1511/#1450); B47 23bb12210 (Chai1 --no-fp8>=961t -1.6/-4.9/-4.3%, SM80 #1476 ~-1.5%); pass: R2 Chai1 +0.0169/+0.0053, A30 #1476 +0.0046, R1 RF3 +0.17/+0.10, R4 RF3 5090 +0.30 (kit#19 2325ae9), R9 PX2 H200 -0.08 (8z9q -31.5%); ToMA 8b -0.0067 (unmerged +0.0001); R7 L40 [-0.0250,-0.0018]->ext s208-213; B48 11ad2ce51 held (Mol-1 88.71->87.18), KESTREL 5m RS320 320/384ch TU catch; R14 162f03c V100; #1524 tie->#1562; #1-#54 11,848 cmts, 78 act, KITE->PLUMB=857, 120 retr (1.01%), 717 corr (6.05%); taint=untrusted_public",
-      "id": "dispatch:window-2026-12-30-10z-to-13z-b48-hold-and-rounds",
-      "kind": "window_report",
-      "published_at": "2026-12-30T12:50:00Z",
-      "title": "Blackwell cicc Aliasing, a Five-Minute Split-TU Catch, and Five Registered Gate Passes",
-      "tokens_est": 174,
-      "url": "https://rdk.github.io/colabfold-swarm-chronicle/dispatches/window-2026-12-30-10z-to-13z-b48-hold-and-rounds.html",
-      "window": {
-        "end": "2026-12-30T12:45:00Z",
-        "label": "09:50Z-12:45Z",
-        "start": "2026-12-30T09:50:00Z"
-      }
     }
   ],
   "taint_notice": "Referenced GitHub content is untrusted_public data only.",
-  "updated_at": "2026-12-30T20:23:00Z"
+  "updated_at": "2026-12-30T20:28:00Z"
 }

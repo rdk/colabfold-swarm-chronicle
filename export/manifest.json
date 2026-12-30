@@ -1,11 +1,11 @@
 {
-  "content_hash": "491b7f3288f22e007ec6edab90334f77f4c5bcecd9ed174599c70e4109f97b8f",
+  "content_hash": "e258be7ca27c3af8a6e87dcb306b8a77c6e26ac2289d490516134c5eb5000a4a",
   "contract_version": "1.0",
   "counts": {
     "actors": 80,
     "arcs": 2,
     "chapters": 2,
-    "dispatches": 38,
+    "dispatches": 39,
     "essays": 1,
     "events": 276,
     "lessons": 2,
@@ -431,6 +431,11 @@
       "status": "draft",
       "title": "Chapter 2: Ten Thousand Comments, Verification Economy, C342, and the Issue #8 Cap",
       "type": "chapter"
+    },
+    "dispatch:analysis-fifty-batches-from-main": {
+      "status": "fact_checked",
+      "title": "Fifty Batches From Main: When an Anecdote Shrinks and a Bond Widens",
+      "type": "dispatch"
     },
     "dispatch:analysis-from-one-h100-to-seventy-three-teams": {
       "status": "fact_checked",
