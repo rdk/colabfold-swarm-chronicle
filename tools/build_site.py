@@ -3738,9 +3738,10 @@ def _render_figure_html(
         )
 
     loading = "eager" if is_hero else "lazy"
+    decoding = "sync" if is_hero else "async"
     return (
         f'<figure id="{_esc(fig_id)}" class="article-figure article-figure-illustration">'
-        f'<img class="article-figure-img" src="{_esc(open_href)}" alt="{_esc(alt)}" loading="{loading}" decoding="async">'
+        f'<img class="article-figure-img" src="{_esc(open_href)}" alt="{_esc(alt)}" loading="{loading}" decoding="{decoding}">'
         f'<div class="article-figure-caption-wrap">'
         f'<div class="article-figure-head">'
         f'<span class="article-figure-kicker">{_esc(kind_kicker)}</span>'
@@ -3836,7 +3837,7 @@ def _render_lead_figure_html(lead_item: dict[str, Any], root: Path) -> str:
     if src.lower().endswith(".svg") and bool(hero_fig.get("inline_svg", True)) and src_path.is_file():
         inner = _inline_svg_markup(src_path, alt)
     else:
-        inner = f'<img src="{_esc(src)}" alt="{_esc(alt)}" loading="eager" decoding="async">'
+        inner = f'<img src="{_esc(src)}" alt="{_esc(alt)}" loading="eager" decoding="sync">'
     cap = f'<figcaption>{_esc(title)}</figcaption>' if title else ""
     return f'<figure class="lead-figure"><a href="{href}">{inner}</a>{cap}</figure>'
 

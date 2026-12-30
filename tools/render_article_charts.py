@@ -195,10 +195,10 @@ def build_anvil_c367_hardware() -> str:
     # Target lines
     x_t16 = xs(2.61)
     x_t8 = xs(3.87)
-    out.append(f'  <line x1="{x_t16:.1f}" y1="34" x2="{x_t16:.1f}" y2="128" stroke="{C["ochre"]}" stroke-width="1.2" stroke-dasharray="3.5 2.5"/>')
-    out.append(text_el(x_t16, 33, "16b target 2.61x", size=8.0, fill=C["ochre"], weight=700, anchor="middle"))
-    out.append(f'  <line x1="{x_t8:.1f}" y1="34" x2="{x_t8:.1f}" y2="128" stroke="{C["link"]}" stroke-width="1.2" stroke-dasharray="3.5 2.5"/>')
-    out.append(text_el(x_t8 - 3, 33, "8b target 3.87x", size=8.0, fill=C["link"], weight=700, anchor="end"))
+    out.append(f'  <line x1="{x_t16:.1f}" y1="36" x2="{x_t16:.1f}" y2="128" stroke="{C["ochre"]}" stroke-width="1.2" stroke-dasharray="3.5 2.5"/>')
+    out.append(text_el(x_t16, 32, "16b target 2.61x", size=8.0, fill=C["ochre"], weight=700, anchor="middle"))
+    out.append(f'  <line x1="{x_t8:.1f}" y1="36" x2="{x_t8:.1f}" y2="128" stroke="{C["link"]}" stroke-width="1.2" stroke-dasharray="3.5 2.5"/>')
+    out.append(text_el(x_t8, 32, "8b target 3.87x", size=8.0, fill=C["link"], weight=700, anchor="end"))
 
     # Row 1: 8-bit
     y8 = 64.0
@@ -207,9 +207,9 @@ def build_anvil_c367_hardware() -> str:
     out.append(f'  <line x1="{x8a + 5:.1f}" y1="{y8:.1f}" x2="{x8b - 6:.1f}" y2="{y8:.1f}" stroke="{C["rule"]}" stroke-width="1.8"/>')
     out.append(f'  <circle cx="{x8a:.1f}" cy="{y8:.1f}" r="5.0" fill="{C["link"]}" stroke="{C["bg"]}" stroke-width="1.2"/>')
     out.append(f'  <polygon points="{x8b:.1f},{y8 - 5.8:.1f} {x8b + 5.8:.1f},{y8:.1f} {x8b:.1f},{y8 + 5.8:.1f} {x8b - 5.8:.1f},{y8:.1f}" fill="{C["accent"]}" stroke="{C["bg"]}" stroke-width="1.1"/>')
-    out.append(text_el(x8a - 8, y8 - 9, "3.654x sparse", size=8.4, fill=C["link"], font=FONT_MONO, weight=700, anchor="end"))
-    out.append(text_el(x8b + 6, y8 - 9, "3.723x ToMA*", size=8.4, fill=C["accent"], font=FONT_MONO, weight=700, anchor="middle"))
-    out.append(text_el(x8a, y8 + 16, "-1.85% warm (14/14 cells faster)", size=8.1, fill=C["muted"], anchor="middle"))
+    out.append(text_el(x8a - 11, y8 - 8, "3.654x sparse", size=8.3, fill=C["link"], font=FONT_MONO, weight=700, anchor="end"))
+    out.append(text_el(x8b + 9, y8 - 8, "3.723x ToMA*", size=8.3, fill=C["accent"], font=FONT_MONO, weight=700, anchor="middle"))
+    out.append(text_el(x8a - 2, y8 + 16, "-1.85% warm (14/14 cells faster)", size=8.1, fill=C["muted"], anchor="middle"))
 
     # Row 2: 16-bit
     y16 = 107.0
@@ -337,7 +337,7 @@ def build_folio_bond_and_layers() -> str:
 
 
 def build_almanac_nvfp4_and_b44() -> str:
-    w, h = 680, 384
+    w, h = 680, 388
     out = [
         svg_open(
             w,
@@ -398,7 +398,7 @@ def build_almanac_nvfp4_and_b44() -> str:
     out.append(text_el(16, 365, "R1 Boltz-2: 8b -0.00 [-0.23,+0.20], 16b +0.04 [-0.04,+0.13] x100 DockQ. CUDA #1478 landed 7 fixes on main.", size=8.0, fill=C["muted"]))
 
     # Right summary card
-    out.append(f'  <rect x="448" y="209" width="218" height="142" rx="6" fill="{C["surface"]}" stroke="{C["border"]}" stroke-width="1"/>')
+    out.append(f'  <rect x="448" y="209" width="218" height="148" rx="6" fill="{C["surface"]}" stroke="{C["border"]}" stroke-width="1"/>')
     out.append(f'  <rect x="448" y="209" width="218" height="3" rx="1.5" fill="{C["link"]}"/>')
     out.append(text_el(460, 229, "Cross-Checks & Rulings", size=9.8, fill=C["ink_strong"], font=FONT_SERIF, weight=700))
     items = [
