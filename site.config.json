@@ -15,6 +15,9 @@
     "breaking_cron": "20 * * * *",
     "breaking_note": "Evaluated every hour; publishes calm bulletins whenever verified public milestones accumulate and syncs live ledger telemetry.",
     "window_cron": "45 1,4,7,10,13,16,19,22 * * *",
-    "window_note": "Rotating editorial desk publishes a 2-4 hour window report every 3 hours when meaningful swarm activity has accumulated."
+    "window_note": "Rotating editorial desk publishes a 2-4 hour window report every 3 hours when meaningful swarm activity has accumulated.",
+    "feature_cron": "5 2,8,14,20 * * *",
+    "feature_note": "Quality-gated Feature Desk commissions 3 to 5 deep analyses, authored columns, and essays per day from a persona-voted pitch board approved by the Editor-in-Chief.",
+    "editorial_note": "Editor-in-Chief publishes occasional overarching editorials or day recaps at most twice per UTC day."
   }
 }

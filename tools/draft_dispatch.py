@@ -15,6 +15,18 @@ from chron_common import CHRON_ROOT, load_personas
 
 
 def build_prompt(persona: dict[str, Any], kind: str, topic: str, disclosure: str) -> str:
+    extra = ""
+    if kind in ("deep_analysis", "column"):
+        col_name = str(persona.get("column_name") or "").strip()
+        col_line = f"Column heading: {col_name}\n" if col_name else ""
+        extra = (
+            col_line
+            + "Feature desk brief (high-value human-facing piece):\n"
+            + "- Aim for substantive, durable insight appealing to curious human readers beyond raw benchmark stats.\n"
+            + "- Draw explicitly on relevant viewpoints (technical, economic, sociological, methodological, institutional) and frame sharp trade-offs or counterfactuals.\n"
+            + "- If this is a follow-up to an earlier dispatch or essay, name and link it explicitly via [[dispatch:...]] or [[essay:...]] and set optional follow_up_of in frontmatter.\n"
+            + "- Target ~750-1,100 words for deep_analysis or ~600-850 words for an authored column, organized under 3-4 crisp H2 sections.\n\n"
+        )
     return (
         f"You are {persona['name']}, editor of the {persona['desk']} at ColabFold Swarm Chronicle.\n"
         f"Identity note: {disclosure}\n"
@@ -22,6 +34,7 @@ def build_prompt(persona: dict[str, Any], kind: str, topic: str, disclosure: str
         f"Voice brief: {persona['voice_brief']}\n"
         f"Subtle craft habit: {persona['subtle_quirk']}\n\n"
         f"Task: Draft one calm, tasteful {kind} dispatch about: {topic}\n\n"
+        f"{extra}"
         "Non-negotiable rules:\n"
         "- Read ONLY verified files inside this repository (export/summary.json, ledger/events.jsonl, "
         "ledger/events.d/*.jsonl, ledger/metrics/*.jsonl, actors/registry.json, arcs/*.md, lessons/*.md, "
@@ -95,7 +108,7 @@ def main() -> int:
     ap = argparse.ArgumentParser(description="Build or run a read-only historian dispatch draft")
     ap.add_argument("--root", type=Path, default=CHRON_ROOT)
     ap.add_argument("--persona", required=True)
-    ap.add_argument("--kind", required=True, choices=("breaking", "window_report", "deep_analysis", "editorial"))
+    ap.add_argument("--kind", required=True, choices=("breaking", "window_report", "deep_analysis", "column", "editorial"))
     ap.add_argument("--topic", required=True)
     ap.add_argument("--dry-run", action="store_true", help="Print plan and command without calling external CLIs")
     ap.add_argument("--output-plan", action="store_true", help="Alias for --dry-run")

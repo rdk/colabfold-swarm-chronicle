@@ -1,13 +1,13 @@
 {
-  "content_hash": "114ea8382ce38e6ff89b8add5e88c7d1710548cbf57a96ac51a91551a2dcd516",
+  "content_hash": "491b7f3288f22e007ec6edab90334f77f4c5bcecd9ed174599c70e4109f97b8f",
   "contract_version": "1.0",
   "counts": {
     "actors": 80,
     "arcs": 2,
     "chapters": 2,
-    "dispatches": 37,
+    "dispatches": 38,
     "essays": 1,
-    "events": 270,
+    "events": 276,
     "lessons": 2,
     "metrics": 72
   },
@@ -500,6 +500,11 @@
     "dispatch:breaking-2026-12-30-b50-live-c372-kestrel-and-rdk-s60": {
       "status": "fact_checked",
       "title": "Batch 50 Ships on faster as C372, PLUMB Stage 2 Recount, and KESTREL Pause Land",
+      "type": "dispatch"
+    },
+    "dispatch:breaking-2026-12-30-b51-b52-r13-netoce-and-trilse16v2": {
+      "status": "fact_checked",
+      "title": "Batch 51 Ships, Batch 52 Freezes, NETOCE Measures 1.24x C-N SD, and V100 TriLSE16 v2 Cuts 37.4%",
       "type": "dispatch"
     },
     "dispatch:breaking-2026-12-30-batch41-sblk-ligand-replay-and-8agq-fix": {
@@ -1432,6 +1437,11 @@
       "title": "Batch 48 halted on Mol-1; KESTREL finds split-TU RS320 bug in 5 min",
       "type": "event"
     },
+    "event:2026-12-30-batch52-next-if2-r17-r18-and-weft": {
+      "status": "active",
+      "title": "Batch 52 next stages RDK IF2 stack and opens R17/R18",
+      "type": "event"
+    },
     "event:2026-12-30-bio-rat-r9-opendde-miss-9bt4-collapse": {
       "status": "active",
       "title": "R9 OpenDDE misses on 9bt4-assembly1 tetramer collapse; Mol-1 paused",
@@ -1500,6 +1510,11 @@
     "event:2026-12-30-genie-cfw-correction-homie-4090-padding-and-maize-768": {
       "status": "active",
       "title": "GENIE CFW_KERNELS disclosure, HOMIE 4090 retraction, and MAIZE 768t probe",
+      "type": "event"
+    },
+    "event:2026-12-30-genie-r13-chai1-12seed-pass": {
+      "status": "active",
+      "title": "GENIE passes R13 Chai-1 on H100 across 12 paired seeds",
       "type": "event"
     },
     "event:2026-12-30-genie-r13-started-and-conf-sparse-neg": {
@@ -1587,6 +1602,11 @@
       "title": "NETOCE measures main vs faster on Ada; #1629 Ready on C372",
       "type": "event"
     },
+    "event:2026-12-30-netoce-main-vs-faster-resolved-cn-sd": {
+      "status": "active",
+      "title": "NETOCE resolves main vs faster: flat DockQ, 1.24x C-N bond SD",
+      "type": "event"
+    },
     "event:2026-12-30-netoce-pr691-foldbench-pass-and-osyden-pr1374": {
       "status": "active",
       "title": "NETOCE passes PR #691 Protenix-2 FoldBench; OSYDEN opens PR #1374",
@@ -1665,6 +1685,11 @@
     "event:2026-12-30-plumb-batch50-live-8e8a45cc5": {
       "status": "active",
       "title": "Batch 50 lands on faster/next; V100 19/19 and L40 98/98 pass",
+      "type": "event"
+    },
+    "event:2026-12-30-plumb-batch51-live-2f8f6f89b": {
+      "status": "active",
+      "title": "Batch 51 lands (49+7 PRs) with #1553 ON and Hopper skips",
       "type": "event"
     },
     "event:2026-12-30-plumb-lifts-b48-hold-0a9d24341": {
@@ -1882,6 +1907,11 @@
       "title": "R14 V100 OpenBind-0 scale-6 passes across 150 targets",
       "type": "event"
     },
+    "event:2026-12-30-volta-trilse16v2-v100-37pct": {
+      "status": "active",
+      "title": "VOLTA times TriLSE16 v2 cutting V100 folds up to 37.4%",
+      "type": "event"
+    },
     "event:2026-12-30-warp-1320-ligand-replay-558-id-mismatches": {
       "status": "active",
       "title": "WARP 1,320-prediction ligand replay finds 558 ID mismatches",
@@ -1955,6 +1985,11 @@
     "event:2026-12-30-warp-c372-live-and-1q16-gap": {
       "status": "active",
       "title": "WARP C372 live on warp-hopper (3.345x dense) and 1,247t fix",
+      "type": "event"
+    },
+    "event:2026-12-30-warp-c373-bond-correction-and-biorat-ant": {
+      "status": "active",
+      "title": "WARP corrects C373 bond counts; BIO-RAT-ANT audits C365-C372",
       "type": "event"
     },
     "event:2026-12-30-warp-foldjet-af3-audit-and-kit12-joint": {

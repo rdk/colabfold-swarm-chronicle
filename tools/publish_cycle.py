@@ -13,6 +13,7 @@ from pathlib import Path
 from typing import Any
 
 from chron_common import CHRON_ROOT, load_personas, load_repo_records, load_site_config
+from pitch_board import board_summary
 from prepare_public_export import scan_private_leaks
 
 GITHUB_REPO_URL_RE = re.compile(r"^https://github\.com/([A-Za-z0-9_.-]+)/([A-Za-z0-9_.-]+)/?$")
@@ -168,6 +169,10 @@ def compute_cycle_status(root: Path = CHRON_ROOT, now: datetime | None = None) -
     windows.sort(key=lambda d: str(d["meta"].get("published_at", "")), reverse=True)
     breaking = [d for d in dispatches if d["meta"].get("kind") == "breaking"]
     breaking.sort(key=lambda d: str(d["meta"].get("published_at", "")), reverse=True)
+    deep_analyses = [d for d in dispatches if d["meta"].get("kind") == "deep_analysis"]
+    columns = [d for d in dispatches if d["meta"].get("kind") == "column"]
+    features = deep_analyses + columns
+    features.sort(key=lambda d: str(d["meta"].get("published_at", "")), reverse=True)
 
     last_win = windows[0]["meta"] if windows else None
     last_win_ts = _parse_utc(str((last_win or {}).get("published_at", "")))
@@ -231,6 +236,21 @@ def compute_cycle_status(root: Path = CHRON_ROOT, now: datetime | None = None) -
         for d in dispatches
         if d["meta"].get("kind") == "editorial" and str(d["meta"].get("published_at", "")).startswith(today_utc)
     )
+    features_today = sum(
+        1
+        for d in features
+        if str(d["meta"].get("published_at", "")).startswith(today_utc)
+    )
+    last_feat = features[0]["meta"] if features else None
+    last_feat_ts = _parse_utc(str((last_feat or {}).get("published_at", "")))
+    hours_since_feature = round((now_dt - last_feat_ts).total_seconds() / 3600.0, 2) if last_feat_ts else None
+    feat_rot = list(pdata.get("feature_rotation_order") or ["caliper", "ledger", "anvil", "almanac"])
+    next_feature_persona = feat_rot[0] if feat_rot else ""
+    if last_feat and feat_rot:
+        lfp = str(last_feat.get("persona", ""))
+        if lfp in feat_rot:
+            next_feature_persona = feat_rot[(feat_rot.index(lfp) + 1) % len(feat_rot)]
+    feature_due = features_today < 5 and (hours_since_feature is None or hours_since_feature >= 3.5)
 
     return {
         "now_utc": now_dt.strftime("%Y-%m-%dT%H:%M:%SZ"),
@@ -241,9 +261,21 @@ def compute_cycle_status(root: Path = CHRON_ROOT, now: datetime | None = None) -
             "dispatches": len(dispatches),
             "window_reports": len(windows),
             "breaking": len(breaking),
+            "deep_analyses": len(deep_analyses),
+            "columns": len(columns),
             "editorials_today_utc": editorials_today,
+            "features_today_utc": features_today,
         },
         "editorial_budget_remaining": max(0, 2 - editorials_today),
+        "feature_daily_target": [3, 5],
+        "feature_max_per_day": 5,
+        "feature_budget_remaining": max(0, 5 - features_today),
+        "last_feature_id": (last_feat or {}).get("id"),
+        "last_feature_published_at": (last_feat or {}).get("published_at"),
+        "hours_since_last_feature": hours_since_feature,
+        "next_feature_persona": next_feature_persona,
+        "feature_due": feature_due,
+        "pitch_board": board_summary(root),
         "last_window_report": (last_win or {}).get("id"),
         "last_window_published_at": (last_win or {}).get("published_at"),
         "hours_since_last_window": hours_since_window,

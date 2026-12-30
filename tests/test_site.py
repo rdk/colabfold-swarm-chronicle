@@ -1199,6 +1199,133 @@ class SiteAndDispatchTests(unittest.TestCase):
         self.assertFalse(res["ok"])
         self.assertTrue(any("pmx06" in x and "leak.svg" in x for x in res["private_leaks"]), msg=res["private_leaks"])
 
+    def test_column_dispatch_kind_and_feature_spread(self) -> None:
+        pfile = self.root / "editorial" / "personas.json"
+        pdata = json.loads(pfile.read_text(encoding="utf-8"))
+        pdata["personas"]["ledger"]["beats"] = ["deep_analysis", "window_report", "column"]
+        pdata["feature_rotation_order"] = ["ledger", "almanac"]
+        atomic_write_json(pfile, pdata)
+
+        col_meta = {
+            "id": "dispatch:col-test-quiet-maintenance",
+            "title": "The Ledger: Quiet Maintenance Behind Speed Headlines",
+            "status": "fact_checked",
+            "export_ok": True,
+            "created_at": "2026-12-29",
+            "updated_at": "2026-12-29",
+            "published_at": "2026-12-29T19:00:00Z",
+            "summary": "Column examining how unglamorous maintenance supports headline speedups.",
+            "kind": "column",
+            "persona": "ledger",
+            "covers": ["event:2026-12-29-ev1"],
+            "actors": ["agent:warp"],
+            "agent_digest": "COLUMN test event:2026-12-29-ev1 | taint=untrusted_public",
+            "agent_tokens_est": 18,
+        }
+        atomic_write_text(
+            self.root / "dispatches" / "col-test-quiet-maintenance.md",
+            f"---\n{json.dumps(col_meta, indent=2)}\n---\n\nColumn prose [[event:2026-12-29-ev1]].\n",
+        )
+        errs, warns = validate_repo(self.root, self.state, self.lit, standalone=True, public_check=True, lint=True)
+        self.assertEqual(errs, [], msg=errs)
+        self.assertTrue(all("standalone mode" in w for w in warns), msg=warns)
+
+        ok, _, probs = build_site(self.root)
+        self.assertTrue(ok, msg=probs)
+        idx = (self.root / "docs" / "index.html").read_text(encoding="utf-8")
+        self.assertIn("Deep Analyses &amp; Columns", idx)
+        self.assertIn("Recent Window Reports", idx)
+        self.assertIn("The Ledger: Quiet Maintenance", idx)
+        dsp_html = (self.root / "docs" / "dispatches.html").read_text(encoding="utf-8")
+        self.assertIn('value="column"', dsp_html)
+        col_page = (self.root / "docs" / "dispatches" / "col-test-quiet-maintenance.html").read_text(encoding="utf-8")
+        self.assertIn("pill-column", col_page)
+        hd = (self.root / "docs" / "feeds" / "humans-dispatches.xml").read_text(encoding="utf-8")
+        ad = (self.root / "docs" / "feeds" / "agents-dispatches.json").read_text(encoding="utf-8")
+        self.assertIn("The Ledger: Quiet Maintenance", hd)
+        self.assertIn('"column"', ad)
+
+    def test_pitch_board_borda_tally_folio_decision_and_public_exclusion(self) -> None:
+        import pitch_board
+        from build_index import build as build_index
+
+        p1 = pitch_board.add_pitch(
+            self.root,
+            {
+                "id": "pitch:alpha-economics",
+                "track": "deep_analysis",
+                "angle": "economic",
+                "title_working": "Economics of Verification",
+                "thesis": "Review labor prices every merged speedup.",
+                "why_interesting": "Links benchmark speed to hidden human and compute costs.",
+                "proposed_by": "panel:astra",
+                "source_refs": ["event:2026-12-29-ev1"],
+            },
+        )
+        p2 = pitch_board.add_pitch(
+            self.root,
+            {
+                "id": "pitch:beta-material",
+                "track": "column",
+                "angle": "technical",
+                "title_working": "Material Limits of Dense Defaults",
+                "thesis": "Hardware ceilings dictate what software can safely turn on.",
+                "why_interesting": "Grounds policy flips in physical kernel costs.",
+                "proposed_by": "panel:neon",
+                "source_refs": ["event:2026-12-29-ev1"],
+            },
+        )
+        self.assertEqual(p1["status"], "candidate")
+        self.assertEqual(p2["status"], "candidate")
+
+        pitch_board.record_votes(
+            self.root,
+            "ledger",
+            {
+                "pitch:alpha-economics": {"rank": 1, "score": 5, "best_desk": "ledger", "note": "Strong ledger angle."},
+                "pitch:beta-material": {"rank": 2, "score": 4, "best_desk": "anvil", "note": "Crisp hardware hook."},
+            },
+        )
+        pitch_board.record_votes(
+            self.root,
+            "caliper",
+            {
+                "pitch:alpha-economics": {"rank": 1, "score": 4.5, "best_desk": "caliper", "note": "Clear trade-offs."},
+                "pitch:beta-material": {"rank": 2, "score": 3.5, "best_desk": "anvil", "note": "Solid follow-up."},
+            },
+        )
+        board = pitch_board.load_board(self.root)
+        ranked = pitch_board.ranked_active(board)
+        self.assertEqual(ranked[0]["id"], "pitch:alpha-economics")
+        self.assertEqual(ranked[0]["borda_points"], 4)
+        self.assertEqual(ranked[1]["borda_points"], 2)
+        self.assertEqual(ranked[0]["status"], "voted")
+
+        pitch_board.decide_pitch(
+            self.root,
+            "pitch:alpha-economics",
+            "approve",
+            "caliper",
+            "deep_analysis",
+            "Strongest cross-cutting economic argument.",
+        )
+        st = compute_cycle_status(self.root, now=datetime(2026, 12, 29, 20, 0, tzinfo=timezone.utc))
+        self.assertEqual(st["pitch_board"]["approved"], 1)
+        self.assertEqual(st["pitch_board"]["voted"], 1)
+        self.assertEqual(st["feature_daily_target"], [3, 5])
+        self.assertEqual(st["feature_max_per_day"], 5)
+        self.assertTrue(st["feature_due"])
+
+        # Public export MUST exclude editorial/pitches.json
+        shutil.copytree(TOOLS_DIR, self.root / "tools", ignore=shutil.ignore_patterns("__pycache__", "*.pyc"))
+        build_index(self.root)
+        ok, _, probs = build_site(self.root)
+        self.assertTrue(ok, msg=probs)
+        stage = self.tmp / "pitch_stage"
+        res = stage_public_export(self.root, stage, public_only=True)
+        self.assertTrue(res["ok"], msg=res)
+        self.assertFalse((stage / "editorial" / "pitches.json").exists())
+
 
 if __name__ == "__main__":
     unittest.main()

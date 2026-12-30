@@ -24,6 +24,7 @@ PRIVATE_ONLY_FILES = {
     "xref_wanted.jsonl",
     "DECISIONS.md",
     "PUBLIC_RELEASE_CHECKLIST.md",
+    "editorial/pitches.json",
     "arcs/ada-sm89-unlocked-to-locked.md",
     "lessons/roofline-pivot-and-scorer-integrity.md",
     "ledger/metrics/rdk_campaign.jsonl",

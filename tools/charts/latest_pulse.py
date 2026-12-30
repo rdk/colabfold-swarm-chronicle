@@ -1122,6 +1122,113 @@ def build_breaking_1920z_r16_pass_b50_l40_689() -> str:
     return "\n".join(out)
 
 
+def build_breaking_2020z_b51_b52_netoce_trilse16v2() -> str:
+    w, h = 680, 404
+    out = [
+        svg_open(
+            w,
+            h,
+            "VOLTA V100 TriLSE16 v2 (#1707) whole-fold runtime cuts (-13.4% to -37.4%) beside GENIE R13 Chai-1 and NETOCE main-vs-faster confidence intervals, above Batch 51/52 and C373/corpus ledgers",
+        ),
+        text_el(16, 23, "A. V100 TriLSE16 v2 (#1707) FOLD CUTS & R13 / NETOCE PAIRED CHECKS", size=8.6, fill=C["muted"], weight=700, letter_spacing="0.05em"),
+    ]
+    # Panel A left: TriLSE16 v2 V100 whole-fold cuts (-42% .. 0%)
+    out.append(card_rect(16, 36, 322, 152, C["actor"]))
+    out.append(text_el(28, 55, "TriLSE16 v2 V100 vs B50 (unscored, 0 retries)", size=7.9, fill=C["ink_strong"], weight=700))
+    bx0, bx1 = 100.0, 290.0
+    bmin, bmax = -42.0, 0.0
+
+    def xb(v: float) -> float:
+        return bx0 + ((v - bmin) / (bmax - bmin)) * (bx1 - bx0)
+
+    for tick in (-40.0, -30.0, -20.0, -10.0, 0.0):
+        tx = xb(tick)
+        out.append(vline(tx, 68, 150, C["rule"] if tick == 0.0 else C["border"], 1.0 if tick == 0.0 else 0.7, "3 2" if tick == 0.0 else None))
+        out.append(text_el(tx, 160, "0%" if tick == 0.0 else f"{tick:.0f}%", size=6.0, fill=C["muted"], font=FONT_MONO, anchor="middle"))
+
+    z0 = xb(0.0)
+    v_rows = [
+        ("896t", -13.4, 79),
+        ("1,384t", -26.6, 100),
+        ("1,838t", -32.0, 121),
+        ("2,199t", -37.4, 142),
+    ]
+    for lbl, val, ry in v_rows:
+        out.append(text_el(28, ry + 3, lbl, size=7.0, fill=C["ink"], font=FONT_MONO))
+        xv = xb(val)
+        out.append(f'  <rect x="{xv:.1f}" y="{ry - 6:.1f}" width="{z0 - xv:.1f}" height="12" rx="2" fill="{C["actor"]}"/>')
+        out.append(text_el(296, ry + 3, f"{val:.1f}%", size=6.4, fill=C["actor"], font=FONT_MONO, weight=700))
+    out.append(text_el(177, 176, "OFF arm byte-identical to B50; ID 10 active.", size=6.1, fill=C["muted"], anchor="middle"))
+
+    # Panel A right: R13 Chai-1 + NETOCE main vs faster forest plot (-1.2 .. +0.9)
+    out.append(card_rect(350, 36, 314, 152, C["link"]))
+    out.append(text_el(362, 55, "R13 H100 & NETOCE Ada (x100, 95% CI)", size=8.0, fill=C["ink_strong"], weight=700))
+    fx0, fx1 = 478.0, 614.0
+    fmin, fmax = -1.2, 0.9
+
+    def xf(v: float) -> float:
+        return fx0 + ((v - fmin) / (fmax - fmin)) * (fx1 - fx0)
+
+    for tick in (-1.0, -0.5, 0.0, 0.5):
+        tx = xf(tick)
+        out.append(vline(tx, 68, 150, C["rule"] if tick == 0.0 else C["border"], 1.0 if tick == 0.0 else 0.7, "3 2" if tick == 0.0 else None))
+        out.append(text_el(tx, 160, "0" if tick == 0.0 else f"{tick:+.1f}", size=6.0, fill=C["muted"], font=FONT_MONO, anchor="middle"))
+
+    f_rows = [
+        ("R13 DockQ (1,656)", 0.03, -0.12, 0.21, "actor", "+0.03", 81),
+        ("R13 Acc. (pts)*", -0.24, -0.95, 0.36, "actor", "-0.24", 103),
+        ("NETOCE pTM (2.7k)", -0.26, -0.44, -0.08, "ochre", "-0.26", 125),
+        ("NETOCE DockQ (414)", -0.06, -0.97, 0.76, "link", "-0.06", 147),
+    ]
+    for lbl, est, lo, hi, ck, tag, ry in f_rows:
+        out.append(text_el(362, ry + 3, lbl, size=6.4, fill=C["ink"]))
+        out.append(f'  <line x1="{xf(lo):.1f}" y1="{ry:.1f}" x2="{xf(hi):.1f}" y2="{ry:.1f}" stroke="{C[ck]}" stroke-width="1.8" stroke-linecap="round"/>')
+        out.append(f'  <line x1="{xf(lo):.1f}" y1="{ry - 3:.1f}" x2="{xf(lo):.1f}" y2="{ry + 3:.1f}" stroke="{C[ck]}" stroke-width="1.2"/>')
+        out.append(f'  <line x1="{xf(hi):.1f}" y1="{ry - 3:.1f}" x2="{xf(hi):.1f}" y2="{ry + 3:.1f}" stroke="{C[ck]}" stroke-width="1.2"/>')
+        out.append(f'  <circle cx="{xf(est):.1f}" cy="{ry:.1f}" r="3.2" fill="{C[ck]}" stroke="{C["bg"]}" stroke-width="0.9"/>')
+        out.append(text_el(621, ry + 3, tag, size=6.2, fill=C[ck], font=FONT_MONO, weight=700))
+    out.append(text_el(507, 176, "C-N bond SD 1.24x (.0097->.0120 A, 355k/seed).", size=6.1, fill=C["muted"], anchor="middle"))
+
+    out.append(hline(14, 200, 666))
+    out.append(text_el(16, 217, "B. BATCHES 51-52, C373 RECOUNT, REVIEWS & CORPUS (20:20Z)", size=8.6, fill=C["muted"], weight=700, letter_spacing="0.05em"))
+
+    # Bottom-left: Releases
+    out.append(card_rect(16, 226, 344, 140, C["link"]))
+    out.append(text_el(28, 245, "Batch 51 Live & Batch 52 Next", size=8.2, fill=C["ink_strong"], weight=700))
+    l_kvs = [
+        ("Batch 51 (faster)", "2f8f6f89b (49+7 PRs)", "link"),
+        ("Hopper zero-plane", "Mol-1 16b -1.9/-1.6/-1.8%", "actor"),
+        ("#1512 / #1553", "-1.6% / ON in 8b", "actor"),
+        ("Batch 52 (next)", "44dd663d7 / 76876644d", "ochre"),
+        ("RDK IF2 stack", "#1677-#1681 frozen 5090", "link"),
+        ("R17 / R18 Chai-1", "GENIE #1674 / TAMARIND #1603", "ochre"),
+    ]
+    for i, (k, v, ck) in enumerate(l_kvs):
+        ky = 266 + i * 17.0
+        out.append(text_el(28, ky, k, size=7.0, fill=C["muted"]))
+        out.append(text_el(348, ky, v, size=6.3, fill=C[ck], font=FONT_MONO, weight=700, anchor="end"))
+
+    # Bottom-right: Audits & corpus
+    out.append(card_rect(372, 226, 292, 140, C["ochre"]))
+    out.append(text_el(384, 245, "Corrections, Audits & Corpus", size=8.2, fill=C["ink_strong"], weight=700))
+    r_kvs = [
+        ("C373 16b --spatt", "17->4/1,380 (all 8oja)", "accent"),
+        ("C373 H100 timing", "2.68287x (--spatt 16b)", "actor"),
+        ("BIO-RAT-ANT audit", "C365-C372 >1,408t gaps", "ochre"),
+        ("WEFT B200 TC5", "sparse-R3 XOR built", "link"),
+        ("AZ-CLAUDE L40", "Batch 51 check active", "muted"),
+        ("Corpus #1-#54", "12,441 cmts (+91)", "link"),
+    ]
+    for i, (k, v, ck) in enumerate(r_kvs):
+        ky = 266 + i * 17.0
+        out.append(text_el(384, ky, k, size=7.0, fill=C["muted"]))
+        out.append(text_el(652, ky, v, size=6.3, fill=C[ck] if ck != "muted" else C["ink"], font=FONT_MONO, weight=700, anchor="end"))
+
+    out.append(text_el(16, 382, "Note: *R13 acceptable in percentage points (0-100); strict retractions 130/12,441 (1.04%), broad 765 (6.15%), KITE->PLUMB=927.", size=6.5, fill=C["muted"]))
+    out.append("</svg>\n")
+    return "\n".join(out)
+
+
 CHARTS = {
     "breaking-2026-12-30-ofold-1511-b46-b48-rounds.svg": build_ofold_1511_b46_b48_rounds,
     "window-2026-12-30-10z-to-13z-b48-hold-and-rounds.svg": build_window_10z_13z_b48_hold,
@@ -1134,4 +1241,5 @@ CHARTS = {
     "breaking-2026-12-30-b50-live-c372-rdk-s60.svg": build_breaking_1820z_b50_live_c372_rdk_s60,
     "window-2026-12-30-16z-to-19z-b50-c372-and-parity.svg": build_window_16z_19z_b50_c372_and_ampere,
     "breaking-2026-12-30-r16-pass-b50-l40-689.svg": build_breaking_1920z_r16_pass_b50_l40_689,
+    "breaking-2026-12-30-b51-b52-netoce-trilse16v2.svg": build_breaking_2020z_b51_b52_netoce_trilse16v2,
 }

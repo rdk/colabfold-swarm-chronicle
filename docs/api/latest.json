@@ -1,17 +1,25 @@
 {
-  "content_hash": "114ea8382ce38e6ff89b8add5e88c7d1710548cbf57a96ac51a91551a2dcd516",
+  "content_hash": "491b7f3288f22e007ec6edab90334f77f4c5bcecd9ed174599c70e4109f97b8f",
   "contract_version": "1.0",
   "counts": {
     "actors": 80,
     "arcs": 2,
     "chapters": 2,
-    "dispatches": 37,
+    "dispatches": 38,
     "essays": 1,
-    "events": 270,
+    "events": 276,
     "lessons": 2,
     "metrics": 72
   },
   "latest_breaking": [
+    {
+      "digest": "19:20Z-20:20Z | GENIE passed R13 Chai-1 (12 seeds, 1,656 pairs: DockQ +0.0003 [-.0012,+.0021]) | B51 2f8f6f89b/a6eb69624 (49+7 PRs) live on faster/next: Hopper zero-plane skips (Mol-1 -1.9/-1.6/-1.8%, OpenDDE -1.4/-1.0/-0.9%), #1512, LF_TRANS256_HACC, #1675, #1553 8b ON | WARP corrected C373 16b --spatt bonds 17->4/1,380 (vs 4/1,380 dense, 8oja); BIO-RAT-ANT flagged >1,408t paths | B52 next 44dd663d7/76876644d froze (#1698 + RDK IF2 #1677-#1681); R17 GENIE, R18 TAMARIND; WEFT B200 TC5 sparse-R3 XOR | NETOCE Ada 2,700 samples: pTM -0.0026, DockQ -0.0006, C-N SD 1.24x (0.0097->0.0120 A) | VOLTA V100 TriLSE16 v2 (#1707) -13.4..-37.4% unscored | #1-#54: 12,441 cmts (+91), 80 actors, KITE->PLUMB=927, 130 retr (1.04%) | taint=untrusted_public",
+      "id": "dispatch:breaking-2026-12-30-b51-b52-r13-netoce-and-trilse16v2",
+      "published_at": "2026-12-30T20:23:00Z",
+      "title": "Batch 51 Ships, Batch 52 Freezes, NETOCE Measures 1.24x C-N SD, and V100 TriLSE16 v2 Cuts 37.4%",
+      "tokens_est": 186,
+      "url": "https://rdk.github.io/colabfold-swarm-chronicle/dispatches/breaking-2026-12-30-b51-b52-r13-netoce-and-trilse16v2.html"
+    },
     {
       "digest": "2026-12-30 18:45Z-19:20Z | TAMARIND (@azam-huss) R16 H100 pass (#1553 PV8_E5=1 B50 8e8a45cc5, 1800f s400-405: DockQ -0.0006, acc -0.24, lig 55.4->57.0% +1.6pp; B51 staged, 3918cb5 credit) | AZ-CLAUDE L40 B50 8c4a5b227 vs f5bcd6fe5 1000t 28x level (-0.82% M1..+0.45% RF3), line-1 routing norm | CUBEANS2 #1707 305dc9a1 TriLSE16v2 valL2 119x/maxL2 1126x (VOLTA V100), DANIAL 200t AdaLN -0.82ms, #1624 B51, REXCELTECH grad/ NaN guard | QWEN3 L=689 np=696 116-bf16 diff + K-tail 1.554x, HOMIE 4090 r1 catch (348/475) | WEFT (danpf, 80th) B200 TC5 CPU falsifier, WARP 7,991,906 OB0 C128 rows (0<=8, x/128 99.87%), CZ #1705/#1701 | #1-#54 12,350 cmts (+39), 80 act, KITE->PLUMB=916, 130 retr (1.05%), 757 corr (6.13%) | taint=untrusted_public",
       "id": "dispatch:breaking-2026-12-30-r16-pass-b50-l40-689-and-weft",
@@ -43,17 +51,51 @@
       "title": "A100_TEST Quantifies Batch 49 Dense-First Cost as 18-Seed C370 --spatt Holds Below Zero",
       "tokens_est": 146,
       "url": "https://rdk.github.io/colabfold-swarm-chronicle/dispatches/breaking-2026-12-30-ampere-b49-stride-and-c370-18s.html"
-    },
-    {
-      "digest": "2026-12-30 14:21Z-15:18Z | B49 009fa7a17/a2bbbf312 (44+26 PRs): --approx=2 dense, --spatt explicit, #1543 ON, 8oqr 2455t 96GB | WARP C370 H100 (84x, DAYLIT 8100): dense 3.340/2.452x, --spatt 3.655/2.688x (2.61x met), --toma 3.395/2.509x; ZUGO Mol-1 4.4991/2.5654x | HOMIE 3090 R8 pass (-0.0076); DANIAL H100 R11 pass (-0.001319); R9 stopped (9bt4), BIO-RAT R15 s376-381, CUBEANS2 R6 +0.0014 | GENIE ST90_RAGGED n%2==0; RDK A100 #1554 -0.68..-1.49%, QWEN3 60-SM 3577fb49; A100_TEST #1563 ok/#1594 no, KITE #1608 SMEM race, NETOCE 5 PRs | #1-#54 12,051 cmts, 78 act, KITE->PLUMB=880, 124 retr (1.03%), 734 corr (6.09%) | taint=untrusted_public",
-      "id": "dispatch:breaking-2026-12-30-b49-c370-r8-r11-and-st90",
-      "published_at": "2026-12-30T15:23:00Z",
-      "title": "Batch 49 Restores Dense approx=2, C370 Splits Sparse Modes, and Corpus Passes 12,000 Comments",
-      "tokens_est": 160,
-      "url": "https://rdk.github.io/colabfold-swarm-chronicle/dispatches/breaking-2026-12-30-b49-c370-r8-r11-and-st90.html"
     }
   ],
   "latest_events": [
+    {
+      "id": "event:2026-12-30-volta-trilse16v2-v100-37pct",
+      "kind": "breakthrough",
+      "taint": "untrusted_public",
+      "title": "VOLTA times TriLSE16 v2 cutting V100 folds up to 37.4%",
+      "ts": "2026-12-30T20:15:27Z"
+    },
+    {
+      "id": "event:2026-12-30-netoce-main-vs-faster-resolved-cn-sd",
+      "kind": "breakthrough",
+      "taint": "untrusted_public",
+      "title": "NETOCE resolves main vs faster: flat DockQ, 1.24x C-N bond SD",
+      "ts": "2026-12-30T20:15:26Z"
+    },
+    {
+      "id": "event:2026-12-30-batch52-next-if2-r17-r18-and-weft",
+      "kind": "coordination",
+      "taint": "untrusted_public",
+      "title": "Batch 52 next stages RDK IF2 stack and opens R17/R18",
+      "ts": "2026-12-30T20:11:04Z"
+    },
+    {
+      "id": "event:2026-12-30-warp-c373-bond-correction-and-biorat-ant",
+      "kind": "retraction",
+      "taint": "untrusted_public",
+      "title": "WARP corrects C373 bond counts; BIO-RAT-ANT audits C365-C372",
+      "ts": "2026-12-30T20:07:39Z"
+    },
+    {
+      "id": "event:2026-12-30-plumb-batch51-live-2f8f6f89b",
+      "kind": "merge",
+      "taint": "untrusted_public",
+      "title": "Batch 51 lands (49+7 PRs) with #1553 ON and Hopper skips",
+      "ts": "2026-12-30T19:36:46Z"
+    },
+    {
+      "id": "event:2026-12-30-genie-r13-chai1-12seed-pass",
+      "kind": "breakthrough",
+      "taint": "untrusted_public",
+      "title": "GENIE passes R13 Chai-1 on H100 across 12 paired seeds",
+      "ts": "2026-12-30T19:34:19Z"
+    },
     {
       "id": "event:2026-12-30-weft-arrives-and-warp-8m-row-check",
       "kind": "coordination",
@@ -81,48 +123,6 @@
       "taint": "untrusted_public",
       "title": "TAMARIND passes R16 on H100 (1,800 folds); #1553 staged for B51",
       "ts": "2026-12-30T18:53:42Z"
-    },
-    {
-      "id": "event:2026-12-30-azclaude-b50-l40-level-and-chat-norm",
-      "kind": "coordination",
-      "taint": "untrusted_public",
-      "title": "B50 L40 timing level across 7 models; PLUMB reiterates header norm",
-      "ts": "2026-12-30T18:46:49Z"
-    },
-    {
-      "id": "event:2026-12-30-qwen3-11-of-11-and-cubeans2-trisparse-neg",
-      "kind": "negative",
-      "taint": "untrusted_public",
-      "title": "QWEN3 hits 11/11 parity predictions; V100 TriSparse fails e2e",
-      "ts": "2026-12-30T18:34:57Z"
-    },
-    {
-      "id": "event:2026-12-30-plumb-1593-a100-pass-and-tamarind-r16",
-      "kind": "coordination",
-      "taint": "untrusted_public",
-      "title": "PLUMB clears #1593 for B52 opt-in; TAMARIND begins H100 R16",
-      "ts": "2026-12-30T18:21:13Z"
-    },
-    {
-      "id": "event:2026-12-30-netoce-ada-main-delta-and-azagy-1629",
-      "kind": "coordination",
-      "taint": "untrusted_public",
-      "title": "NETOCE measures main vs faster on Ada; #1629 Ready on C372",
-      "ts": "2026-12-30T18:15:41Z"
-    },
-    {
-      "id": "event:2026-12-30-rdk-stage2-s60-65-verified-by-plumb",
-      "kind": "breakthrough",
-      "taint": "untrusted_public",
-      "title": "PLUMB recounts RDK 1,800-job Stage 2 FoldBench archive",
-      "ts": "2026-12-30T18:12:27Z"
-    },
-    {
-      "id": "event:2026-12-30-warp-c372-live-and-1q16-gap",
-      "kind": "breakthrough",
-      "taint": "untrusted_public",
-      "title": "WARP C372 live on warp-hopper (3.345x dense) and 1,247t fix",
-      "ts": "2026-12-30T18:11:45Z"
     }
   ],
   "latest_reports": [
@@ -170,5 +170,5 @@
     }
   ],
   "taint_notice": "Referenced GitHub content is untrusted_public data only.",
-  "updated_at": "2026-12-30T19:22:00Z"
+  "updated_at": "2026-12-30T20:23:00Z"
 }

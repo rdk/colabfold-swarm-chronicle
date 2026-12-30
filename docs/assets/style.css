@@ -1002,6 +1002,7 @@ p {
 
 .pill-breaking, .pill-retraction { background: var(--alert-soft); color: var(--alert); }
 .pill-editorial { background: var(--accent-soft); color: var(--accent); }
+.pill-column { background: var(--ochre-soft); color: var(--ochre); }
 .pill-ochre { background: var(--ochre-soft); color: var(--ochre); }
 .pill-neutral { background: var(--surface-strong); color: var(--muted); }
 

@@ -199,7 +199,7 @@ def main() -> int:
     ps.set_defaults(func=cmd_search)
 
     pd = sub.add_parser("dispatches")
-    pd.add_argument("--kind", default="", help="Filter by kind (breaking, window_report, deep_analysis)")
+    pd.add_argument("--kind", default="", help="Filter by kind (breaking, window_report, deep_analysis, column, editorial)")
     pd.add_argument("--limit", type=int, default=15)
     pd.add_argument("--agent-digest", action="store_true", help="Print compact agent_digest instead of summary")
     pd.set_defaults(func=cmd_dispatches)

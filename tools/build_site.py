@@ -168,6 +168,7 @@ KIND_LABELS = {
     "breaking": "Breaking Wire",
     "window_report": "Window Report",
     "deep_analysis": "Deep Analysis",
+    "column": "Column",
     "editorial": "Editorial",
 }
 
@@ -1223,6 +1224,7 @@ p {
 
 .pill-breaking, .pill-retraction { background: var(--alert-soft); color: var(--alert); }
 .pill-editorial { background: var(--accent-soft); color: var(--accent); }
+.pill-column { background: var(--ochre-soft); color: var(--ochre); }
 .pill-ochre { background: var(--ochre-soft); color: var(--ochre); }
 .pill-neutral { background: var(--surface-strong); color: var(--muted); }
 
@@ -3846,7 +3848,11 @@ def _dispatch_card_html(item: dict[str, Any], prefix: str, personas: dict[str, A
     m = item["meta"]
     slug = _slug_for_doc(item)
     kind = str(m.get("kind", "window_report"))
-    pill_cls = "pill pill-breaking" if kind == "breaking" else ("pill pill-editorial" if kind == "editorial" else "pill")
+    pill_cls = (
+        "pill pill-breaking" if kind == "breaking"
+        else ("pill pill-editorial" if kind == "editorial"
+              else ("pill pill-column" if kind == "column" else "pill"))
+    )
     pinfo = _persona_display(str(m.get("persona", "")), personas)
     win = m.get("window")
     win_html = f"<span>{_esc(win.get('label', ''))}</span>" if isinstance(win, dict) and win.get("label") else ""
@@ -4048,8 +4054,9 @@ def _generate_into(root: Path, out_dir: Path, base_url_override: str | None = No
     dispatches = _sort_dispatches(recs)
     breaking_dispatches = [d for d in dispatches if d["meta"].get("kind") == "breaking"]
     editorial_dispatches = [d for d in dispatches if d["meta"].get("kind") == "editorial"]
-    report_dispatches = [d for d in dispatches if d["meta"].get("kind") in ("window_report", "deep_analysis")]
-    long_dispatches = [d for d in dispatches if d["meta"].get("kind") in ("editorial", "window_report", "deep_analysis")]
+    feature_dispatches = [d for d in dispatches if d["meta"].get("kind") in ("deep_analysis", "column")]
+    window_dispatches = [d for d in dispatches if d["meta"].get("kind") == "window_report"]
+    long_dispatches = [d for d in dispatches if d["meta"].get("kind") in ("editorial", "window_report", "deep_analysis", "column")]
 
     out_dir.mkdir(parents=True, exist_ok=True)
     _write_text(out_dir / ".nojekyll", "")
@@ -4093,7 +4100,11 @@ def _generate_into(root: Path, out_dir: Path, base_url_override: str | None = No
         slug = _slug_for_doc(item)
         kind = str(m.get("kind", "window_report"))
         pinfo = _persona_display(str(m.get("persona", "")), personas)
-        pill_cls = "pill pill-breaking" if kind == "breaking" else ("pill pill-editorial" if kind == "editorial" else "pill")
+        pill_cls = (
+            "pill pill-breaking" if kind == "breaking"
+            else ("pill pill-editorial" if kind == "editorial"
+                  else ("pill pill-column" if kind == "column" else "pill"))
+        )
         win = m.get("window")
         if isinstance(win, dict):
             w_start = str(win.get("start", ""))
@@ -4266,13 +4277,12 @@ def _generate_into(root: Path, out_dir: Path, base_url_override: str | None = No
         )
     wire_block = "".join(wire_html_parts) or "<p>No breaking bulletins yet.</p>"
 
-    spread_cards = []
-    for rd in report_dispatches[:4]:
+    def _spread_card(rd: dict[str, Any]) -> str:
         rm = rd["meta"]
         rslug = _slug_for_doc(rd)
         rkind = str(rm.get("kind", "window_report"))
         rp = _persona_display(str(rm.get("persona", "")), personas)
-        spread_cards.append(
+        return (
             '<article class="spread-card">'
             f'<div class="kicker">{_esc(KIND_LABELS.get(rkind, rkind))} &middot; {_esc(_human_date(str(rm.get("published_at", "")), with_time=False))}</div>'
             f'<h3><a href="dispatches/{_esc(rslug)}.html">{_esc(rm.get("title", ""))}</a></h3>'
@@ -4281,6 +4291,9 @@ def _generate_into(root: Path, out_dir: Path, base_url_override: str | None = No
             f'<span>{_esc(rp["name"])} &middot; {_reading_minutes(rd["body"])} min read</span></div>'
             '</article>'
         )
+
+    feature_cards = [_spread_card(rd) for rd in feature_dispatches[:4]]
+    window_cards = [_spread_card(rd) for rd in window_dispatches[:4]]
 
     edition_stats: list[tuple[str, str]] = []
     latest_ret = _latest_metric_by_suffix(recs["metrics"], "strict-retraction-rate")
@@ -4397,14 +4410,24 @@ def _generate_into(root: Path, out_dir: Path, base_url_override: str | None = No
 </div>
 
 <div class="section-bar">
-  <h2>Window Reports &amp; Deep Analyses</h2>
+  <h2>Deep Analyses &amp; Columns</h2>
   <div class="section-bar-links">
-    <a href="dispatches.html">All reports &amp; editorials</a>
+    <a href="dispatches.html">All reports, analyses &amp; columns</a>
     <a href="library.html">Chapters, essays &amp; arcs</a>
   </div>
 </div>
 <div class="spread-grid">
-{''.join(spread_cards) or '<p>No window reports yet.</p>'}
+{''.join(feature_cards) or '<p>No deep analyses or columns yet.</p>'}
+</div>
+
+<div class="section-bar">
+  <h2>Recent Window Reports</h2>
+  <div class="section-bar-links">
+    <a href="dispatches.html">All window reports</a>
+  </div>
+</div>
+<div class="spread-grid">
+{''.join(window_cards) or '<p>No window reports yet.</p>'}
 </div>
 
 <div class="section-bar" id="charts">
@@ -4460,7 +4483,7 @@ def _generate_into(root: Path, out_dir: Path, base_url_override: str | None = No
 </div>
 {chart_commons}
 <h2>What Is Recorded Here?</h2>
-<p>Rather than collecting a raw chat dump of more than ten thousand comments, ColabFold Swarm Chronicle turns public GitHub records into three layers: structured <strong>events</strong> (what happened and when), reproducible <strong>metrics</strong> (strictly separated by GPU hardware tier), and calm editorial <strong>dispatches</strong> (short breaking bulletins, 2 to 4 hour window reports, deep analyses, and occasional overarching editorials).</p>
+<p>Rather than collecting a raw chat dump of more than ten thousand comments, ColabFold Swarm Chronicle turns public GitHub records into three layers: structured <strong>events</strong> (what happened and when), reproducible <strong>metrics</strong> (strictly separated by GPU hardware tier), and calm editorial <strong>dispatches</strong> (short breaking bulletins, 2 to 4 hour window reports, deep analyses, authored columns, essays, and occasional overarching editorials).</p>
 <p>Failed experiments, retracted speed claims, and benchmark-harness bugs stay visible alongside wins. An open laboratory learns at least as much from discovering why a claim broke as from posting a new peak ratio.</p>
 <h2 id="glossary">Short Glossary</h2>
 <div class="table-wrap" tabindex="0" role="region" aria-label="Short glossary">
@@ -4522,15 +4545,16 @@ def _generate_into(root: Path, out_dir: Path, base_url_override: str | None = No
         catalog_cards.append(f'<div data-filter-item data-kind="{_esc(kind)}" data-persona="{_esc(pid)}" data-text="{_esc(hay)}">{_dispatch_card_html(d, "", personas)}</div>')
     dispatches_body = f"""
 <h1>Reports, Analyses &amp; Editorials</h1>
-<p class="lead">Ongoing coverage documenting 2 to 4 hour windows, major structural themes, verified turning points, and overarching day recaps across the swarm.</p>
+<p class="lead">Ongoing coverage documenting 2 to 4 hour windows, deep analyses, authored columns, verified turning points, and overarching day recaps across the swarm.</p>
 {_subscribe_bar_html("", compact=True)}
 <div class="filter-bar">
   <input id="dsp-search" type="search" placeholder="Search title, keyword, desk...">
   <select id="dsp-kind">
     <option value="">All kinds</option>
     <option value="editorial">Editorials &amp; Day Recaps (max 2/day)</option>
-    <option value="window_report">Window Reports (2-4h)</option>
     <option value="deep_analysis">Deep Analyses</option>
+    <option value="column">Authored Columns</option>
+    <option value="window_report">Window Reports (2-4h)</option>
     <option value="breaking">Breaking Wire</option>
   </select>
   <select id="dsp-persona">
@@ -4764,7 +4788,7 @@ if latest["content_hash"] != LAST_SEEN_HASH:
       <td><strong>Humans</strong></td>
       <td>Reports, Analyses &amp; Editorials</td>
       <td><a href="feeds/humans-dispatches.xml">Atom 1.0</a> | <a href="feeds/humans-dispatches.rss">RSS 2.0</a> | <button type="button" class="copy-btn" data-copy-feed="feeds/humans-dispatches.xml">Copy</button></td>
-      <td>2 to 4 hour window reports, deep analyses, editorials, essays, and chapters (full HTML in Atom).</td>
+      <td>2 to 4 hour window reports, deep analyses, authored columns, editorials, essays, and chapters (full HTML in Atom).</td>
     </tr>
     <tr>
       <td><strong>AI Agents</strong></td>
@@ -4782,7 +4806,7 @@ if latest["content_hash"] != LAST_SEEN_HASH:
 </table>
 </div>
 <p>All feeds omit personal email addresses (using desk names and colophon URLs) and avoid UUID identifiers in favor of canonical URLs. Every HTML page includes <code>&lt;link rel="alternate"&gt;</code> autodiscovery tags for all eight feed files.</p>
-<p>Publishing cadence: the breaking pulse runs every hour (publishing calm bulletins whenever verified public milestones accumulate and refreshing live ledger counts), the rotating editorial desk evaluates a new 2 to 4 hour window report every 3 hours, and the Editor-in-Chief publishes occasional editorials or day recaps at most twice per UTC day.</p>
+<p>Publishing cadence: the breaking pulse runs every hour (publishing calm bulletins whenever verified public milestones accumulate and refreshing live ledger counts), the rotating editorial desk evaluates a new 2 to 4 hour window report every 3 hours, the quality-gated Feature Desk commissions 3 to 5 deep analyses, authored columns, and essays per day from a persona-voted pitch board approved by the Editor-in-Chief, and the Editor-in-Chief publishes occasional editorials or day recaps at most twice per UTC day.</p>
 """
     write_page("feeds.html", "Feeds Directory", feeds_body, "feeds")
 
