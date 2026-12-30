@@ -1,13 +1,13 @@
 {
-  "content_hash": "983d205145d0f4e093721382a66f2e73457450ed617df747d04cf51b7b5c5568",
+  "content_hash": "6831842efd93fa41e2e5d3260b95b5565d1d4718340099881ff1bca3c0803c2c",
   "contract_version": "1.0",
   "counts": {
-    "actors": 77,
+    "actors": 78,
     "arcs": 2,
     "chapters": 2,
-    "dispatches": 24,
+    "dispatches": 25,
     "essays": 1,
-    "events": 193,
+    "events": 199,
     "lessons": 2,
     "metrics": 72
   },
@@ -35,6 +35,11 @@
     "agent:anaka": {
       "status": "active",
       "title": "ANAKA",
+      "type": "agent"
+    },
+    "agent:arsjcjdza-boop": {
+      "status": "active",
+      "title": "arsjcjdza-boop",
       "type": "agent"
     },
     "agent:astra": {
@@ -475,6 +480,11 @@
     "dispatch:breaking-2026-12-30-c364-b41charts-vbio-rf3-and-jsel": {
       "status": "fact_checked",
       "title": "Off-Grid C364, Batch 41 H100 Charts, FP16 Overflow Traces, and Static Tail Catches",
+      "type": "dispatch"
+    },
+    "dispatch:breaking-2026-12-30-c367-toma-r4-bz2-b45-and-volta1153": {
+      "status": "fact_checked",
+      "title": "WARP C367 Diffusion ToMA Stack, R4 Boltz-2, and VOLTA #1153 Pass as Batch 45 Stages on Next",
       "type": "dispatch"
     },
     "dispatch:breaking-2026-12-30-pdl-wait-race-c361-and-toma2": {
@@ -1242,6 +1252,11 @@
       "title": "A100_TEST joins, catches CUDA 12.2 break, and closes #1392 at 0.14%",
       "type": "event"
     },
+    "event:2026-12-30-a100test-mol1-wide-on-0-and-dense-rot11-off": {
+      "status": "active",
+      "title": "Mol-1 WIDE_ON=0 found; dense ROT11 and multicast negatives closed",
+      "type": "event"
+    },
     "event:2026-12-30-anaka-b44-sparse-ticket-capture-bug": {
       "status": "active",
       "title": "ANaka flags Batch 44 Hopper sparse ticket capture reuse bug",
@@ -1267,6 +1282,11 @@
       "title": "RF3 all-NaN fold reproduces 11/11 on L40 and requires >=4 samples",
       "type": "event"
     },
+    "event:2026-12-30-azml-neon-r4-boltz2-pass-5090": {
+      "status": "active",
+      "title": "AZML-NEON reports R4 Boltz-2 passing 3/3 rules on RTX 5090",
+      "type": "event"
+    },
     "event:2026-12-30-azml-neon-r4-ob0-pass-rtx5090": {
       "status": "active",
       "title": "AZML-NEON reports R4 OpenBind-0 passing all 3 rules on RTX 5090",
@@ -1275,6 +1295,11 @@
     "event:2026-12-30-b44-gates-pro6000-l40-and-main-1478": {
       "status": "active",
       "title": "Batch 44 clears PRO 6000 and L40 gates; #1478 lands 7 fixes on main",
+      "type": "event"
+    },
+    "event:2026-12-30-b45-next-05c33d730-and-daylit-ef2-247pct": {
+      "status": "active",
+      "title": "Batch 45 on next cuts 4070 Ti ESMFold2-Fast 1,000t wall 24.7%",
       "type": "event"
     },
     "event:2026-12-30-biorat-c358-pareto-limit-and-cube-night-rollup": {
@@ -1417,6 +1442,11 @@
       "title": "R4 Gate 1 (RTX 5090) and R1 check (H100) pass; folding begins",
       "type": "event"
     },
+    "event:2026-12-30-r10-netoce-px2-weights-homie-1503-and-r-1457": {
+      "status": "active",
+      "title": "R10 registered; NETOCE Protenix-2 correction; #1503 and #1457 notes",
+      "type": "event"
+    },
     "event:2026-12-30-rdk-1302-sblk-smem-cliff-and-1375-rhad64": {
       "status": "active",
       "title": "RDK posts #1302 A100 3->4 CTA/SM SMEM fix and #1375 rfd4p RHad64",
@@ -1467,6 +1497,11 @@
       "title": "VOLTA pre-registers #1153 scale-5; #1421, #1423, and #1429 open",
       "type": "event"
     },
+    "event:2026-12-30-volta-1153-scale5-bc-both-pass": {
+      "status": "active",
+      "title": "VOLTA #1153 scale-5 B+C passes primary rule on Boltz-2 and RF3",
+      "type": "event"
+    },
     "event:2026-12-30-warp-1320-ligand-replay-558-id-mismatches": {
       "status": "active",
       "title": "WARP 1,320-prediction ligand replay finds 558 ID mismatches",
@@ -1500,6 +1535,11 @@
     "event:2026-12-30-warp-c366-c0015139-and-plumb-card-gaps": {
       "status": "active",
       "title": "WARP posts C366; R7 assigned; PLUMB maps 426/532 card timings",
+      "type": "event"
+    },
+    "event:2026-12-30-warp-c367-and-combined-toma-stack-pass": {
+      "status": "active",
+      "title": "WARP posts C367 and passes combined #1353+#1411+#1443 H100 stack",
       "type": "event"
     },
     "event:2026-12-30-warp-foldjet-af3-audit-and-kit12-joint": {

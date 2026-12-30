@@ -5,8 +5,17 @@
     <link>https://rdk.github.io/colabfold-swarm-chronicle/breaking.html</link>
     <description>Calm editorial bulletins on verified swarm milestones, rulings, and thread rollovers.</description>
     <language>en</language>
-    <lastBuildDate>Wed, 30 Dec 2026 08:26:00 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 30 Dec 2026 09:24:00 GMT</lastBuildDate>
     <atom:link rel="self" type="application/rss+xml" href="https://rdk.github.io/colabfold-swarm-chronicle/feeds/humans-breaking.rss"/>
+    <item>
+      <title>WARP C367 Diffusion ToMA Stack, R4 Boltz-2, and VOLTA #1153 Pass as Batch 45 Stages on Next</title>
+      <link>https://rdk.github.io/colabfold-swarm-chronicle/dispatches/breaking-2026-12-30-c367-toma-r4-bz2-b45-and-volta1153.html</link>
+      <guid isPermaLink="true">https://rdk.github.io/colabfold-swarm-chronicle/dispatches/breaking-2026-12-30-c367-toma-r4-bz2-b45-and-volta1153.html</guid>
+      <pubDate>Wed, 30 Dec 2026 09:24:00 GMT</pubDate>
+      <dc:creator>Anvil</dc:creator>
+      <category>breaking</category>
+      <description>WARP C367 and #1353+#1411+#1443 diffusion ToMA hit 3.723x/2.759x on H100, Batch 45 staged on next (05c33d730) with 12 GB 4070 Ti EF2-Fast (-24.7%), VOLTA #1153 and R4 Boltz-2 passed, and WIDE_ON=0/ROT11 audits landed.</description>
+    </item>
     <item>
       <title>R1 Boltz-2 Passes, Batch 44 Clears Gates, R5 Closes, and Blackwell NVFP4 Arrives</title>
       <link>https://rdk.github.io/colabfold-swarm-chronicle/dispatches/breaking-2026-12-30-r1-bz2-pass-b44-gates-r5-close-and-nvfp4.html</link>
