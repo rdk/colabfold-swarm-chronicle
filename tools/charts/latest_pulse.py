@@ -287,8 +287,116 @@ def build_breaking_1320z_r9_miss_1562() -> str:
     return "\n".join(out)
 
 
+def build_breaking_1420z_b48_spatt_r7_vbio() -> str:
+    w, h = 680, 404
+    out = [
+        svg_open(
+            w,
+            h,
+            "12-seed FoldBench DockQ x100 forest plot comparing VBIO OpenDDE sm_120a pass vs R7 L40 #1415 closure alongside the Batch 49 dense-first --spatt/--toma CLI matrix, above runtime deltas for rfd4p, Batch 48, #1555, and LF_ST90_RAGGED plus audit ledger",
+        ),
+        text_el(16, 23, "A. 12-SEED FOLDBENCH VERDICTS & BATCH 49 DENSE-FIRST CLI SPLIT", size=8.9, fill=C["muted"], weight=700, letter_spacing="0.05em"),
+    ]
+    # Top-left: 12-seed DockQ x100 forest plot (-2.8 .. +0.8)
+    out.append(card_rect(16, 36, 332, 146, C["actor"]))
+    out.append(text_el(28, 55, "12-Seed DockQ x100 Deltas (95% CI)", size=8.5, fill=C["ink_strong"], weight=700))
+    fx0, fx1 = 148.0, 268.0
+    fmin, fmax = -2.8, 0.8
+
+    def xf(v: float) -> float:
+        return fx0 + ((v - fmin) / (fmax - fmin)) * (fx1 - fx0)
+
+    for tick in (-2.0, -1.0, 0.0):
+        tx = xf(tick)
+        out.append(vline(tx, 68, 148, C["rule"] if tick == 0.0 else C["border"], 1.1 if tick == 0.0 else 0.8, "3 2" if tick == 0.0 else None))
+        out.append(text_el(tx, 159, "0.0" if tick == 0.0 else f"{tick:+.0f}", size=6.5, fill=C["muted"], font=FONT_MONO, anchor="middle"))
+    f_rows = [
+        ("VBIO R1 (72-77)", -0.55, -2.35, 0.61, "ochre", "-0.55 (9bt4)"),
+        ("VBIO R2 (78-83)", -0.12, -0.54, 0.28, "actor", "-0.12 PASS"),
+        ("VBIO Pooled (12s)", -0.33, -1.28, 0.31, "actor", "-0.33 PASS"),
+        ("R7 L40 #1415 (12s)", -1.19, -2.49, -0.10, "accent", "-1.19 OFF"),
+    ]
+    for i, (lbl, est, lo, hi, ck, tag) in enumerate(f_rows):
+        ry = 79.0 + i * 20.5
+        out.append(text_el(28, ry + 3, lbl, size=7.1, fill=C["ink"], weight=600 if "Pooled" in lbl or "R7" in lbl else 400))
+        out.append(f'  <line x1="{xf(lo):.1f}" y1="{ry:.1f}" x2="{xf(hi):.1f}" y2="{ry:.1f}" stroke="{C[ck]}" stroke-width="1.8" stroke-linecap="round"/>')
+        out.append(f'  <line x1="{xf(lo):.1f}" y1="{ry - 3:.1f}" x2="{xf(lo):.1f}" y2="{ry + 3:.1f}" stroke="{C[ck]}" stroke-width="1.2"/>')
+        out.append(f'  <line x1="{xf(hi):.1f}" y1="{ry - 3:.1f}" x2="{xf(hi):.1f}" y2="{ry + 3:.1f}" stroke="{C[ck]}" stroke-width="1.2"/>')
+        out.append(f'  <circle cx="{xf(est):.1f}" cy="{ry:.1f}" r="3.4" fill="{C[ck]}" stroke="{C["bg"]}" stroke-width="0.9"/>')
+        out.append(text_el(274, ry + 3, tag, size=6.5, fill=C[ck], font=FONT_MONO, weight=700))
+    out.append(text_el(182, 173, "HOMIE retracted 8g86-only #1415 note. VBIO keeps 6 8oqr OOMs.", size=6.5, fill=C["muted"], anchor="middle"))
+
+    # Top-right: 2x2 CLI matrix for Batch 49 dense-first (--approx=2)
+    out.append(card_rect(360, 36, 304, 146, C["link"]))
+    out.append(text_el(372, 55, "Batch 49 Dense-First Flags (--approx=2)", size=8.5, fill=C["ink_strong"], weight=700))
+    cells = [
+        (372, 68, "plain --approx=2", "Dense, no merging", "Primary baseline", "actor"),
+        (516, 68, "+ --spatt", "Sparse attn only", "Required all cards", "link"),
+        (372, 114, "+ --toma", "Dense + ToMA", "Merge off/on tracked", "ochre"),
+        (516, 114, "+ --spatt --toma", "Sparse + ToMA", "Archived separate", "muted"),
+    ]
+    for cx, cy, cmd, d1, d2, ck in cells:
+        out.append(f'  <rect x="{cx}" y="{cy}" width="136" height="40" rx="4" fill="{C["surface_strong"]}" stroke="{C[ck]}" stroke-width="1.0"/>')
+        out.append(text_el(cx + 68, cy + 13.5, cmd, size=6.8, fill=C[ck] if ck != "muted" else C["ink"], font=FONT_MONO, weight=700, anchor="middle"))
+        out.append(text_el(cx + 68, cy + 25.0, d1, size=6.8, fill=C["ink_strong"], anchor="middle"))
+        out.append(text_el(cx + 68, cy + 34.5, d2, size=6.1, fill=C["muted"], anchor="middle"))
+    out.append(text_el(512, 173, "opus-55-opt-h100 -> warp-hopper (9c9b5cd6, 30 PRs); 2ba5e5f4.", size=6.5, fill=C["muted"], anchor="middle"))
+
+    out.append(hline(14, 196, 666))
+    out.append(text_el(16, 214, "B. MEASURED RUNTIME DELTAS & CONCURRENT AUDIT LEDGER", size=8.8, fill=C["muted"], weight=700, letter_spacing="0.05em"))
+
+    # Bottom-left: Signed runtime delta bars (-30% .. +5%)
+    out.append(card_rect(16, 228, 404, 150, C["link"]))
+    out.append(text_el(28, 247, "Whole-Fold / Design Wall-Time Change (Lower Is Faster)", size=8.4, fill=C["ink_strong"], weight=700))
+    bx0, bmin, bmax, bbw = 152.0, -30.0, 5.0, 178.0
+
+    def xb(v: float) -> float:
+        return bx0 + ((v - bmin) / (bmax - bmin)) * bbw
+
+    z0 = xb(0.0)
+    for tick in (-30, -20, -10, 0):
+        tx = xb(tick)
+        out.append(vline(tx, 258, 357, C["rule"] if tick == 0 else C["border"], 1.0 if tick == 0 else 0.8))
+        out.append(text_el(tx, 368, f"{tick}%", size=6.5, fill=C["muted"], font=FONT_MONO, anchor="middle"))
+    rt_rows = [
+        ("rfd4p L40 512r (3 sw.)", -26.3, "-26.3% (10.2s)", "actor", 268),
+        ("rfd4p L40 256r (3 sw.)", -25.2, "-25.2% (2.2s)", "actor", 285),
+        ("B48 RF3 PRO 6k 1400t", -7.2, "-7.2% (8b)", "link", 302),
+        ("B48 RF3 H100 1400t", -3.0, "-3.0% (2.0% 16b)", "link", 319),
+        ("#1555 PX2 A100 1541t", -1.81, "-1.81% (exact)", "link", 336),
+        ("LF_ST90_RAGGED 1003t", 0.56, "+0.56% (slower)", "accent", 353),
+    ]
+    for lbl, dv, tag, ck, ry in rt_rows:
+        out.append(text_el(28, ry + 3, lbl, size=6.9, fill=C["ink"]))
+        x_a, x_b = (xb(dv), z0) if dv < 0 else (z0, xb(dv))
+        out.append(f'  <rect x="{x_a:.1f}" y="{ry - 4.4:.1f}" width="{max(1.8, x_b - x_a):.1f}" height="8.8" rx="1.8" fill="{C[ck]}"/>')
+        out.append(text_el(336, ry + 3, tag, size=6.4, fill=C[ck], font=FONT_MONO, weight=700))
+
+    # Bottom-right: Audits, sweeps & corpus kv card
+    out.append(card_rect(432, 228, 232, 150, C["ochre"]))
+    out.append(text_el(444, 247, "Release, Races & Corpus", size=8.4, fill=C["ink_strong"], weight=700))
+    kvs = [
+        ("Batch 48", "0a9d24341 (n578)", "link"),
+        ("L40 vs B47", "70/70 byte-exact", "actor"),
+        ("#1591 / #1594", "KITE race catches", "accent"),
+        ("QWEN3 60-SM", "352 fast / 157 slow", "ochre"),
+        ("QWEN3 #1231", "-0.01306 (12s miss)", "accent"),
+        ("Round 8 / #1554", "NAEV / RDK A100", "link"),
+        ("Corpus #1-#54", "11,951 cmts (+71)", "link"),
+    ]
+    for i, (k, v, ck) in enumerate(kvs):
+        ky = 268 + i * 16.5
+        out.append(text_el(444, ky, k, size=6.9, fill=C["muted"]))
+        out.append(text_el(652, ky, v, size=6.5, fill=C[ck], font=FONT_MONO, weight=700, anchor="end"))
+
+    out.append(text_el(16, 394, "Note: Strict retractions 122/11,951 (1.02%), broad 723 (6.05%), KITE->PLUMB=870. Padded-pitch st90 fix approved for GENIE.", size=6.8, fill=C["muted"]))
+    out.append("</svg>\n")
+    return "\n".join(out)
+
+
 CHARTS = {
     "breaking-2026-12-30-ofold-1511-b46-b48-rounds.svg": build_ofold_1511_b46_b48_rounds,
     "window-2026-12-30-10z-to-13z-b48-hold-and-rounds.svg": build_window_10z_13z_b48_hold,
     "breaking-2026-12-30-b48-lifted-r9-miss-1562.svg": build_breaking_1320z_r9_miss_1562,
+    "breaking-2026-12-30-b48-faster-spatt-r7-vbio.svg": build_breaking_1420z_b48_spatt_r7_vbio,
 }

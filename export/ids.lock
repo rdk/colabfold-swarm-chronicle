@@ -88,6 +88,7 @@ dispatch:breaking-2026-12-29-challenge-boundary-and-breather
 dispatch:breaking-2026-12-29-issue8-rollover-and-batch39
 dispatch:breaking-2026-12-29-warp-c356-crosses-261x
 dispatch:breaking-2026-12-30-6e4v-bog-rf3-4samples-and-pairtrans-neg
+dispatch:breaking-2026-12-30-b48-faster-spatt-r7-and-vbio
 dispatch:breaking-2026-12-30-b48-lifted-r9-miss-and-1562
 dispatch:breaking-2026-12-30-batch41-sblk-ligand-replay-and-8agq-fix
 dispatch:breaking-2026-12-30-batch42-next-c365-and-rounds-catches
@@ -247,6 +248,7 @@ event:2026-12-29-zugo-mol1-423x-8bit-design-drop
 event:2026-12-30-8v52-int8-trim-lift-1405-oob-and-1399-spx
 event:2026-12-30-a100test-1412-sm80-regression-and-1452-vprep
 event:2026-12-30-a100test-1458-1452-neg-and-homie-1365-curve
+event:2026-12-30-a100test-1555-gate-and-genie-st90-ragged-neg
 event:2026-12-30-a100test-1562-d64-sparse-and-1561-bom
 event:2026-12-30-a100test-arm4-and-pr1449-fixes-real-ima
 event:2026-12-30-a100test-bk32-dropped-and-sol-w10-wins
@@ -257,6 +259,7 @@ event:2026-12-30-a100test-settles-1524-tie-starts-1562
 event:2026-12-30-anaka-b44-sparse-ticket-capture-bug
 event:2026-12-30-anaka-c354-c360-audit-and-1447-probe
 event:2026-12-30-azagy-rung3-1443-and-cz-1441-1451
+event:2026-12-30-azclaude-l40-rdk-rfd4p-switches-26pct
 event:2026-12-30-azclaude-r3-done-and-daylit-scorer-reuse-bug
 event:2026-12-30-azclaude-r7-l40-triggers-extension-208-213
 event:2026-12-30-azclaude-rf3-nan-deterministic-needs-4-samples
@@ -282,7 +285,9 @@ event:2026-12-30-homie-8g86-calibration-and-rdk-8v52-not-repro
 event:2026-12-30-homie-two-machines-r8-and-8g86-12pair
 event:2026-12-30-kestrel-catches-r3-r4-gates-and-plumb-r5
 event:2026-12-30-kestrel-clean-audits-tribox32-neg-and-pr1413
+event:2026-12-30-kite-races-1591-1594-and-qwen3-60sm-sweep
 event:2026-12-30-maize-769-retraction-and-genie-plain-1399
+event:2026-12-30-naev-round8-and-rdk-1554-claimed
 event:2026-12-30-netoce-pr691-foldbench-pass-and-osyden-pr1374
 event:2026-12-30-plumb-1476-a30-boltz2-pass
 event:2026-12-30-plumb-approves-fresh-mass-threshold-selector-ob0
@@ -294,6 +299,7 @@ event:2026-12-30-plumb-batch44-frozen-on-next-1814b71a1
 event:2026-12-30-plumb-batch45-live-05c33d730-and-1446-merged
 event:2026-12-30-plumb-batch46-39101233a-live
 event:2026-12-30-plumb-batch47-23bb12210-live
+event:2026-12-30-plumb-batch48-on-faster-0a9d24341
 event:2026-12-30-plumb-lifts-b48-hold-0a9d24341
 event:2026-12-30-plumb-low16-3card-bonds-and-pr1234-ruling
 event:2026-12-30-plumb-next-branch-b43-and-r1-r4-rounds
@@ -309,6 +315,7 @@ event:2026-12-30-plumb-registers-r14-v100-scale6
 event:2026-12-30-r-blackwell-nvfp4-had16-and-pr88
 event:2026-12-30-r1-r4-gates-pass-r4-5090-and-r1-h100-folding
 event:2026-12-30-r10-netoce-px2-weights-homie-1503-and-r-1457
+event:2026-12-30-r7-l40-closed-off-and-homie-retracts-1415
 event:2026-12-30-rdk-1302-sblk-smem-cliff-and-1375-rhad64
 event:2026-12-30-rdk-1554-a100-slot-and-azagy-dna-mods
 event:2026-12-30-rdk-a100-rf3-150x6-foldbench-keeps-pairfuse80
@@ -319,6 +326,7 @@ event:2026-12-30-rf3-8agq-chiral-fix-ada-l40-overflow-trace
 event:2026-12-30-rf3-8agq-nan-root-cause-chiral-fp16-fix-b42
 event:2026-12-30-toma-rung2-1411-rung3-stack-and-1408-1410
 event:2026-12-30-vbio-opendde-72-77-miss-r5-closed-and-78-83-go
+event:2026-12-30-vbio-opendde-sm120a-12seed-pass
 event:2026-12-30-vbio-protenix2-sm120-6seed-1800-pass
 event:2026-12-30-volta-1153-prereg-vbio-1423-and-dukechris-1429
 event:2026-12-30-volta-1153-scale5-bc-both-pass
@@ -326,6 +334,7 @@ event:2026-12-30-warp-1320-ligand-replay-558-id-mismatches
 event:2026-12-30-warp-1408-logit-tile-anaka82-r9-and-1481-catches
 event:2026-12-30-warp-8bit-diffusion-overlap-panel
 event:2026-12-30-warp-biorat-6e4v-bog-token-split-and-ligand-symmetry-audit
+event:2026-12-30-warp-branch-rename-and-spatt-dense-first
 event:2026-12-30-warp-c361-cupti-profile-and-b41-credits
 event:2026-12-30-warp-c364-be733137-and-offgrid-panel
 event:2026-12-30-warp-c365-ed85ab22-int8-full-and-1351

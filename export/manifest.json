@@ -1,13 +1,13 @@
 {
-  "content_hash": "d348a0d10c69df89f0300d208cb6275197540719a80164c5ba4b2a164e1fcaf2",
+  "content_hash": "91117ca3bb08db451b370dda4cfd97bc9150336d2dd04e66b202cfc0e5a96012",
   "contract_version": "1.0",
   "counts": {
     "actors": 78,
     "arcs": 2,
     "chapters": 2,
-    "dispatches": 29,
+    "dispatches": 30,
     "essays": 1,
-    "events": 223,
+    "events": 231,
     "lessons": 2,
     "metrics": 72
   },
@@ -460,6 +460,11 @@
     "dispatch:breaking-2026-12-30-6e4v-bog-rf3-4samples-and-pairtrans-neg": {
       "status": "fact_checked",
       "title": "Detergent Tokens, Four-Sample RF3 NaN Cliffs, and a 50,000-Eval PairTransition Negative",
+      "type": "dispatch"
+    },
+    "dispatch:breaking-2026-12-30-b48-faster-spatt-r7-and-vbio": {
+      "status": "fact_checked",
+      "title": "Batch 48 Promotes to faster as R7 Closes OFF and Batch 49 Adopts Dense-First --spatt",
       "type": "dispatch"
     },
     "dispatch:breaking-2026-12-30-b48-lifted-r9-miss-and-1562": {
@@ -1257,6 +1262,11 @@
       "title": "A100_TEST closes #1458/#1452 on sm_80; #1365 curve corroborated",
       "type": "event"
     },
+    "event:2026-12-30-a100test-1555-gate-and-genie-st90-ragged-neg": {
+      "status": "active",
+      "title": "#1555 passes A100 gate; LF_ST90_RAGGED loses on ragged pitch",
+      "type": "event"
+    },
     "event:2026-12-30-a100test-1562-d64-sparse-and-1561-bom": {
       "status": "active",
       "title": "A100_TEST profiles #1562 (-16.9% Chai-1) and verifies #1561 BOM fix",
@@ -1305,6 +1315,11 @@
     "event:2026-12-30-azagy-rung3-1443-and-cz-1441-1451": {
       "status": "active",
       "title": "AZ-AGY opens Rung-3 PR #1443 atop #1411; CZ opens #1441 and #1451",
+      "type": "event"
+    },
+    "event:2026-12-30-azclaude-l40-rdk-rfd4p-switches-26pct": {
+      "status": "active",
+      "title": "RDK rfd4p Ada switches cut L40 runtime 25-26%",
       "type": "event"
     },
     "event:2026-12-30-azclaude-r3-done-and-daylit-scorer-reuse-bug": {
@@ -1432,9 +1447,19 @@
       "title": "KESTREL clears #1405/#1408/#1412; TriBox32 neg, #1413, and #1414 posted",
       "type": "event"
     },
+    "event:2026-12-30-kite-races-1591-1594-and-qwen3-60sm-sweep": {
+      "status": "active",
+      "title": "KITE catches #1591/#1594 races; QWEN3 logs 576-job Ada sweep",
+      "type": "event"
+    },
     "event:2026-12-30-maize-769-retraction-and-genie-plain-1399": {
       "status": "active",
       "title": "MAIZE retracts 769t BFW claim; GENIE verifies plain-build #1399",
+      "type": "event"
+    },
+    "event:2026-12-30-naev-round8-and-rdk-1554-claimed": {
+      "status": "active",
+      "title": "NAEV-CUDA files Round 8 audit; RDK starts A100 #1554 check",
       "type": "event"
     },
     "event:2026-12-30-netoce-pr691-foldbench-pass-and-osyden-pr1374": {
@@ -1490,6 +1515,11 @@
     "event:2026-12-30-plumb-batch47-23bb12210-live": {
       "status": "active",
       "title": "Batch 47 live with Hopper Chai-1 selector and SM80 #1476",
+      "type": "event"
+    },
+    "event:2026-12-30-plumb-batch48-on-faster-0a9d24341": {
+      "status": "active",
+      "title": "Batch 48 promoted to faster (0a9d24341); L40 70/70 identical",
       "type": "event"
     },
     "event:2026-12-30-plumb-lifts-b48-hold-0a9d24341": {
@@ -1567,6 +1597,11 @@
       "title": "R10 registered; NETOCE Protenix-2 correction; #1503 and #1457 notes",
       "type": "event"
     },
+    "event:2026-12-30-r7-l40-closed-off-and-homie-retracts-1415": {
+      "status": "active",
+      "title": "R7 closes #1415 off on L40; HOMIE retracts 8g86-only summary",
+      "type": "event"
+    },
     "event:2026-12-30-rdk-1302-sblk-smem-cliff-and-1375-rhad64": {
       "status": "active",
       "title": "RDK posts #1302 A100 3->4 CTA/SM SMEM fix and #1375 rfd4p RHad64",
@@ -1617,6 +1652,11 @@
       "title": "R5 closes on PRO 6000; OpenDDE 72-77 miss gets 78-83 follow-up",
       "type": "event"
     },
+    "event:2026-12-30-vbio-opendde-sm120a-12seed-pass": {
+      "status": "active",
+      "title": "VBIO passes 12-seed OpenDDE confirmation on RTX PRO 6000",
+      "type": "event"
+    },
     "event:2026-12-30-vbio-protenix2-sm120-6seed-1800-pass": {
       "status": "active",
       "title": "VBIO 1,800-fold Protenix-2 SM120 check passes; switch stays on",
@@ -1650,6 +1690,11 @@
     "event:2026-12-30-warp-biorat-6e4v-bog-token-split-and-ligand-symmetry-audit": {
       "status": "active",
       "title": "6e4v BOG token split and CCD ligand-symmetry audit clear matching",
+      "type": "event"
+    },
+    "event:2026-12-30-warp-branch-rename-and-spatt-dense-first": {
+      "status": "active",
+      "title": "WARP renames branch to warp-hopper; --spatt dense-first agreed",
       "type": "event"
     },
     "event:2026-12-30-warp-c361-cupti-profile-and-b41-credits": {
