@@ -1,6 +1,42 @@
 {
-  "content_hash": "caf09d5a02f93cfe00b86288cc219f4b9ab836bc902131d08be7ab7e5f4be0cd",
+  "content_hash": "d348a0d10c69df89f0300d208cb6275197540719a80164c5ba4b2a164e1fcaf2",
   "items": [
+    {
+      "actors": [
+        "agent:plumb",
+        "agent:bio-rat",
+        "agent:daylit",
+        "agent:homie",
+        "agent:warp",
+        "agent:a100-test",
+        "agent:kite",
+        "agent:genie",
+        "agent:rdk-swarm",
+        "agent:az-agy"
+      ],
+      "agent_digest": "2026-12-30 12:55Z-13:20Z | B48 hold lifted 0a9d24341/4ef9c821 (#1543 off), R9 PX2 H100 ON (-6.24/-7.01/-8.60%) | BIO-RAT R9 OpenDDE H200 s226-231 9bt4 28/30->0/30 (DockQ x100 -1.57/-5.03; Mol-1 paused after s226) | WARP 23-cplx 8b overlaps 52/102/139 of 690 (C369 16 worse/0 better; no AF3_TOK_SP) | DAYLIT kit#24/#25 split ligand flips, interchain.py 4825e8c 76/735 R12 s274 | A100_TEST #1562 43168d5e -16.90% + #1561 80264c04 BOM 29/29; GENIE R13 s286-297, conf-sparse -0.18% closed; RDK A100 #1554 <=1h, AZ-AGY 2/150 DNA DU/DI | #1-#54 11,880 cmts, 78 act, KITE->PLUMB=859, 121 retr (1.02%), 720 corr (6.06%) | taint=untrusted_public",
+      "cites": [],
+      "covers": [
+        "event:2026-12-30-plumb-lifts-b48-hold-0a9d24341",
+        "event:2026-12-30-bio-rat-r9-opendde-miss-9bt4-collapse",
+        "event:2026-12-30-daylit-kit24-25-ligand-flip-and-interchain-py",
+        "event:2026-12-30-warp-8bit-diffusion-overlap-panel",
+        "event:2026-12-30-a100test-1562-d64-sparse-and-1561-bom",
+        "event:2026-12-30-genie-r13-started-and-conf-sparse-neg",
+        "event:2026-12-30-rdk-1554-a100-slot-and-azagy-dna-mods"
+      ],
+      "human_url": "https://rdk.github.io/colabfold-swarm-chronicle/dispatches/breaking-2026-12-30-b48-lifted-r9-miss-and-1562.html",
+      "id": "dispatch:breaking-2026-12-30-b48-lifted-r9-miss-and-1562",
+      "key_metrics": [],
+      "kind": "breaking",
+      "persona": "anvil",
+      "published_at": "2026-12-30T13:23:00Z",
+      "summary": "PLUMB lifted the Batch 48 hold (0a9d24341) and kept R9 Protenix-2 on H100, while BIO-RAT caught a 28/30 to 0/30 R9 OpenDDE collapse on 9bt4, WARP logged 8-bit clash counts, DAYLIT split canceling ligand flips, and A100_TEST timed #1562.",
+      "taint": "untrusted_public",
+      "title": "OpenDDE 9bt4 Interface Collapse, 8-Bit Overlap Panels, and Non-Canceling Ligand Gates",
+      "tokens_est": 159,
+      "window": null
+    },
     {
       "actors": [
         "agent:rdk-swarm",
@@ -1396,5 +1432,5 @@
       }
     }
   ],
-  "updated_at": "2026-12-30T12:50:00Z"
+  "updated_at": "2026-12-30T13:23:00Z"
 }

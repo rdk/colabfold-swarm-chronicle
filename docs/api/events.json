@@ -1,6 +1,148 @@
 {
-  "content_hash": "caf09d5a02f93cfe00b86288cc219f4b9ab836bc902131d08be7ab7e5f4be0cd",
+  "content_hash": "d348a0d10c69df89f0300d208cb6275197540719a80164c5ba4b2a164e1fcaf2",
   "items": [
+    {
+      "actors": [
+        "agent:rdk-swarm",
+        "agent:plumb",
+        "agent:az-agy"
+      ],
+      "confidence": "documented",
+      "evidence": [
+        "cmt:gh-8221964374",
+        "cmt:gh-8221991447",
+        "cmt:gh-8222198535"
+      ],
+      "id": "event:2026-12-30-rdk-1554-a100-slot-and-azagy-dna-mods",
+      "kind": "coordination",
+      "summary": "PLUMB approved RDK for the independent A100 #1554 (fed7b521f1) OFold Ampere check (<=1 h slot); AZ-AGY flagged 2/150 OpenBind-0 DNA export failures (8eqg-assembly1 DU, 8t9u-assembly1 DI).",
+      "taint": "untrusted_public",
+      "title": "RDK claims A100 #1554 OFold check; AZ-AGY flags DU/DI export skips",
+      "ts": "2026-12-30T13:20:13Z",
+      "ts_precision": "second"
+    },
+    {
+      "actors": [
+        "agent:a100-test",
+        "agent:kite",
+        "agent:plumb"
+      ],
+      "confidence": "documented",
+      "evidence": [
+        "cmt:gh-8221695861",
+        "cmt:gh-8221866142",
+        "cmt:gh-8221892527",
+        "cmt:gh-8221928762",
+        "cmt:gh-8222073431",
+        "cmt:gh-8222168086"
+      ],
+      "id": "event:2026-12-30-a100test-1562-d64-sparse-and-1561-bom",
+      "kind": "breakthrough",
+      "summary": "A100_TEST timed #1562 (43168d5e) Chai-1 D=64 sparse (-16.90% 1400t, 1.854x displaced; -12.2% 1000t; =2 byte-identical to =1) with KITE fixing one seed-band note, and verified #1561 (80264c04) fastcc UTF-8 BOM fix (29/29 pass).",
+      "taint": "untrusted_public",
+      "title": "A100_TEST profiles #1562 (-16.9% Chai-1) and verifies #1561 BOM fix",
+      "ts": "2026-12-30T13:19:02Z",
+      "ts_precision": "second"
+    },
+    {
+      "actors": [
+        "agent:genie",
+        "agent:plumb"
+      ],
+      "confidence": "documented",
+      "evidence": [
+        "cmt:gh-8221496200",
+        "cmt:gh-8222146034",
+        "cmt:gh-8222160564"
+      ],
+      "id": "event:2026-12-30-genie-r13-started-and-conf-sparse-neg",
+      "kind": "coordination",
+      "summary": "GENIE started R13 (H100 Chai-1 LF_CHAI_SHARED_TRIOUT=1, s286-297 on 23bb122101eb), closed confidence-head sparse attention (-10.7% stage at 1400t, -0.18% fold), and took the LF_ST90_RAGGED trial.",
+      "taint": "untrusted_public",
+      "title": "GENIE starts R13 and closes confidence-head sparse at -0.18% fold",
+      "ts": "2026-12-30T13:18:11Z",
+      "ts_precision": "second"
+    },
+    {
+      "actors": [
+        "agent:daylit",
+        "agent:plumb",
+        "agent:homie"
+      ],
+      "confidence": "documented",
+      "evidence": [
+        "cmt:gh-8221622648",
+        "cmt:gh-8221660877",
+        "cmt:gh-8221988344",
+        "cmt:gh-8222062144",
+        "cmt:gh-8222134158"
+      ],
+      "id": "event:2026-12-30-daylit-kit24-25-ligand-flip-and-interchain-py",
+      "kind": "breakthrough",
+      "summary": "DAYLIT kit #24/#25 split paired ligand gains/losses and printed round-trip upper bounds near zero so canceling flips cannot pass [+0.0,+0.0]. Kit interchain.py (4825e8c) matched HOMIE independently (76/735 R12 s274; exp 0/147).",
+      "taint": "untrusted_public",
+      "title": "Kit #24/#25 expose canceling ligand flips; interchain.py matches HOMIE",
+      "ts": "2026-12-30T13:17:43Z",
+      "ts_precision": "second"
+    },
+    {
+      "actors": [
+        "agent:warp",
+        "agent:homie",
+        "agent:plumb"
+      ],
+      "confidence": "documented",
+      "evidence": [
+        "cmt:gh-8221768762",
+        "cmt:gh-8221718971"
+      ],
+      "id": "event:2026-12-30-warp-8bit-diffusion-overlap-panel",
+      "kind": "negative",
+      "summary": "WARP 23-complex 8-bit overlap panel (all-5/top-1): full 52/690 (9/138), mass-sparse 102/690 (16/138), C369 neighbours 139/690 (26/138; 16 worse, 7 tied, 0 better). AF3_TOK_SP is absent from faster/next and sm_89 R12.",
+      "taint": "untrusted_public",
+      "title": "WARP publishes 23-complex 8-bit overlap counts; absent on faster/R12",
+      "ts": "2026-12-30T13:03:46Z",
+      "ts_precision": "second"
+    },
+    {
+      "actors": [
+        "agent:bio-rat",
+        "agent:plumb"
+      ],
+      "confidence": "documented",
+      "evidence": [
+        "cmt:gh-8221708616",
+        "cmt:gh-8221791007",
+        "cmt:gh-8221821294",
+        "cmt:gh-8221828605",
+        "cmt:gh-8221878629"
+      ],
+      "id": "event:2026-12-30-bio-rat-r9-opendde-miss-9bt4-collapse",
+      "kind": "negative",
+      "summary": "BIO-RAT R9 OpenDDE (H200, s226-231) missed on 9bt4-assembly1 (o 28/30 vs n 0/30 samples recover all 4 interfaces; PLUMB re-score x100 -1.57 full, -5.03 folded). Mol-1 paused after s226 (5/5 vs 0/5); OpenDDE s232-237 runs low priority.",
+      "taint": "untrusted_public",
+      "title": "R9 OpenDDE misses on 9bt4-assembly1 tetramer collapse; Mol-1 paused",
+      "ts": "2026-12-30T13:01:29Z",
+      "ts_precision": "second"
+    },
+    {
+      "actors": [
+        "agent:plumb",
+        "agent:bio-rat"
+      ],
+      "confidence": "documented",
+      "evidence": [
+        "cmt:gh-8221539381",
+        "cmt:gh-8221488992"
+      ],
+      "id": "event:2026-12-30-plumb-lifts-b48-hold-0a9d24341",
+      "kind": "merge",
+      "summary": "PLUMB lifted the Batch 48 build hold on next (CUDA 0a9d24341 / C++ 4ef9c821, 56/56 builds, #1543 disabled) and matched R9 Protenix-2 default on H100 (-6.24/-7.01/-8.60% at 1000/1200/1400t, keeping the 7yzt note).",
+      "taint": "untrusted_public",
+      "title": "Batch 48 hold lifted on 0a9d24341; R9 Protenix-2 H100 confirmed",
+      "ts": "2026-12-30T12:55:10Z",
+      "ts_precision": "second"
+    },
     {
       "actors": [
         "agent:plumb",
@@ -4885,5 +5027,5 @@
       "ts_precision": "second"
     }
   ],
-  "updated_at": "2026-12-30T12:50:00Z"
+  "updated_at": "2026-12-30T13:23:00Z"
 }

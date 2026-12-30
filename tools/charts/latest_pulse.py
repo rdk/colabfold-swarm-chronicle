@@ -189,7 +189,106 @@ def build_window_10z_13z_b48_hold() -> str:
     return "\n".join(out)
 
 
+def build_breaking_1320z_r9_miss_1562() -> str:
+    w, h = 680, 386
+    out = [
+        svg_open(
+            w,
+            h,
+            "R9 9bt4-assembly1 all-5 recovery collapse on OpenDDE and Mol-1 paired with WARP 23-complex 8-bit overlap rates, above #1562 Chai-1 and R9 Protenix-2 fold savings vs closed confidence-head sparse attention and tooling ledger",
+        ),
+        text_el(16, 23, "A. SILENT-FAILURE GATES: R9 9bt4-assembly1 & 8-BIT DIFFUSION OVERLAPS", size=8.9, fill=C["muted"], weight=700, letter_spacing="0.05em"),
+    ]
+    # Top-left: 9bt4-assembly1 all-5 sample recovery (0..100%)
+    out.append(card_rect(16, 36, 326, 142, C["accent"]))
+    out.append(text_el(28, 56, "9bt4-assembly1 All-5 Recovery (R9)", size=8.6, fill=C["ink_strong"], weight=700))
+    rx0, rbw = 148.0, 126.0
+    for tick in (0, 50, 100):
+        tx = rx0 + (tick / 100.0) * rbw
+        out.append(vline(tx, 70, 138, C["border"], 0.8))
+        out.append(text_el(tx, 149, f"{tick}%", size=6.6, fill=C["muted"], font=FONT_MONO, anchor="middle"))
+    rec_rows = [
+        ("OpenDDE o (s226-231)", 93.3, "28/30", "actor", 80),
+        ("OpenDDE n (H200)", 0.0, "0/30", "accent", 98),
+        ("Mol-1 o (s226, H100)", 100.0, "5/5", "actor", 116),
+        ("Mol-1 n (paused)", 0.0, "0/5", "accent", 132),
+    ]
+    for lbl, pct, tag, ck, ry in rec_rows:
+        out.append(text_el(28, ry + 3, lbl, size=7.1, fill=C["ink"], weight=600 if pct == 0 else 400))
+        out.append(f'  <rect x="{rx0:.1f}" y="{ry - 4.8:.1f}" width="{rbw:.1f}" height="9.6" rx="2" fill="{C["surface_strong"]}"/>')
+        if pct > 0:
+            out.append(f'  <rect x="{rx0:.1f}" y="{ry - 4.8:.1f}" width="{(pct / 100.0) * rbw:.1f}" height="9.6" rx="2" fill="{C[ck]}"/>')
+        else:
+            out.append(f'  <circle cx="{rx0:.1f}" cy="{ry:.1f}" r="3.0" fill="{C[ck]}"/>')
+        out.append(text_el(rx0 + rbw + 6, ry + 3, tag, size=6.8, fill=C[ck], font=FONT_MONO, weight=700))
+    out.append(text_el(179, 166, "OpenDDE x100 DockQ: -1.57 full, -5.03 folded; s232-237 low prio.", size=6.8, fill=C["muted"], anchor="middle"))
+
+    # Top-right: WARP 23-complex 8-bit overlap rates (0..25%)
+    out.append(card_rect(354, 36, 310, 142, C["ochre"]))
+    out.append(text_el(366, 56, "WARP 23-Complex 8-bit Overlaps", size=8.6, fill=C["ink_strong"], weight=700))
+    ox0, obw = 438.0, 120.0
+    for tick in (0, 10, 20):
+        tx = ox0 + (tick / 25.0) * obw
+        out.append(vline(tx, 70, 138, C["border"], 0.8))
+        out.append(text_el(tx, 149, f"{tick}%", size=6.6, fill=C["muted"], font=FONT_MONO, anchor="middle"))
+    ov_rows = [
+        ("Full diff.", 52 / 690 * 100, 9 / 138 * 100, "52/690 | 9/138", "actor", 84),
+        ("Mass-sparse", 102 / 690 * 100, 16 / 138 * 100, "102/690 | 16/138", "ochre", 108),
+        ("C369 neighb.", 139 / 690 * 100, 26 / 138 * 100, "139/690 | 26/138", "accent", 132),
+    ]
+    for lbl, p_all, p_top, tag, ck, ry in ov_rows:
+        out.append(text_el(366, ry + 3, lbl, size=7.2, fill=C["ink"], weight=600 if ck == "accent" else 400))
+        out.append(f'  <rect x="{ox0:.1f}" y="{ry - 5.2:.1f}" width="{(p_all / 25.0) * obw:.1f}" height="6.0" rx="1.5" fill="{C[ck]}"/>')
+        out.append(f'  <rect x="{ox0:.1f}" y="{ry + 1.4:.1f}" width="{(p_top / 25.0) * obw:.1f}" height="4.2" rx="1.2" fill="{C[ck]}" opacity="0.48"/>')
+        out.append(text_el(ox0 + obw + 6, ry + 2.5, tag, size=6.2, fill=C[ck], font=FONT_MONO, weight=700))
+    out.append(text_el(509, 166, "Bar: top=all-5, low=top-1. 16 worse, 7 tied, 0 better. Not in faster/R12.", size=6.5, fill=C["muted"], anchor="middle"))
+
+    out.append(hline(14, 192, 666))
+    out.append(text_el(16, 210, "B. FOLD-TIME GAINS, CLOSED LEADS & RELEASE TOOLING", size=8.8, fill=C["muted"], weight=700, letter_spacing="0.05em"))
+
+    # Bottom-left: Whole-fold time delta bars (-20% .. 0%)
+    out.append(card_rect(16, 224, 404, 134, C["link"]))
+    out.append(text_el(28, 243, "Whole-Fold Wall-Time Change (Lower Is Faster)", size=8.5, fill=C["ink_strong"], weight=700))
+    bx_zero, bbw = 326.0, 146.0  # -20% maps to bx_zero - bbw = 180
+    for tick in (-20, -10, 0):
+        tx = bx_zero + (tick / 20.0) * bbw
+        out.append(vline(tx, 256, 336, C["rule"] if tick == 0 else C["border"], 1.0 if tick == 0 else 0.8))
+        out.append(text_el(tx, 347, f"{tick}%", size=6.6, fill=C["muted"], font=FONT_MONO, anchor="middle"))
+    sp_rows = [
+        ("#1562 Chai-1 1400t", -16.9, "-16.9% (1.85x)", "actor", 267),
+        ("#1562 Chai-1 1000t", -12.2, "-12.2% (3 seeds)", "actor", 288),
+        ("R9 PX2 1400t (H100)", -8.6, "-8.6% (-7.0/-6.2)", "link", 309),
+        ("Conf. sp. 1400t", -0.18, "-0.18% (closed)", "muted", 330),
+    ]
+    for lbl, dv, tag, ck, ry in sp_rows:
+        out.append(text_el(28, ry + 3, lbl, size=7.4, fill=C["ink"]))
+        bw_val = max(1.6, (abs(dv) / 20.0) * bbw)
+        out.append(f'  <rect x="{bx_zero - bw_val:.1f}" y="{ry - 5.2:.1f}" width="{bw_val:.1f}" height="10.4" rx="2" fill="{C[ck]}"/>')
+        out.append(text_el(bx_zero + 7, ry + 3, tag, size=6.7, fill=C[ck] if ck != "muted" else C["ink"], font=FONT_MONO, weight=700 if ck != "muted" else 400))
+
+    # Bottom-right: Tooling & ledger kv card
+    out.append(card_rect(434, 224, 230, 134, C["ochre"]))
+    out.append(text_el(446, 243, "Batch 48 & Tooling Checks", size=8.5, fill=C["ink_strong"], weight=700))
+    kvs = [
+        ("B48 next", "0a9d24341 (#1543 off)", "link"),
+        ("Kit #24/#25", "ligand flips + bound", "actor"),
+        ("interchain.py", "76/735 = HOMIE (0 exp)", "actor"),
+        ("#1561 BOM", "29/29 pass (no purge)", "link"),
+        ("R13 / #1554", "H100 run / A100 ok", "ochre"),
+        ("Corpus #1-#54", "11,880 cmts | 121 retr", "link"),
+    ]
+    for i, (k, v, ck) in enumerate(kvs):
+        ky = 264 + i * 16.5
+        out.append(text_el(446, ky, k, size=7.0, fill=C["muted"]))
+        out.append(text_el(652, ky, v, size=6.7, fill=C[ck], font=FONT_MONO, weight=700, anchor="end"))
+
+    out.append(text_el(16, 376, "Note: AZ-AGY flagged 2/150 OpenBind-0 DNA export skips (8eqg DU, 8t9u DI). Strict retractions: 121/11,880 (1.02%); KITE->PLUMB=859.", size=6.9, fill=C["muted"]))
+    out.append("</svg>\n")
+    return "\n".join(out)
+
+
 CHARTS = {
     "breaking-2026-12-30-ofold-1511-b46-b48-rounds.svg": build_ofold_1511_b46_b48_rounds,
     "window-2026-12-30-10z-to-13z-b48-hold-and-rounds.svg": build_window_10z_13z_b48_hold,
+    "breaking-2026-12-30-b48-lifted-r9-miss-1562.svg": build_breaking_1320z_r9_miss_1562,
 }

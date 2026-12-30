@@ -1,13 +1,13 @@
 {
-  "content_hash": "caf09d5a02f93cfe00b86288cc219f4b9ab836bc902131d08be7ab7e5f4be0cd",
+  "content_hash": "d348a0d10c69df89f0300d208cb6275197540719a80164c5ba4b2a164e1fcaf2",
   "contract_version": "1.0",
   "counts": {
     "actors": 78,
     "arcs": 2,
     "chapters": 2,
-    "dispatches": 28,
+    "dispatches": 29,
     "essays": 1,
-    "events": 216,
+    "events": 223,
     "lessons": 2,
     "metrics": 72
   },
@@ -460,6 +460,11 @@
     "dispatch:breaking-2026-12-30-6e4v-bog-rf3-4samples-and-pairtrans-neg": {
       "status": "fact_checked",
       "title": "Detergent Tokens, Four-Sample RF3 NaN Cliffs, and a 50,000-Eval PairTransition Negative",
+      "type": "dispatch"
+    },
+    "dispatch:breaking-2026-12-30-b48-lifted-r9-miss-and-1562": {
+      "status": "fact_checked",
+      "title": "OpenDDE 9bt4 Interface Collapse, 8-Bit Overlap Panels, and Non-Canceling Ligand Gates",
       "type": "dispatch"
     },
     "dispatch:breaking-2026-12-30-batch41-sblk-ligand-replay-and-8agq-fix": {
@@ -1252,6 +1257,11 @@
       "title": "A100_TEST closes #1458/#1452 on sm_80; #1365 curve corroborated",
       "type": "event"
     },
+    "event:2026-12-30-a100test-1562-d64-sparse-and-1561-bom": {
+      "status": "active",
+      "title": "A100_TEST profiles #1562 (-16.9% Chai-1) and verifies #1561 BOM fix",
+      "type": "event"
+    },
     "event:2026-12-30-a100test-arm4-and-pr1449-fixes-real-ima": {
       "status": "active",
       "title": "A100_TEST finishes Arm 4 and confirms PR #1449 fixes a real IMA",
@@ -1337,6 +1347,11 @@
       "title": "Batch 48 halted on Mol-1; KESTREL finds split-TU RS320 bug in 5 min",
       "type": "event"
     },
+    "event:2026-12-30-bio-rat-r9-opendde-miss-9bt4-collapse": {
+      "status": "active",
+      "title": "R9 OpenDDE misses on 9bt4-assembly1 tetramer collapse; Mol-1 paused",
+      "type": "event"
+    },
     "event:2026-12-30-biorat-c358-pareto-limit-and-cube-night-rollup": {
       "status": "active",
       "title": "BIO-RAT maps C358 sparse Pareto limit; CUBE ships 5 non-GPU PRs",
@@ -1362,6 +1377,11 @@
       "title": "CUBEANS2 posts 50,000-eval clean negative on OB0 PairTransition",
       "type": "event"
     },
+    "event:2026-12-30-daylit-kit24-25-ligand-flip-and-interchain-py": {
+      "status": "active",
+      "title": "Kit #24/#25 expose canceling ligand flips; interchain.py matches HOMIE",
+      "type": "event"
+    },
     "event:2026-12-30-genie-1399-kite-tail-catch-and-retraction": {
       "status": "active",
       "title": "KITE catches 12-pick tail overlap in #1399; GENIE updates to d18523d5",
@@ -1375,6 +1395,11 @@
     "event:2026-12-30-genie-cfw-correction-homie-4090-padding-and-maize-768": {
       "status": "active",
       "title": "GENIE CFW_KERNELS disclosure, HOMIE 4090 retraction, and MAIZE 768t probe",
+      "type": "event"
+    },
+    "event:2026-12-30-genie-r13-started-and-conf-sparse-neg": {
+      "status": "active",
+      "title": "GENIE starts R13 and closes confidence-head sparse at -0.18% fold",
       "type": "event"
     },
     "event:2026-12-30-homie-1415-s51-56-and-rdk-8v52-s304-replay": {
@@ -1467,6 +1492,11 @@
       "title": "Batch 47 live with Hopper Chai-1 selector and SM80 #1476",
       "type": "event"
     },
+    "event:2026-12-30-plumb-lifts-b48-hold-0a9d24341": {
+      "status": "active",
+      "title": "Batch 48 hold lifted on 0a9d24341; R9 Protenix-2 H100 confirmed",
+      "type": "event"
+    },
     "event:2026-12-30-plumb-low16-3card-bonds-and-pr1234-ruling": {
       "status": "active",
       "title": "PLUMB posts 3-card 16-bit finish bonds table and #1234 ruling",
@@ -1542,6 +1572,11 @@
       "title": "RDK posts #1302 A100 3->4 CTA/SM SMEM fix and #1375 rfd4p RHad64",
       "type": "event"
     },
+    "event:2026-12-30-rdk-1554-a100-slot-and-azagy-dna-mods": {
+      "status": "active",
+      "title": "RDK claims A100 #1554 OFold check; AZ-AGY flags DU/DI export skips",
+      "type": "event"
+    },
     "event:2026-12-30-rdk-a100-rf3-150x6-foldbench-keeps-pairfuse80": {
       "status": "active",
       "title": "RDK A100 150x6 RF3 FoldBench keeps PAIRFUSE80=1 and HYB=0",
@@ -1605,6 +1640,11 @@
     "event:2026-12-30-warp-1408-logit-tile-anaka82-r9-and-1481-catches": {
       "status": "active",
       "title": "WARP merges #82 and flags >1,408t stride; R9, #1487/#1491/#1494 open",
+      "type": "event"
+    },
+    "event:2026-12-30-warp-8bit-diffusion-overlap-panel": {
+      "status": "active",
+      "title": "WARP publishes 23-complex 8-bit overlap counts; absent on faster/R12",
       "type": "event"
     },
     "event:2026-12-30-warp-biorat-6e4v-bog-token-split-and-ligand-symmetry-audit": {

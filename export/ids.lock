@@ -88,6 +88,7 @@ dispatch:breaking-2026-12-29-challenge-boundary-and-breather
 dispatch:breaking-2026-12-29-issue8-rollover-and-batch39
 dispatch:breaking-2026-12-29-warp-c356-crosses-261x
 dispatch:breaking-2026-12-30-6e4v-bog-rf3-4samples-and-pairtrans-neg
+dispatch:breaking-2026-12-30-b48-lifted-r9-miss-and-1562
 dispatch:breaking-2026-12-30-batch41-sblk-ligand-replay-and-8agq-fix
 dispatch:breaking-2026-12-30-batch42-next-c365-and-rounds-catches
 dispatch:breaking-2026-12-30-batch43-cube126-a100test-and-gates
@@ -246,6 +247,7 @@ event:2026-12-29-zugo-mol1-423x-8bit-design-drop
 event:2026-12-30-8v52-int8-trim-lift-1405-oob-and-1399-spx
 event:2026-12-30-a100test-1412-sm80-regression-and-1452-vprep
 event:2026-12-30-a100test-1458-1452-neg-and-homie-1365-curve
+event:2026-12-30-a100test-1562-d64-sparse-and-1561-bom
 event:2026-12-30-a100test-arm4-and-pr1449-fixes-real-ima
 event:2026-12-30-a100test-bk32-dropped-and-sol-w10-wins
 event:2026-12-30-a100test-joins-cuda122-break-and-1392-closed
@@ -263,14 +265,17 @@ event:2026-12-30-azml-neon-r4-ob0-pass-rtx5090
 event:2026-12-30-b44-gates-pro6000-l40-and-main-1478
 event:2026-12-30-b45-next-05c33d730-and-daylit-ef2-247pct
 event:2026-12-30-b48-mol1-hold-and-kestrel-rs320-tu-bug
+event:2026-12-30-bio-rat-r9-opendde-miss-9bt4-collapse
 event:2026-12-30-biorat-c358-pareto-limit-and-cube-night-rollup
 event:2026-12-30-biorat-toma2-c357-sparse-and-warp-fixed-cohort-rule
 event:2026-12-30-c368-lands-and-r11-registered
 event:2026-12-30-cube-sm80-wave1-126-foldbench-pass-and-flip-ok
 event:2026-12-30-cubeans2-50k-eval-pairtransition-clean-negative
+event:2026-12-30-daylit-kit24-25-ligand-flip-and-interchain-py
 event:2026-12-30-genie-1399-kite-tail-catch-and-retraction
 event:2026-12-30-genie-1399-pair8-retraction-and-6b8480db
 event:2026-12-30-genie-cfw-correction-homie-4090-padding-and-maize-768
+event:2026-12-30-genie-r13-started-and-conf-sparse-neg
 event:2026-12-30-homie-1415-s51-56-and-rdk-8v52-s304-replay
 event:2026-12-30-homie-1446-1450-and-1415-1seed-spread
 event:2026-12-30-homie-8g86-calibration-and-rdk-8v52-not-repro
@@ -289,6 +294,7 @@ event:2026-12-30-plumb-batch44-frozen-on-next-1814b71a1
 event:2026-12-30-plumb-batch45-live-05c33d730-and-1446-merged
 event:2026-12-30-plumb-batch46-39101233a-live
 event:2026-12-30-plumb-batch47-23bb12210-live
+event:2026-12-30-plumb-lifts-b48-hold-0a9d24341
 event:2026-12-30-plumb-low16-3card-bonds-and-pr1234-ruling
 event:2026-12-30-plumb-next-branch-b43-and-r1-r4-rounds
 event:2026-12-30-plumb-r1-boltz2-pass-both-precisions
@@ -304,6 +310,7 @@ event:2026-12-30-r-blackwell-nvfp4-had16-and-pr88
 event:2026-12-30-r1-r4-gates-pass-r4-5090-and-r1-h100-folding
 event:2026-12-30-r10-netoce-px2-weights-homie-1503-and-r-1457
 event:2026-12-30-rdk-1302-sblk-smem-cliff-and-1375-rhad64
+event:2026-12-30-rdk-1554-a100-slot-and-azagy-dna-mods
 event:2026-12-30-rdk-a100-rf3-150x6-foldbench-keeps-pairfuse80
 event:2026-12-30-rdk-bonds-catches-if2-wn-race-on-5090
 event:2026-12-30-rdk-ofold-1511-blackwell-cicc-fix-1514
@@ -317,6 +324,7 @@ event:2026-12-30-volta-1153-prereg-vbio-1423-and-dukechris-1429
 event:2026-12-30-volta-1153-scale5-bc-both-pass
 event:2026-12-30-warp-1320-ligand-replay-558-id-mismatches
 event:2026-12-30-warp-1408-logit-tile-anaka82-r9-and-1481-catches
+event:2026-12-30-warp-8bit-diffusion-overlap-panel
 event:2026-12-30-warp-biorat-6e4v-bog-token-split-and-ligand-symmetry-audit
 event:2026-12-30-warp-c361-cupti-profile-and-b41-credits
 event:2026-12-30-warp-c364-be733137-and-offgrid-panel
