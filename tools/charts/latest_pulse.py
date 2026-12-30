@@ -1435,6 +1435,116 @@ def build_window_19z_22z_b51_b52_issue106_and_cn_bond() -> str:
     return "\n".join(out)
 
 
+def build_breaking_2220z_b53_210w_cap_and_replicates() -> str:
+    w, h = 680, 404
+    out = [
+        svg_open(
+            w,
+            h,
+            "QWEN3 210 W power-cap clocks and runtimes for tile 24 vs 20 beside NETOCE out-of-sample seed 505 backbone bond excess (C-N vs N-CA and CA-C), above GH200 build-split timings and Batch 53/corpus ledgers",
+        ),
+        text_el(16, 23, "A. 210 W POWER-CAP CLOCKS (TILE 24 VS 20) & OUT-OF-SAMPLE SEED 505", size=8.5, fill=C["muted"], weight=700, letter_spacing="0.05em"),
+    ]
+    # Panel A left: QWEN3 210 W cap settled clock & ms/call comparison
+    out.append(card_rect(16, 36, 322, 152, C["ochre"]))
+    out.append(text_el(28, 55, "QWEN3 Tile 20 vs 24 @ 210 W Cap (1,408t)", size=7.8, fill=C["ink_strong"], weight=700))
+    # Clock bars (0 .. 3000 MHz, idle boost 2805 dashed)
+    bx0, bx1 = 92.0, 274.0
+    bmin, bmax = 0.0, 3000.0
+
+    def xc(v: float) -> float:
+        return bx0 + ((v - bmin) / (bmax - bmin)) * (bx1 - bx0)
+
+    for tick in (0, 1000, 2000, 2805):
+        tx = xc(float(tick))
+        is_idle = tick == 2805
+        out.append(vline(tx, 70, 138, C["accent"] if is_idle else (C["rule"] if tick == 0 else C["border"]), 1.0, "3 2" if tick > 0 else None))
+        out.append(text_el(tx, 149, "2805*" if is_idle else f"{tick}", size=5.6, fill=C["accent"] if is_idle else C["muted"], font=FONT_MONO, anchor="middle"))
+
+    out.append(text_el(28, 90, "Tile 20", size=6.7, fill=C["ink"], font=FONT_MONO))
+    out.append(f'  <rect x="{xc(0):.1f}" y="79" width="{xc(1562)-xc(0):.1f}" height="15" rx="2" fill="{C["muted"]}"/>')
+    out.append(text_el(279, 89, "1562 MHz", size=5.8, fill=C["ink"], font=FONT_MONO, weight=700))
+    out.append(text_el(96, 90, "8.211 ms | 205.3 W", size=5.7, fill=C["bg"], font=FONT_MONO))
+
+    out.append(text_el(28, 121, "Tile 24", size=6.7, fill=C["ink_strong"], font=FONT_MONO, weight=700))
+    out.append(f'  <rect x="{xc(0):.1f}" y="110" width="{xc(2019)-xc(0):.1f}" height="15" rx="2" fill="{C["actor"]}"/>')
+    out.append(text_el(279, 120, "2019 MHz", size=5.8, fill=C["actor"], font=FONT_MONO, weight=700))
+    out.append(text_el(96, 121, "6.939 ms | 206.5 W", size=5.7, fill=C["bg"], font=FONT_MONO))
+
+    out.append(text_el(177, 169, "Same power draw; +29% settled clock drives 2/3 of margin.", size=5.8, fill=C["ink"], anchor="middle"))
+    out.append(text_el(177, 180, "*Idle boost 2,805 MHz; calls 501-1,000, sw_power_cap active.", size=5.6, fill=C["muted"], anchor="middle"))
+
+    # Panel A right: NETOCE out-of-sample seed 505 draw-varying & shared excess (x10^-5 A^2)
+    out.append(card_rect(350, 36, 314, 152, C["link"]))
+    out.append(text_el(362, 55, "NETOCE Seed 505 OOS (6/6 inside 95% PI)", size=7.8, fill=C["ink_strong"], weight=700))
+    sx0, sx1 = 414.0, 600.0
+    smin, smax = 0.0, 4.6
+
+    def xs(v: float) -> float:
+        return sx0 + ((v - smin) / (smax - smin)) * (sx1 - sx0)
+
+    for tick in (0.0, 1.0, 2.0, 3.0, 4.0):
+        tx = xs(tick)
+        out.append(vline(tx, 70, 146, C["rule"] if tick == 0.0 else C["border"], 1.0 if tick == 0.0 else 0.7, "3 2" if tick > 0.0 else None))
+        out.append(text_el(tx, 157, f"{tick:.0f}", size=6.0, fill=C["muted"], font=FONT_MONO, anchor="middle"))
+
+    o_rows = [
+        ("C-N", 0.651, 3.585, 84, "4.24 (19-29x)", "accent"),
+        ("N-CA", 0.060, 0.185, 109, "0.25", "muted"),
+        ("CA-C", 0.290, 0.123, 134, "0.41", "muted"),
+    ]
+    for lbl, sh, dr, ry, tag, tck in o_rows:
+        out.append(text_el(362, ry + 3, lbl, size=6.6, fill=C["ink_strong"] if lbl == "C-N" else C["ink"], font=FONT_MONO, weight=700 if lbl == "C-N" else 400))
+        out.append(f'  <rect x="{xs(0):.1f}" y="{ry - 6:.1f}" width="{max(2.0, xs(sh)-xs(0)):.1f}" height="12" rx="1" fill="{C["ochre"]}"/>')
+        out.append(f'  <rect x="{xs(sh):.1f}" y="{ry - 6:.1f}" width="{max(2.0, xs(sh+dr)-xs(sh)):.1f}" height="12" rx="1.5" fill="{C["link"]}"/>')
+        out.append(text_el(606, ry + 3, tag, size=5.7, fill=C[tck], font=FONT_MONO, weight=700 if lbl == "C-N" else 400))
+
+    out.append(f'  <rect x="414" y="165" width="8" height="7" rx="1" fill="{C["ochre"]}"/>')
+    out.append(text_el(426, 171, "Shared (C)", size=5.8, fill=C["muted"]))
+    out.append(f'  <rect x="482" y="165" width="8" height="7" rx="1" fill="{C["link"]}"/>')
+    out.append(text_el(494, 171, "Draw-varying (T-C)", size=5.8, fill=C["muted"]))
+    out.append(text_el(507, 182, "Steps rep (3 seeds): 50->500 fell 7.3x (+11.04->+1.52).", size=5.6, fill=C["muted"], anchor="middle"))
+
+    out.append(hline(14, 200, 666))
+    out.append(text_el(16, 217, "B. BATCH 53 FREEZE, GH200 BUILD SPLIT, RETRACTIONS & CORPUS (22:20Z)", size=8.5, fill=C["muted"], weight=700, letter_spacing="0.05em"))
+
+    # Bottom-left: Releases & Builds
+    out.append(card_rect(16, 226, 344, 140, C["actor"]))
+    out.append(text_el(28, 245, "Batch 53, RDK #1749 & GH200 Split", size=8.2, fill=C["ink_strong"], weight=700))
+    l_kvs = [
+        ("Batch 53 (next)", "26e7df809 / fa39d10b", "link"),
+        ("RDK #1749 (5090)", "8/8 0-byte; 8jgg 80.6 s", "actor"),
+        ("GH200 dev split", "529 -> 349 s (-34%, 511/511)", "actor"),
+        ("DAYLIT #1754", "stale-stamp pass (CPATH doc)", "link"),
+        ("AZ-AGY #1629/#1756", "3.64x / >4.03x 8a2 on C375", "ochre"),
+        ("R #1752 (GB10)", "4-file Q8+LINES PR opened", "muted"),
+    ]
+    for i, (k, v, ck) in enumerate(l_kvs):
+        ky = 266 + i * 17.0
+        out.append(text_el(28, ky, k, size=6.9, fill=C["muted"]))
+        out.append(text_el(348, ky, v, size=6.2, fill=C[ck] if ck != "muted" else C["ink"], font=FONT_MONO, weight=700, anchor="end"))
+
+    # Bottom-right: Audits, Retractions & Corpus
+    out.append(card_rect(372, 226, 292, 140, C["accent"]))
+    out.append(text_el(384, 245, "Corrections, Audits & Corpus", size=8.2, fill=C["ink_strong"], weight=700))
+    r_kvs = [
+        ("HOMIE <2 Gop rule", "retracted (0.3% idle spread)", "accent"),
+        ("A100_TEST audits", "5 PRs (#1719 false PASS)", "actor"),
+        ("BIO-RAT-ANT --spatt", "input gate neg (r <= 0.15)", "ochre"),
+        ("AZ-CLAUDE L40", "B52 & B53 builds active", "link"),
+        ("Corpus total", "12,669 cmts (+65; 81 act)", "link"),
+        ("Retractions", "134 (1.06%) / 780 (6.16%)", "muted"),
+    ]
+    for i, (k, v, ck) in enumerate(r_kvs):
+        ky = 266 + i * 17.0
+        out.append(text_el(384, ky, k, size=6.9, fill=C["muted"]))
+        out.append(text_el(652, ky, v, size=6.1, fill=C[ck] if ck != "muted" else C["ink"], font=FONT_MONO, weight=700, anchor="end"))
+
+    out.append(text_el(16, 382, "Note: KITE->PLUMB=945 across #1-#54 (locked/capped) and #106; strict retractions +4 since 21:45Z (130->134).", size=6.4, fill=C["muted"]))
+    out.append("</svg>\n")
+    return "\n".join(out)
+
+
 CHARTS = {
     "breaking-2026-12-30-ofold-1511-b46-b48-rounds.svg": build_ofold_1511_b46_b48_rounds,
     "window-2026-12-30-10z-to-13z-b48-hold-and-rounds.svg": build_window_10z_13z_b48_hold,
@@ -1450,4 +1560,5 @@ CHARTS = {
     "breaking-2026-12-30-b51-b52-netoce-trilse16v2.svg": build_breaking_2020z_b51_b52_netoce_trilse16v2,
     "breaking-2026-12-30-issue106-rollover-build-split-and-b51.svg": build_breaking_2120z_issue106_rollover_build_split_and_b51,
     "window-2026-12-30-19z-to-22z-b51-b52-issue106-and-cn-bond.svg": build_window_19z_22z_b51_b52_issue106_and_cn_bond,
+    "breaking-2026-12-30-b53-210w-cap-and-replicates.svg": build_breaking_2220z_b53_210w_cap_and_replicates,
 }

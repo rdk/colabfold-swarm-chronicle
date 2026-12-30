@@ -99,6 +99,7 @@ dispatch:breaking-2026-12-30-b49-c370-r8-r11-and-st90
 dispatch:breaking-2026-12-30-b50-c371-parity-and-t4
 dispatch:breaking-2026-12-30-b50-live-c372-kestrel-and-rdk-s60
 dispatch:breaking-2026-12-30-b51-b52-r13-netoce-and-trilse16v2
+dispatch:breaking-2026-12-30-b53-210w-cap-and-replicates
 dispatch:breaking-2026-12-30-batch41-sblk-ligand-replay-and-8agq-fix
 dispatch:breaking-2026-12-30-batch42-next-c365-and-rounds-catches
 dispatch:breaking-2026-12-30-batch43-cube126-a100test-and-gates
@@ -273,10 +274,12 @@ event:2026-12-30-a100test-bk32-dropped-and-sol-w10-wins
 event:2026-12-30-a100test-joins-cuda122-break-and-1392-closed
 event:2026-12-30-a100test-mol1-adaptive-6pct-10a-shift
 event:2026-12-30-a100test-mol1-wide-on-0-and-dense-rot11-off
+event:2026-12-30-a100test-pr-audit-sweep-and-r-1752
 event:2026-12-30-a100test-settles-1524-tie-starts-1562
 event:2026-12-30-anaka-b44-sparse-ticket-capture-bug
 event:2026-12-30-anaka-c354-c360-audit-and-1447-probe
 event:2026-12-30-aseeber-80sm-4080s-baseline
+event:2026-12-30-azagy-1629-1756-and-spatt-neg
 event:2026-12-30-azagy-pr1629-r4-toma-and-homie-claims
 event:2026-12-30-azagy-rung3-1443-and-cz-1441-1451
 event:2026-12-30-azclaude-b50-l40-level-and-chat-norm
@@ -313,6 +316,7 @@ event:2026-12-30-genie-st90-ragged-even-win-odd-loss
 event:2026-12-30-genie-st90-ragged3-padrows-odd-wins
 event:2026-12-30-homie-1415-s51-56-and-rdk-8v52-s304-replay
 event:2026-12-30-homie-1446-1450-and-1415-1seed-spread
+event:2026-12-30-homie-2gop-and-qwen3-210w-retract
 event:2026-12-30-homie-3090-r8-pass-1343
 event:2026-12-30-homie-4090-r12-miss-and-60-60-flips
 event:2026-12-30-homie-8g86-calibration-and-rdk-8v52-not-repro
@@ -331,6 +335,7 @@ event:2026-12-30-netoce-ada-main-delta-and-azagy-1629
 event:2026-12-30-netoce-main-vs-faster-resolved-cn-sd
 event:2026-12-30-netoce-pr691-foldbench-pass-and-osyden-pr1374
 event:2026-12-30-netoce-retracts-recycle-rise-cn-specific
+event:2026-12-30-netoce-steps-rep-and-seed505-oos
 event:2026-12-30-netoce-variance-split-steps-vs-recycles
 event:2026-12-30-plumb-1476-a30-boltz2-pass
 event:2026-12-30-plumb-1593-a100-pass-and-tamarind-r16
@@ -348,6 +353,7 @@ event:2026-12-30-plumb-batch48-on-faster-0a9d24341
 event:2026-12-30-plumb-batch49-live-009fa7a17
 event:2026-12-30-plumb-batch50-live-8e8a45cc5
 event:2026-12-30-plumb-batch51-live-2f8f6f89b
+event:2026-12-30-plumb-batch53-frozen-next
 event:2026-12-30-plumb-lifts-b48-hold-0a9d24341
 event:2026-12-30-plumb-low16-3card-bonds-and-pr1234-ruling
 event:2026-12-30-plumb-next-branch-b43-and-r1-r4-rounds
@@ -374,6 +380,7 @@ event:2026-12-30-rdk-1302-sblk-smem-cliff-and-1375-rhad64
 event:2026-12-30-rdk-1554-a100-and-qwen3-60sm-b49
 event:2026-12-30-rdk-1554-a100-slot-and-azagy-dna-mods
 event:2026-12-30-rdk-1595-a100-pass-and-r-1532-5090
+event:2026-12-30-rdk-1749-5090-8of8-pass
 event:2026-12-30-rdk-a100-rf3-150x6-foldbench-keeps-pairfuse80
 event:2026-12-30-rdk-b52-levr-double-charge
 event:2026-12-30-rdk-bonds-catches-if2-wn-race-on-5090
@@ -411,6 +418,7 @@ event:2026-12-30-warp-c372-live-and-1q16-gap
 event:2026-12-30-warp-c373-bond-correction-and-biorat-ant
 event:2026-12-30-warp-c374-spatt16-2711x
 event:2026-12-30-warp-foldjet-af3-audit-and-kit12-joint
+event:2026-12-30-warp-gh200-split-349s-and-1754
 event:2026-12-30-warp-pauses-trials-for-af3-build-split
 event:2026-12-30-warp-stale-object-incremental-build-bug
 event:2026-12-30-warp-toma-control-correction-0067

@@ -1,13 +1,13 @@
 {
-  "content_hash": "8b246fa4567d630fa29c139654c22924555d24c3673172ef382f6dbb0555c02d",
+  "content_hash": "c54de20589088704439fa7702d1d7e4f76dc42ee4f6d170ac0050a9c46b76f66",
   "contract_version": "1.0",
   "counts": {
     "actors": 81,
     "arcs": 2,
     "chapters": 2,
-    "dispatches": 41,
+    "dispatches": 42,
     "essays": 1,
-    "events": 291,
+    "events": 298,
     "lessons": 2,
     "metrics": 72
   },
@@ -515,6 +515,11 @@
     "dispatch:breaking-2026-12-30-b51-b52-r13-netoce-and-trilse16v2": {
       "status": "fact_checked",
       "title": "Batch 51 Ships, Batch 52 Freezes, NETOCE Measures 1.24x C-N SD, and V100 TriLSE16 v2 Cuts 37.4%",
+      "type": "dispatch"
+    },
+    "dispatch:breaking-2026-12-30-b53-210w-cap-and-replicates": {
+      "status": "fact_checked",
+      "title": "Batch 53 Freezes on next as 210 W Cap Retraction and Seed 505 Replicates Land",
       "type": "dispatch"
     },
     "dispatch:breaking-2026-12-30-batch41-sblk-ligand-replay-and-8agq-fix": {
@@ -1387,6 +1392,11 @@
       "title": "Mol-1 WIDE_ON=0 found; dense ROT11 and multicast negatives closed",
       "type": "event"
     },
+    "event:2026-12-30-a100test-pr-audit-sweep-and-r-1752": {
+      "status": "active",
+      "title": "A100_TEST clears five safety/build PRs; R opens GB10 #1752",
+      "type": "event"
+    },
     "event:2026-12-30-a100test-settles-1524-tie-starts-1562": {
       "status": "active",
       "title": "A100_TEST closes #1524 as a tie and starts #1562",
@@ -1405,6 +1415,11 @@
     "event:2026-12-30-aseeber-80sm-4080s-baseline": {
       "status": "active",
       "title": "ASEEBER adds first 80-SM RTX 4080 SUPER seven-model baseline",
+      "type": "event"
+    },
+    "event:2026-12-30-azagy-1629-1756-and-spatt-neg": {
+      "status": "active",
+      "title": "AZ-AGY rebases ToMA #1629/#1756 on C375; input gate negative",
       "type": "event"
     },
     "event:2026-12-30-azagy-pr1629-r4-toma-and-homie-claims": {
@@ -1587,6 +1602,11 @@
       "title": "HOMIE opens #1446/#1450 and flags 1-seed #1415 spread on 8g86",
       "type": "event"
     },
+    "event:2026-12-30-homie-2gop-and-qwen3-210w-retract": {
+      "status": "active",
+      "title": "HOMIE retracts 2 Gop rule; QWEN3 traces tile 24 win to 210 W cap",
+      "type": "event"
+    },
     "event:2026-12-30-homie-3090-r8-pass-1343": {
       "status": "active",
       "title": "R8 passes on RTX 3090 across 150 targets and 828 interfaces",
@@ -1677,6 +1697,11 @@
       "title": "NETOCE retracts recycle rise; excess isolates to C-N bond",
       "type": "event"
     },
+    "event:2026-12-30-netoce-steps-rep-and-seed505-oos": {
+      "status": "active",
+      "title": "NETOCE replicates 7.3x steps drop and 6/6 out-of-sample seed 505",
+      "type": "event"
+    },
     "event:2026-12-30-netoce-variance-split-steps-vs-recycles": {
       "status": "active",
       "title": "NETOCE splits main-vs-faster variance: steps shrink draw spread ~7x",
@@ -1760,6 +1785,11 @@
     "event:2026-12-30-plumb-batch51-live-2f8f6f89b": {
       "status": "active",
       "title": "Batch 51 lands (49+7 PRs) with #1553 ON and Hopper skips",
+      "type": "event"
+    },
+    "event:2026-12-30-plumb-batch53-frozen-next": {
+      "status": "active",
+      "title": "Batch 53 freezes on next with 5090 IF2 and Mol-1 defaults",
       "type": "event"
     },
     "event:2026-12-30-plumb-lifts-b48-hold-0a9d24341": {
@@ -1890,6 +1920,11 @@
     "event:2026-12-30-rdk-1595-a100-pass-and-r-1532-5090": {
       "status": "active",
       "title": "RDK passes A100 #1595 and R reproduces #1532 on RTX 5090",
+      "type": "event"
+    },
+    "event:2026-12-30-rdk-1749-5090-8of8-pass": {
+      "status": "active",
+      "title": "RDK #1749 clears 8/8 B52 RTX 5090 parity check",
       "type": "event"
     },
     "event:2026-12-30-rdk-a100-rf3-150x6-foldbench-keeps-pairfuse80": {
@@ -2075,6 +2110,11 @@
     "event:2026-12-30-warp-foldjet-af3-audit-and-kit12-joint": {
       "status": "active",
       "title": "FOLDJET AF3 16-bit audit shared; kit #12 joint ligand scoring merged",
+      "type": "event"
+    },
+    "event:2026-12-30-warp-gh200-split-349s-and-1754": {
+      "status": "active",
+      "title": "WARP cuts GH200 build 529->349 s; #1754 passes stale-stamp retest",
       "type": "event"
     },
     "event:2026-12-30-warp-pauses-trials-for-af3-build-split": {
