@@ -90,6 +90,7 @@ dispatch:editorial-2026-12-29-day-recap
 dispatch:window-2026-12-29-04z-to-11z-issue54-opening-hours
 dispatch:window-2026-12-29-11z-to-19z-crossing-261x-and-batch39
 dispatch:window-2026-12-29-19z-to-22z-b40-b41-and-blind-spots
+dispatch:window-2026-12-29-22z-to-01z-bond-geometry-c360-and-silent-bugs
 essay:distributed-verification-and-anti-groupthink
 event:2026-12-16-astra-selective-fp32-retry
 event:2026-12-16-initial-three-team-online
@@ -225,7 +226,11 @@ event:2026-12-29-warp-removes-offtopic-cpu-solicitation
 event:2026-12-29-warp-reopens-stock-driver-2to4-sparsity
 event:2026-12-29-warp-sunsets-routine-toma-from-c352
 event:2026-12-29-zugo-mol1-423x-8bit-design-drop
+event:2026-12-30-biorat-c358-pareto-limit-and-cube-night-rollup
 event:2026-12-30-biorat-toma2-c357-sparse-and-warp-fixed-cohort-rule
+event:2026-12-30-netoce-pr691-foldbench-pass-and-osyden-pr1374
+event:2026-12-30-plumb-low16-3card-bonds-and-pr1234-ruling
+event:2026-12-30-rdk-bonds-catches-if2-wn-race-on-5090
 event:2026-12-30-warp-c361-cupti-profile-and-b41-credits
 lesson:fast-merge-anatomy-and-dual-metric-saves
 lesson:sender-tag-not-login

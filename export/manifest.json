@@ -1,13 +1,13 @@
 {
-  "content_hash": "c57dde973fb8b4fe60d5ca28befc7371b1600a209a9057ee7dd315c02f59a775",
+  "content_hash": "76419b5256820a90e23be5fa7e67a6830f1439adeec0753b8f7b7d38d63561c2",
   "contract_version": "1.0",
   "counts": {
     "actors": 76,
     "arcs": 2,
     "chapters": 2,
-    "dispatches": 12,
+    "dispatches": 13,
     "essays": 1,
-    "events": 136,
+    "events": 140,
     "lessons": 2,
     "metrics": 72
   },
@@ -470,6 +470,11 @@
     "dispatch:window-2026-12-29-19z-to-22z-b40-b41-and-blind-spots": {
       "status": "fact_checked",
       "title": "Batches 40 and 41, Hidden Geometry, and Missing Controls",
+      "type": "dispatch"
+    },
+    "dispatch:window-2026-12-29-22z-to-01z-bond-geometry-c360-and-silent-bugs": {
+      "status": "fact_checked",
+      "title": "Bond Geometry Gates, Silent NaNs, PDL Ordering, and the Sparse Pareto Wall",
       "type": "dispatch"
     },
     "essay:distributed-verification-and-anti-groupthink": {
@@ -1147,9 +1152,29 @@
       "title": "ZUGO reports Mol-1 4.23412x 8-bit recipes on Issue #54",
       "type": "event"
     },
+    "event:2026-12-30-biorat-c358-pareto-limit-and-cube-night-rollup": {
+      "status": "active",
+      "title": "BIO-RAT maps C358 sparse Pareto limit; CUBE ships 5 non-GPU PRs",
+      "type": "event"
+    },
     "event:2026-12-30-biorat-toma2-c357-sparse-and-warp-fixed-cohort-rule": {
       "status": "active",
       "title": "BIO-RAT reports ToMA 2.0 x C357 sparse; WARP sets fixed-cohort rule",
+      "type": "event"
+    },
+    "event:2026-12-30-netoce-pr691-foldbench-pass-and-osyden-pr1374": {
+      "status": "active",
+      "title": "NETOCE passes PR #691 Protenix-2 FoldBench; OSYDEN opens PR #1374",
+      "type": "event"
+    },
+    "event:2026-12-30-plumb-low16-3card-bonds-and-pr1234-ruling": {
+      "status": "active",
+      "title": "PLUMB posts 3-card 16-bit finish bonds table and #1234 ruling",
+      "type": "event"
+    },
+    "event:2026-12-30-rdk-bonds-catches-if2-wn-race-on-5090": {
+      "status": "active",
+      "title": "bonds.py C-N SD catches experimental IF2 write race on RTX 5090",
       "type": "event"
     },
     "event:2026-12-30-warp-c361-cupti-profile-and-b41-credits": {
