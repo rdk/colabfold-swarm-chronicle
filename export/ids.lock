@@ -92,6 +92,7 @@ dispatch:breaking-2026-12-30-batch42-next-c365-and-rounds-catches
 dispatch:breaking-2026-12-30-batch43-cube126-a100test-and-gates
 dispatch:breaking-2026-12-30-c364-b41charts-vbio-rf3-and-jsel
 dispatch:breaking-2026-12-30-pdl-wait-race-c361-and-toma2
+dispatch:breaking-2026-12-30-rdk-rf3-fb-1412-reg-maize-retract-and-r6
 dispatch:editorial-2026-12-29-day-recap
 dispatch:window-2026-12-29-04z-to-11z-issue54-opening-hours
 dispatch:window-2026-12-29-11z-to-19z-crossing-261x-and-batch39
@@ -234,7 +235,10 @@ event:2026-12-29-warp-reopens-stock-driver-2to4-sparsity
 event:2026-12-29-warp-sunsets-routine-toma-from-c352
 event:2026-12-29-zugo-mol1-423x-8bit-design-drop
 event:2026-12-30-8v52-int8-trim-lift-1405-oob-and-1399-spx
+event:2026-12-30-a100test-1412-sm80-regression-and-1452-vprep
 event:2026-12-30-a100test-joins-cuda122-break-and-1392-closed
+event:2026-12-30-anaka-c354-c360-audit-and-1447-probe
+event:2026-12-30-azagy-rung3-1443-and-cz-1441-1451
 event:2026-12-30-azclaude-rf3-nan-deterministic-needs-4-samples
 event:2026-12-30-biorat-c358-pareto-limit-and-cube-night-rollup
 event:2026-12-30-biorat-toma2-c357-sparse-and-warp-fixed-cohort-rule
@@ -243,8 +247,10 @@ event:2026-12-30-cubeans2-50k-eval-pairtransition-clean-negative
 event:2026-12-30-genie-1399-kite-tail-catch-and-retraction
 event:2026-12-30-genie-1399-pair8-retraction-and-6b8480db
 event:2026-12-30-genie-cfw-correction-homie-4090-padding-and-maize-768
+event:2026-12-30-homie-1446-1450-and-1415-1seed-spread
 event:2026-12-30-kestrel-catches-r3-r4-gates-and-plumb-r5
 event:2026-12-30-kestrel-clean-audits-tribox32-neg-and-pr1413
+event:2026-12-30-maize-769-retraction-and-genie-plain-1399
 event:2026-12-30-netoce-pr691-foldbench-pass-and-osyden-pr1374
 event:2026-12-30-plumb-approves-fresh-mass-threshold-selector-ob0
 event:2026-12-30-plumb-b41-charts-mol1-miss-and-b42-b43-rulings
@@ -253,8 +259,10 @@ event:2026-12-30-plumb-batch42-41f3cd07-149prs-2h-cadence
 event:2026-12-30-plumb-batch43-dc3c0dac-low16-all55-and-v100-885
 event:2026-12-30-plumb-low16-3card-bonds-and-pr1234-ruling
 event:2026-12-30-plumb-next-branch-b43-and-r1-r4-rounds
+event:2026-12-30-plumb-r6-v100-and-vbio-pro6000-freeze-gate
 event:2026-12-30-r1-r4-gates-pass-r4-5090-and-r1-h100-folding
 event:2026-12-30-rdk-1302-sblk-smem-cliff-and-1375-rhad64
+event:2026-12-30-rdk-a100-rf3-150x6-foldbench-keeps-pairfuse80
 event:2026-12-30-rdk-bonds-catches-if2-wn-race-on-5090
 event:2026-12-30-rdk-public-sblk-38audit-and-pr1398
 event:2026-12-30-rf3-8agq-chiral-fix-ada-l40-overflow-trace

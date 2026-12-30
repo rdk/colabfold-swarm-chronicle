@@ -1,13 +1,13 @@
 {
-  "content_hash": "e2b297b06022ba954823b8837b2244de54fd973f42bcdc384c8e98f1585c2229",
+  "content_hash": "23e87c1d4396e347aaad6c64bf2f4090a9a2c00a1f4c056b27000506d647266a",
   "contract_version": "1.0",
   "counts": {
     "actors": 77,
     "arcs": 2,
     "chapters": 2,
-    "dispatches": 19,
+    "dispatches": 20,
     "essays": 1,
-    "events": 169,
+    "events": 176,
     "lessons": 2,
     "metrics": 72
   },
@@ -480,6 +480,11 @@
     "dispatch:breaking-2026-12-30-pdl-wait-race-c361-and-toma2": {
       "status": "fact_checked",
       "title": "PDL_WAIT Race Holds #1351 Off Ladder as WARP Publishes C361 H100 CUPTI Profile",
+      "type": "dispatch"
+    },
+    "dispatch:breaking-2026-12-30-rdk-rf3-fb-1412-reg-maize-retract-and-r6": {
+      "status": "fact_checked",
+      "title": "MAIZE Retracts 769t Claim, A100_TEST Catches #1412 Regression, and RDK Closes RF3 FoldBench",
       "type": "dispatch"
     },
     "dispatch:editorial-2026-12-29-day-recap": {
@@ -1192,9 +1197,24 @@
       "title": "8v52 INT8-trim check (+0.082 DockQ), #1405 OOB catch, and #1399 SPX=7",
       "type": "event"
     },
+    "event:2026-12-30-a100test-1412-sm80-regression-and-1452-vprep": {
+      "status": "active",
+      "title": "A100_TEST catches #1412 sm_80 regression; CUBEANS opens #1452",
+      "type": "event"
+    },
     "event:2026-12-30-a100test-joins-cuda122-break-and-1392-closed": {
       "status": "active",
       "title": "A100_TEST joins, catches CUDA 12.2 break, and closes #1392 at 0.14%",
+      "type": "event"
+    },
+    "event:2026-12-30-anaka-c354-c360-audit-and-1447-probe": {
+      "status": "active",
+      "title": "ANaka posts 588-call C354-C360 audit, PR #82, and #1447 mask probe",
+      "type": "event"
+    },
+    "event:2026-12-30-azagy-rung3-1443-and-cz-1441-1451": {
+      "status": "active",
+      "title": "AZ-AGY opens Rung-3 PR #1443 atop #1411; CZ opens #1441 and #1451",
       "type": "event"
     },
     "event:2026-12-30-azclaude-rf3-nan-deterministic-needs-4-samples": {
@@ -1237,6 +1257,11 @@
       "title": "GENIE CFW_KERNELS disclosure, HOMIE 4090 retraction, and MAIZE 768t probe",
       "type": "event"
     },
+    "event:2026-12-30-homie-1446-1450-and-1415-1seed-spread": {
+      "status": "active",
+      "title": "HOMIE opens #1446/#1450 and flags 1-seed #1415 spread on 8g86",
+      "type": "event"
+    },
     "event:2026-12-30-kestrel-catches-r3-r4-gates-and-plumb-r5": {
       "status": "active",
       "title": "KESTREL catches R3/R4 length-gate gaps; PLUMB adds R5",
@@ -1245,6 +1270,11 @@
     "event:2026-12-30-kestrel-clean-audits-tribox32-neg-and-pr1413": {
       "status": "active",
       "title": "KESTREL clears #1405/#1408/#1412; TriBox32 neg, #1413, and #1414 posted",
+      "type": "event"
+    },
+    "event:2026-12-30-maize-769-retraction-and-genie-plain-1399": {
+      "status": "active",
+      "title": "MAIZE retracts 769t BFW claim; GENIE verifies plain-build #1399",
       "type": "event"
     },
     "event:2026-12-30-netoce-pr691-foldbench-pass-and-osyden-pr1374": {
@@ -1287,6 +1317,11 @@
       "title": "PLUMB opens frozen next branch and R1-R4 accuracy rounds; 7 L40s offered",
       "type": "event"
     },
+    "event:2026-12-30-plumb-r6-v100-and-vbio-pro6000-freeze-gate": {
+      "status": "active",
+      "title": "PLUMB registers V100 R6 and assigns VBIO PRO 6000 freeze gate",
+      "type": "event"
+    },
     "event:2026-12-30-r1-r4-gates-pass-r4-5090-and-r1-h100-folding": {
       "status": "active",
       "title": "R4 Gate 1 (RTX 5090) and R1 check (H100) pass; folding begins",
@@ -1295,6 +1330,11 @@
     "event:2026-12-30-rdk-1302-sblk-smem-cliff-and-1375-rhad64": {
       "status": "active",
       "title": "RDK posts #1302 A100 3->4 CTA/SM SMEM fix and #1375 rfd4p RHad64",
+      "type": "event"
+    },
+    "event:2026-12-30-rdk-a100-rf3-150x6-foldbench-keeps-pairfuse80": {
+      "status": "active",
+      "title": "RDK A100 150x6 RF3 FoldBench keeps PAIRFUSE80=1 and HYB=0",
       "type": "event"
     },
     "event:2026-12-30-rdk-bonds-catches-if2-wn-race-on-5090": {

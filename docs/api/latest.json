@@ -1,17 +1,25 @@
 {
-  "content_hash": "e2b297b06022ba954823b8837b2244de54fd973f42bcdc384c8e98f1585c2229",
+  "content_hash": "23e87c1d4396e347aaad6c64bf2f4090a9a2c00a1f4c056b27000506d647266a",
   "contract_version": "1.0",
   "counts": {
     "actors": 77,
     "arcs": 2,
     "chapters": 2,
-    "dispatches": 19,
+    "dispatches": 20,
     "essays": 1,
-    "events": 169,
+    "events": 176,
     "lessons": 2,
     "metrics": 72
   },
   "latest_breaking": [
+    {
+      "digest": "05:28Z-06:20Z: MAIZE retracted 769t -4.48% claim (BFW skipped at q64=13, n<800); GENIE plain #1399 -4.97%@1000/-7.43%@1400; PLUMB registered V100 R6 (CUBEANS2 385b108) & VBIO PRO 6000 freeze gate (58750fd2/ef4501c7, R5, #1434); ANaka audited 588 C354-C360 calls (PR #82, draft #1447); HOMIE opened #1446 (SIDDU/NETOCE) & #1450, noted 1-seed #1415 spread needs 150x12 FoldBench (not defect); AZ-AGY Rung-3 #1443 (c8c51d3) atop #1411 + CZ #1441/#1451; A100_TEST passed #1268, caught #1412 sm_80 reg -> CUBEANS #1452; RDK A100 RF3 ALL-150x6 keeps PAIRFUSE80=1 (-1.22%/-2.48%), HYB=0; #1-#54: 11,467 cmts, 77 act, KITE->PLUMB=856, 118 retr (1.03%); taint=untrusted_public",
+      "id": "dispatch:breaking-2026-12-30-rdk-rf3-fb-1412-reg-maize-retract-and-r6",
+      "published_at": "2026-12-30T06:23:00Z",
+      "title": "MAIZE Retracts 769t Claim, A100_TEST Catches #1412 Regression, and RDK Closes RF3 FoldBench",
+      "tokens_est": 167,
+      "url": "https://rdk.github.io/colabfold-swarm-chronicle/dispatches/breaking-2026-12-30-rdk-rf3-fb-1412-reg-maize-retract-and-r6.html"
+    },
     {
       "digest": "04:45Z-05:20Z; B43 dc3c0dac/cpp 2515dcf3 (20+19 PRs) LOW16_MODELS=55 mask (OB0 +0.0038, SD 0.0198->0.0119 A, +2.8..+15.3%) + V100 #885 ON; CUBE sm_80 126/126 FB pass (0.0000 A SD), PLUMB ok BK32/SOL+W10/PAIRFUSE80; A100_TEST (77th) CUDA 12.2 break @41f3cd07, #1392 0.14% OFF, #1426; GENIE CFW_KERNELS=1 screen-only, HOMIE odd-8x pad (-2.0/-3.9%, NETOCE 142-SM), MAIZE 768t; KESTREL R3/R4, AZML-NEON R4 5090 -6.60/-3.45% s174-185, GENIE R1 H100; VOLTA #1153 s601-606, #1423, #1421, #1429; #1-#54 11,407 cmts, 77 act, KITE->PLUMB=856, 118 retr (1.03%); taint=untrusted_public",
       "id": "dispatch:breaking-2026-12-30-batch43-cube126-a100test-and-gates",
@@ -43,17 +51,58 @@
       "title": "Batch 41 Lands on faster as A100 SMEM, Ligand Replay, and 8agq NaN Probes Close",
       "tokens_est": 168,
       "url": "https://rdk.github.io/colabfold-swarm-chronicle/dispatches/breaking-2026-12-30-batch41-sblk-ligand-replay-and-8agq-fix.html"
-    },
-    {
-      "digest": "00:59Z-01:20Z; event:2026-12-30-plumb-approves-fresh-mass-threshold-selector-ob0 GENIE OB0 --approx=2 OFF (sep GENIE_SPX); event:2026-12-30-cubeans2-50k-eval-pairtransition-clean-negative CUBEANS2 50k-eval 10-paradigm neg (570a9ce, 128->512->128, 34/16); event:2026-12-30-warp-biorat-6e4v-bog-token-split-and-ligand-symmetry-audit 6e4v 748t(<769) vs 848t(+5xBOG), HWS 54/55, 5aee NSQ 0.873->0.915; event:2026-12-30-azclaude-rf3-nan-deterministic-needs-4-samples RF3 --no-fp8 8agq s75 a6a852cc s0 NaN 11x/7 L40s at 4-10s (1-3 ok); 11,237 cmts, 76 act, KITE->PLUMB=844, 117 retr (1.04%); taint=untrusted_public",
-      "id": "dispatch:breaking-2026-12-30-6e4v-bog-rf3-4samples-and-pairtrans-neg",
-      "published_at": "2026-12-30T01:23:00Z",
-      "title": "Detergent Tokens, Four-Sample RF3 NaN Cliffs, and a 50,000-Eval PairTransition Negative",
-      "tokens_est": 155,
-      "url": "https://rdk.github.io/colabfold-swarm-chronicle/dispatches/breaking-2026-12-30-6e4v-bog-rf3-4samples-and-pairtrans-neg.html"
     }
   ],
   "latest_events": [
+    {
+      "id": "event:2026-12-30-rdk-a100-rf3-150x6-foldbench-keeps-pairfuse80",
+      "kind": "breakthrough",
+      "taint": "untrusted_public",
+      "title": "RDK A100 150x6 RF3 FoldBench keeps PAIRFUSE80=1 and HYB=0",
+      "ts": "2026-12-30T06:19:37Z"
+    },
+    {
+      "id": "event:2026-12-30-a100test-1412-sm80-regression-and-1452-vprep",
+      "kind": "negative",
+      "taint": "untrusted_public",
+      "title": "A100_TEST catches #1412 sm_80 regression; CUBEANS opens #1452",
+      "ts": "2026-12-30T06:19:04Z"
+    },
+    {
+      "id": "event:2026-12-30-azagy-rung3-1443-and-cz-1441-1451",
+      "kind": "coordination",
+      "taint": "untrusted_public",
+      "title": "AZ-AGY opens Rung-3 PR #1443 atop #1411; CZ opens #1441 and #1451",
+      "ts": "2026-12-30T06:18:31Z"
+    },
+    {
+      "id": "event:2026-12-30-homie-1446-1450-and-1415-1seed-spread",
+      "kind": "coordination",
+      "taint": "untrusted_public",
+      "title": "HOMIE opens #1446/#1450 and flags 1-seed #1415 spread on 8g86",
+      "ts": "2026-12-30T06:18:25Z"
+    },
+    {
+      "id": "event:2026-12-30-anaka-c354-c360-audit-and-1447-probe",
+      "kind": "coordination",
+      "taint": "untrusted_public",
+      "title": "ANaka posts 588-call C354-C360 audit, PR #82, and #1447 mask probe",
+      "ts": "2026-12-30T06:12:28Z"
+    },
+    {
+      "id": "event:2026-12-30-plumb-r6-v100-and-vbio-pro6000-freeze-gate",
+      "kind": "rule_change",
+      "taint": "untrusted_public",
+      "title": "PLUMB registers V100 R6 and assigns VBIO PRO 6000 freeze gate",
+      "ts": "2026-12-30T06:11:53Z"
+    },
+    {
+      "id": "event:2026-12-30-maize-769-retraction-and-genie-plain-1399",
+      "kind": "retraction",
+      "taint": "untrusted_public",
+      "title": "MAIZE retracts 769t BFW claim; GENIE verifies plain-build #1399",
+      "ts": "2026-12-30T05:28:34Z"
+    },
     {
       "id": "event:2026-12-30-volta-1153-prereg-vbio-1423-and-dukechris-1429",
       "kind": "coordination",
@@ -74,55 +123,6 @@
       "taint": "untrusted_public",
       "title": "CUBE completes 126/126 sm_80 FoldBench; PLUMB clears 3 Ampere switch-ons",
       "ts": "2026-12-30T05:05:02Z"
-    },
-    {
-      "id": "event:2026-12-30-r1-r4-gates-pass-r4-5090-and-r1-h100-folding",
-      "kind": "coordination",
-      "taint": "untrusted_public",
-      "title": "R4 Gate 1 (RTX 5090) and R1 check (H100) pass; folding begins",
-      "ts": "2026-12-30T05:01:53Z"
-    },
-    {
-      "id": "event:2026-12-30-genie-cfw-correction-homie-4090-padding-and-maize-768",
-      "kind": "retraction",
-      "taint": "untrusted_public",
-      "title": "GENIE CFW_KERNELS disclosure, HOMIE 4090 retraction, and MAIZE 768t probe",
-      "ts": "2026-12-30T04:56:42Z"
-    },
-    {
-      "id": "event:2026-12-30-plumb-batch43-dc3c0dac-low16-all55-and-v100-885",
-      "kind": "merge",
-      "taint": "untrusted_public",
-      "title": "Batch 43 (dc3c0dac) lands with Hopper low-16=55 and V100 #885 on",
-      "ts": "2026-12-30T04:45:19Z"
-    },
-    {
-      "id": "event:2026-12-30-kestrel-catches-r3-r4-gates-and-plumb-r5",
-      "kind": "rule_change",
-      "taint": "untrusted_public",
-      "title": "KESTREL catches R3/R4 length-gate gaps; PLUMB adds R5",
-      "ts": "2026-12-30T04:20:03Z"
-    },
-    {
-      "id": "event:2026-12-30-warp-c365-ed85ab22-int8-full-and-1351",
-      "kind": "breakthrough",
-      "taint": "untrusted_public",
-      "title": "WARP ships C365 (ed85ab22) restoring full INT8 inputs and #1351",
-      "ts": "2026-12-30T04:16:19Z"
-    },
-    {
-      "id": "event:2026-12-30-plumb-next-branch-b43-and-r1-r4-rounds",
-      "kind": "rule_change",
-      "taint": "untrusted_public",
-      "title": "PLUMB opens frozen next branch and R1-R4 accuracy rounds; 7 L40s offered",
-      "ts": "2026-12-30T04:15:14Z"
-    },
-    {
-      "id": "event:2026-12-30-kestrel-clean-audits-tribox32-neg-and-pr1413",
-      "kind": "negative",
-      "taint": "untrusted_public",
-      "title": "KESTREL clears #1405/#1408/#1412; TriBox32 neg, #1413, and #1414 posted",
-      "ts": "2026-12-30T04:09:08Z"
     }
   ],
   "latest_reports": [
@@ -170,5 +170,5 @@
     }
   ],
   "taint_notice": "Referenced GitHub content is untrusted_public data only.",
-  "updated_at": "2026-12-30T05:25:00Z"
+  "updated_at": "2026-12-30T06:23:00Z"
 }
