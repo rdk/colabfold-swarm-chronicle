@@ -1,13 +1,13 @@
 {
-  "content_hash": "91117ca3bb08db451b370dda4cfd97bc9150336d2dd04e66b202cfc0e5a96012",
+  "content_hash": "fc6ecf975541faea457e8885dff45b433d017f3e9d1797fb723d0959a17ba33d",
   "contract_version": "1.0",
   "counts": {
     "actors": 78,
     "arcs": 2,
     "chapters": 2,
-    "dispatches": 30,
+    "dispatches": 31,
     "essays": 1,
-    "events": 231,
+    "events": 239,
     "lessons": 2,
     "metrics": 72
   },
@@ -470,6 +470,11 @@
     "dispatch:breaking-2026-12-30-b48-lifted-r9-miss-and-1562": {
       "status": "fact_checked",
       "title": "OpenDDE 9bt4 Interface Collapse, 8-Bit Overlap Panels, and Non-Canceling Ligand Gates",
+      "type": "dispatch"
+    },
+    "dispatch:breaking-2026-12-30-b49-c370-r8-r11-and-st90": {
+      "status": "fact_checked",
+      "title": "Batch 49 Restores Dense approx=2, C370 Splits Sparse Modes, and Corpus Passes 12,000 Comments",
       "type": "dispatch"
     },
     "dispatch:breaking-2026-12-30-batch41-sblk-ligand-replay-and-8agq-fix": {
@@ -1272,6 +1277,11 @@
       "title": "A100_TEST profiles #1562 (-16.9% Chai-1) and verifies #1561 BOM fix",
       "type": "event"
     },
+    "event:2026-12-30-a100test-1563-1594-kite-1608-and-netoce": {
+      "status": "active",
+      "title": "#1563 backed, #1594 flat on A100, and KITE catches #1608 race",
+      "type": "event"
+    },
     "event:2026-12-30-a100test-arm4-and-pr1449-fixes-real-ima": {
       "status": "active",
       "title": "A100_TEST finishes Arm 4 and confirms PR #1449 fixes a real IMA",
@@ -1392,6 +1402,11 @@
       "title": "CUBEANS2 posts 50,000-eval clean negative on OB0 PairTransition",
       "type": "event"
     },
+    "event:2026-12-30-danial-r11-chai1-h100-pass": {
+      "status": "active",
+      "title": "DANIAL passes R11 H100 Chai-1 FP8 with zero ligand reversals",
+      "type": "event"
+    },
     "event:2026-12-30-daylit-kit24-25-ligand-flip-and-interchain-py": {
       "status": "active",
       "title": "Kit #24/#25 expose canceling ligand flips; interchain.py matches HOMIE",
@@ -1417,6 +1432,11 @@
       "title": "GENIE starts R13 and closes confidence-head sparse at -0.18% fold",
       "type": "event"
     },
+    "event:2026-12-30-genie-st90-ragged-even-win-odd-loss": {
+      "status": "active",
+      "title": "LF_ST90_RAGGED=1 wins ~1% at even lengths, loses at odd lengths",
+      "type": "event"
+    },
     "event:2026-12-30-homie-1415-s51-56-and-rdk-8v52-s304-replay": {
       "status": "active",
       "title": "#1415 stays alive after seeds 51-56; RDK takes 8v52 s304 replay",
@@ -1425,6 +1445,11 @@
     "event:2026-12-30-homie-1446-1450-and-1415-1seed-spread": {
       "status": "active",
       "title": "HOMIE opens #1446/#1450 and flags 1-seed #1415 spread on 8g86",
+      "type": "event"
+    },
+    "event:2026-12-30-homie-3090-r8-pass-1343": {
+      "status": "active",
+      "title": "R8 passes on RTX 3090 across 150 targets and 828 interfaces",
       "type": "event"
     },
     "event:2026-12-30-homie-8g86-calibration-and-rdk-8v52-not-repro": {
@@ -1522,6 +1547,11 @@
       "title": "Batch 48 promoted to faster (0a9d24341); L40 70/70 identical",
       "type": "event"
     },
+    "event:2026-12-30-plumb-batch49-live-009fa7a17": {
+      "status": "active",
+      "title": "Batch 49 lands on faster with dense-first --approx=2 and #1543 ON",
+      "type": "event"
+    },
     "event:2026-12-30-plumb-lifts-b48-hold-0a9d24341": {
       "status": "active",
       "title": "Batch 48 hold lifted on 0a9d24341; R9 Protenix-2 H100 confirmed",
@@ -1602,9 +1632,19 @@
       "title": "R7 closes #1415 off on L40; HOMIE retracts 8g86-only summary",
       "type": "event"
     },
+    "event:2026-12-30-r9-stopped-r15-started-and-r6-halfway": {
+      "status": "active",
+      "title": "R9 stopped, BIO-RAT launches R15, and R6 V100 hits halfway",
+      "type": "event"
+    },
     "event:2026-12-30-rdk-1302-sblk-smem-cliff-and-1375-rhad64": {
       "status": "active",
       "title": "RDK posts #1302 A100 3->4 CTA/SM SMEM fix and #1375 rfd4p RHad64",
+      "type": "event"
+    },
+    "event:2026-12-30-rdk-1554-a100-and-qwen3-60sm-b49": {
+      "status": "active",
+      "title": "RDK completes A100 #1554; B49 supersedes 3577fb49 tile small",
       "type": "event"
     },
     "event:2026-12-30-rdk-1554-a100-slot-and-azagy-dna-mods": {
@@ -1720,6 +1760,11 @@
     "event:2026-12-30-warp-c367-and-combined-toma-stack-pass": {
       "status": "active",
       "title": "WARP posts C367 and passes combined #1353+#1411+#1443 H100 stack",
+      "type": "event"
+    },
+    "event:2026-12-30-warp-c370-remeasured-and-zugo-mol1": {
+      "status": "active",
+      "title": "C370 split puts --spatt at 3.655x/2.688x; ZUGO shares Mol-1 ideas",
       "type": "event"
     },
     "event:2026-12-30-warp-foldjet-af3-audit-and-kit12-joint": {

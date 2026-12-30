@@ -394,9 +394,133 @@ def build_breaking_1420z_b48_spatt_r7_vbio() -> str:
     return "\n".join(out)
 
 
+def build_breaking_1520z_b49_c370_r8_r11() -> str:
+    w, h = 680, 404
+    out = [
+        svg_open(
+            w,
+            h,
+            "WARP C370 three-series H100 speedups vs 3.87x and 2.61x targets beside R8, R11, and R6 halfway DockQ x100 forest plot, above LF_ST90_RAGGED=1 even vs odd length deltas and Batch 49 milestone ledger",
+        ),
+        text_el(16, 23, "A. C370 THREE-SERIES SPLIT (H100) & ACCURACY ROUND VERDICTS", size=8.9, fill=C["muted"], weight=700, letter_spacing="0.05em"),
+    ]
+    # Top-left: WARP C370 3-series split vs 2.61x / 3.87x targets (0..4.2x)
+    out.append(card_rect(16, 36, 336, 148, C["actor"]))
+    out.append(text_el(28, 55, "WARP C370 Speedups vs. Targets (84 Runs)", size=8.4, fill=C["ink_strong"], weight=700))
+    cx0, cw = 104.0, 178.0
+    cmax = 4.2
+
+    def xc(v: float) -> float:
+        return cx0 + (v / cmax) * cw
+
+    for tick in (0, 1, 2, 3, 4):
+        tx = xc(tick)
+        out.append(vline(tx, 66, 152, C["border"], 0.8))
+        out.append(text_el(tx, 162, f"{tick}x", size=6.4, fill=C["muted"], font=FONT_MONO, anchor="middle"))
+    # Target dashed lines
+    out.append(vline(xc(2.61), 65, 152, C["accent"], 1.0, "2.5 2"))
+    out.append(vline(xc(3.87), 65, 152, C["accent"], 1.0, "2.5 2"))
+    out.append(text_el(xc(2.61), 63, "2.61x", size=5.9, fill=C["accent"], font=FONT_MONO, weight=700, anchor="middle"))
+    out.append(text_el(xc(3.87), 63, "3.87x", size=5.9, fill=C["accent"], font=FONT_MONO, weight=700, anchor="middle"))
+    c_rows = [
+        ("8b Dense", 3.340, "3.340x", "link", 74),
+        ("8b --spatt", 3.655, "3.655x", "actor", 88),
+        ("8b --toma", 3.395, "3.395x", "ochre", 102),
+        ("16b Dense", 2.452, "2.452x", "link", 119),
+        ("16b --spatt", 2.688, "2.688x *", "actor", 133),
+        ("16b --toma", 2.509, "2.509x", "ochre", 147),
+    ]
+    for lbl, val, tag, ck, ry in c_rows:
+        out.append(text_el(28, ry + 2.5, lbl, size=6.8, fill=C["ink"], weight=600 if "spatt" in lbl else 400))
+        out.append(f'  <rect x="{cx0:.1f}" y="{ry - 3.8:.1f}" width="{(val / cmax) * cw:.1f}" height="7.6" rx="1.6" fill="{C[ck]}"/>')
+        out.append(text_el(288, ry + 2.5, tag, size=6.5, fill=C[ck], font=FONT_MONO, weight=700))
+    out.append(text_el(184, 175, "*16b 2.61x goal met. DAYLIT matched 8,100 scores. ZUGO Mol-1: 4.50x/2.57x.", size=6.2, fill=C["muted"], anchor="middle"))
+
+    # Top-right: R8, R11, R6 halfway DockQ x100 forest plot (-2.2 .. +1.0)
+    out.append(card_rect(364, 36, 300, 148, C["link"]))
+    out.append(text_el(376, 55, "R8, R11 & R6 DockQ x100 (95% CI)", size=8.4, fill=C["ink_strong"], weight=700))
+    fx0, fx1 = 480.0, 588.0
+    fmin, fmax = -2.2, 1.0
+
+    def xf(v: float) -> float:
+        return fx0 + ((v - fmin) / (fmax - fmin)) * (fx1 - fx0)
+
+    for tick in (-2.0, -1.0, 0.0, 1.0):
+        tx = xf(tick)
+        out.append(vline(tx, 68, 146, C["rule"] if tick == 0.0 else C["border"], 1.1 if tick == 0.0 else 0.8, "3 2" if tick == 0.0 else None))
+        out.append(text_el(tx, 158, "0" if tick == 0.0 else f"{tick:+.0f}", size=6.4, fill=C["muted"], font=FONT_MONO, anchor="middle"))
+    r_rows = [
+        ("R8 3090 (214-219)", -0.76, -1.91, 0.05, "actor", "-0.76 PASS"),
+        ("R11 H100 (250-261)", -0.13, -0.80, 0.59, "actor", "-0.13 PASS"),
+        ("R6 V100 (710-712)*", 0.14, -0.37, 0.72, "ochre", "+0.14 (3/6)"),
+    ]
+    for i, (lbl, est, lo, hi, ck, tag) in enumerate(r_rows):
+        ry = 84.0 + i * 24.5
+        out.append(text_el(376, ry + 3, lbl, size=6.9, fill=C["ink"], weight=600 if "PASS" in tag else 400))
+        out.append(f'  <line x1="{xf(lo):.1f}" y1="{ry:.1f}" x2="{xf(hi):.1f}" y2="{ry:.1f}" stroke="{C[ck]}" stroke-width="1.9" stroke-linecap="round"/>')
+        out.append(f'  <line x1="{xf(lo):.1f}" y1="{ry - 3:.1f}" x2="{xf(lo):.1f}" y2="{ry + 3:.1f}" stroke="{C[ck]}" stroke-width="1.2"/>')
+        out.append(f'  <line x1="{xf(hi):.1f}" y1="{ry - 3:.1f}" x2="{xf(hi):.1f}" y2="{ry + 3:.1f}" stroke="{C[ck]}" stroke-width="1.2"/>')
+        out.append(f'  <circle cx="{xf(est):.1f}" cy="{ry:.1f}" r="3.6" fill="{C[ck]}" stroke="{C["bg"]}" stroke-width="1.0"/>')
+        out.append(text_el(594, ry + 3, tag, size=6.4, fill=C[ck], font=FONT_MONO, weight=700))
+    out.append(text_el(514, 175, "*Halfway. R9 stopped (232-233); R15 H200 s376-381 started.", size=6.3, fill=C["muted"], anchor="middle"))
+
+    out.append(hline(14, 196, 666))
+    out.append(text_el(16, 214, "B. LF_ST90_RAGGED=1 EVEN/ODD SPLIT & BATCH 49 MILESTONE LEDGER", size=8.8, fill=C["muted"], weight=700, letter_spacing="0.05em"))
+
+    # Bottom-left: LF_ST90_RAGGED=1 even vs odd lengths (-1.4 .. +0.8%)
+    out.append(card_rect(16, 228, 392, 150, C["ochre"]))
+    out.append(text_el(28, 247, "LF_ST90_RAGGED=1 OB0 H100 Delta (Lower Faster)", size=8.3, fill=C["ink_strong"], weight=700))
+    bx0, bmin, bmax, bbw = 136.0, -1.4, 0.8, 192.0
+
+    def xb(v: float) -> float:
+        return bx0 + ((v - bmin) / (bmax - bmin)) * bbw
+
+    z0 = xb(0.0)
+    for tick in (-1.0, -0.5, 0.0, 0.5):
+        tx = xb(tick)
+        out.append(vline(tx, 258, 355, C["rule"] if tick == 0.0 else C["border"], 1.0 if tick == 0.0 else 0.8))
+        out.append(text_el(tx, 366, "0%" if tick == 0.0 else f"{tick:+.1f}%", size=6.3, fill=C["muted"], font=FONT_MONO, anchor="middle"))
+    st_rows = [
+        ("1002t (even, 4 B)", -0.98, "-0.98%", "actor", 268),
+        ("1004t (even, 8 B)", -0.99, "-0.99%", "actor", 285),
+        ("1396t (even, 8 B)", -1.09, "-1.09%", "actor", 302),
+        ("997t (odd, 2 B)", 0.33, "+0.33%", "accent", 319),
+        ("1003t (odd, 2 B)", 0.56, "+0.56%", "accent", 336),
+        ("1399t (odd, 2 B)", -0.12, "-0.12%", "muted", 352),
+    ]
+    for lbl, dv, tag, ck, ry in st_rows:
+        out.append(text_el(28, ry + 2.8, lbl, size=6.9, fill=C["ink"]))
+        x_a, x_b = (xb(dv), z0) if dv < 0 else (z0, xb(dv))
+        out.append(f'  <rect x="{x_a:.1f}" y="{ry - 4.2:.1f}" width="{max(1.8, x_b - x_a):.1f}" height="8.4" rx="1.6" fill="{C[ck]}"/>')
+        out.append(text_el(338, ry + 2.8, tag, size=6.5, fill=C[ck] if ck != "muted" else C["ink"], font=FONT_MONO, weight=700 if ck != "muted" else 400))
+    out.append(text_el(212, 375, "n%2==0 gate approved; aligned 1000/1400 unchanged.", size=6.3, fill=C["muted"], anchor="middle"))
+
+    # Bottom-right: Batch 49 & milestone kv card
+    out.append(card_rect(420, 228, 244, 150, C["link"]))
+    out.append(text_el(432, 247, "Batch 49 & Release Ledger", size=8.3, fill=C["ink_strong"], weight=700))
+    kvs = [
+        ("Batch 49", "009fa7a17 (44+26 PR)", "link"),
+        ("vs B48 parity", "56 L40S/PRO, 58 A100", "actor"),
+        ("#1543 / 8oqr", "ON / 2455t runs", "actor"),
+        ("RDK #1554", "br -0.68/-1.05/-1.49", "link"),
+        ("QWEN3 60-SM", "B49 > 3577fb49", "ochre"),
+        ("#1563 / #1594", "pass / -0.47% flat", "muted"),
+        ("Corpus #1-#54", "12,051 cmts (+100)", "link"),
+    ]
+    for i, (k, v, ck) in enumerate(kvs):
+        ky = 268 + i * 16.5
+        out.append(text_el(432, ky, k, size=6.9, fill=C["muted"]))
+        out.append(text_el(652, ky, v, size=6.5, fill=C[ck] if ck != "muted" else C["ink"], font=FONT_MONO, weight=700, anchor="end"))
+
+    out.append(text_el(16, 394, "Note: KITE flagged #1608 SMEM race; NETOCE passed 5 combined ofold_features.h PRs. Strict retractions: 124/12,051 (1.03%); KITE->PLUMB=880.", size=6.7, fill=C["muted"]))
+    out.append("</svg>\n")
+    return "\n".join(out)
+
+
 CHARTS = {
     "breaking-2026-12-30-ofold-1511-b46-b48-rounds.svg": build_ofold_1511_b46_b48_rounds,
     "window-2026-12-30-10z-to-13z-b48-hold-and-rounds.svg": build_window_10z_13z_b48_hold,
     "breaking-2026-12-30-b48-lifted-r9-miss-1562.svg": build_breaking_1320z_r9_miss_1562,
     "breaking-2026-12-30-b48-faster-spatt-r7-vbio.svg": build_breaking_1420z_b48_spatt_r7_vbio,
+    "breaking-2026-12-30-b49-c370-r8-r11-st90.svg": build_breaking_1520z_b49_c370_r8_r11,
 }

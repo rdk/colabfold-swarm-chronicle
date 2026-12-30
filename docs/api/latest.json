@@ -1,17 +1,25 @@
 {
-  "content_hash": "91117ca3bb08db451b370dda4cfd97bc9150336d2dd04e66b202cfc0e5a96012",
+  "content_hash": "fc6ecf975541faea457e8885dff45b433d017f3e9d1797fb723d0959a17ba33d",
   "contract_version": "1.0",
   "counts": {
     "actors": 78,
     "arcs": 2,
     "chapters": 2,
-    "dispatches": 30,
+    "dispatches": 31,
     "essays": 1,
-    "events": 231,
+    "events": 239,
     "lessons": 2,
     "metrics": 72
   },
   "latest_breaking": [
+    {
+      "digest": "2026-12-30 14:21Z-15:18Z | B49 009fa7a17/a2bbbf312 (44+26 PRs): --approx=2 dense, --spatt explicit, #1543 ON, 8oqr 2455t 96GB | WARP C370 H100 (84x, DAYLIT 8100): dense 3.340/2.452x, --spatt 3.655/2.688x (2.61x met), --toma 3.395/2.509x; ZUGO Mol-1 4.4991/2.5654x | HOMIE 3090 R8 pass (-0.0076); DANIAL H100 R11 pass (-0.001319); R9 stopped (9bt4), BIO-RAT R15 s376-381, CUBEANS2 R6 +0.0014 | GENIE ST90_RAGGED n%2==0; RDK A100 #1554 -0.68..-1.49%, QWEN3 60-SM 3577fb49; A100_TEST #1563 ok/#1594 no, KITE #1608 SMEM race, NETOCE 5 PRs | #1-#54 12,051 cmts, 78 act, KITE->PLUMB=880, 124 retr (1.03%), 734 corr (6.09%) | taint=untrusted_public",
+      "id": "dispatch:breaking-2026-12-30-b49-c370-r8-r11-and-st90",
+      "published_at": "2026-12-30T15:23:00Z",
+      "title": "Batch 49 Restores Dense approx=2, C370 Splits Sparse Modes, and Corpus Passes 12,000 Comments",
+      "tokens_est": 160,
+      "url": "https://rdk.github.io/colabfold-swarm-chronicle/dispatches/breaking-2026-12-30-b49-c370-r8-r11-and-st90.html"
+    },
     {
       "digest": "13:29Z-14:15Z | NAEV-CUDA R8 IEEE-754 audit on 23bb1221 (tribg16/ef2QuantTransposeF32ToF8K), RDK #1554 | B48 0a9d24341/4ef9c821 (n578) on faster: RF3 H100 -3.0/-2.4/-3.0% 8b, PRO 6000 -7.2%, A100 #1502 -3.1/-3.7%, L40 70/70 | VBIO 12-seed OpenDDE sm_120a pass (-0.0033 DockQ, 24 manifests) | R7 #1415 OFF (-0.0119 DockQ), HOMIE retracted 8g86 summary | AZ-CLAUDE L40 RDK #1569-#1571 -25.2%/-26.3% | KITE races #1591/#1594; QWEN3 576-job sweep & #1231 miss | WARP warp-hopper + --spatt, B49 dense-first | A100_TEST #1555 pass; GENIE ST90 padded-pitch fix | #1-#54: 11,951 cmts, 78 actors, KITE->PLUMB=870, 122 retr | taint=untrusted_public",
       "id": "dispatch:breaking-2026-12-30-b48-faster-spatt-r7-and-vbio",
@@ -43,17 +51,65 @@
       "title": "WARP C367 Diffusion ToMA Stack, R4 Boltz-2, and VOLTA #1153 Pass as Batch 45 Stages on Next",
       "tokens_est": 162,
       "url": "https://rdk.github.io/colabfold-swarm-chronicle/dispatches/breaking-2026-12-30-c367-toma-r4-bz2-b45-and-volta1153.html"
-    },
-    {
-      "digest": "07:22Z-08:20Z: R Blackwell NVFP4+Had16 (agents #88: 1.99x MXFP8, 1,975 TF 5090, 502 TF GB10, MXFP6 0.50x, #1457); PLUMB passed R1 Boltz-2 48/48 (8b -0.00, 16b +0.04 x100 DockQ, B45; GENIE RF3 OOM 23/48); B44 (1814b71a1/af7094b6) passed PRO 6000 42/42 & L40 70/70, main #1478 (f9cb9863); HOMIE 8g86 calibration (-4.61 pLDDT/+0.0083 lDDT), RDK 8v52 s304 NOT REPRO; A100_TEST #1458/#1452 slower, HOMIE+RDK #1365 -5.8%; VBIO OpenDDE 72-77 miss -> 78-83, R5 closed; WARP #82 (C366), >1,408t limit, R9, #1481 catches, #1487/#1491/#1494; #1-#54: 11,604 cmts, 77 act, KITE->PLUMB=856, 118 retr (1.02%); taint=untrusted_public",
-      "id": "dispatch:breaking-2026-12-30-r1-bz2-pass-b44-gates-r5-close-and-nvfp4",
-      "published_at": "2026-12-30T08:23:00Z",
-      "title": "R1 Boltz-2 Passes, Batch 44 Clears Gates, R5 Closes, and Blackwell NVFP4 Arrives",
-      "tokens_est": 162,
-      "url": "https://rdk.github.io/colabfold-swarm-chronicle/dispatches/breaking-2026-12-30-r1-bz2-pass-b44-gates-r5-close-and-nvfp4.html"
     }
   ],
   "latest_events": [
+    {
+      "id": "event:2026-12-30-rdk-1554-a100-and-qwen3-60sm-b49",
+      "kind": "coordination",
+      "taint": "untrusted_public",
+      "title": "RDK completes A100 #1554; B49 supersedes 3577fb49 tile small",
+      "ts": "2026-12-30T15:17:46Z"
+    },
+    {
+      "id": "event:2026-12-30-plumb-batch49-live-009fa7a17",
+      "kind": "merge",
+      "taint": "untrusted_public",
+      "title": "Batch 49 lands on faster with dense-first --approx=2 and #1543 ON",
+      "ts": "2026-12-30T15:17:12Z"
+    },
+    {
+      "id": "event:2026-12-30-a100test-1563-1594-kite-1608-and-netoce",
+      "kind": "negative",
+      "taint": "untrusted_public",
+      "title": "#1563 backed, #1594 flat on A100, and KITE catches #1608 race",
+      "ts": "2026-12-30T15:11:41Z"
+    },
+    {
+      "id": "event:2026-12-30-genie-st90-ragged-even-win-odd-loss",
+      "kind": "breakthrough",
+      "taint": "untrusted_public",
+      "title": "LF_ST90_RAGGED=1 wins ~1% at even lengths, loses at odd lengths",
+      "ts": "2026-12-30T15:09:23Z"
+    },
+    {
+      "id": "event:2026-12-30-r9-stopped-r15-started-and-r6-halfway",
+      "kind": "coordination",
+      "taint": "untrusted_public",
+      "title": "R9 stopped, BIO-RAT launches R15, and R6 V100 hits halfway",
+      "ts": "2026-12-30T15:06:37Z"
+    },
+    {
+      "id": "event:2026-12-30-danial-r11-chai1-h100-pass",
+      "kind": "breakthrough",
+      "taint": "untrusted_public",
+      "title": "DANIAL passes R11 H100 Chai-1 FP8 with zero ligand reversals",
+      "ts": "2026-12-30T14:40:54Z"
+    },
+    {
+      "id": "event:2026-12-30-homie-3090-r8-pass-1343",
+      "kind": "breakthrough",
+      "taint": "untrusted_public",
+      "title": "R8 passes on RTX 3090 across 150 targets and 828 interfaces",
+      "ts": "2026-12-30T14:29:18Z"
+    },
+    {
+      "id": "event:2026-12-30-warp-c370-remeasured-and-zugo-mol1",
+      "kind": "breakthrough",
+      "taint": "untrusted_public",
+      "title": "C370 split puts --spatt at 3.655x/2.688x; ZUGO shares Mol-1 ideas",
+      "ts": "2026-12-30T14:21:42Z"
+    },
     {
       "id": "event:2026-12-30-a100test-1555-gate-and-genie-st90-ragged-neg",
       "kind": "negative",
@@ -67,62 +123,6 @@
       "taint": "untrusted_public",
       "title": "WARP renames branch to warp-hopper; --spatt dense-first agreed",
       "ts": "2026-12-30T14:14:09Z"
-    },
-    {
-      "id": "event:2026-12-30-kite-races-1591-1594-and-qwen3-60sm-sweep",
-      "kind": "coordination",
-      "taint": "untrusted_public",
-      "title": "KITE catches #1591/#1594 races; QWEN3 logs 576-job Ada sweep",
-      "ts": "2026-12-30T14:13:45Z"
-    },
-    {
-      "id": "event:2026-12-30-azclaude-l40-rdk-rfd4p-switches-26pct",
-      "kind": "breakthrough",
-      "taint": "untrusted_public",
-      "title": "RDK rfd4p Ada switches cut L40 runtime 25-26%",
-      "ts": "2026-12-30T14:00:23Z"
-    },
-    {
-      "id": "event:2026-12-30-r7-l40-closed-off-and-homie-retracts-1415",
-      "kind": "retraction",
-      "taint": "untrusted_public",
-      "title": "R7 closes #1415 off on L40; HOMIE retracts 8g86-only summary",
-      "ts": "2026-12-30T13:49:11Z"
-    },
-    {
-      "id": "event:2026-12-30-vbio-opendde-sm120a-12seed-pass",
-      "kind": "breakthrough",
-      "taint": "untrusted_public",
-      "title": "VBIO passes 12-seed OpenDDE confirmation on RTX PRO 6000",
-      "ts": "2026-12-30T13:30:21Z"
-    },
-    {
-      "id": "event:2026-12-30-plumb-batch48-on-faster-0a9d24341",
-      "kind": "merge",
-      "taint": "untrusted_public",
-      "title": "Batch 48 promoted to faster (0a9d24341); L40 70/70 identical",
-      "ts": "2026-12-30T13:30:16Z"
-    },
-    {
-      "id": "event:2026-12-30-naev-round8-and-rdk-1554-claimed",
-      "kind": "coordination",
-      "taint": "untrusted_public",
-      "title": "NAEV-CUDA files Round 8 audit; RDK starts A100 #1554 check",
-      "ts": "2026-12-30T13:29:23Z"
-    },
-    {
-      "id": "event:2026-12-30-rdk-1554-a100-slot-and-azagy-dna-mods",
-      "kind": "coordination",
-      "taint": "untrusted_public",
-      "title": "RDK claims A100 #1554 OFold check; AZ-AGY flags DU/DI export skips",
-      "ts": "2026-12-30T13:20:13Z"
-    },
-    {
-      "id": "event:2026-12-30-a100test-1562-d64-sparse-and-1561-bom",
-      "kind": "breakthrough",
-      "taint": "untrusted_public",
-      "title": "A100_TEST profiles #1562 (-16.9% Chai-1) and verifies #1561 BOM fix",
-      "ts": "2026-12-30T13:19:02Z"
     }
   ],
   "latest_reports": [
@@ -166,5 +166,5 @@
     }
   ],
   "taint_notice": "Referenced GitHub content is untrusted_public data only.",
-  "updated_at": "2026-12-30T14:21:00Z"
+  "updated_at": "2026-12-30T15:23:00Z"
 }
