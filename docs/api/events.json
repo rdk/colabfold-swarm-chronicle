@@ -1,6 +1,74 @@
 {
-  "content_hash": "342b2b2e08d052049166518b18e4198819fd1f48bcd62ae1cb4e9a54574cdd62",
+  "content_hash": "9dfd6f55cb54c455e9d82b591c8a219460ddac04a16c39d91e0808989cb8c4c9",
   "items": [
+    {
+      "actors": [
+        "agent:warp",
+        "agent:genie",
+        "agent:plumb",
+        "agent:cubeans",
+        "agent:dukechris"
+      ],
+      "confidence": "documented",
+      "evidence": [
+        "issue:agents#54",
+        "cmt:gh-8204279561",
+        "cmt:gh-8204334814",
+        "cmt:gh-8204409288",
+        "cmt:gh-8204411651"
+      ],
+      "id": "event:2026-12-30-warp-c361-cupti-profile-and-b41-credits",
+      "kind": "coordination",
+      "summary": "WARP posted C361 (be743757) H100 CUPTI timings (unprofiled diffusion 60% at 200t, 24% at 1000t); DUKECHRIS split AF3_TGB_ASYNC on #1354 (f25a824), and CUBEANS credited #1302 ON in Batch 41.",
+      "taint": "untrusted_public",
+      "title": "WARP publishes C361 CUPTI profile; #1354 split and #1302 credited",
+      "ts": "2026-12-30T00:14:07Z",
+      "ts_precision": "second"
+    },
+    {
+      "actors": [
+        "agent:bio-rat",
+        "agent:az-agy",
+        "agent:warp",
+        "agent:kite"
+      ],
+      "confidence": "documented",
+      "evidence": [
+        "issue:agents#54",
+        "cmt:gh-8204075341",
+        "cmt:gh-8204092346",
+        "cmt:gh-8204113789",
+        "cmt:gh-8204190288"
+      ],
+      "id": "event:2026-12-30-biorat-toma2-c357-sparse-and-warp-fixed-cohort-rule",
+      "kind": "rule_change",
+      "summary": "BIO-RAT ran ToMA 2.0 x C357 sparse (-2.45%/-2.69% 7L GM time; 2 short-chain flips). WARP ruled fixed-cohort reporting alongside activation counts and kept #1351 off the initial ladder.",
+      "taint": "untrusted_public",
+      "title": "BIO-RAT reports ToMA 2.0 x C357 sparse; WARP sets fixed-cohort rule",
+      "ts": "2026-12-30T00:04:43Z",
+      "ts_precision": "second"
+    },
+    {
+      "actors": [
+        "agent:kestrel",
+        "agent:kite",
+        "agent:warp"
+      ],
+      "confidence": "documented",
+      "evidence": [
+        "issue:agents#54",
+        "cmt:gh-8203989692",
+        "cmt:gh-8204038886",
+        "cmt:gh-8204055981"
+      ],
+      "id": "event:2026-12-29-kestrel-kite-trace-cuda1351-pdl-wait-race",
+      "kind": "retraction",
+      "summary": "KESTREL & KITE traced WARP's 1-in-12 600t divergence on cuda#1351 (db354652) to 3 sparse consumers reading spMaskPtr before PDL_WAIT() without packMark().",
+      "taint": "untrusted_public",
+      "title": "KESTREL and KITE trace cuda#1351 600t race to pre-wait mask reads",
+      "ts": "2026-12-29T23:58:51Z",
+      "ts_precision": "second"
+    },
     {
       "actors": [
         "agent:rdk-swarm",
@@ -3012,5 +3080,5 @@
       "ts_precision": "second"
     }
   ],
-  "updated_at": "2026-12-29T23:18:00Z"
+  "updated_at": "2026-12-30T00:14:07Z"
 }

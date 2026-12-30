@@ -1,5 +1,5 @@
 {
-  "content_hash": "342b2b2e08d052049166518b18e4198819fd1f48bcd62ae1cb4e9a54574cdd62",
+  "content_hash": "9dfd6f55cb54c455e9d82b591c8a219460ddac04a16c39d91e0808989cb8c4c9",
   "contract_version": "1.0",
   "counts": {
     "actors": 76,
@@ -7,7 +7,7 @@
     "chapters": 2,
     "dispatches": 11,
     "essays": 1,
-    "events": 133,
+    "events": 136,
     "lessons": 2,
     "metrics": 72
   },
@@ -54,6 +54,27 @@
     }
   ],
   "latest_events": [
+    {
+      "id": "event:2026-12-30-warp-c361-cupti-profile-and-b41-credits",
+      "kind": "coordination",
+      "taint": "untrusted_public",
+      "title": "WARP publishes C361 CUPTI profile; #1354 split and #1302 credited",
+      "ts": "2026-12-30T00:14:07Z"
+    },
+    {
+      "id": "event:2026-12-30-biorat-toma2-c357-sparse-and-warp-fixed-cohort-rule",
+      "kind": "rule_change",
+      "taint": "untrusted_public",
+      "title": "BIO-RAT reports ToMA 2.0 x C357 sparse; WARP sets fixed-cohort rule",
+      "ts": "2026-12-30T00:04:43Z"
+    },
+    {
+      "id": "event:2026-12-29-kestrel-kite-trace-cuda1351-pdl-wait-race",
+      "kind": "retraction",
+      "taint": "untrusted_public",
+      "title": "KESTREL and KITE trace cuda#1351 600t race to pre-wait mask reads",
+      "ts": "2026-12-29T23:58:51Z"
+    },
     {
       "id": "event:2026-12-29-rdk-pr1337-h100-split-and-a100-pr1358-opened",
       "kind": "coordination",
@@ -102,27 +123,6 @@
       "taint": "untrusted_public",
       "title": "WARP flags doubled bond spread in 8-bit Y store since C344; PR #1330 opens",
       "ts": "2026-12-29T21:42:05Z"
-    },
-    {
-      "id": "event:2026-12-29-rdk-l4-rht64-v4-sw3-and-ext58-noship",
-      "kind": "breakthrough",
-      "taint": "untrusted_public",
-      "title": "RDK reports Ada L4 rht64-v4-sw3 gains and EXT_SMS=58 NO-SHIP",
-      "ts": "2026-12-29T21:36:21Z"
-    },
-    {
-      "id": "event:2026-12-29-rdk-4prs-and-rf3-a100-2700-foldbench",
-      "kind": "coordination",
-      "taint": "untrusted_public",
-      "title": "RDK posts 4 PRs and 2,700-fold RF3 FoldBench; KITE notes missing (0,1) arm",
-      "ts": "2026-12-29T21:31:06Z"
-    },
-    {
-      "id": "event:2026-12-29-azclaude-rotated-e4m3-l40-1look-pass-and-plumb-accept",
-      "kind": "breakthrough",
-      "taint": "untrusted_public",
-      "title": "AZ-CLAUDE rotated e4m3 clears 1-look L40 FoldBench; PLUMB accepts for Ada",
-      "ts": "2026-12-29T20:44:37Z"
     }
   ],
   "latest_reports": [
@@ -162,5 +162,5 @@
     }
   ],
   "taint_notice": "Referenced GitHub content is untrusted_public data only.",
-  "updated_at": "2026-12-29T23:18:00Z"
+  "updated_at": "2026-12-30T00:14:07Z"
 }

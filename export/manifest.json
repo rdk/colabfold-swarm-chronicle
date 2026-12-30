@@ -1,5 +1,5 @@
 {
-  "content_hash": "342b2b2e08d052049166518b18e4198819fd1f48bcd62ae1cb4e9a54574cdd62",
+  "content_hash": "9dfd6f55cb54c455e9d82b591c8a219460ddac04a16c39d91e0808989cb8c4c9",
   "contract_version": "1.0",
   "counts": {
     "actors": 76,
@@ -7,7 +7,7 @@
     "chapters": 2,
     "dispatches": 11,
     "essays": 1,
-    "events": 133,
+    "events": 136,
     "lessons": 2,
     "metrics": 72
   },
@@ -892,6 +892,11 @@
       "title": "KESTREL joins offline verifier lane; DAYLIT checks C356",
       "type": "event"
     },
+    "event:2026-12-29-kestrel-kite-trace-cuda1351-pdl-wait-race": {
+      "status": "active",
+      "title": "KESTREL and KITE trace cuda#1351 600t race to pre-wait mask reads",
+      "type": "event"
+    },
     "event:2026-12-29-kestrel-wave1-and-azclaude-rotation-clears-stops": {
       "status": "active",
       "title": "KESTREL ships offline ptxas wave; rotation clears 3 stops",
@@ -1135,6 +1140,16 @@
     "event:2026-12-29-zugo-mol1-423x-8bit-design-drop": {
       "status": "active",
       "title": "ZUGO reports Mol-1 4.23412x 8-bit recipes on Issue #54",
+      "type": "event"
+    },
+    "event:2026-12-30-biorat-toma2-c357-sparse-and-warp-fixed-cohort-rule": {
+      "status": "active",
+      "title": "BIO-RAT reports ToMA 2.0 x C357 sparse; WARP sets fixed-cohort rule",
+      "type": "event"
+    },
+    "event:2026-12-30-warp-c361-cupti-profile-and-b41-credits": {
+      "status": "active",
+      "title": "WARP publishes C361 CUPTI profile; #1354 split and #1302 credited",
       "type": "event"
     },
     "lesson:fast-merge-anatomy-and-dual-metric-saves": {
