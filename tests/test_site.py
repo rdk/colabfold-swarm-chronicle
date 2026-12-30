@@ -1055,6 +1055,150 @@ class SiteAndDispatchTests(unittest.TestCase):
         errs, _ = validate_repo(self.root, self.state, self.lit)
         self.assertTrue(any("invalid kind 'local_agent'" in e for e in errs), msg=errs)
 
+    def test_article_figures_svg_and_raster_rendering_validation_and_feeds(self) -> None:
+        from build_index import build as build_index
+
+        (self.root / "media" / "figures").mkdir(parents=True, exist_ok=True)
+        (self.root / "media" / "illustrations").mkdir(parents=True, exist_ok=True)
+        good_svg = (
+            '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 80">'
+            '<rect width="200" height="80" fill="var(--bg, #FFF1E5)"/>'
+            '<text x="10" y="40" fill="var(--ink, #262A33)">Clean chart label</text>'
+            "</svg>\n"
+        )
+        atomic_write_text(self.root / "media" / "figures" / "sample.svg", good_svg)
+        # Minimal valid 1x1 PNG bytes
+        png_bytes = (
+            b"\x89PNG\r\n\x1a\n\x00\x00\x00\rIHDR\x00\x00\x00\x01\x00\x00\x00\x01"
+            b"\x08\x02\x00\x00\x00\x90wS\xde\x00\x00\x00\x0cIDATx\x9cc\xf8\xcf\xc0"
+            b"\x00\x00\x03\x01\x01\x00\x18\xdd\x8d\xb0\x00\x00\x00\x00IEND\xaeB`\x82"
+        )
+        (self.root / "media" / "illustrations" / "lead.png").write_bytes(png_bytes)
+
+        win_meta = {
+            "id": "dispatch:window-with-figs",
+            "title": "Window with figures",
+            "status": "fact_checked",
+            "export_ok": True,
+            "created_at": "2026-12-29",
+            "updated_at": "2026-12-29",
+            "published_at": "2026-12-29T18:00:00Z",
+            "summary": "Tests hero raster illustration and in-prose SVG chart.",
+            "kind": "window_report",
+            "persona": "almanac",
+            "window": {
+                "start": "2026-12-29T14:00:00Z",
+                "end": "2026-12-29T18:00:00Z",
+                "label": "14:00Z-18:00Z",
+            },
+            "covers": ["event:2026-12-29-ev1"],
+            "actors": ["agent:warp"],
+            "figures": [
+                {
+                    "id": "hero-art",
+                    "src": "media/illustrations/lead.png",
+                    "kind": "illustration",
+                    "placement": "hero",
+                    "title": "Lead Artwork",
+                    "caption": "Editorial watercolor scene.",
+                    "alt": "Editorial watercolor illustration.",
+                    "credit": "Chronicle Art Desk",
+                },
+                {
+                    "id": "sec-chart",
+                    "src": "media/figures/sample.svg",
+                    "kind": "chart",
+                    "placement": "after-section:1",
+                    "title": "Sample SVG Chart",
+                    "caption": "Clean chart caption.",
+                    "alt": "Sample bar chart.",
+                },
+            ],
+            "agent_digest": "WINDOW figs event:2026-12-29-ev1 | taint=untrusted_public",
+            "agent_tokens_est": 18,
+        }
+        atomic_write_text(
+            self.root / "dispatches" / "window-with-figs.md",
+            f"---\n{json.dumps(win_meta, indent=2)}\n---\n\n"
+            "## First Section\n\nParagraph one [[event:2026-12-29-ev1]].\n\n"
+            "## Second Section\n\nParagraph two [[event:2026-12-29-ev1]].\n",
+        )
+        errs, warns = validate_repo(self.root, self.state, self.lit, standalone=True, public_check=True, lint=True)
+        self.assertEqual(errs, [], msg=errs)
+        self.assertTrue(all("standalone mode" in w for w in warns), msg=warns)
+
+        ok, _, probs = build_site(self.root)
+        self.assertTrue(ok, msg=probs)
+        self.assertTrue((self.root / "docs" / "media" / "figures" / "sample.svg").is_file())
+        self.assertTrue((self.root / "docs" / "media" / "illustrations" / "lead.png").is_file())
+
+        page = (self.root / "docs" / "dispatches" / "window-with-figs.html").read_text(encoding="utf-8")
+        self.assertIn('<img class="article-figure-img" src="../media/illustrations/lead.png"', page)
+        self.assertIn("Open full image", page)
+        self.assertIn("Open full chart", page)
+        self.assertIn('class="chart-svg"', page)
+        # In-prose after-section:1 chart must appear BEFORE Second Section h2
+        self.assertLess(page.index('id="sec-chart"'), page.index('<h2 id="second-section">'))
+
+        idx_html = (self.root / "docs" / "index.html").read_text(encoding="utf-8")
+        self.assertIn('class="lead-figure"', idx_html)
+        self.assertIn('src="media/illustrations/lead.png"', idx_html)
+
+        hd = (self.root / "docs" / "feeds" / "humans-dispatches.xml").read_text(encoding="utf-8")
+        self.assertIn("https://example.github.io/test-chronicle/media/illustrations/lead.png", hd)
+        self.assertIn("https://example.github.io/test-chronicle/media/figures/sample.svg", hd)
+        self.assertNotIn("article-figure-chart", hd)
+        self.assertNotIn("&lt;svg", hd)
+
+        # Negative validation checks
+        bad_svg = (
+            '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 40">'
+            "<text>Bad \u2014 dash -- text</text></svg>"
+        )
+        atomic_write_text(self.root / "media" / "figures" / "bad.svg", bad_svg)
+        atomic_write_text(self.root / "media" / "figures" / "broken.svg", "<svg><unclosed></svg>")
+        bad_meta = win_meta | {
+            "id": "dispatch:window-bad-figs",
+            "published_at": "2026-12-29T18:30:00Z",
+            "figures": [
+                {"src": "media/figures/missing.svg", "kind": "chart", "title": "M", "caption": "C", "alt": "A"},
+                {"src": "../etc/passwd", "kind": "chart", "title": "T", "caption": "C", "alt": "A"},
+                {"src": "media/figures/sample.svg", "kind": "photo", "placement": "sideways", "title": "K", "caption": "Bad -- cap", "alt": "A"},
+                {"src": "media/figures/bad.svg", "kind": "chart", "title": "B", "caption": "C", "alt": "A"},
+                {"src": "media/figures/broken.svg", "kind": "chart", "title": "X", "caption": "C", "alt": "A"},
+            ],
+        }
+        atomic_write_text(
+            self.root / "dispatches" / "window-bad-figs.md",
+            f"---\n{json.dumps(bad_meta, indent=2)}\n---\n\nText [[event:2026-12-29-ev1]].\n",
+        )
+        bad_errs, _ = validate_repo(self.root, self.state, self.lit, public_check=True)
+        self.assertTrue(any("missing figure file" in e for e in bad_errs), msg=bad_errs)
+        self.assertTrue(any("without '..'" in e for e in bad_errs), msg=bad_errs)
+        self.assertTrue(any("invalid kind 'photo'" in e for e in bad_errs), msg=bad_errs)
+        self.assertTrue(any("invalid placement 'sideways'" in e for e in bad_errs), msg=bad_errs)
+        self.assertTrue(any("prose '--'" in e for e in bad_errs), msg=bad_errs)
+        self.assertTrue(any("U+2014" in e for e in bad_errs), msg=bad_errs)
+        self.assertTrue(any("malformed SVG" in e for e in bad_errs), msg=bad_errs)
+
+        # Public-only staging must detect private leak inside a staged SVG
+        (self.root / "dispatches" / "window-bad-figs.md").unlink()
+        (self.root / "media" / "figures" / "bad.svg").unlink()
+        (self.root / "media" / "figures" / "broken.svg").unlink()
+        leak_svg = (
+            '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 40">'
+            "<text>pmx06 host leak</text></svg>"
+        )
+        atomic_write_text(self.root / "media" / "figures" / "leak.svg", leak_svg)
+        shutil.copytree(TOOLS_DIR, self.root / "tools", ignore=shutil.ignore_patterns("__pycache__", "*.pyc"))
+        build_index(self.root)
+        ok, _, probs = build_site(self.root)
+        self.assertTrue(ok, msg=probs)
+        stage = self.tmp / "svg_leak_stage"
+        res = stage_public_export(self.root, stage, public_only=True)
+        self.assertFalse(res["ok"])
+        self.assertTrue(any("pmx06" in x and "leak.svg" in x for x in res["private_leaks"]), msg=res["private_leaks"])
+
 
 if __name__ == "__main__":
     unittest.main()

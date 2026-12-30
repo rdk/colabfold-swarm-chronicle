@@ -27,6 +27,18 @@
   ],
   "created_at": "2026-12-30",
   "export_ok": true,
+  "figures": [
+    {
+      "alt": "Two-panel chart separating H100 SXM default sparse speedup from diffusion ToMA and comparing cross-card time reductions on RTX 4070 Ti and RTX 5090",
+      "caption": "Panel A keeps WARP's default unmerged sparse stack (3.654x/2.691x) strictly separate from diffusion ToMA with atom merging off (3.723x/2.759x). Panel B compares warm wall and trunk reductions across RTX 4070 Ti (12 GB) and RTX 5090, segregated by GPU tier.",
+      "credit": "Chronicle Data Desk (Issues #1-#54 public records)",
+      "id": "fig-c367-hardware",
+      "kind": "chart",
+      "placement": "hero",
+      "src": "media/figures/breaking-2026-12-30-c367-toma-hardware-snapshot.svg",
+      "title": "H100 SXM Track Split and Cross-Card Speedups Heading Into Batch 45"
+    }
+  ],
   "id": "dispatch:breaking-2026-12-30-c367-toma-r4-bz2-b45-and-volta1153",
   "kind": "breaking",
   "persona": "anvil",

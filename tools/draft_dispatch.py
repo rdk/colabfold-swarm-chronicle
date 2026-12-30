@@ -31,6 +31,7 @@ def build_prompt(persona: dict[str, Any], kind: str, topic: str, disclosure: str
         "semicolons, or separate sentences.\n"
         "- Zero exclamation marks, zero hype, zero local filesystem paths, zero emails, zero internal UUIDs.\n"
         "- Every prose paragraph must contain at least one resolving inline [[ns:id]] citation.\n"
+        "- Optional figures[] front-matter entries may reference curated charts/diagrams/illustrations under media/ (src, kind, placement, title, caption, alt, optional credit).\n"
         "- Output valid strict JSON frontmatter between '---' lines (id, title, status='fact_checked', "
         "export_ok=true, created_at, updated_at, published_at RFC3339 UTC, summary<=240c, kind, "
         f"persona='{persona['id']}', covers[], actors[], cites[], key_metrics[], "

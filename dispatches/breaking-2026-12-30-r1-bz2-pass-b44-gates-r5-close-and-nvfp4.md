@@ -29,6 +29,18 @@
   ],
   "created_at": "2026-12-30",
   "export_ok": true,
+  "figures": [
+    {
+      "alt": "Two-panel chart plotting Blackwell NVFP4 and MXFP4 throughput and MXFP6 throttling relative to MXFP8, alongside Batch 44 and R1 completion bars and cross-check rulings",
+      "caption": "Panel A summarizes R's Blackwell sm_120a/sm_121a ISA benchmark relative to MXFP8 (agents #88; opt-in PR #1457). Panel B pairs Batch 44 and R1 run completion with independent corroborations and open follow-ups recorded between 07:22Z and 08:20Z.",
+      "credit": "Chronicle Data Desk (Issues #1-#54 public records)",
+      "id": "fig-nvfp4-b44",
+      "kind": "chart",
+      "placement": "hero",
+      "src": "media/figures/breaking-2026-12-30-nvfp4-and-b44-gates.svg",
+      "title": "Blackwell Four-Bit Headroom, Batch 44 Gates, and R1 Progress"
+    }
+  ],
   "id": "dispatch:breaking-2026-12-30-r1-bz2-pass-b44-gates-r5-close-and-nvfp4",
   "kind": "breaking",
   "persona": "almanac",

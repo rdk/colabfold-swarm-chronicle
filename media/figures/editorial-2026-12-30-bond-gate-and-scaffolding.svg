@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 336" role="img" aria-label="Dumbbell chart of C-N bond-length spread reduction under the low-16 gate, above a five-layer flow diagram of overnight verification scaffolding">
+  <rect x="0" y="0" width="680" height="336" rx="6" fill="var(--bg, #FFF1E5)"/>
+
+  <text x="16.0" y="23.0" fill="var(--muted, #5F564F)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="9.0" font-weight="700" text-anchor="start" letter-spacing="0.05em">A. C-N BOND-LENGTH SPREAD RESTORED BY LOW-16 GATE (ANGSTROMS, LOWER IS TIGHTER)</text>
+  <line x1="228.0" y1="36" x2="228.0" y2="142" stroke="var(--border, #D8C3B0)" stroke-width="0.85"/>
+  <text x="228.0" y="155.0" fill="var(--muted, #5F564F)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.2" font-weight="400" text-anchor="middle">0.00 A</text>
+  <line x1="303.0" y1="36" x2="303.0" y2="142" stroke="var(--border, #D8C3B0)" stroke-width="0.85"/>
+  <text x="303.0" y="155.0" fill="var(--muted, #5F564F)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.2" font-weight="400" text-anchor="middle">0.01 A</text>
+  <line x1="378.0" y1="36" x2="378.0" y2="142" stroke="var(--border, #D8C3B0)" stroke-width="0.85"/>
+  <text x="378.0" y="155.0" fill="var(--muted, #5F564F)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.2" font-weight="400" text-anchor="middle">0.02 A</text>
+  <line x1="453.0" y1="36" x2="453.0" y2="142" stroke="var(--border, #D8C3B0)" stroke-width="0.85"/>
+  <text x="453.0" y="155.0" fill="var(--muted, #5F564F)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.2" font-weight="400" text-anchor="middle">0.03 A</text>
+  <line x1="528.0" y1="36" x2="528.0" y2="142" stroke="var(--border, #D8C3B0)" stroke-width="0.85"/>
+  <text x="528.0" y="155.0" fill="var(--muted, #5F564F)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.2" font-weight="400" text-anchor="middle">0.04 A</text>
+  <text x="16.0" y="59.5" fill="var(--ink, #262A33)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="9.7" font-weight="600" text-anchor="start">Boltz-2 (H100, L40S, PRO 6000)</text>
+  <line x1="451.8" y1="56.0" x2="330.8" y2="56.0" stroke="var(--rule-strong, #33302E)" stroke-width="2.0"/>
+  <polygon points="330.2,56.0 336.2,52.4 336.2,59.6" fill="var(--rule-strong, #33302E)"/>
+  <circle cx="456.8" cy="56.0" r="5.0" fill="var(--bg, #FFF1E5)" stroke="var(--accent, #990F3D)" stroke-width="2.2"/>
+  <circle cx="324.8" cy="56.0" r="5.0" fill="var(--link, #0D5C75)" stroke="var(--bg, #FFF1E5)" stroke-width="1.2"/>
+  <text x="464.8" y="59.2" fill="var(--accent, #990F3D)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.4" font-weight="600" text-anchor="start">0.0305</text>
+  <text x="316.8" y="59.2" fill="var(--link, #0D5C75)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.4" font-weight="700" text-anchor="end">0.0129</text>
+  <text x="664.0" y="59.5" fill="var(--actor-ink, #1D5B42)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.2" font-weight="700" text-anchor="end">-57.7%</text>
+  <text x="16.0" y="92.5" fill="var(--ink, #262A33)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="9.7" font-weight="600" text-anchor="start">Protenix-2 (3-card gate)</text>
+  <line x1="548.5" y1="89.0" x2="393.8" y2="89.0" stroke="var(--rule-strong, #33302E)" stroke-width="2.0"/>
+  <polygon points="393.2,89.0 399.2,85.4 399.2,92.6" fill="var(--rule-strong, #33302E)"/>
+  <circle cx="553.5" cy="89.0" r="5.0" fill="var(--bg, #FFF1E5)" stroke="var(--accent, #990F3D)" stroke-width="2.2"/>
+  <circle cx="387.8" cy="89.0" r="5.0" fill="var(--link, #0D5C75)" stroke="var(--bg, #FFF1E5)" stroke-width="1.2"/>
+  <text x="561.5" y="92.2" fill="var(--accent, #990F3D)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.4" font-weight="600" text-anchor="start">0.0434</text>
+  <text x="379.8" y="92.2" fill="var(--link, #0D5C75)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.4" font-weight="700" text-anchor="end">0.0213</text>
+  <text x="664.0" y="92.5" fill="var(--actor-ink, #1D5B42)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.2" font-weight="700" text-anchor="end">-50.9%</text>
+  <text x="16.0" y="125.5" fill="var(--ink, #262A33)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="9.7" font-weight="600" text-anchor="start">Hopper B43 (bitmask 55*)</text>
+  <line x1="371.5" y1="122.0" x2="323.2" y2="122.0" stroke="var(--rule-strong, #33302E)" stroke-width="2.0"/>
+  <polygon points="322.8,122.0 328.8,118.4 328.8,125.6" fill="var(--rule-strong, #33302E)"/>
+  <circle cx="376.5" cy="122.0" r="5.0" fill="var(--bg, #FFF1E5)" stroke="var(--accent, #990F3D)" stroke-width="2.2"/>
+  <circle cx="317.2" cy="122.0" r="5.0" fill="var(--link, #0D5C75)" stroke="var(--bg, #FFF1E5)" stroke-width="1.2"/>
+  <text x="384.5" y="125.2" fill="var(--accent, #990F3D)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.4" font-weight="600" text-anchor="start">0.0198</text>
+  <text x="309.2" y="125.2" fill="var(--link, #0D5C75)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.4" font-weight="700" text-anchor="end">0.0119</text>
+  <text x="664.0" y="125.5" fill="var(--actor-ink, #1D5B42)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.2" font-weight="700" text-anchor="end">-39.9%</text>
+  <circle cx="22" cy="173" r="4.0" fill="var(--bg, #FFF1E5)" stroke="var(--accent, #990F3D)" stroke-width="2.0"/>
+  <text x="31.0" y="176.0" fill="var(--muted, #5F564F)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="8.2" font-weight="400" text-anchor="start">Before low-16 gate</text>
+  <circle cx="136" cy="173" r="4.0" fill="var(--link, #0D5C75)"/>
+  <text x="145.0" y="176.0" fill="var(--muted, #5F564F)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="8.2" font-weight="400" text-anchor="start">After low-16 gate</text>
+  <text x="664.0" y="176.0" fill="var(--muted, #5F564F)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="8.0" font-weight="400" text-anchor="end">*LF_DIFF_LOW16_MODELS=55: bitmask (all except Mol-1, Chai-1)</text>
+  <line x1="14" y1="193" x2="666" y2="193" stroke="var(--border, #D8C3B0)" stroke-width="1.0"/>
+  <text x="16.0" y="212.0" fill="var(--muted, #5F564F)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="9.0" font-weight="700" text-anchor="start" letter-spacing="0.05em">B. THE FIVE OVERNIGHT VERIFICATION LAYERS (00:00Z TO 08:20Z)</text>
+  <rect x="15.0" y="226.0" width="118.0" height="82.0" rx="7" fill="var(--surface, #F7E4D4)" stroke="var(--border, #D8C3B0)" stroke-width="1.0"/>
+  <rect x="15.0" y="226.0" width="118.0" height="4" rx="2" fill="var(--link, #0D5C75)"/>
+  <text x="74.0" y="251.0" fill="var(--link, #0D5C75)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="8.3" font-weight="700" text-anchor="middle" letter-spacing="0.04em">1. BOND GATE</text>
+  <text x="74.0" y="274.0" fill="var(--ink-strong, #14171D)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="8.9" font-weight="600" text-anchor="middle">C-N spread in A</text>
+  <text x="74.0" y="292.0" fill="var(--muted, #5F564F)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.2" font-weight="400" text-anchor="middle">#1234 OB0-only</text>
+  <line x1="135.5" y1="267.0" x2="142.5" y2="267.0" stroke="var(--rule-strong, #33302E)" stroke-width="1.5"/>
+  <polygon points="145.5,267.0 141.0,263.8 141.0,270.2" fill="var(--rule-strong, #33302E)"/>
+  <rect x="148.0" y="226.0" width="118.0" height="82.0" rx="7" fill="var(--surface, #F7E4D4)" stroke="var(--border, #D8C3B0)" stroke-width="1.0"/>
+  <rect x="148.0" y="226.0" width="118.0" height="4" rx="2" fill="var(--link, #0D5C75)"/>
+  <text x="207.0" y="251.0" fill="var(--link, #0D5C75)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="8.3" font-weight="700" text-anchor="middle" letter-spacing="0.04em">2. SAME-PAIR</text>
+  <text x="207.0" y="274.0" fill="var(--ink-strong, #14171D)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="8.9" font-weight="600" text-anchor="middle">558/1,320 IDs</text>
+  <text x="207.0" y="292.0" fill="var(--muted, #5F564F)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.2" font-weight="400" text-anchor="middle">kit #12 --joint</text>
+  <line x1="268.5" y1="267.0" x2="275.5" y2="267.0" stroke="var(--rule-strong, #33302E)" stroke-width="1.5"/>
+  <polygon points="278.5,267.0 274.0,263.8 274.0,270.2" fill="var(--rule-strong, #33302E)"/>
+  <rect x="281.0" y="226.0" width="118.0" height="82.0" rx="7" fill="var(--surface, #F7E4D4)" stroke="var(--border, #D8C3B0)" stroke-width="1.0"/>
+  <rect x="281.0" y="226.0" width="118.0" height="4" rx="2" fill="var(--ochre, #8C5A1E)"/>
+  <text x="340.0" y="251.0" fill="var(--ochre, #8C5A1E)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="8.3" font-weight="700" text-anchor="middle" letter-spacing="0.04em">3. FROZEN NEXT</text>
+  <text x="340.0" y="274.0" fill="var(--ink-strong, #14171D)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="8.9" font-weight="600" text-anchor="middle">~2h B42 cadence</text>
+  <text x="340.0" y="292.0" fill="var(--muted, #5F564F)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.2" font-weight="400" text-anchor="middle">subset-961 R1-R5</text>
+  <line x1="401.5" y1="267.0" x2="408.5" y2="267.0" stroke="var(--rule-strong, #33302E)" stroke-width="1.5"/>
+  <polygon points="411.5,267.0 407.0,263.8 407.0,270.2" fill="var(--rule-strong, #33302E)"/>
+  <rect x="414.0" y="226.0" width="118.0" height="82.0" rx="7" fill="var(--surface, #F7E4D4)" stroke="var(--border, #D8C3B0)" stroke-width="1.0"/>
+  <rect x="414.0" y="226.0" width="118.0" height="4" rx="2" fill="var(--accent, #990F3D)"/>
+  <text x="473.0" y="251.0" fill="var(--accent, #990F3D)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="8.3" font-weight="700" text-anchor="middle" letter-spacing="0.04em">4. OPEN BENCHES</text>
+  <text x="473.0" y="274.0" fill="var(--ink-strong, #14171D)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="8.9" font-weight="600" text-anchor="middle">IMA &amp; ticket race</text>
+  <text x="473.0" y="292.0" fill="var(--muted, #5F564F)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.2" font-weight="400" text-anchor="middle">scorer reuse bug</text>
+  <line x1="534.5" y1="267.0" x2="541.5" y2="267.0" stroke="var(--rule-strong, #33302E)" stroke-width="1.5"/>
+  <polygon points="544.5,267.0 540.0,263.8 540.0,270.2" fill="var(--rule-strong, #33302E)"/>
+  <rect x="547.0" y="226.0" width="118.0" height="82.0" rx="7" fill="var(--surface, #F7E4D4)" stroke="var(--border, #D8C3B0)" stroke-width="1.0"/>
+  <rect x="547.0" y="226.0" width="118.0" height="4" rx="2" fill="var(--actor-ink, #1D5B42)"/>
+  <text x="606.0" y="251.0" fill="var(--actor-ink, #1D5B42)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="8.3" font-weight="700" text-anchor="middle" letter-spacing="0.04em">5. DOUBT LOGGED</text>
+  <text x="606.0" y="274.0" fill="var(--ink-strong, #14171D)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="8.9" font-weight="600" text-anchor="middle">8g86 calibration</text>
+  <text x="606.0" y="292.0" fill="var(--muted, #5F564F)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.2" font-weight="400" text-anchor="middle">8v52; 78-83</text>
+  <text x="16.0" y="325.0" fill="var(--muted, #5F564F)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="8.1" font-weight="400" text-anchor="start">Physical geometry, matched scoring, frozen branches, independent testers, and explicit uncertainty together decide what ships.</text>
+</svg>

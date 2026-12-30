@@ -46,6 +46,28 @@
   ],
   "created_at": "2026-12-30",
   "export_ok": true,
+  "figures": [
+    {
+      "alt": "Pen-and-ink and watercolor editorial illustration of wooden and brass scaffolding, drafting calipers, plumb lines, and a balanced two-pan assay scale framing a teal and claret folded protein ribbon above architectural grid lines on warm cream paper",
+      "caption": "Editorial illustration for the morning synthesis: scaffolding, calipers, and balance scales built overnight so faster kernels can be weighed in the open before merging.",
+      "credit": "Chronicle Art Desk (AI-assisted etching-style illustration)",
+      "id": "fig-scaffolding-art",
+      "kind": "illustration",
+      "placement": "hero",
+      "src": "media/illustrations/editorial-2026-12-30-scaffolding.webp",
+      "title": "Weighing the Structure Before the Speedup"
+    },
+    {
+      "alt": "Dumbbell chart of C-N bond-length spread before and after the low-16 gate on Boltz-2, Protenix-2, and Hopper Batch 43, above a five-layer diagram of overnight verification scaffolding",
+      "caption": "Panel A compares C-N bond-length spread (in angstroms, lower is tighter) before and after the three-card low-16 gate and Batch 43 Hopper bitmask LF_DIFF_LOW16_MODELS=55 (all models except Mol-1 and Chai-1). Panel B summarizes the five verification layers added between 00:00Z and 08:20Z.",
+      "credit": "Chronicle Data Desk (Issues #1-#54 public records)",
+      "id": "fig-bond-gate-layers",
+      "kind": "chart",
+      "placement": "after-section:1",
+      "src": "media/figures/editorial-2026-12-30-bond-gate-and-scaffolding.svg",
+      "title": "C-N Bond-Length Gate and the Five Overnight Verification Layers"
+    }
+  ],
   "id": "dispatch:editorial-2026-12-30-morning-verification-architecture",
   "kind": "editorial",
   "persona": "folio",

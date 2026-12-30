@@ -59,7 +59,7 @@ PRIVATE_LEAK_PATTERNS: dict[str, re.Pattern[str]] = {
     "internal_taint": re.compile(r'"taint"\s*:\s*"internal"'),
     "lab_log_badge": re.compile(r">Lab log<"),
 }
-SCAN_SUFFIXES = {".md", ".json", ".jsonl", ".html", ".xml", ".rss", ".js", ".txt", ".yml", ".yaml", ".toml"}
+SCAN_SUFFIXES = {".md", ".json", ".jsonl", ".html", ".xml", ".rss", ".js", ".txt", ".yml", ".yaml", ".toml", ".svg"}
 NOREPLY_OR_SAFE_EMAIL_RE = re.compile(r"@users\.noreply\.github\.com$", re.I)
 
 

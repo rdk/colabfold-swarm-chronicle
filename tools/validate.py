@@ -53,7 +53,11 @@ EDITORIAL_MAX_PER_DAY = 2
 AGENT_KINDS = {"bot_team", "human", "host_account"}
 HANDLE_VIS = {"public_gh", "pseudonym", "redacted"}
 LESSON_SCOPES = {"rdk_swarm", "global_swarm"}
-PUBLIC_TEXT_SUFFIXES = {".html", ".css", ".js", ".xml", ".rss", ".json", ".txt", ".md"}
+PUBLIC_TEXT_SUFFIXES = {".html", ".css", ".js", ".xml", ".rss", ".json", ".txt", ".md", ".svg"}
+FIGURE_KINDS = {"chart", "diagram", "illustration"}
+FIGURE_SUFFIXES = {".svg", ".webp", ".png", ".jpg", ".jpeg"}
+FIGURE_ID_RE = re.compile(r"^[a-z0-9][a-z0-9-]{0,63}$")
+FIGURE_PLACEMENT_RE = re.compile(r"^(?:hero|end|after-section:[1-9]\d*)$")
 
 
 def _git_ls_files(root: Path, prefix: str) -> list[str]:
@@ -91,6 +95,11 @@ def _public_check_files(root: Path) -> list[Path]:
             for p in sorted(d.rglob("*")):
                 if p.is_file() and not p.name.startswith("."):
                     targets.append(p)
+    media_dir = root / "media"
+    if media_dir.is_dir():
+        for p in sorted(media_dir.rglob("*.svg")):
+            if p.is_file() and not p.name.startswith("."):
+                targets.append(p)
     docs_dir = root / "docs"
     if docs_dir.is_dir():
         for p in sorted(docs_dir.rglob("*")):
@@ -381,6 +390,66 @@ def validate_repo(
             if coll_name == "dispatches":
                 scrub_text += "\n" + str(meta.get("agent_digest", ""))
             check_text(rel, scrub_text, bool(export_ok or always_scrub))
+            figs = meta.get("figures")
+            if figs is not None:
+                if not isinstance(figs, list):
+                    err(f"{rel}: figures must be a list")
+                else:
+                    seen_fig_ids: set[str] = set()
+                    for fi, fig in enumerate(figs):
+                        flabel = f"{rel}:figures[{fi}]"
+                        if not isinstance(fig, dict):
+                            err(f"{flabel}: must be an object")
+                            continue
+                        fid = fig.get("id")
+                        if fid is not None:
+                            if not isinstance(fid, str) or not FIGURE_ID_RE.match(fid):
+                                err(f"{flabel}: invalid figure id {fid!r}")
+                            elif fid in seen_fig_ids:
+                                err(f"{flabel}: duplicate figure id {fid!r}")
+                            else:
+                                seen_fig_ids.add(fid)
+                        src = fig.get("src")
+                        src_path: Path | None = None
+                        if not isinstance(src, str) or not src.startswith("media/") or ".." in Path(src).parts:
+                            err(f"{flabel}: src must be a relative path under media/ without '..'")
+                        else:
+                            suf = Path(src).suffix.lower()
+                            if suf not in FIGURE_SUFFIXES:
+                                err(f"{flabel}: unsupported figure suffix {suf!r}")
+                            else:
+                                cand = root / src
+                                if not cand.is_file():
+                                    err(f"{flabel}: missing figure file {src!r}")
+                                else:
+                                    src_path = cand
+                                    if suf != ".svg" and cand.stat().st_size > 1_500_000:
+                                        warn(f"{flabel}: raster file {src!r} is {cand.stat().st_size} bytes (> 1.5 MB)")
+                        fkind = fig.get("kind")
+                        if fkind not in FIGURE_KINDS:
+                            err(f"{flabel}: invalid kind {fkind!r} (expected one of {sorted(FIGURE_KINDS)})")
+                        placement = fig.get("placement")
+                        if placement is not None and (not isinstance(placement, str) or not FIGURE_PLACEMENT_RE.match(placement)):
+                            err(f"{flabel}: invalid placement {placement!r}")
+                        for req_tk in ("title", "caption", "alt"):
+                            val = fig.get(req_tk)
+                            if not isinstance(val, str) or not val.strip():
+                                err(f"{flabel}: missing non-empty {req_tk!r}")
+                            else:
+                                check_text(f"{flabel}.{req_tk}", val, bool(export_ok or always_scrub))
+                        cred = fig.get("credit")
+                        if cred is not None:
+                            if not isinstance(cred, str):
+                                err(f"{flabel}: credit must be a string")
+                            else:
+                                check_text(f"{flabel}.credit", cred, bool(export_ok or always_scrub))
+                        if src_path is not None and src_path.suffix.lower() == ".svg":
+                            try:
+                                svg_root = ET.fromstring(src_path.read_text(encoding="utf-8"))
+                                svg_text = " ".join(svg_root.itertext())
+                                check_text(f"{flabel}:{src}", svg_text, bool(export_ok or always_scrub))
+                            except ET.ParseError as exc:
+                                err(f"{flabel}: malformed SVG {src!r}: {exc}")
             _, hits = sanitize_untrusted(body)
             if hits and (meta.get("status") == "fact_checked" or export_ok) and not meta.get("injection_reviewed", False):
                 err(f"{rel}: injection scan hit ({hits}) blocks fact_checked/export_ok without injection_reviewed=true")

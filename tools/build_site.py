@@ -1405,6 +1405,128 @@ a.cite-chip[data-ref^="agent:"]:hover { border-color: var(--actor-ink); box-shad
   text-wrap: balance;
 }
 
+.article-figure {
+  margin: 0 0 1.55rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-top: 2px solid var(--rule-strong);
+  border-radius: 10px;
+  padding: 0.9rem 1.05rem 0.82rem;
+}
+
+.article-figure-illustration {
+  padding: 0;
+  overflow: hidden;
+}
+
+.article-figure-caption-wrap {
+  padding: 0.78rem 1rem 0.82rem;
+}
+
+.article-figure-head {
+  display: flex;
+  flex-direction: column;
+  gap: 0.16rem;
+  margin-bottom: 0.48rem;
+}
+
+.article-figure-kicker {
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.article-figure-title {
+  font-family: var(--font-display);
+  font-size: 1.02rem;
+  font-weight: 700;
+  line-height: 1.26;
+  color: var(--ink-strong);
+}
+
+.article-figure-media {
+  margin: 0.35rem 0 0.25rem;
+}
+
+.article-figure-img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.article-figure-illustration .article-figure-img {
+  border-bottom: 1px solid var(--border);
+}
+
+.article-figure-caption {
+  font-family: var(--font-sans);
+  font-size: 0.81rem;
+  line-height: 1.48;
+  color: var(--muted);
+  margin: 0.42rem 0 0;
+}
+
+.article-figure-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.4rem 0.9rem;
+  margin-top: 0.38rem;
+  font-family: var(--font-sans);
+  font-size: 0.74rem;
+  color: var(--muted);
+}
+
+.article-figure-open {
+  color: var(--link);
+  font-weight: 700;
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+.article-figure-open:hover {
+  text-decoration: underline;
+}
+
+.lead-figure {
+  margin: 0.65rem 0 0.8rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--surface);
+}
+
+.lead-figure a {
+  display: block;
+  text-decoration: none;
+}
+
+.lead-figure img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  max-height: 310px;
+  object-fit: cover;
+}
+
+.lead-figure figcaption {
+  font-family: var(--font-sans);
+  font-size: 0.76rem;
+  line-height: 1.42;
+  color: var(--muted);
+  padding: 0.45rem 0.72rem;
+  border-top: 1px solid var(--border);
+}
+
+[data-theme="dark"] .article-figure-illustration .article-figure-img,
+[data-theme="dark"] .lead-figure img {
+  filter: brightness(0.9) contrast(1.04);
+}
+
 .article-prose {
   font-family: var(--font-serif);
   font-size: inherit;
@@ -1876,6 +1998,7 @@ th.num, td.num {
   .ledger-row { grid-template-columns: 6.2rem 10px minmax(0, 1fr); }
   .edition-stat { padding: 0.1rem 0.65rem 0.1rem 0; border-right: none; }
   .agent-band-links { justify-content: flex-start; }
+  .lead-figure img { max-height: 225px; }
 }
 
 @media (max-width: 560px) {
@@ -3533,6 +3656,191 @@ def _sort_dispatches(recs: dict[str, Any]) -> list[dict[str, Any]]:
     return items
 
 
+def _copy_media_assets(root: Path, out_dir: Path) -> int:
+    media_src = root / "media"
+    if not media_src.is_dir():
+        return 0
+    copied = 0
+    for src in sorted(media_src.rglob("*")):
+        if not src.is_file() or any(part.startswith(".") for part in src.relative_to(media_src).parts):
+            continue
+        rel = src.relative_to(media_src)
+        dst = out_dir / "media" / rel
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(src, dst)
+        copied += 1
+    return copied
+
+
+def _inline_svg_markup(svg_path: Path, alt: str) -> str:
+    raw = svg_path.read_text(encoding="utf-8")
+    raw = re.sub(r"^\s*<\?xml[^>]*\?>\s*", "", raw, flags=re.I)
+    m = re.search(r"<svg\b([^>]*)>", raw, flags=re.I | re.S)
+    if not m:
+        return raw.strip()
+    attrs = m.group(1)
+    if re.search(r'\bclass="([^"]*)"', attrs):
+        attrs = re.sub(
+            r'\bclass="([^"]*)"',
+            lambda cm: f'class="{cm.group(1)} chart-svg"' if "chart-svg" not in cm.group(1).split() else cm.group(0),
+            attrs,
+            count=1,
+        )
+    else:
+        attrs += ' class="chart-svg"'
+    if not re.search(r'\brole=', attrs):
+        attrs += ' role="img"'
+    if not re.search(r'\baria-label=', attrs) and alt:
+        attrs += f' aria-label="{_esc(alt)}"'
+    return (raw[: m.start()] + f"<svg{attrs}>" + raw[m.end() :]).strip()
+
+
+def _render_figure_html(
+    fig: dict[str, Any],
+    root: Path,
+    prefix: str,
+    *,
+    feed_mode: bool = False,
+    base_url: str = "",
+    idx: int = 1,
+    is_hero: bool = False,
+) -> str:
+    src = str(fig.get("src") or "").strip().lstrip("/")
+    kind = str(fig.get("kind") or "chart").strip()
+    title = str(fig.get("title") or "").strip()
+    caption = str(fig.get("caption") or "").strip()
+    alt = str(fig.get("alt") or title or caption).strip()
+    credit = str(fig.get("credit") or "").strip()
+    fig_id = str(fig.get("id") or f"fig-{idx}").strip()
+    if feed_mode:
+        full_src = f"{base_url.rstrip('/')}/{src}" if base_url else f"{prefix}{src}"
+        cap_txt = f"{title}. {caption}" if title and caption else (title or caption)
+        return f'<figure><img src="{_esc(full_src)}" alt="{_esc(alt)}"/><figcaption>{_esc(cap_txt)}</figcaption></figure>'
+
+    kind_kicker = {"chart": "Chart", "diagram": "Diagram", "illustration": "Editorial Illustration"}.get(kind, "Figure")
+    src_path = root / src
+    use_inline_svg = src.lower().endswith(".svg") and bool(fig.get("inline_svg", True)) and src_path.is_file()
+    open_href = f"{prefix}{src}"
+    credit_html = f"<span>{_esc(credit)}</span>" if credit else "<span></span>"
+    if use_inline_svg:
+        svg_html = _inline_svg_markup(src_path, alt)
+        return (
+            f'<figure id="{_esc(fig_id)}" class="article-figure article-figure-chart">'
+            f'<div class="article-figure-head">'
+            f'<span class="article-figure-kicker">{_esc(kind_kicker)}</span>'
+            f'<span class="article-figure-title">{_esc(title)}</span>'
+            f'</div>'
+            f'<div class="article-figure-media">{svg_html}</div>'
+            f'<figcaption class="article-figure-caption">{_esc(caption)}</figcaption>'
+            f'<div class="article-figure-foot">{credit_html}'
+            f'<a class="article-figure-open" href="{_esc(open_href)}" rel="noopener">Open full chart</a>'
+            f'</div></figure>'
+        )
+
+    loading = "eager" if is_hero else "lazy"
+    return (
+        f'<figure id="{_esc(fig_id)}" class="article-figure article-figure-illustration">'
+        f'<img class="article-figure-img" src="{_esc(open_href)}" alt="{_esc(alt)}" loading="{loading}" decoding="async">'
+        f'<div class="article-figure-caption-wrap">'
+        f'<div class="article-figure-head">'
+        f'<span class="article-figure-kicker">{_esc(kind_kicker)}</span>'
+        f'<span class="article-figure-title">{_esc(title)}</span>'
+        f'</div>'
+        f'<figcaption class="article-figure-caption">{_esc(caption)}</figcaption>'
+        f'<div class="article-figure-foot">{credit_html}'
+        f'<a class="article-figure-open" href="{_esc(open_href)}" rel="noopener">Open full image</a>'
+        f'</div></div></figure>'
+    )
+
+
+def _split_article_figures(
+    meta: dict[str, Any],
+    root: Path | None,
+    prefix: str,
+    *,
+    feed_mode: bool = False,
+    base_url: str = "",
+) -> tuple[str, list[tuple[int, str]], str]:
+    figs = meta.get("figures")
+    if root is None or not isinstance(figs, list) or not figs:
+        return "", [], ""
+    hero_parts: list[str] = []
+    section_parts: list[tuple[int, str]] = []
+    end_parts: list[str] = []
+    for idx, fig in enumerate(figs, start=1):
+        if not isinstance(fig, dict) or not fig.get("src"):
+            continue
+        placement = str(fig.get("placement") or "hero").strip()
+        rendered = _render_figure_html(
+            fig,
+            root,
+            prefix,
+            feed_mode=feed_mode,
+            base_url=base_url,
+            idx=idx,
+            is_hero=(placement == "hero"),
+        )
+        m_sec = re.match(r"^after-section:([1-9]\d*)$", placement)
+        if m_sec:
+            section_parts.append((int(m_sec.group(1)), rendered))
+        elif placement == "end":
+            end_parts.append(rendered)
+        else:
+            hero_parts.append(rendered)
+    return "\n".join(hero_parts), section_parts, "\n".join(end_parts)
+
+
+def _inject_section_figures(rendered_body: str, section_figs: list[tuple[int, str]]) -> str:
+    if not section_figs:
+        return rendered_body
+    h2_starts = [m.start() for m in re.finditer(r"<h2\b", rendered_body)]
+    inserts: dict[int, list[str]] = {}
+    tail: list[str] = []
+    for sec_num, frag in section_figs:
+        if sec_num < len(h2_starts):
+            pos = h2_starts[sec_num]
+            inserts.setdefault(pos, []).append(frag)
+        else:
+            tail.append(frag)
+    if inserts:
+        out_chunks: list[str] = []
+        last = 0
+        for pos in sorted(inserts.keys()):
+            out_chunks.append(rendered_body[last:pos])
+            out_chunks.append("\n".join(inserts[pos]) + "\n")
+            last = pos
+        out_chunks.append(rendered_body[last:])
+        rendered_body = "".join(out_chunks)
+    if tail:
+        rendered_body = rendered_body + "\n" + "\n".join(tail)
+    return rendered_body
+
+
+def _render_lead_figure_html(lead_item: dict[str, Any], root: Path) -> str:
+    lm = lead_item["meta"]
+    figs = lm.get("figures")
+    if not isinstance(figs, list) or not figs:
+        return ""
+    hero_fig = next(
+        (f for f in figs if isinstance(f, dict) and f.get("src") and str(f.get("placement") or "hero") == "hero"),
+        None,
+    )
+    if hero_fig is None:
+        return ""
+    src = str(hero_fig.get("src") or "").strip().lstrip("/")
+    alt = str(hero_fig.get("alt") or hero_fig.get("title") or "").strip()
+    title = str(hero_fig.get("title") or "").strip()
+    slug = _slug_for_doc(lead_item)
+    href = f"dispatches/{_esc(slug)}.html"
+    src_path = root / src
+    if src.lower().endswith(".svg") and bool(hero_fig.get("inline_svg", True)) and src_path.is_file():
+        inner = _inline_svg_markup(src_path, alt)
+    else:
+        inner = f'<img src="{_esc(src)}" alt="{_esc(alt)}" loading="eager" decoding="async">'
+    cap = f'<figcaption>{_esc(title)}</figcaption>' if title else ""
+    return f'<figure class="lead-figure"><a href="{href}">{inner}</a>{cap}</figure>'
+
+
 def _dispatch_card_html(item: dict[str, Any], prefix: str, personas: dict[str, Any]) -> str:
     m = item["meta"]
     slug = _slug_for_doc(item)
@@ -3541,13 +3849,15 @@ def _dispatch_card_html(item: dict[str, Any], prefix: str, personas: dict[str, A
     pinfo = _persona_display(str(m.get("persona", "")), personas)
     win = m.get("window")
     win_html = f"<span>{_esc(win.get('label', ''))}</span>" if isinstance(win, dict) and win.get("label") else ""
+    n_figs = len(m.get("figures") or []) if isinstance(m.get("figures"), list) else 0
+    vis_html = f'<span>{n_figs} visual{"s" if n_figs != 1 else ""}</span>' if n_figs > 0 else ""
     return (
         f'<article class="dispatch-card">'
         f'{_monogram_html(pinfo)}'
         f'<div>'
         f'<div class="meta-row"><span class="{pill_cls}">{_esc(KIND_LABELS.get(kind, kind))}</span>'
         f'<span>{_esc(_human_date(str(m.get("published_at", ""))))}</span>'
-        f'<span>{_esc(pinfo["name"])}</span>{win_html}</div>'
+        f'<span>{_esc(pinfo["name"])}</span>{win_html}{vis_html}</div>'
         f'<h3 class="dispatch-title"><a href="{_esc(prefix)}dispatches/{_esc(slug)}.html">{_esc(m.get("title", ""))}</a></h3>'
         f'<p class="dispatch-summary">{_esc(m.get("summary", ""))}</p>'
         f'<div class="meta-row"><span>{_reading_minutes(item["body"])} min read</span>'
@@ -3556,7 +3866,7 @@ def _dispatch_card_html(item: dict[str, Any], prefix: str, personas: dict[str, A
     )
 
 
-def _feed_item_human(entry: dict[str, Any], base_url: str, personas: dict[str, Any], link_map: dict[str, tuple[str, str]], cfg: dict[str, Any], ref_meta: dict[str, dict[str, str]] | None = None) -> dict[str, Any]:
+def _feed_item_human(entry: dict[str, Any], base_url: str, personas: dict[str, Any], link_map: dict[str, tuple[str, str]], cfg: dict[str, Any], ref_meta: dict[str, dict[str, str]] | None = None, root: Path | None = None) -> dict[str, Any]:
     m = entry["meta"]
     coll = entry["coll"]
     slug = _slug_for_doc(entry)
@@ -3566,6 +3876,13 @@ def _feed_item_human(entry: dict[str, Any], base_url: str, personas: dict[str, A
         pub = f"{pub}T00:00:00Z"
     pid = str(m.get("persona", ""))
     pinfo = _persona_display(pid, personas) if pid else {"name": "Chronicle Editorial Desk", "desk": "Archive"}
+    content_html = render_markdown(entry["body"], f"{base_url.rstrip('/')}/", link_map, cfg, ref_meta=ref_meta, feed_mode=True)
+    hero_fig_html, sec_figs, end_fig_html = _split_article_figures(m, root, f"{base_url.rstrip('/')}/", feed_mode=True, base_url=base_url)
+    content_html = _inject_section_figures(content_html, sec_figs)
+    if hero_fig_html:
+        content_html = hero_fig_html + "\n" + content_html
+    if end_fig_html:
+        content_html = content_html + "\n" + end_fig_html
     return {
         "id": url,
         "url": url,
@@ -3575,7 +3892,7 @@ def _feed_item_human(entry: dict[str, Any], base_url: str, personas: dict[str, A
         "author_name": pinfo["name"],
         "author_url": f"{base_url.rstrip('/')}/about.html#{pid or 'editorial-voices'}",
         "summary": str(m.get("summary", "")),
-        "content_html": render_markdown(entry["body"], f"{base_url.rstrip('/')}/", link_map, cfg, ref_meta=ref_meta, feed_mode=True),
+        "content_html": content_html,
         "category": str(m.get("kind") or coll[:-1]),
     }
 
@@ -3738,6 +4055,7 @@ def _generate_into(root: Path, out_dir: Path, base_url_override: str | None = No
     _write_text(out_dir / "assets" / "favicon.svg", FAVICON_SVG)
     _write_text(out_dir / "assets" / "style.css", STYLE_CSS)
     _write_text(out_dir / "assets" / "site.js", SITE_JS)
+    _copy_media_assets(root, out_dir)
 
     events_sorted = sorted(recs["events"], key=lambda e: (str(e.get("ts", "")), str(e.get("id", ""))), reverse=True)
     actors_sorted = sorted(recs["actors"].items(), key=lambda kv: (-int(kv[1].get("participant_csv_total_commits") or 0), kv[0]))
@@ -3798,6 +4116,8 @@ def _generate_into(root: Path, out_dir: Path, base_url_override: str | None = No
             doc_actors=doc_actors,
             actor_index=actor_index,
         )
+        hero_fig_html, sec_figs, end_fig_html = _split_article_figures(m, root, "../")
+        rendered_body = _inject_section_figures(rendered_body, sec_figs)
         aids_html = _render_article_aids(tracker, item["body"], glossary_terms, "../")
         sources_jump = f'<a href="#sources">Sources ({len(tracker.entries)})</a>' if len(tracker.entries) >= 8 else ""
         sources_html = _render_sources_box(
@@ -3832,10 +4152,12 @@ def _generate_into(root: Path, out_dir: Path, base_url_override: str | None = No
     <div class="byline-note"><a href="../about.html#{_esc(pinfo['id'])}">About the author</a></div>
   </div>
 </div>
+{hero_fig_html}
 {aids_html}
 <article class="article-prose">
 {rendered_body}
 </article>
+{end_fig_html}
 <details class="agent-digest">
   <summary>Agent Structured Digest (~{tok} tokens, identical to agent feeds)</summary>
   <pre><code>{_esc(m.get('agent_digest', ''))}</code></pre>
@@ -3863,6 +4185,8 @@ def _generate_into(root: Path, out_dir: Path, base_url_override: str | None = No
                 doc_actors=doc_actors,
                 actor_index=actor_index,
             )
+            hero_fig_html, sec_figs, end_fig_html = _split_article_figures(m, root, "../")
+            rendered = _inject_section_figures(rendered, sec_figs)
             aids_html = _render_article_aids(tracker, item["body"], glossary_terms, "../")
             raw_status = str(m.get("status", "draft"))
             status_label = STATUS_LABELS.get(raw_status, raw_status.replace("_", " ").title())
@@ -3892,10 +4216,12 @@ def _generate_into(root: Path, out_dir: Path, base_url_override: str | None = No
 <h1>{_esc(m.get('title', rid))}</h1>
 <p class="lead">{_esc(m.get('summary', ''))}</p>
 {extra}
+{hero_fig_html}
 {aids_html}
 <article class="article-prose">
 {rendered}
 </article>
+{end_fig_html}
 {sources_html}
 </div>
 """
@@ -3910,10 +4236,12 @@ def _generate_into(root: Path, out_dir: Path, base_url_override: str | None = No
         lslug = _slug_for_doc(lead_item)
         lkind = str(lm.get("kind", "editorial"))
         lp = _persona_display(str(lm.get("persona", "")), personas)
+        lead_fig_html = _render_lead_figure_html(lead_item, root)
         lead_html = (
             '<article class="lead-story">'
             f'<div class="kicker">{_esc(KIND_LABELS.get(lkind, lkind))} &middot; {_esc(_human_date(str(lm.get("published_at", "")), with_time=False))}</div>'
             f'<h2 class="lead-headline" style="border:none;padding:0;margin:0.32rem 0 0.58rem"><a href="dispatches/{_esc(lslug)}.html">{_esc(lm.get("title", ""))}</a></h2>'
+            f'{lead_fig_html}'
             f'<p class="lead-deck">{_esc(lm.get("summary", ""))}</p>'
             f'<div class="lead-byline">{_monogram_html(lp, small=True)}'
             f'<span>By <strong>{_esc(lp["name"])}</strong>, {_esc(lp["desk"])} &middot; {_reading_minutes(lead_item["body"])} min read</span></div>'
@@ -4538,13 +4866,13 @@ if latest["content_hash"] != LAST_SEEN_HASH:
     _write_text(out_dir / "robots.txt", f"User-agent: *\nAllow: /\nSitemap: {base_url}/sitemap.xml\n")
 
     # --- Feeds ---
-    human_breaking_entries = [_feed_item_human({**d, "coll": "dispatches"}, base_url, personas, link_map, cfg, ref_meta) for d in breaking_dispatches]
+    human_breaking_entries = [_feed_item_human({**d, "coll": "dispatches"}, base_url, personas, link_map, cfg, ref_meta, root=root) for d in breaking_dispatches]
     human_long_raw = [{**d, "coll": "dispatches"} for d in long_dispatches]
     for coll in ("essays", "chapters"):
         for item in recs.get(coll, {}).values():
             if item["meta"].get("status") in ("fact_checked", "published_local"):
                 human_long_raw.append({**item, "coll": coll})
-    human_dispatches_entries = [_feed_item_human(x, base_url, personas, link_map, cfg, ref_meta) for x in human_long_raw]
+    human_dispatches_entries = [_feed_item_human(x, base_url, personas, link_map, cfg, ref_meta, root=root) for x in human_long_raw]
     human_dispatches_entries.sort(key=lambda e: (e["published_at"], e["url"]), reverse=True)
 
     agent_breaking_entries = [_feed_item_agent(d, base_url, personas) for d in breaking_dispatches]
@@ -4600,8 +4928,12 @@ def verify_site_dir(out_dir: Path) -> list[str]:
             leaks = scan_public_leaks(txt)
             if leaks:
                 problems.append(f"{rel}: public leak(s) {','.join(leaks)}")
-            if suf in (".html", ".xml", ".rss", ".json", ".txt") and find_prose_double_hyphen(txt, is_html=(suf == ".html")):
-                problems.append(f"{rel}: contains prose ' -- '")
+            if suf in (".html", ".xml", ".rss", ".json", ".txt", ".svg"):
+                chk_txt = re.sub(r"<!--.*?-->", " ", txt, flags=re.S) if suf == ".svg" else txt
+                if "\u2014" in chk_txt:
+                    problems.append(f"{rel}: contains Unicode em-dash U+2014")
+                if find_prose_double_hyphen(chk_txt, is_html=(suf == ".html")):
+                    problems.append(f"{rel}: contains prose ' -- '")
             if suf in (".xml", ".rss", ".svg"):
                 try:
                     ET.fromstring(txt)
