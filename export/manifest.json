@@ -1,11 +1,11 @@
 {
-  "content_hash": "e210b56b0b4e5bc7a078d33082dcf6644cedf12c4a8d9156a13e500e5629f132",
+  "content_hash": "fa2c63bfda67c662e4f4e7f2ce30e29f3e936914e5cb43920de0ce34e47afcc2",
   "contract_version": "1.0",
   "counts": {
     "actors": 76,
     "arcs": 2,
     "chapters": 2,
-    "dispatches": 14,
+    "dispatches": 15,
     "essays": 1,
     "events": 148,
     "lessons": 2,
@@ -450,6 +450,11 @@
     "dispatch:breaking-2026-12-30-6e4v-bog-rf3-4samples-and-pairtrans-neg": {
       "status": "fact_checked",
       "title": "Detergent Tokens, Four-Sample RF3 NaN Cliffs, and a 50,000-Eval PairTransition Negative",
+      "type": "dispatch"
+    },
+    "dispatch:breaking-2026-12-30-batch41-sblk-ligand-replay-and-8agq-fix": {
+      "status": "fact_checked",
+      "title": "Batch 41 Lands on faster as A100 SMEM, Ligand Replay, and 8agq NaN Probes Close",
       "type": "dispatch"
     },
     "dispatch:breaking-2026-12-30-pdl-wait-race-c361-and-toma2": {

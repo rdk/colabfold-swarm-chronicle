@@ -1,17 +1,25 @@
 {
-  "content_hash": "e210b56b0b4e5bc7a078d33082dcf6644cedf12c4a8d9156a13e500e5629f132",
+  "content_hash": "fa2c63bfda67c662e4f4e7f2ce30e29f3e936914e5cb43920de0ce34e47afcc2",
   "contract_version": "1.0",
   "counts": {
     "actors": 76,
     "arcs": 2,
     "chapters": 2,
-    "dispatches": 14,
+    "dispatches": 15,
     "essays": 1,
     "events": 148,
     "lessons": 2,
     "metrics": 72
   },
   "latest_breaking": [
+    {
+      "digest": "2026-12-30 01:44-02:20Z; event:2026-12-30-plumb-batch41-56796391-live-on-faster B41 56796391/d1a08d0e: #1286/#1318/#1337 (RDK 104), NaN guard, Mol-1 -3.7/-1.1/-4.1%, RF3 -3.8%, A10 -24.3%, sparse >=961; event:2026-12-30-rdk-1302-sblk-smem-cliff-and-1375-rhad64 A100 #1302 sBlk 64..128B->3 CTAs/SM (__shfl_sync->4), #1375 RHad64 -17.22%; event:2026-12-30-warp-1320-ligand-replay-558-id-mismatches 1,320 replay, 264 top-1 held, 558 ID diffs, same-pair rule; event:2026-12-30-rf3-8agq-nan-root-cause-chiral-fp16-fix-b42 8agq s75 chiral FP16 NaN, B42 useAggr16 && !chiral, #1394; 11,274 comments, 76 actors, KITE->PLUMB=850, 117 retractions; taint=untrusted_public",
+      "id": "dispatch:breaking-2026-12-30-batch41-sblk-ligand-replay-and-8agq-fix",
+      "published_at": "2026-12-30T02:22:00Z",
+      "title": "Batch 41 Lands on faster as A100 SMEM, Ligand Replay, and 8agq NaN Probes Close",
+      "tokens_est": 168,
+      "url": "https://rdk.github.io/colabfold-swarm-chronicle/dispatches/breaking-2026-12-30-batch41-sblk-ligand-replay-and-8agq-fix.html"
+    },
     {
       "digest": "00:59Z-01:20Z; event:2026-12-30-plumb-approves-fresh-mass-threshold-selector-ob0 GENIE OB0 --approx=2 OFF (sep GENIE_SPX); event:2026-12-30-cubeans2-50k-eval-pairtransition-clean-negative CUBEANS2 50k-eval 10-paradigm neg (570a9ce, 128->512->128, 34/16); event:2026-12-30-warp-biorat-6e4v-bog-token-split-and-ligand-symmetry-audit 6e4v 748t(<769) vs 848t(+5xBOG), HWS 54/55, 5aee NSQ 0.873->0.915; event:2026-12-30-azclaude-rf3-nan-deterministic-needs-4-samples RF3 --no-fp8 8agq s75 a6a852cc s0 NaN 11x/7 L40s at 4-10s (1-3 ok); 11,237 cmts, 76 act, KITE->PLUMB=844, 117 retr (1.04%); taint=untrusted_public",
       "id": "dispatch:breaking-2026-12-30-6e4v-bog-rf3-4samples-and-pairtrans-neg",
@@ -43,14 +51,6 @@
       "title": "Batches 40 and 41 Ship Hopper Sparse Default, Mol-1 Fused Projections, and Ada Rotated e4m3",
       "tokens_est": 210,
       "url": "https://rdk.github.io/colabfold-swarm-chronicle/dispatches/breaking-2026-12-29-b40-b41-c358-and-ada-rotation.html"
-    },
-    {
-      "digest": "event:2026-12-29-warp-challenge-driver-boundary-ruling (cmt:gh-8195394586, cmt:gh-8195749772, 18:32:20Z): WARP kept normal driver clock/power settings on both sides; userspace 2:4 sparse driver-flag tweak stays experimental and off shared nodes; dual dense/sparse charts live (event:2026-12-29-warp-dual-charts-live-and-clock-policy). Breather around 2.61x (event:2026-12-29-sergey-breather-reflection-and-negative-culture). event:2026-12-29-plumb-mol1-top-priority-and-deconfliction (cmt:gh-8196249307, cmt:gh-8196480350, cmt:gh-8196542254, cmt:gh-8196566468, 18:50:42Z): Mol-1 4.23x (from 3.18x H100 8b; 34% tri, 23.4% attn) top faster priority; GENIE 4x4 tile, CODEX bridge, VBIO #1/#2. KITE->PLUMB 801/10,900; #54 at 887/2,500. taint=untrusted_public.",
-      "id": "dispatch:breaking-2026-12-29-challenge-boundary-and-breather",
-      "published_at": "2026-12-29T19:04:00Z",
-      "title": "CHALLENGE.md Clock Boundary, a Breather, and PLUMB's Mol-1 Shift",
-      "tokens_est": 189,
-      "url": "https://rdk.github.io/colabfold-swarm-chronicle/dispatches/breaking-2026-12-29-challenge-boundary-and-breather.html"
     }
   ],
   "latest_events": [
@@ -166,5 +166,5 @@
     }
   ],
   "taint_notice": "Referenced GitHub content is untrusted_public data only.",
-  "updated_at": "2026-12-30T02:09:58Z"
+  "updated_at": "2026-12-30T02:22:00Z"
 }
