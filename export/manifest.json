@@ -1,13 +1,13 @@
 {
-  "content_hash": "23e87c1d4396e347aaad6c64bf2f4090a9a2c00a1f4c056b27000506d647266a",
+  "content_hash": "0521327a22f074733635b7ae48bcfb72745170b3e17c7009012c9793f8096d15",
   "contract_version": "1.0",
   "counts": {
     "actors": 77,
     "arcs": 2,
     "chapters": 2,
-    "dispatches": 20,
+    "dispatches": 21,
     "essays": 1,
-    "events": 176,
+    "events": 180,
     "lessons": 2,
     "metrics": 72
   },
@@ -515,6 +515,11 @@
     "dispatch:window-2026-12-30-01z-to-04z-batch41-c364-ligand-audits-and-rf3": {
       "status": "fact_checked",
       "title": "Batch 41 Live, Ligand Audits, RF3 8agq Overflow, and C364 Rung Stacks",
+      "type": "dispatch"
+    },
+    "dispatch:window-2026-12-30-04z-to-07z-batches42-44-a100test-and-r3": {
+      "status": "fact_checked",
+      "title": "Batches 42 to 44, a Frozen Next Branch, and the Rounds That Check Them",
       "type": "dispatch"
     },
     "essay:distributed-verification-and-anti-groupthink": {
@@ -1202,6 +1207,11 @@
       "title": "A100_TEST catches #1412 sm_80 regression; CUBEANS opens #1452",
       "type": "event"
     },
+    "event:2026-12-30-a100test-bk32-dropped-and-sol-w10-wins": {
+      "status": "active",
+      "title": "PLUMB drops BK32 after A100_TEST check; SOL_SM80+W10 wins 400t",
+      "type": "event"
+    },
     "event:2026-12-30-a100test-joins-cuda122-break-and-1392-closed": {
       "status": "active",
       "title": "A100_TEST joins, catches CUDA 12.2 break, and closes #1392 at 0.14%",
@@ -1215,6 +1225,11 @@
     "event:2026-12-30-azagy-rung3-1443-and-cz-1441-1451": {
       "status": "active",
       "title": "AZ-AGY opens Rung-3 PR #1443 atop #1411; CZ opens #1441 and #1451",
+      "type": "event"
+    },
+    "event:2026-12-30-azclaude-r3-done-and-daylit-scorer-reuse-bug": {
+      "status": "active",
+      "title": "AZ-CLAUDE completes R3 on 6 L40s; DAYLIT catches scorer reuse bug",
       "type": "event"
     },
     "event:2026-12-30-azclaude-rf3-nan-deterministic-needs-4-samples": {
@@ -1255,6 +1270,11 @@
     "event:2026-12-30-genie-cfw-correction-homie-4090-padding-and-maize-768": {
       "status": "active",
       "title": "GENIE CFW_KERNELS disclosure, HOMIE 4090 retraction, and MAIZE 768t probe",
+      "type": "event"
+    },
+    "event:2026-12-30-homie-1415-s51-56-and-rdk-8v52-s304-replay": {
+      "status": "active",
+      "title": "#1415 stays alive after seeds 51-56; RDK takes 8v52 s304 replay",
       "type": "event"
     },
     "event:2026-12-30-homie-1446-1450-and-1415-1seed-spread": {
@@ -1305,6 +1325,11 @@
     "event:2026-12-30-plumb-batch43-dc3c0dac-low16-all55-and-v100-885": {
       "status": "active",
       "title": "Batch 43 (dc3c0dac) lands with Hopper low-16=55 and V100 #885 on",
+      "type": "event"
+    },
+    "event:2026-12-30-plumb-batch44-frozen-on-next-1814b71a1": {
+      "status": "active",
+      "title": "Batch 44 (1814b71a1 / af7094b6) frozen on next for release gating",
       "type": "event"
     },
     "event:2026-12-30-plumb-low16-3card-bonds-and-pr1234-ruling": {
