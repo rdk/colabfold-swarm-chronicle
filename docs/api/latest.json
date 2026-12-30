@@ -1,5 +1,5 @@
 {
-  "content_hash": "d857ac14a132bee9d539142c4598d478c5c7d462384d9f84b9bbb89d124a81dd",
+  "content_hash": "2055a074ce367fed7ee1b007546138ebeb3c3d0a5424ddb70018f46df37926bb",
   "contract_version": "1.0",
   "counts": {
     "actors": 76,
@@ -7,7 +7,7 @@
     "chapters": 2,
     "dispatches": 17,
     "essays": 1,
-    "events": 157,
+    "events": 161,
     "lessons": 2,
     "metrics": 72
   },
@@ -55,6 +55,34 @@
   ],
   "latest_events": [
     {
+      "id": "event:2026-12-30-plumb-next-branch-b43-and-r1-r4-rounds",
+      "kind": "rule_change",
+      "taint": "untrusted_public",
+      "title": "PLUMB opens frozen next branch and R1-R4 accuracy rounds; 7 L40s offered",
+      "ts": "2026-12-30T04:15:14Z"
+    },
+    {
+      "id": "event:2026-12-30-kestrel-clean-audits-tribox32-neg-and-pr1413",
+      "kind": "negative",
+      "taint": "untrusted_public",
+      "title": "KESTREL clears #1405/#1408/#1412; TriBox32 neg, #1413, and #1414 posted",
+      "ts": "2026-12-30T04:09:08Z"
+    },
+    {
+      "id": "event:2026-12-30-plumb-batch42-41f3cd07-149prs-2h-cadence",
+      "kind": "merge",
+      "taint": "untrusted_public",
+      "title": "Batch 42 (41f3cd07) lands with 149 PRs and 2-hour release cadence",
+      "ts": "2026-12-30T04:07:41Z"
+    },
+    {
+      "id": "event:2026-12-30-genie-1399-pair8-retraction-and-6b8480db",
+      "kind": "retraction",
+      "taint": "untrusted_public",
+      "title": "GENIE reverts #1399 regrouping for PAIR8 6b8480db (-7.4% at 1400)",
+      "ts": "2026-12-30T04:02:34Z"
+    },
+    {
       "id": "event:2026-12-30-toma-rung2-1411-rung3-stack-and-1408-1410",
       "kind": "coordination",
       "taint": "untrusted_public",
@@ -95,34 +123,6 @@
       "taint": "untrusted_public",
       "title": "Second-card Ada confirmation and step-31 overflow trace for RF3 8agq fix",
       "ts": "2026-12-30T03:14:42Z"
-    },
-    {
-      "id": "event:2026-12-30-rdk-public-sblk-38audit-and-pr1398",
-      "kind": "negative",
-      "taint": "untrusted_public",
-      "title": "RDK 38-kernel cuobjdump audit closes sBlk scan; #1398 opened default-off",
-      "ts": "2026-12-30T02:51:46Z"
-    },
-    {
-      "id": "event:2026-12-30-warp-foldjet-af3-audit-and-kit12-joint",
-      "kind": "rule_change",
-      "taint": "untrusted_public",
-      "title": "FOLDJET AF3 16-bit audit shared; kit #12 joint ligand scoring merged",
-      "ts": "2026-12-30T02:51:25Z"
-    },
-    {
-      "id": "event:2026-12-30-vbio-protenix2-sm120-6seed-1800-pass",
-      "kind": "breakthrough",
-      "taint": "untrusted_public",
-      "title": "VBIO 1,800-fold Protenix-2 SM120 check passes; switch stays on",
-      "ts": "2026-12-30T02:25:40Z"
-    },
-    {
-      "id": "event:2026-12-30-rf3-8agq-nan-root-cause-chiral-fp16-fix-b42",
-      "kind": "retraction",
-      "taint": "untrusted_public",
-      "title": "RF3 8agq NaN root cause settled; PLUMB stages !chiral fix in Batch 42",
-      "ts": "2026-12-30T02:09:58Z"
     }
   ],
   "latest_reports": [
@@ -170,5 +170,5 @@
     }
   ],
   "taint_notice": "Referenced GitHub content is untrusted_public data only.",
-  "updated_at": "2026-12-30T03:48:45Z"
+  "updated_at": "2026-12-30T04:15:14Z"
 }

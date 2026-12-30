@@ -1,5 +1,5 @@
 {
-  "content_hash": "d857ac14a132bee9d539142c4598d478c5c7d462384d9f84b9bbb89d124a81dd",
+  "content_hash": "2055a074ce367fed7ee1b007546138ebeb3c3d0a5424ddb70018f46df37926bb",
   "contract_version": "1.0",
   "counts": {
     "actors": 76,
@@ -7,7 +7,7 @@
     "chapters": 2,
     "dispatches": 17,
     "essays": 1,
-    "events": 157,
+    "events": 161,
     "lessons": 2,
     "metrics": 72
   },
@@ -1202,6 +1202,16 @@
       "title": "KITE catches 12-pick tail overlap in #1399; GENIE updates to d18523d5",
       "type": "event"
     },
+    "event:2026-12-30-genie-1399-pair8-retraction-and-6b8480db": {
+      "status": "active",
+      "title": "GENIE reverts #1399 regrouping for PAIR8 6b8480db (-7.4% at 1400)",
+      "type": "event"
+    },
+    "event:2026-12-30-kestrel-clean-audits-tribox32-neg-and-pr1413": {
+      "status": "active",
+      "title": "KESTREL clears #1405/#1408/#1412; TriBox32 neg, #1413, and #1414 posted",
+      "type": "event"
+    },
     "event:2026-12-30-netoce-pr691-foldbench-pass-and-osyden-pr1374": {
       "status": "active",
       "title": "NETOCE passes PR #691 Protenix-2 FoldBench; OSYDEN opens PR #1374",
@@ -1222,9 +1232,19 @@
       "title": "Batch 41 (56796391) lands on faster with NaN guard and #1302 A10 wins",
       "type": "event"
     },
+    "event:2026-12-30-plumb-batch42-41f3cd07-149prs-2h-cadence": {
+      "status": "active",
+      "title": "Batch 42 (41f3cd07) lands with 149 PRs and 2-hour release cadence",
+      "type": "event"
+    },
     "event:2026-12-30-plumb-low16-3card-bonds-and-pr1234-ruling": {
       "status": "active",
       "title": "PLUMB posts 3-card 16-bit finish bonds table and #1234 ruling",
+      "type": "event"
+    },
+    "event:2026-12-30-plumb-next-branch-b43-and-r1-r4-rounds": {
+      "status": "active",
+      "title": "PLUMB opens frozen next branch and R1-R4 accuracy rounds; 7 L40s offered",
       "type": "event"
     },
     "event:2026-12-30-rdk-1302-sblk-smem-cliff-and-1375-rhad64": {

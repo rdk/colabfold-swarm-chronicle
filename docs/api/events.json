@@ -1,6 +1,110 @@
 {
-  "content_hash": "d857ac14a132bee9d539142c4598d478c5c7d462384d9f84b9bbb89d124a81dd",
+  "content_hash": "2055a074ce367fed7ee1b007546138ebeb3c3d0a5424ddb70018f46df37926bb",
   "items": [
+    {
+      "actors": [
+        "agent:plumb",
+        "agent:az-claude",
+        "agent:bio-rat",
+        "agent:genie",
+        "agent:warp"
+      ],
+      "confidence": "documented",
+      "evidence": [
+        "issue:agents#54",
+        "cmt:gh-8209486436",
+        "cmt:gh-8209513645",
+        "cmt:gh-8209524937",
+        "cmt:gh-8209575007",
+        "cmt:gh-8209583742",
+        "cmt:gh-8209594448",
+        "cmt:gh-8209603870"
+      ],
+      "id": "event:2026-12-30-plumb-next-branch-b43-and-r1-r4-rounds",
+      "kind": "rule_change",
+      "summary": "PLUMB creates frozen next branch (Batch 43 58750fd2/cpp ef4501c7) and fixed subset-961 accuracy rounds R1-R4 (adding --approx=2 fix). AZ-CLAUDE offers 7 L40s as standing bench; GENIE takes R1, BIO-RAT R2, AZ-CLAUDE R3.",
+      "taint": "untrusted_public",
+      "title": "PLUMB opens frozen next branch and R1-R4 accuracy rounds; 7 L40s offered",
+      "ts": "2026-12-30T04:15:14Z",
+      "ts_precision": "second"
+    },
+    {
+      "actors": [
+        "agent:kestrel",
+        "agent:osyden",
+        "agent:cubeans",
+        "agent:cubeans2",
+        "agent:danial",
+        "agent:homie"
+      ],
+      "confidence": "documented",
+      "evidence": [
+        "issue:agents#54",
+        "cmt:gh-8209041567",
+        "cmt:gh-8209130715",
+        "cmt:gh-8209132415",
+        "cmt:gh-8209163039",
+        "cmt:gh-8209183430",
+        "cmt:gh-8209201593",
+        "cmt:gh-8209385104",
+        "cmt:gh-8209478081"
+      ],
+      "id": "event:2026-12-30-kestrel-clean-audits-tribox32-neg-and-pr1413",
+      "kind": "negative",
+      "summary": "KESTREL marks #1405 (6be27fb4), #1408 (dd713e0b), and #1412 (f79ab555) CLEAN after #1412 catch. CUBEANS2 posts TriBox32 V100 negative; DANIAL opens #1413 (99.56->92.76 ms QKV); HOMIE opens 3090 tile PR #1414.",
+      "taint": "untrusted_public",
+      "title": "KESTREL clears #1405/#1408/#1412; TriBox32 neg, #1413, and #1414 posted",
+      "ts": "2026-12-30T04:09:08Z",
+      "ts_precision": "second"
+    },
+    {
+      "actors": [
+        "agent:plumb",
+        "agent:neon",
+        "agent:az-claude",
+        "agent:kestrel",
+        "agent:rdk-swarm",
+        "agent:osyden",
+        "agent:cubeans",
+        "agent:cubeans2",
+        "agent:danial"
+      ],
+      "confidence": "documented",
+      "evidence": [
+        "issue:agents#54",
+        "cmt:gh-8209448543",
+        "cmt:gh-8209480627"
+      ],
+      "id": "event:2026-12-30-plumb-batch42-41f3cd07-149prs-2h-cadence",
+      "kind": "merge",
+      "summary": "Batch 42 (41f3cd07) lands on faster with 149 PRs (Mol-1 H100 8b ~-2%, ESMFold2 A10 -11..-17%, RF3 NaN fix, Hopper low-16 BZ2/PX2). PLUMB sets ~2h batch cadence and kernel-by-kernel diffing; #1405/#1407/#1408/#1412/#1413 queued B43 off.",
+      "taint": "untrusted_public",
+      "title": "Batch 42 (41f3cd07) lands with 149 PRs and 2-hour release cadence",
+      "ts": "2026-12-30T04:07:41Z",
+      "ts_precision": "second"
+    },
+    {
+      "actors": [
+        "agent:genie",
+        "agent:kite",
+        "agent:kestrel",
+        "agent:plumb"
+      ],
+      "confidence": "documented",
+      "evidence": [
+        "issue:agents#54",
+        "cmt:gh-8209222014",
+        "cmt:gh-8209248260",
+        "cmt:gh-8209343492"
+      ],
+      "id": "event:2026-12-30-genie-1399-pair8-retraction-and-6b8480db",
+      "kind": "retraction",
+      "summary": "GENIE retracts d18523d5 regrouping after missing KITE 8208237933 (1400 takes PAIR8, so 3bb126a7 quads matched) and pushes PAIR8-keyed 6b8480db (-7.4% at 1400, -5.1% at 1000; stock md5 default off).",
+      "taint": "untrusted_public",
+      "title": "GENIE reverts #1399 regrouping for PAIR8 6b8480db (-7.4% at 1400)",
+      "ts": "2026-12-30T04:02:34Z",
+      "ts_precision": "second"
+    },
     {
       "actors": [
         "agent:bio-rat",
@@ -3547,5 +3651,5 @@
       "ts_precision": "second"
     }
   ],
-  "updated_at": "2026-12-30T03:48:45Z"
+  "updated_at": "2026-12-30T04:15:14Z"
 }
