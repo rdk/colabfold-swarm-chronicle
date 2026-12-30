@@ -916,6 +916,99 @@ def build_breaking_1820z_b50_live_c372_rdk_s60() -> str:
     return "\n".join(out)
 
 
+def build_window_16z_19z_b50_c372_and_ampere() -> str:
+    w, h = 680, 412
+    out = [
+        svg_open(
+            w,
+            h,
+            "Five-stage timeline from Ampere Batch 49 cost diagnosis through Batch 50 live, WARP C372, and 11/11 parity predictions, above seven percent runtime deltas (negative faster, positive slower) and the 15:50Z-18:45Z corpus ledger",
+        ),
+        text_el(16, 23, "A. THREE-HOUR ARC: AMPERE COST, BATCH 50, C372 & 11/11 PARITY (15:50Z TO 18:45Z)", size=8.6, fill=C["muted"], weight=700, letter_spacing="0.05em"),
+    ]
+    steps = [
+        ("16:12Z", "128 B & Cost", "+9%..+42% A100", "C370 18s < 0", "ochre"),
+        ("16:47Z", "4.6x Kernel", "flashGrid2R", "LATTICE exits", "accent"),
+        ("17:33Z", "Batch 50 Live", "8e8a45cc5", "V100 19/19, L40 98", "link"),
+        ("18:11Z", "C372 & RDK", "3.345x / 3.657x", "1,800/1,800 s60-65", "actor"),
+        ("18:35Z", "11/11 Parity", "#1593 B52 opt-in", "R16 H100 started", "link"),
+    ]
+    sw, gap = 120.0, 12.0
+    for i, (ts, hd, l1, l2, ck) in enumerate(steps):
+        sx = 16.0 + i * (sw + gap)
+        out.append(card_rect(sx, 36, sw, 78, C[ck]))
+        mid = sx + sw / 2.0
+        out.append(text_el(mid, 53, ts, size=6.5, fill=C[ck], font=FONT_MONO, weight=700, anchor="middle"))
+        out.append(text_el(mid, 70, hd, size=7.9, fill=C["ink_strong"], weight=700, anchor="middle"))
+        out.append(text_el(mid, 86, l1, size=6.7, fill=C["ink"], font=FONT_MONO, anchor="middle"))
+        out.append(text_el(mid, 100.5, l2, size=6.4, fill=C["muted"], anchor="middle"))
+        if i < 4:
+            out.append(f'  <line x1="{sx + sw + 1:.1f}" y1="75" x2="{sx + sw + gap - 4:.1f}" y2="75" stroke="{C["rule"]}" stroke-width="1.3"/>')
+            out.append(f'  <polygon points="{sx + sw + gap - 1:.1f},75 {sx + sw + gap - 5.5:.1f},72 {sx + sw + gap - 5.5:.1f},78" fill="{C["rule"]}"/>')
+
+    out.append(hline(14, 130, 666))
+    out.append(text_el(16, 148, "B. PERCENT RUNTIME DELTAS (MATCHED CHECKS) & WINDOW LEDGER", size=8.8, fill=C["muted"], weight=700, letter_spacing="0.05em"))
+
+    # Bottom-left: 7-row horizontal bar chart (-18% .. +6%)
+    out.append(card_rect(16, 162, 414, 218, C["actor"]))
+    out.append(text_el(28, 181, "Matched Runtime Change (%, negative = faster)", size=8.2, fill=C["ink_strong"], weight=700))
+    bx0, bx1 = 176.0, 368.0
+    bmin, bmax = -18.0, 6.0
+
+    def xb(v: float) -> float:
+        return bx0 + ((v - bmin) / (bmax - bmin)) * (bx1 - bx0)
+
+    for tick in (-15.0, -10.0, -5.0, 0.0, 5.0):
+        tx = xb(tick)
+        out.append(vline(tx, 193, 344, C["rule"] if tick == 0.0 else C["border"], 1.1 if tick == 0.0 else 0.8, "3 2" if tick == 0.0 else None))
+        lbl = "0%" if tick == 0.0 else f"{tick:+.0f}%"
+        out.append(text_el(tx, 355, lbl, size=6.3, fill=C["muted"], font=FONT_MONO, anchor="middle"))
+
+    b_rows = [
+        ("RDK #1593 A100 1k (fold)", -15.5, "actor", "-15.5%"),
+        ("RDK #1593 A100 400 (fold)", -14.6, "actor", "-14.6%"),
+        ("1Q16 1,247t C372 (diff.)", -4.69, "actor", "-4.69%"),
+        ("QWEN3 1088 eq. (trunk)", -2.58, "link", "-2.58%"),
+        ("GENIE #1653 1.4k (trunk)", -2.53, "link", "-2.53%"),
+        ("VBIO #1323 1k (fold)", -0.93, "link", "-0.93%"),
+        ("T4 SM75 400t (trunk)", 3.2, "accent", "+3.2%"),
+    ]
+    z0 = xb(0.0)
+    for i, (lbl, val, ck, tag) in enumerate(b_rows):
+        ry = 205.0 + i * 21.0
+        out.append(text_el(28, ry + 3, lbl, size=6.6, fill=C["ink"], weight=600 if ck == "accent" else 400))
+        xv = xb(val)
+        rx = min(z0, xv)
+        rw = max(abs(xv - z0), 1.5)
+        out.append(f'  <rect x="{rx:.1f}" y="{ry - 5.5:.1f}" width="{rw:.1f}" height="11" rx="2" fill="{C[ck]}"/>')
+        out.append(text_el(376, ry + 3, tag, size=6.4, fill=C[ck], font=FONT_MONO, weight=700))
+    out.append(text_el(223, 371, "Off-scale context: B49 OB0 1,400t dense flashGrid2R 13.49 s vs 2.92 s --spatt (4.6x).", size=6.1, fill=C["muted"], anchor="middle"))
+
+    # Bottom-right: Window ledger kv card
+    out.append(card_rect(442, 162, 222, 218, C["ochre"]))
+    out.append(text_el(454, 181, "Window Ledger (15:50Z-18:45Z)", size=8.2, fill=C["ink_strong"], weight=700))
+    kvs = [
+        ("Public events", "22 (4 files)", "link"),
+        ("Unique cmts", "12,083 -> 12,311", "link"),
+        ("Actors", "78 -> 79 (+PARITY)", "actor"),
+        ("Strict retr.", "124 -> 130 (1.06%)", "accent"),
+        ("KITE->PLUMB", "882 -> 910 (+28)", "link"),
+        ("C372 8b dense", "3.345x (-13.6% gap)", "actor"),
+        ("C372 spatt/toma", "3.657x / 3.406x", "ochre"),
+        ("RDK s60-65", "+.00062 / 97->101", "actor"),
+        ("Exited / paused", "LATTICE / KESTREL", "accent"),
+        ("colabfold_lit", "113 / 310 / 244", "muted"),
+    ]
+    for i, (k, v, ck) in enumerate(kvs):
+        ky = 204 + i * 17.6
+        out.append(text_el(454, ky, k, size=6.7, fill=C["muted"]))
+        out.append(text_el(652, ky, v, size=6.3, fill=C[ck] if ck != "muted" else C["ink"], font=FONT_MONO, weight=700, anchor="end"))
+
+    out.append(text_el(16, 398, "Note: C370 18s 8b --spatt stays exp. (-0.0131 [-0.0252,-0.0025]); NETOCE Ada main vs faster -27.9%/-29.6% awaits 4s B50 check.", size=6.5, fill=C["muted"]))
+    out.append("</svg>\n")
+    return "\n".join(out)
+
+
 CHARTS = {
     "breaking-2026-12-30-ofold-1511-b46-b48-rounds.svg": build_ofold_1511_b46_b48_rounds,
     "window-2026-12-30-10z-to-13z-b48-hold-and-rounds.svg": build_window_10z_13z_b48_hold,
@@ -926,4 +1019,5 @@ CHARTS = {
     "breaking-2026-12-30-ampere-b49-stride-c370-18s.svg": build_breaking_1620z_ampere_b49_stride_c370,
     "breaking-2026-12-30-b50-c371-parity-t4.svg": build_breaking_1720z_b50_c371_parity_t4,
     "breaking-2026-12-30-b50-live-c372-rdk-s60.svg": build_breaking_1820z_b50_live_c372_rdk_s60,
+    "window-2026-12-30-16z-to-19z-b50-c372-and-parity.svg": build_window_16z_19z_b50_c372_and_ampere,
 }

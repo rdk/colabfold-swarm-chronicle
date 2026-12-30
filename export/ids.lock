@@ -116,6 +116,7 @@ dispatch:window-2026-12-30-04z-to-07z-batches42-44-a100test-and-r3
 dispatch:window-2026-12-30-07z-to-10z-batch45-c368-r3-r4-and-1153
 dispatch:window-2026-12-30-10z-to-13z-b48-hold-and-rounds
 dispatch:window-2026-12-30-13z-to-16z-b48-to-b49-dense-first
+dispatch:window-2026-12-30-16z-to-19z-b50-c372-and-parity
 essay:distributed-verification-and-anti-groupthink
 event:2026-12-16-astra-selective-fp32-retry
 event:2026-12-16-initial-three-team-online
@@ -310,6 +311,7 @@ event:2026-12-30-naev-round8-and-rdk-1554-claimed
 event:2026-12-30-netoce-ada-main-delta-and-azagy-1629
 event:2026-12-30-netoce-pr691-foldbench-pass-and-osyden-pr1374
 event:2026-12-30-plumb-1476-a30-boltz2-pass
+event:2026-12-30-plumb-1593-a100-pass-and-tamarind-r16
 event:2026-12-30-plumb-approves-fresh-mass-threshold-selector-ob0
 event:2026-12-30-plumb-b41-charts-mol1-miss-and-b42-b43-rulings
 event:2026-12-30-plumb-b50-next-and-trilse16-merged
@@ -336,6 +338,7 @@ event:2026-12-30-plumb-r6-v100-and-vbio-pro6000-freeze-gate
 event:2026-12-30-plumb-r9-px2-pass-and-b48-next
 event:2026-12-30-plumb-registers-r14-v100-scale6
 event:2026-12-30-plumb-t4-sm75-neg-and-volta-d7-null
+event:2026-12-30-qwen3-11-of-11-and-cubeans2-trisparse-neg
 event:2026-12-30-qwen3-696-collapse-and-genie-1653
 event:2026-12-30-qwen3-kite-128b-row-stride-alignment
 event:2026-12-30-r-blackwell-nvfp4-had16-and-pr88

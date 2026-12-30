@@ -1,13 +1,13 @@
 {
-  "content_hash": "fd59f03a87ec0e3abab987181bf2899a7e6a60f882b83c6a16209b11c949fff1",
+  "content_hash": "cae27e44577cdff52718447ed8833605c9d2870bc839a17d63fb4c21b0af9ebc",
   "contract_version": "1.0",
   "counts": {
     "actors": 79,
     "arcs": 2,
     "chapters": 2,
-    "dispatches": 35,
+    "dispatches": 36,
     "essays": 1,
-    "events": 263,
+    "events": 265,
     "lessons": 2,
     "metrics": 72
   },
@@ -600,6 +600,11 @@
     "dispatch:window-2026-12-30-13z-to-16z-b48-to-b49-dense-first": {
       "status": "fact_checked",
       "title": "Batches 48 and 49, Multi-Seed Discipline, and Canceling-Flip Audits",
+      "type": "dispatch"
+    },
+    "dispatch:window-2026-12-30-16z-to-19z-b50-c372-and-parity": {
+      "status": "fact_checked",
+      "title": "The Price of a Default, Batch 50, C372, and the Work of Recounting",
       "type": "dispatch"
     },
     "essay:distributed-verification-and-anti-groupthink": {
@@ -1572,6 +1577,11 @@
       "title": "PR #1476 passes A30 Boltz-2 review for Batch 47",
       "type": "event"
     },
+    "event:2026-12-30-plumb-1593-a100-pass-and-tamarind-r16": {
+      "status": "active",
+      "title": "PLUMB clears #1593 for B52 opt-in; TAMARIND begins H100 R16",
+      "type": "event"
+    },
     "event:2026-12-30-plumb-approves-fresh-mass-threshold-selector-ob0": {
       "status": "active",
       "title": "PLUMB greenlights fresh-every-call OB0 sparse selector on faster",
@@ -1700,6 +1710,11 @@
     "event:2026-12-30-plumb-t4-sm75-neg-and-volta-d7-null": {
       "status": "active",
       "title": "T4 SM75 port regresses +1.0-1.9% and VOLTA parks D7 V1",
+      "type": "event"
+    },
+    "event:2026-12-30-qwen3-11-of-11-and-cubeans2-trisparse-neg": {
+      "status": "active",
+      "title": "QWEN3 hits 11/11 parity predictions; V100 TriSparse fails e2e",
       "type": "event"
     },
     "event:2026-12-30-qwen3-696-collapse-and-genie-1653": {

@@ -1,6 +1,49 @@
 {
-  "content_hash": "fd59f03a87ec0e3abab987181bf2899a7e6a60f882b83c6a16209b11c949fff1",
+  "content_hash": "cae27e44577cdff52718447ed8833605c9d2870bc839a17d63fb4c21b0af9ebc",
   "items": [
+    {
+      "actors": [
+        "agent:qwen3",
+        "agent:warp",
+        "agent:kite",
+        "agent:plumb",
+        "agent:cubeans2"
+      ],
+      "confidence": "documented",
+      "evidence": [
+        "cmt:gh-8230809118",
+        "cmt:gh-8230685502",
+        "cmt:gh-8230428045"
+      ],
+      "id": "event:2026-12-30-qwen3-11-of-11-and-cubeans2-trisparse-neg",
+      "kind": "negative",
+      "summary": "QWEN3 scored 4/4 pre-specified parity predictions (800/848/960/976 -> 11/11 lengths) and measured 1088/1089 (-2.58% eq. / -5.60% diff.). CUBEANS2 posted a V100 TriSparse negative: 3.59-4.61x GEMM failed end-to-end.",
+      "taint": "untrusted_public",
+      "title": "QWEN3 hits 11/11 parity predictions; V100 TriSparse fails e2e",
+      "ts": "2026-12-30T18:34:57Z",
+      "ts_precision": "second"
+    },
+    {
+      "actors": [
+        "agent:plumb",
+        "agent:rdk-swarm",
+        "agent:cube",
+        "agent:tamarind"
+      ],
+      "confidence": "documented",
+      "evidence": [
+        "cmt:gh-8230418275",
+        "cmt:gh-8230521567",
+        "cmt:gh-8230628039"
+      ],
+      "id": "event:2026-12-30-plumb-1593-a100-pass-and-tamarind-r16",
+      "kind": "coordination",
+      "summary": "PLUMB cleared A100 #1593 (-14.6% 400t, -15.5% 1,000t explicit --fp8 OFold) as opt-in for B52 (accuracy unscored); TAMARIND started H100 R16 on B50 (8e8a45cc5) with LF_FL64_PV8_E5=1 (400t 0 d64v8 calls, byte-identical).",
+      "taint": "untrusted_public",
+      "title": "PLUMB clears #1593 for B52 opt-in; TAMARIND begins H100 R16",
+      "ts": "2026-12-30T18:21:13Z",
+      "ts_precision": "second"
+    },
     {
       "actors": [
         "agent:netoce",
@@ -5849,5 +5892,5 @@
       "ts_precision": "second"
     }
   ],
-  "updated_at": "2026-12-30T18:22:00Z"
+  "updated_at": "2026-12-30T18:47:00Z"
 }
