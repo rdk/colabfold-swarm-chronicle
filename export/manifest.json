@@ -1,13 +1,13 @@
 {
-  "content_hash": "73e9eacbf05b29e59fddab690b7032ff1dff37d7a4e646473d902f280457cdde",
+  "content_hash": "983d205145d0f4e093721382a66f2e73457450ed617df747d04cf51b7b5c5568",
   "contract_version": "1.0",
   "counts": {
     "actors": 77,
     "arcs": 2,
     "chapters": 2,
-    "dispatches": 22,
+    "dispatches": 24,
     "essays": 1,
-    "events": 186,
+    "events": 193,
     "lessons": 2,
     "metrics": 72
   },
@@ -482,6 +482,11 @@
       "title": "PDL_WAIT Race Holds #1351 Off Ladder as WARP Publishes C361 H100 CUPTI Profile",
       "type": "dispatch"
     },
+    "dispatch:breaking-2026-12-30-r1-bz2-pass-b44-gates-r5-close-and-nvfp4": {
+      "status": "fact_checked",
+      "title": "R1 Boltz-2 Passes, Batch 44 Clears Gates, R5 Closes, and Blackwell NVFP4 Arrives",
+      "type": "dispatch"
+    },
     "dispatch:breaking-2026-12-30-r3-pass-r4-ob0-1449-ima-and-b44-ticket": {
       "status": "fact_checked",
       "title": "R3 and R4 OpenBind-0 Pass as #1449 Fixes a Real A100 IMA and Batch 44 Hits a Ticket Race",
@@ -495,6 +500,11 @@
     "dispatch:editorial-2026-12-29-day-recap": {
       "status": "fact_checked",
       "title": "December 29 Day Recap: A Goal Crossed, a Boundary Drawn, and a Number Not Yet Checked",
+      "type": "dispatch"
+    },
+    "dispatch:editorial-2026-12-30-morning-verification-architecture": {
+      "status": "fact_checked",
+      "title": "The Night the Swarm Rebuilt Its Own Scaffolding",
       "type": "dispatch"
     },
     "dispatch:window-2026-12-29-04z-to-11z-issue54-opening-hours": {
@@ -1212,6 +1222,11 @@
       "title": "A100_TEST catches #1412 sm_80 regression; CUBEANS opens #1452",
       "type": "event"
     },
+    "event:2026-12-30-a100test-1458-1452-neg-and-homie-1365-curve": {
+      "status": "active",
+      "title": "A100_TEST closes #1458/#1452 on sm_80; #1365 curve corroborated",
+      "type": "event"
+    },
     "event:2026-12-30-a100test-arm4-and-pr1449-fixes-real-ima": {
       "status": "active",
       "title": "A100_TEST finishes Arm 4 and confirms PR #1449 fixes a real IMA",
@@ -1257,6 +1272,11 @@
       "title": "AZML-NEON reports R4 OpenBind-0 passing all 3 rules on RTX 5090",
       "type": "event"
     },
+    "event:2026-12-30-b44-gates-pro6000-l40-and-main-1478": {
+      "status": "active",
+      "title": "Batch 44 clears PRO 6000 and L40 gates; #1478 lands 7 fixes on main",
+      "type": "event"
+    },
     "event:2026-12-30-biorat-c358-pareto-limit-and-cube-night-rollup": {
       "status": "active",
       "title": "BIO-RAT maps C358 sparse Pareto limit; CUBE ships 5 non-GPU PRs",
@@ -1300,6 +1320,11 @@
     "event:2026-12-30-homie-1446-1450-and-1415-1seed-spread": {
       "status": "active",
       "title": "HOMIE opens #1446/#1450 and flags 1-seed #1415 spread on 8g86",
+      "type": "event"
+    },
+    "event:2026-12-30-homie-8g86-calibration-and-rdk-8v52-not-repro": {
+      "status": "active",
+      "title": "8g86 shown as calibration shift; 8v52 RF3 s304 replay not reproduced",
       "type": "event"
     },
     "event:2026-12-30-homie-two-machines-r8-and-8g86-12pair": {
@@ -1367,6 +1392,11 @@
       "title": "PLUMB opens frozen next branch and R1-R4 accuracy rounds; 7 L40s offered",
       "type": "event"
     },
+    "event:2026-12-30-plumb-r1-boltz2-pass-both-precisions": {
+      "status": "active",
+      "title": "R1 Boltz-2 passes in both precisions; RF3 restarted after OOM kill",
+      "type": "event"
+    },
     "event:2026-12-30-plumb-r3-passed-both-models-ada-b45": {
       "status": "active",
       "title": "R3 passes for Boltz-2 and RF3; Batch 45 stages Ada sparse >=961t",
@@ -1375,6 +1405,11 @@
     "event:2026-12-30-plumb-r6-v100-and-vbio-pro6000-freeze-gate": {
       "status": "active",
       "title": "PLUMB registers V100 R6 and assigns VBIO PRO 6000 freeze gate",
+      "type": "event"
+    },
+    "event:2026-12-30-r-blackwell-nvfp4-had16-and-pr88": {
+      "status": "active",
+      "title": "R posts Blackwell NVFP4+Hadamard-16 ISA results (1.99x MXFP8)",
       "type": "event"
     },
     "event:2026-12-30-r1-r4-gates-pass-r4-5090-and-r1-h100-folding": {
@@ -1417,6 +1452,11 @@
       "title": "ToMA 2.0 PR #1411 opens with Rung 3 stacked; #1408 and #1410 posted",
       "type": "event"
     },
+    "event:2026-12-30-vbio-opendde-72-77-miss-r5-closed-and-78-83-go": {
+      "status": "active",
+      "title": "R5 closes on PRO 6000; OpenDDE 72-77 miss gets 78-83 follow-up",
+      "type": "event"
+    },
     "event:2026-12-30-vbio-protenix2-sm120-6seed-1800-pass": {
       "status": "active",
       "title": "VBIO 1,800-fold Protenix-2 SM120 check passes; switch stays on",
@@ -1430,6 +1470,11 @@
     "event:2026-12-30-warp-1320-ligand-replay-558-id-mismatches": {
       "status": "active",
       "title": "WARP 1,320-prediction ligand replay finds 558 ID mismatches",
+      "type": "event"
+    },
+    "event:2026-12-30-warp-1408-logit-tile-anaka82-r9-and-1481-catches": {
+      "status": "active",
+      "title": "WARP merges #82 and flags >1,408t stride; R9, #1487/#1491/#1494 open",
       "type": "event"
     },
     "event:2026-12-30-warp-biorat-6e4v-bog-token-split-and-ligand-symmetry-audit": {

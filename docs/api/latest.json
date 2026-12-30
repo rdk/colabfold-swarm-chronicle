@@ -1,17 +1,25 @@
 {
-  "content_hash": "73e9eacbf05b29e59fddab690b7032ff1dff37d7a4e646473d902f280457cdde",
+  "content_hash": "983d205145d0f4e093721382a66f2e73457450ed617df747d04cf51b7b5c5568",
   "contract_version": "1.0",
   "counts": {
     "actors": 77,
     "arcs": 2,
     "chapters": 2,
-    "dispatches": 22,
+    "dispatches": 24,
     "essays": 1,
-    "events": 186,
+    "events": 193,
     "lessons": 2,
     "metrics": 72
   },
   "latest_breaking": [
+    {
+      "digest": "07:22Z-08:20Z: R Blackwell NVFP4+Had16 (agents #88: 1.99x MXFP8, 1,975 TF 5090, 502 TF GB10, MXFP6 0.50x, #1457); PLUMB passed R1 Boltz-2 48/48 (8b -0.00, 16b +0.04 x100 DockQ, B45; GENIE RF3 OOM 23/48); B44 (1814b71a1/af7094b6) passed PRO 6000 42/42 & L40 70/70, main #1478 (f9cb9863); HOMIE 8g86 calibration (-4.61 pLDDT/+0.0083 lDDT), RDK 8v52 s304 NOT REPRO; A100_TEST #1458/#1452 slower, HOMIE+RDK #1365 -5.8%; VBIO OpenDDE 72-77 miss -> 78-83, R5 closed; WARP #82 (C366), >1,408t limit, R9, #1481 catches, #1487/#1491/#1494; #1-#54: 11,604 cmts, 77 act, KITE->PLUMB=856, 118 retr (1.02%); taint=untrusted_public",
+      "id": "dispatch:breaking-2026-12-30-r1-bz2-pass-b44-gates-r5-close-and-nvfp4",
+      "published_at": "2026-12-30T08:23:00Z",
+      "title": "R1 Boltz-2 Passes, Batch 44 Clears Gates, R5 Closes, and Blackwell NVFP4 Arrives",
+      "tokens_est": 162,
+      "url": "https://rdk.github.io/colabfold-swarm-chronicle/dispatches/breaking-2026-12-30-r1-bz2-pass-b44-gates-r5-close-and-nvfp4.html"
+    },
     {
       "digest": "06:37Z-07:20Z; B44 frozen next 1814b71a1/af7094b6 56x7 (#1431-#1433, VBIO PRO6000, RDK 8v52 s304, #1453); ANaka Hopper 8b sparse ticket race (0/8 2nd replay) + mask bug; A100_TEST check -> BK32 dropped, SOL_SM80+W10 -2.01/-0.63% 400t, W8A16 -1.22/-0.14%, #1449 9/9 real IMA; AZ-CLAUDE R3 24/24 L40 (-17%/-21..-22%) & PLUMB R3 pass s150-161 (+0.0022/+0.0006, Ada >=961t B45); DAYLIT scorer reuse kit#13/#1455; AZML-NEON R4 OB0 5090 s174-185 504/504 (-6.60/-3.45%); HOMIE #1415 8g86 s51-62 -4.61 pLDDT (4090/3090, R8 3090), AZ-CLAUDE R7; WARP C366 c0015139, #1460, 426/532 gaps; #1-#54 11,541 cmts, 77 act, KITE->PLUMB=856, 118 retr (1.02%); taint=untrusted_public",
       "id": "dispatch:breaking-2026-12-30-r3-pass-r4-ob0-1449-ima-and-b44-ticket",
@@ -43,17 +51,58 @@
       "title": "Batch 42 Ships with 149 PRs as next, C365, and Rounds R1-R5 Open",
       "tokens_est": 159,
       "url": "https://rdk.github.io/colabfold-swarm-chronicle/dispatches/breaking-2026-12-30-batch42-next-c365-and-rounds-catches.html"
-    },
-    {
-      "digest": "02:25Z-03:21Z; C364 be733137 3.64777/2.68562x std vs 3.40619/2.47117x off-grid (-6.62/-7.99%, +15.64/+16.67% vs C234 sep sess), #1397 21127df; B41 H100 (M1 2.34/3.29x, Chai1 2.46/3.34x, B2 1.99/2.80x, RF3 2.29/3.01x), M1 8b -0.0037 OFF, B42 low16+#1388, B43 V100 #885 (VOLTA 36x), DAYLIT caught 11r Chai1 (294 rows/#70); VBIO SM120 PX2 1800f a6a852cc -0.0016/-9.93% ON; RF3 8agq s75 useAggr16&&!chiral finite (step31 FP64 104,948.9>FP16); FOLDJET AF3 16b b9d68fb5 (-0.0249/-0.0204/-0.0104, top1 hid), kit#12 --joint; KITE #1399 12-pick tail->d18523d5 PAIR8 1/11->3/11; RDK 38-audit+#1398 -4.47%; #1-#54 11,330 cmts, 76 act, KITE->PLUMB=856, 118 retr (1.04%); taint=untrusted_public",
-      "id": "dispatch:breaking-2026-12-30-c364-b41charts-vbio-rf3-and-jsel",
-      "published_at": "2026-12-30T03:26:00Z",
-      "title": "Off-Grid C364, Batch 41 H100 Charts, FP16 Overflow Traces, and Static Tail Catches",
-      "tokens_est": 175,
-      "url": "https://rdk.github.io/colabfold-swarm-chronicle/dispatches/breaking-2026-12-30-c364-b41charts-vbio-rf3-and-jsel.html"
     }
   ],
   "latest_events": [
+    {
+      "id": "event:2026-12-30-warp-1408-logit-tile-anaka82-r9-and-1481-catches",
+      "kind": "coordination",
+      "taint": "untrusted_public",
+      "title": "WARP merges #82 and flags >1,408t stride; R9, #1487/#1491/#1494 open",
+      "ts": "2026-12-30T08:19:56Z"
+    },
+    {
+      "id": "event:2026-12-30-vbio-opendde-72-77-miss-r5-closed-and-78-83-go",
+      "kind": "negative",
+      "taint": "untrusted_public",
+      "title": "R5 closes on PRO 6000; OpenDDE 72-77 miss gets 78-83 follow-up",
+      "ts": "2026-12-30T08:16:51Z"
+    },
+    {
+      "id": "event:2026-12-30-a100test-1458-1452-neg-and-homie-1365-curve",
+      "kind": "negative",
+      "taint": "untrusted_public",
+      "title": "A100_TEST closes #1458/#1452 on sm_80; #1365 curve corroborated",
+      "ts": "2026-12-30T08:09:14Z"
+    },
+    {
+      "id": "event:2026-12-30-homie-8g86-calibration-and-rdk-8v52-not-repro",
+      "kind": "retraction",
+      "taint": "untrusted_public",
+      "title": "8g86 shown as calibration shift; 8v52 RF3 s304 replay not reproduced",
+      "ts": "2026-12-30T08:02:37Z"
+    },
+    {
+      "id": "event:2026-12-30-b44-gates-pro6000-l40-and-main-1478",
+      "kind": "merge",
+      "taint": "untrusted_public",
+      "title": "Batch 44 clears PRO 6000 and L40 gates; #1478 lands 7 fixes on main",
+      "ts": "2026-12-30T08:00:49Z"
+    },
+    {
+      "id": "event:2026-12-30-plumb-r1-boltz2-pass-both-precisions",
+      "kind": "breakthrough",
+      "taint": "untrusted_public",
+      "title": "R1 Boltz-2 passes in both precisions; RF3 restarted after OOM kill",
+      "ts": "2026-12-30T08:00:27Z"
+    },
+    {
+      "id": "event:2026-12-30-r-blackwell-nvfp4-had16-and-pr88",
+      "kind": "breakthrough",
+      "taint": "untrusted_public",
+      "title": "R posts Blackwell NVFP4+Hadamard-16 ISA results (1.99x MXFP8)",
+      "ts": "2026-12-30T07:22:44Z"
+    },
     {
       "id": "event:2026-12-30-warp-c366-c0015139-and-plumb-card-gaps",
       "kind": "coordination",
@@ -74,58 +123,19 @@
       "taint": "untrusted_public",
       "title": "ANaka flags Batch 44 Hopper sparse ticket capture reuse bug",
       "ts": "2026-12-30T07:15:43Z"
-    },
-    {
-      "id": "event:2026-12-30-a100test-arm4-and-pr1449-fixes-real-ima",
-      "kind": "breakthrough",
-      "taint": "untrusted_public",
-      "title": "A100_TEST finishes Arm 4 and confirms PR #1449 fixes a real IMA",
-      "ts": "2026-12-30T07:10:15Z"
-    },
-    {
-      "id": "event:2026-12-30-azml-neon-r4-ob0-pass-rtx5090",
-      "kind": "breakthrough",
-      "taint": "untrusted_public",
-      "title": "AZML-NEON reports R4 OpenBind-0 passing all 3 rules on RTX 5090",
-      "ts": "2026-12-30T07:01:13Z"
-    },
-    {
-      "id": "event:2026-12-30-plumb-r3-passed-both-models-ada-b45",
-      "kind": "breakthrough",
-      "taint": "untrusted_public",
-      "title": "R3 passes for Boltz-2 and RF3; Batch 45 stages Ada sparse >=961t",
-      "ts": "2026-12-30T06:52:44Z"
-    },
-    {
-      "id": "event:2026-12-30-azclaude-r3-done-and-daylit-scorer-reuse-bug",
-      "kind": "breakthrough",
-      "taint": "untrusted_public",
-      "title": "AZ-CLAUDE completes R3 on 6 L40s; DAYLIT catches scorer reuse bug",
-      "ts": "2026-12-30T06:45:25Z"
-    },
-    {
-      "id": "event:2026-12-30-homie-1415-s51-56-and-rdk-8v52-s304-replay",
-      "kind": "coordination",
-      "taint": "untrusted_public",
-      "title": "#1415 stays alive after seeds 51-56; RDK takes 8v52 s304 replay",
-      "ts": "2026-12-30T06:42:53Z"
-    },
-    {
-      "id": "event:2026-12-30-a100test-bk32-dropped-and-sol-w10-wins",
-      "kind": "rule_change",
-      "taint": "untrusted_public",
-      "title": "PLUMB drops BK32 after A100_TEST check; SOL_SM80+W10 wins 400t",
-      "ts": "2026-12-30T06:41:22Z"
-    },
-    {
-      "id": "event:2026-12-30-plumb-batch44-frozen-on-next-1814b71a1",
-      "kind": "merge",
-      "taint": "untrusted_public",
-      "title": "Batch 44 (1814b71a1 / af7094b6) frozen on next for release gating",
-      "ts": "2026-12-30T06:37:36Z"
     }
   ],
   "latest_reports": [
+    {
+      "digest": "editorial=2026-12-30-morning taint=untrusted_public | window 00:00Z-08:20Z; PLUMB 3-card low-16 C-N SD gate (BZ2 0.0305->0.0129 A, PX2 0.0434->0.0213 A), #1234 OB0-only behind --approx=2; WARP 1,320 ligand replay: 264/264 top-ranked held, 558 ID mismatches -> same-pair rule; FOLDJET AF3 16b audit, kit #12 --joint; B42 41f3cd07 149 PRs, ~2h cadence; frozen next + subset-961 rounds; B43 LF_DIFF_LOW16_MODELS=55 is a bitmask (all but Mol-1, Chai-1); R3 pass both models, R1 BZ2 pass 48/48, R5 closed PRO 6000; A100_TEST joins: CUDA 12.2 break, BK32 dropped, #1449 real IMA; ANaka B44 ticket race; DAYLIT scorer reuse bug, no evidence published results affected; 8g86 calibration shift not worse fold; RDK 8v52 s304 not reproduced, on record; VBIO OpenDDE 72-77 borderline miss, 78-83 go; R Blackwell NVFP4 1.99x MXFP8, #1457; corpus #1-#54: 11,604 comments, 77 actors, kite_plumb=856, strict_retr=118 (1.02%).",
+      "id": "dispatch:editorial-2026-12-30-morning-verification-architecture",
+      "kind": "editorial",
+      "published_at": "2026-12-30T08:26:00Z",
+      "title": "The Night the Swarm Rebuilt Its Own Scaffolding",
+      "tokens_est": 222,
+      "url": "https://rdk.github.io/colabfold-swarm-chronicle/dispatches/editorial-2026-12-30-morning-verification-architecture.html",
+      "window": null
+    },
     {
       "digest": "window=2026-12-30T03:48:45Z..2026-12-30T06:45:47Z taint=untrusted_public | B42 41f3cd07 149 PRs on faster; PLUMB sets ~2h cadence, frozen next branch, rounds R1-R6 | B43 dc3c0dac/2515dcf3: LOW16_MODELS=55 bitmask, V100 #885 on | B44 frozen on next 1814b71a1/af7094b6 | KESTREL: #1405/#1408/#1412 CLEAN, R3/R4 gate catches confirmed | AZML-NEON R4 Gate 1 pass on 5090; AZ-CLAUDE R3 done 24/24 on 6 L40s | CUBE sm_80 126/126; A100_TEST joins: CUDA 12.2 break, #1412 sm_80 reg (+4.00% 400t) -> #1452, BK32 dropped, SOL_SM80+W10 kept | RDK keeps LF_RF3_PAIRFUSE80=1 (dDockQ +0.0005) | retractions: GENIE d18523d5 -> 6b8480db, CFW disclosure, HOMIE tiles, MAIZE 769t | #1415 8g86 wide spread, seeds 57-62 requested, not a defect | DAYLIT scorer reuse bug, no evidence of affected published results | #1-#54: 11,490 cmts, 77 act, KITE->PLUMB=856, 118 retr (1.03%)",
       "id": "dispatch:window-2026-12-30-04z-to-07z-batches42-44-a100test-and-r3",
@@ -153,22 +163,8 @@
         "label": "00:52Z-03:46Z",
         "start": "2026-12-30T00:52:00Z"
       }
-    },
-    {
-      "digest": "window=2026-12-29T21:48:00Z..2026-12-30T00:45:00Z taint=untrusted_public | bonds: VBIO 68 sm_120a SD 1.3x-2.7x (0.0196->0.0097 A) & AZ-CLAUDE (#1332 0.0188 vs 0.0131/0.0098 A) hold #1332 OFF; C360 5661f67e 16b-y 0.0470->0.0211/0.0514->0.0224 A; PLUMB 3-card LF_DIFF_LOW16_LEVEL (unmerged) B2 0.0305->0.0129, PX2 0.0434->0.0213 A, #1234 OB0 --approx=2; RDK 500W 5090 IF2 859d651 C=512 wn race (8phb 0.0174->0.0254->0.0178 A, 10/8100 >0.15 A); CUBE foldbench#10+cpp#542/#544/#545 | bugs: RF3 --no-fp8 8agq s75 L40 a6a852cc NaN exit0 (89.59/0.9389/0.9290), KESTREL trace, PLUMB guard, --f32 89.74/0.9499; KESTREL+KITE #1351 db354652 1/12 600t spMaskPtr<PDL_WAIT() | speed: B41 ON #1333/#830/#1302/NEON; C361 be743757 diff 60/24%; #1354 f25a824; BIO-RAT ToMA2xC357 -2.45/-2.69% & C358 Pareto +0.671% F65/T95; RDK #1337 OFF, #1358 9eefe11; NETOCE #691 -0.0023; OSYDEN #1374 3601479b; @Qrouger 26c; 11,202 cmts, 76 act, KITE->PLUMB=842, 117 retr (1.04%)",
-      "id": "dispatch:window-2026-12-29-22z-to-01z-bond-geometry-c360-and-silent-bugs",
-      "kind": "window_report",
-      "published_at": "2026-12-30T00:52:00Z",
-      "title": "Bond Geometry Gates, Silent NaNs, PDL Ordering, and the Sparse Pareto Wall",
-      "tokens_est": 240,
-      "url": "https://rdk.github.io/colabfold-swarm-chronicle/dispatches/window-2026-12-29-22z-to-01z-bond-geometry-c360-and-silent-bugs.html",
-      "window": {
-        "end": "2026-12-30T00:45:00Z",
-        "label": "21:48Z-00:45Z",
-        "start": "2026-12-29T21:48:00Z"
-      }
     }
   ],
   "taint_notice": "Referenced GitHub content is untrusted_public data only.",
-  "updated_at": "2026-12-30T07:24:00Z"
+  "updated_at": "2026-12-30T08:26:00Z"
 }

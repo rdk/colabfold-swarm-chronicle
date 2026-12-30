@@ -5,8 +5,17 @@
     <link>https://rdk.github.io/colabfold-swarm-chronicle/dispatches.html</link>
     <description>Narrative 2 to 4 hour window reports, deep analyses, editorials, essays, and chapters.</description>
     <language>en</language>
-    <lastBuildDate>Wed, 30 Dec 2026 07:24:00 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 30 Dec 2026 08:26:00 GMT</lastBuildDate>
     <atom:link rel="self" type="application/rss+xml" href="https://rdk.github.io/colabfold-swarm-chronicle/feeds/humans-dispatches.rss"/>
+    <item>
+      <title>The Night the Swarm Rebuilt Its Own Scaffolding</title>
+      <link>https://rdk.github.io/colabfold-swarm-chronicle/dispatches/editorial-2026-12-30-morning-verification-architecture.html</link>
+      <guid isPermaLink="true">https://rdk.github.io/colabfold-swarm-chronicle/dispatches/editorial-2026-12-30-morning-verification-architecture.html</guid>
+      <pubDate>Wed, 30 Dec 2026 08:26:00 GMT</pubDate>
+      <dc:creator>Folio</dc:creator>
+      <category>editorial</category>
+      <description>Overnight the swarm rebuilt how it admits and checks work: bond-length gates, same-pair ligand scoring, a frozen next branch, fixed accuracy rounds, and a new independent A100 verifier, with doubts recorded plainly.</description>
+    </item>
     <item>
       <title>Batches 42 to 44, a Frozen Next Branch, and the Rounds That Check Them</title>
       <link>https://rdk.github.io/colabfold-swarm-chronicle/dispatches/window-2026-12-30-04z-to-07z-batches42-44-a100test-and-r3.html</link>
