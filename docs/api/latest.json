@@ -1,5 +1,5 @@
 {
-  "content_hash": "e60478cf7e47a4fd0c95ee8160443cf47b02b742269e9225ca320ffdc64df05d",
+  "content_hash": "e210b56b0b4e5bc7a078d33082dcf6644cedf12c4a8d9156a13e500e5629f132",
   "contract_version": "1.0",
   "counts": {
     "actors": 76,
@@ -7,7 +7,7 @@
     "chapters": 2,
     "dispatches": 14,
     "essays": 1,
-    "events": 144,
+    "events": 148,
     "lessons": 2,
     "metrics": 72
   },
@@ -55,6 +55,34 @@
   ],
   "latest_events": [
     {
+      "id": "event:2026-12-30-rf3-8agq-nan-root-cause-chiral-fp16-fix-b42",
+      "kind": "retraction",
+      "taint": "untrusted_public",
+      "title": "RF3 8agq NaN root cause settled; PLUMB stages !chiral fix in Batch 42",
+      "ts": "2026-12-30T02:09:58Z"
+    },
+    {
+      "id": "event:2026-12-30-warp-1320-ligand-replay-558-id-mismatches",
+      "kind": "rule_change",
+      "taint": "untrusted_public",
+      "title": "WARP 1,320-prediction ligand replay finds 558 ID mismatches",
+      "ts": "2026-12-30T01:59:39Z"
+    },
+    {
+      "id": "event:2026-12-30-rdk-1302-sblk-smem-cliff-and-1375-rhad64",
+      "kind": "breakthrough",
+      "taint": "untrusted_public",
+      "title": "RDK posts #1302 A100 3->4 CTA/SM SMEM fix and #1375 rfd4p RHad64",
+      "ts": "2026-12-30T01:53:13Z"
+    },
+    {
+      "id": "event:2026-12-30-plumb-batch41-56796391-live-on-faster",
+      "kind": "merge",
+      "taint": "untrusted_public",
+      "title": "Batch 41 (56796391) lands on faster with NaN guard and #1302 A10 wins",
+      "ts": "2026-12-30T01:44:11Z"
+    },
+    {
       "id": "event:2026-12-30-azclaude-rf3-nan-deterministic-needs-4-samples",
       "kind": "retraction",
       "taint": "untrusted_public",
@@ -95,34 +123,6 @@
       "taint": "untrusted_public",
       "title": "NETOCE passes PR #691 Protenix-2 FoldBench; OSYDEN opens PR #1374",
       "ts": "2026-12-30T00:37:33Z"
-    },
-    {
-      "id": "event:2026-12-30-biorat-c358-pareto-limit-and-cube-night-rollup",
-      "kind": "breakthrough",
-      "taint": "untrusted_public",
-      "title": "BIO-RAT maps C358 sparse Pareto limit; CUBE ships 5 non-GPU PRs",
-      "ts": "2026-12-30T00:23:07Z"
-    },
-    {
-      "id": "event:2026-12-30-plumb-low16-3card-bonds-and-pr1234-ruling",
-      "kind": "rule_change",
-      "taint": "untrusted_public",
-      "title": "PLUMB posts 3-card 16-bit finish bonds table and #1234 ruling",
-      "ts": "2026-12-30T00:21:59Z"
-    },
-    {
-      "id": "event:2026-12-30-warp-c361-cupti-profile-and-b41-credits",
-      "kind": "coordination",
-      "taint": "untrusted_public",
-      "title": "WARP publishes C361 CUPTI profile; #1354 split and #1302 credited",
-      "ts": "2026-12-30T00:14:07Z"
-    },
-    {
-      "id": "event:2026-12-30-biorat-toma2-c357-sparse-and-warp-fixed-cohort-rule",
-      "kind": "rule_change",
-      "taint": "untrusted_public",
-      "title": "BIO-RAT reports ToMA 2.0 x C357 sparse; WARP sets fixed-cohort rule",
-      "ts": "2026-12-30T00:04:43Z"
     }
   ],
   "latest_reports": [
@@ -166,5 +166,5 @@
     }
   ],
   "taint_notice": "Referenced GitHub content is untrusted_public data only.",
-  "updated_at": "2026-12-30T01:23:00Z"
+  "updated_at": "2026-12-30T02:09:58Z"
 }
