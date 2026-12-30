@@ -1545,6 +1545,117 @@ def build_breaking_2220z_b53_210w_cap_and_replicates() -> str:
     return "\n".join(out)
 
 
+def build_breaking_2320z_b53_live_r6_v100_and_six_retractions() -> str:
+    w, h = 680, 404
+    out = [
+        svg_open(
+            w,
+            h,
+            "CUBEANS2 V100 R6 paired confidence intervals (1,800 folds, -7.4% runtime) beside NETOCE pre-registered 500-vs-1,000-step C-N excess variance, above Batch 53 live parity and six-retraction/FALSIFY ledgers",
+        ),
+        text_el(16, 23, "A. V100 R6 FINAL (1,800 FOLDS, 95% CI) & 1,000-STEP C-N CHECK", size=8.5, fill=C["muted"], weight=700, letter_spacing="0.05em"),
+    ]
+    # Panel A left: CUBEANS2 R6 V100 forest plot (x100 for DockQ; pp for acc/ligand)
+    out.append(card_rect(16, 36, 322, 152, C["actor"]))
+    out.append(text_el(28, 55, "R6 V100 OpenBind-0 (-7.4%, 1.080x)", size=7.8, fill=C["ink_strong"], weight=700))
+    fx0, fx1 = 128.0, 278.0
+    fmin, fmax = -2.3, 2.5
+
+    def xf(v: float) -> float:
+        return fx0 + ((v - fmin) / (fmax - fmin)) * (fx1 - fx0)
+
+    for tick in (-2.0, -1.0, 0.0, 1.0, 2.0):
+        tx = xf(tick)
+        is_lim = tick == -2.0
+        out.append(vline(tx, 68, 146, C["accent"] if is_lim else (C["rule"] if tick == 0.0 else C["border"]), 1.05 if is_lim else (1.0 if tick == 0.0 else 0.7), "3 2" if tick != 0.0 else "3 2"))
+        out.append(text_el(tx, 157, "lim -2" if is_lim else ("0" if tick == 0.0 else f"{tick:+.0f}"), size=5.6, fill=C["accent"] if is_lim else C["muted"], font=FONT_MONO, anchor="middle"))
+
+    r6_rows = [
+        ("DockQ (x100)", -0.02, -0.34, 0.29, "actor", "-0.02", 84),
+        ("Acc. (pp)", -0.12, -0.92, 0.68, "actor", "-0.12", 109),
+        ("Ligand (pp)", 0.50, -1.10, 2.20, "link", "+0.50", 134),
+    ]
+    for lbl, est, lo, hi, ck, tag, ry in r6_rows:
+        out.append(text_el(28, ry + 3, lbl, size=6.3, fill=C["ink"]))
+        out.append(f'  <line x1="{xf(lo):.1f}" y1="{ry:.1f}" x2="{xf(hi):.1f}" y2="{ry:.1f}" stroke="{C[ck]}" stroke-width="1.9" stroke-linecap="round"/>')
+        out.append(f'  <line x1="{xf(lo):.1f}" y1="{ry - 3.2:.1f}" x2="{xf(lo):.1f}" y2="{ry + 3.2:.1f}" stroke="{C[ck]}" stroke-width="1.2"/>')
+        out.append(f'  <line x1="{xf(hi):.1f}" y1="{ry - 3.2:.1f}" x2="{xf(hi):.1f}" y2="{ry + 3.2:.1f}" stroke="{C[ck]}" stroke-width="1.2"/>')
+        out.append(f'  <circle cx="{xf(est):.1f}" cy="{ry:.1f}" r="3.2" fill="{C[ck]}" stroke="{C["bg"]}" stroke-width="0.9"/>')
+        out.append(text_el(285, ry + 3, tag, size=6.0, fill=C[ck], font=FONT_MONO, weight=700))
+
+    out.append(text_el(177, 171, "4,444.8 -> 4,114.2 s/seed (-330.5 s); bonds flat.", size=5.7, fill=C["ink"], anchor="middle"))
+    out.append(text_el(177, 182, "88 targets, 828 pairs; TriCent16 s710 peek 2.02x.", size=5.6, fill=C["muted"], anchor="middle"))
+
+    # Panel A right: NETOCE 500 vs 1,000 steps C-N excess (x10^-5 A^2)
+    out.append(card_rect(350, 36, 314, 152, C["link"]))
+    out.append(text_el(362, 55, "NETOCE 500 vs 1,000 Steps (C-N, x10^-5 A^2)", size=7.6, fill=C["ink_strong"], weight=700))
+    bx0, bx1 = 424.0, 594.0
+    bmin, bmax = 0.0, 2.5
+
+    def xb(v: float) -> float:
+        return bx0 + ((v - bmin) / (bmax - bmin)) * (bx1 - bx0)
+
+    for tick in (0.0, 0.5, 1.0, 1.5, 2.0, 2.5):
+        tx = xb(tick)
+        out.append(vline(tx, 70, 138, C["rule"] if tick == 0.0 else C["border"], 1.0 if tick == 0.0 else 0.7, "3 2" if tick > 0.0 else None))
+        out.append(text_el(tx, 149, f"{tick:.1f}", size=5.7, fill=C["muted"], font=FONT_MONO, anchor="middle"))
+
+    s_rows = [
+        ("500 steps", 0.655, 1.519, 89, "2.17 tot"),
+        ("1,000 steps", 0.388, 0.980, 121, "1.37 tot"),
+    ]
+    for lbl, sh, dr, ry, tag in s_rows:
+        out.append(text_el(362, ry + 3, lbl, size=6.5, fill=C["ink"], font=FONT_MONO))
+        out.append(f'  <rect x="{xb(0):.1f}" y="{ry - 7:.1f}" width="{xb(sh)-xb(0):.1f}" height="14" rx="1" fill="{C["ochre"]}"/>')
+        out.append(f'  <rect x="{xb(sh):.1f}" y="{ry - 7:.1f}" width="{xb(sh+dr)-xb(sh):.1f}" height="14" rx="1.5" fill="{C["link"]}"/>')
+        out.append(text_el(601, ry + 3, tag, size=5.8, fill=C["ink"], font=FONT_MONO, weight=700))
+
+    out.append(f'  <rect x="424" y="159" width="8" height="7" rx="1" fill="{C["ochre"]}"/>')
+    out.append(text_el(436, 165, "Shared (paired -0.267 ns)", size=5.6, fill=C["muted"]))
+    out.append(f'  <rect x="536" y="159" width="8" height="7" rx="1" fill="{C["link"]}"/>')
+    out.append(text_el(548, 165, "Draw (paired -0.539 ns)", size=5.6, fill=C["muted"]))
+    out.append(text_el(507, 180, "IQR ratio: 1.164 -> 1.120 (-0.044 [-0.067, -0.021]).", size=5.6, fill=C["link"], anchor="middle"))
+
+    out.append(hline(14, 200, 666))
+    out.append(text_el(16, 217, "B. BATCH 53 LIVE, 15-UNIT AF3 SPLIT, RETRACTION WAVE & CORPUS (23:20Z)", size=8.5, fill=C["muted"], weight=700, letter_spacing="0.05em"))
+
+    # Bottom-left: Releases & Build Split
+    out.append(card_rect(16, 226, 344, 140, C["actor"]))
+    out.append(text_el(28, 245, "Batch 53 Live & Build Split", size=8.2, fill=C["ink_strong"], weight=700))
+    l_kvs = [
+        ("Batch 53 (live)", "17975e9af / fa39d10b (30 PR)", "actor"),
+        ("H100 / A10 parity", "84/84 & 26/26 (-0.9..+0.6%)", "actor"),
+        ("L40 B52 & B53", "98/98 bytes both (196x2)", "actor"),
+        ("WARP split ph. 1", "47594b110 (15 CUs, 5 fam)", "link"),
+        ("PLUMB link trial", "9/9 cold split builds OK", "link"),
+        ("FALSIFY (#1761)", "renamed from A100_TEST", "ochre"),
+    ]
+    for i, (k, v, ck) in enumerate(l_kvs):
+        ky = 266 + i * 17.0
+        out.append(text_el(28, ky, k, size=6.9, fill=C["muted"]))
+        out.append(text_el(348, ky, v, size=6.1, fill=C[ck], font=FONT_MONO, weight=700, anchor="end"))
+
+    # Bottom-right: Retraction Wave & Corpus
+    out.append(card_rect(372, 226, 292, 140, C["accent"]))
+    out.append(text_el(384, 245, "Six New Retractions & Corpus", size=8.2, fill=C["ink_strong"], weight=700))
+    r_kvs = [
+        ("#1719/#1720 base", "pr~1 fix (7/9, 34+5 fail)", "accent"),
+        ("HOMIE 4090 power", "withdrew vs DAYLIT 285 W", "accent"),
+        ("QWEN3 1,408 NT", "withdrew NT; kept batch", "ochre"),
+        ("NETOCE RMS claim", "withdrew sign-blind test", "accent"),
+        ("Corpus total", "12,755 cmts (+86, 81 act)", "link"),
+        ("Strict / Broad", "140 (1.10%) / 800 (6.27%)", "muted"),
+    ]
+    for i, (k, v, ck) in enumerate(r_kvs):
+        ky = 266 + i * 17.0
+        out.append(text_el(384, ky, k, size=6.9, fill=C["muted"]))
+        out.append(text_el(652, ky, v, size=6.0, fill=C[ck] if ck != "muted" else C["ink"], font=FONT_MONO, weight=700, anchor="end"))
+
+    out.append(text_el(16, 382, "Note: KITE->PLUMB=953 across #1-#54 (locked) and #106; strict retractions +6 in 1 h (134->140), broad +20 (780->800).", size=6.3, fill=C["muted"]))
+    out.append("</svg>\n")
+    return "\n".join(out)
+
+
 CHARTS = {
     "breaking-2026-12-30-ofold-1511-b46-b48-rounds.svg": build_ofold_1511_b46_b48_rounds,
     "window-2026-12-30-10z-to-13z-b48-hold-and-rounds.svg": build_window_10z_13z_b48_hold,
@@ -1561,4 +1672,5 @@ CHARTS = {
     "breaking-2026-12-30-issue106-rollover-build-split-and-b51.svg": build_breaking_2120z_issue106_rollover_build_split_and_b51,
     "window-2026-12-30-19z-to-22z-b51-b52-issue106-and-cn-bond.svg": build_window_19z_22z_b51_b52_issue106_and_cn_bond,
     "breaking-2026-12-30-b53-210w-cap-and-replicates.svg": build_breaking_2220z_b53_210w_cap_and_replicates,
+    "breaking-2026-12-30-b53-live-r6-v100-and-six-retractions.svg": build_breaking_2320z_b53_live_r6_v100_and_six_retractions,
 }

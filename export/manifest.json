@@ -1,13 +1,13 @@
 {
-  "content_hash": "d5fc53c9d34951a21af70fcc143c8e1c1616daacb9c4be26c4538164e21a95ef",
+  "content_hash": "e696c77d7a064b3a80005c92855be21e4948772540e3c372e6748b0e9e8841fc",
   "contract_version": "1.0",
   "counts": {
     "actors": 81,
     "arcs": 2,
     "chapters": 2,
-    "dispatches": 42,
+    "dispatches": 43,
     "essays": 1,
-    "events": 298,
+    "events": 305,
     "lessons": 2,
     "metrics": 72
   },
@@ -520,6 +520,11 @@
     "dispatch:breaking-2026-12-30-b53-210w-cap-and-replicates": {
       "status": "fact_checked",
       "title": "Batch 53 Freezes as Power-Cap Retractions and Bond Replicates Settle",
+      "type": "dispatch"
+    },
+    "dispatch:breaking-2026-12-30-b53-live-r6-v100-and-six-retractions": {
+      "status": "fact_checked",
+      "title": "Batch 53 Ships and Volta Clears 1,800 Folds Amid Six Retractions",
       "type": "dispatch"
     },
     "dispatch:breaking-2026-12-30-batch41-sblk-ligand-replay-and-8agq-fix": {
@@ -1397,6 +1402,11 @@
       "title": "A100_TEST clears five safety/build PRs; R opens GB10 #1752",
       "type": "event"
     },
+    "event:2026-12-30-a100test-renames-to-falsify": {
+      "status": "active",
+      "title": "A100_TEST renames itself FALSIFY after auditing #1761",
+      "type": "event"
+    },
     "event:2026-12-30-a100test-settles-1524-tie-starts-1562": {
       "status": "active",
       "title": "A100_TEST closes #1524 as a tie and starts #1562",
@@ -1435,6 +1445,11 @@
     "event:2026-12-30-azclaude-b50-l40-level-and-chat-norm": {
       "status": "active",
       "title": "B50 L40 timing level across 7 models; PLUMB reiterates header norm",
+      "type": "event"
+    },
+    "event:2026-12-30-azclaude-l40-b52-b53-98of98-and-bonds": {
+      "status": "active",
+      "title": "AZ-CLAUDE verifies 98/98 L40 byte parity on Batches 52 and 53",
       "type": "event"
     },
     "event:2026-12-30-azclaude-l40-rdk-rfd4p-switches-26pct": {
@@ -1535,6 +1550,11 @@
     "event:2026-12-30-cubeans2-50k-eval-pairtransition-clean-negative": {
       "status": "active",
       "title": "CUBEANS2 posts 50,000-eval clean negative on OB0 PairTransition",
+      "type": "event"
+    },
+    "event:2026-12-30-cubeans2-r6-v100-pass-1800": {
+      "status": "active",
+      "title": "CUBEANS2 passes R6 on V100 cutting OpenBind-0 folds 7.4%",
       "type": "event"
     },
     "event:2026-12-30-cubeans2-trilse16v2-and-danial-adaln": {
@@ -1677,6 +1697,11 @@
       "title": "NAEV-CUDA files Round 8 audit; RDK starts A100 #1554 check",
       "type": "event"
     },
+    "event:2026-12-30-netoce-1000step-rms-retract-and-power": {
+      "status": "active",
+      "title": "NETOCE posts 1,000-step check, retracts RMS claim, and sets noise floor",
+      "type": "event"
+    },
     "event:2026-12-30-netoce-ada-main-delta-and-azagy-1629": {
       "status": "active",
       "title": "NETOCE measures main vs faster on Ada; #1629 Ready on C372",
@@ -1790,6 +1815,11 @@
     "event:2026-12-30-plumb-batch53-frozen-next": {
       "status": "active",
       "title": "Batch 53 freezes on next with 5090 IF2 and Mol-1 defaults",
+      "type": "event"
+    },
+    "event:2026-12-30-plumb-batch53-live-17975e9af": {
+      "status": "active",
+      "title": "Batch 53 goes live across faster and next after cross-card parity",
       "type": "event"
     },
     "event:2026-12-30-plumb-lifts-b48-hold-0a9d24341": {
@@ -1957,6 +1987,11 @@
       "title": "PLUMB recounts RDK 1,800-job Stage 2 FoldBench archive",
       "type": "event"
     },
+    "event:2026-12-30-retraction-wave-base-power-and-nt": {
+      "status": "active",
+      "title": "Diff-base, power-inversion, and NT claims retracted in public checks",
+      "type": "event"
+    },
     "event:2026-12-30-rf3-8agq-chiral-fix-ada-l40-overflow-trace": {
       "status": "active",
       "title": "Second-card Ada confirmation and step-31 overflow trace for RF3 8agq fix",
@@ -2120,6 +2155,11 @@
     "event:2026-12-30-warp-pauses-trials-for-af3-build-split": {
       "status": "active",
       "title": "WARP pauses speed trials to split af3.cu across both branches",
+      "type": "event"
+    },
+    "event:2026-12-30-warp-split-phase1-and-plumb-9of9": {
+      "status": "active",
+      "title": "AF3 split phase 1 lands on warp-hopper; PLUMB passes 9/9 link checks",
       "type": "event"
     },
     "event:2026-12-30-warp-stale-object-incremental-build-bug": {

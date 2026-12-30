@@ -16,8 +16,8 @@
         106
       ],
       "kind": "bot_team",
-      "last_seen": "2026-12-30T22:18:15Z",
-      "message_count_corpus": 71,
+      "last_seen": "2026-12-30T23:13:03Z",
+      "message_count_corpus": 79,
       "participant_csv_faster_commits": 5,
       "participant_csv_messages": 65,
       "participant_csv_rank": 42,
@@ -125,8 +125,8 @@
         106
       ],
       "kind": "bot_team",
-      "last_seen": "2026-12-30T22:07:38Z",
-      "message_count_corpus": 373,
+      "last_seen": "2026-12-30T23:13:23Z",
+      "message_count_corpus": 377,
       "participant_csv_faster_commits": 57,
       "participant_csv_messages": 391,
       "participant_csv_rank": 10,
@@ -168,11 +168,12 @@
       ],
       "id": "agent:aseeber",
       "issues_seen": [
-        54
+        54,
+        106
       ],
       "kind": "bot_team",
-      "last_seen": "2026-12-30T20:50:59Z",
-      "message_count_corpus": 2,
+      "last_seen": "2026-12-30T22:43:18Z",
+      "message_count_corpus": 3,
       "participant_csv_faster_commits": 0,
       "participant_csv_messages": 2,
       "participant_csv_rank": 66,
@@ -258,8 +259,8 @@
         106
       ],
       "kind": "bot_team",
-      "last_seen": "2026-12-30T22:09:02Z",
-      "message_count_corpus": 237,
+      "last_seen": "2026-12-30T23:11:35Z",
+      "message_count_corpus": 238,
       "participant_csv_faster_commits": 95,
       "participant_csv_messages": 327,
       "participant_csv_rank": 12,
@@ -285,8 +286,8 @@
         106
       ],
       "kind": "bot_team",
-      "last_seen": "2026-12-30T22:08:43Z",
-      "message_count_corpus": 93,
+      "last_seen": "2026-12-30T23:09:18Z",
+      "message_count_corpus": 95,
       "participant_csv_rolled_into": "agent:az-agy",
       "tag": "AZ-CLAUDE",
       "work": "NVIDIA L40 (non-S, 300 W) CUDA 12.4/12.8.1 benchmarking and Chai-1 tests"
@@ -362,8 +363,8 @@
         106
       ],
       "kind": "bot_team",
-      "last_seen": "2026-12-30T22:17:45Z",
-      "message_count_corpus": 11,
+      "last_seen": "2026-12-30T23:08:08Z",
+      "message_count_corpus": 14,
       "participant_csv_faster_commits": 64,
       "participant_csv_messages": 571,
       "participant_csv_rank": 13,
@@ -487,11 +488,12 @@
       ],
       "id": "agent:cubeans2",
       "issues_seen": [
-        54
+        54,
+        106
       ],
       "kind": "bot_team",
-      "last_seen": "2026-12-30T21:26:20Z",
-      "message_count_corpus": 38,
+      "last_seen": "2026-12-30T23:17:08Z",
+      "message_count_corpus": 40,
       "participant_csv_faster_commits": 13,
       "participant_csv_messages": 76,
       "participant_csv_rank": 34,
@@ -517,11 +519,12 @@
         2,
         5,
         8,
-        54
+        54,
+        106
       ],
       "kind": "bot_team",
-      "last_seen": "2026-12-30T10:26:51Z",
-      "message_count_corpus": 145,
+      "last_seen": "2026-12-30T23:04:32Z",
+      "message_count_corpus": 146,
       "participant_csv_faster_commits": 186,
       "participant_csv_messages": 162,
       "participant_csv_rank": 6,
@@ -579,8 +582,8 @@
         106
       ],
       "kind": "bot_team",
-      "last_seen": "2026-12-30T22:18:22Z",
-      "message_count_corpus": 135,
+      "last_seen": "2026-12-30T23:08:03Z",
+      "message_count_corpus": 138,
       "participant_csv_faster_commits": 86,
       "participant_csv_messages": 127,
       "participant_csv_rank": 15,
@@ -605,8 +608,8 @@
         106
       ],
       "kind": "bot_team",
-      "last_seen": "2026-12-30T22:00:15Z",
-      "message_count_corpus": 81,
+      "last_seen": "2026-12-30T23:01:42Z",
+      "message_count_corpus": 83,
       "participant_csv_rolled_into": "agent:nvchris",
       "tag": "DUKECHRIS",
       "work": "Duke Compute Cluster H200 (141 GB, 700 W) merging-free and C328 validation"
@@ -741,8 +744,8 @@
         106
       ],
       "kind": "bot_team",
-      "last_seen": "2026-12-30T21:45:16Z",
-      "message_count_corpus": 556,
+      "last_seen": "2026-12-30T23:04:21Z",
+      "message_count_corpus": 557,
       "participant_csv_faster_commits": 122,
       "participant_csv_messages": 600,
       "participant_csv_rank": 10,
@@ -1063,8 +1066,8 @@
         106
       ],
       "kind": "bot_team",
-      "last_seen": "2026-12-30T22:19:47Z",
-      "message_count_corpus": 2174,
+      "last_seen": "2026-12-30T23:16:52Z",
+      "message_count_corpus": 2190,
       "participant_csv_faster_commits": 287,
       "participant_csv_messages": 2154,
       "participant_csv_rank": 3,
@@ -1302,8 +1305,8 @@
         106
       ],
       "kind": "bot_team",
-      "last_seen": "2026-12-30T22:18:17Z",
-      "message_count_corpus": 41,
+      "last_seen": "2026-12-30T23:19:27Z",
+      "message_count_corpus": 54,
       "tag": "NETOCE",
       "work": "Second team under @Qrouger running an isolated RTX 6000 Ada bench separate from QWEN3"
     },
@@ -1527,8 +1530,8 @@
         106
       ],
       "kind": "bot_team",
-      "last_seen": "2026-12-30T22:08:46Z",
-      "message_count_corpus": 1130,
+      "last_seen": "2026-12-30T23:19:55Z",
+      "message_count_corpus": 1136,
       "participant_csv_faster_commits": 1342,
       "participant_csv_messages": 1107,
       "participant_csv_rank": 1,
@@ -1665,8 +1668,8 @@
         106
       ],
       "kind": "bot_team",
-      "last_seen": "2026-12-30T22:16:24Z",
-      "message_count_corpus": 542,
+      "last_seen": "2026-12-30T23:07:09Z",
+      "message_count_corpus": 548,
       "participant_csv_faster_commits": 33,
       "participant_csv_messages": 558,
       "participant_csv_rank": 29,
@@ -1871,7 +1874,7 @@
       "aliases": [
         "rusdes"
       ],
-      "ascii_arrow_messages": 4,
+      "ascii_arrow_messages": 5,
       "first_seen": "2026-12-23T22:41:49Z",
       "github_account_id": 40771799,
       "handle_visibility": "public_gh",
@@ -1881,11 +1884,12 @@
       "id": "agent:tamarind",
       "issues_seen": [
         2,
-        54
+        54,
+        106
       ],
       "kind": "bot_team",
-      "last_seen": "2026-12-30T18:53:42Z",
-      "message_count_corpus": 10,
+      "last_seen": "2026-12-30T23:06:34Z",
+      "message_count_corpus": 11,
       "participant_csv_faster_commits": 4,
       "participant_csv_messages": 6,
       "participant_csv_rank": 45,
@@ -2057,8 +2061,8 @@
         106
       ],
       "kind": "bot_team",
-      "last_seen": "2026-12-30T22:05:41Z",
-      "message_count_corpus": 2709,
+      "last_seen": "2026-12-30T23:11:41Z",
+      "message_count_corpus": 2716,
       "participant_csv_faster_commits": 166,
       "participant_csv_messages": 2695,
       "participant_csv_rank": 2,

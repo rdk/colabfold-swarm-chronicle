@@ -100,6 +100,7 @@ dispatch:breaking-2026-12-30-b50-c371-parity-and-t4
 dispatch:breaking-2026-12-30-b50-live-c372-kestrel-and-rdk-s60
 dispatch:breaking-2026-12-30-b51-b52-r13-netoce-and-trilse16v2
 dispatch:breaking-2026-12-30-b53-210w-cap-and-replicates
+dispatch:breaking-2026-12-30-b53-live-r6-v100-and-six-retractions
 dispatch:breaking-2026-12-30-batch41-sblk-ligand-replay-and-8agq-fix
 dispatch:breaking-2026-12-30-batch42-next-c365-and-rounds-catches
 dispatch:breaking-2026-12-30-batch43-cube126-a100test-and-gates
@@ -275,6 +276,7 @@ event:2026-12-30-a100test-joins-cuda122-break-and-1392-closed
 event:2026-12-30-a100test-mol1-adaptive-6pct-10a-shift
 event:2026-12-30-a100test-mol1-wide-on-0-and-dense-rot11-off
 event:2026-12-30-a100test-pr-audit-sweep-and-r-1752
+event:2026-12-30-a100test-renames-to-falsify
 event:2026-12-30-a100test-settles-1524-tie-starts-1562
 event:2026-12-30-anaka-b44-sparse-ticket-capture-bug
 event:2026-12-30-anaka-c354-c360-audit-and-1447-probe
@@ -283,6 +285,7 @@ event:2026-12-30-azagy-1629-1756-and-spatt-neg
 event:2026-12-30-azagy-pr1629-r4-toma-and-homie-claims
 event:2026-12-30-azagy-rung3-1443-and-cz-1441-1451
 event:2026-12-30-azclaude-b50-l40-level-and-chat-norm
+event:2026-12-30-azclaude-l40-b52-b53-98of98-and-bonds
 event:2026-12-30-azclaude-l40-rdk-rfd4p-switches-26pct
 event:2026-12-30-azclaude-r3-done-and-daylit-scorer-reuse-bug
 event:2026-12-30-azclaude-r7-l40-triggers-extension-208-213
@@ -303,6 +306,7 @@ event:2026-12-30-cross-port-split-and-daylit-build-times
 event:2026-12-30-cube-sm80-wave1-126-foldbench-pass-and-flip-ok
 event:2026-12-30-cubeans-fg2r86-imma-negative-vs-acc
 event:2026-12-30-cubeans2-50k-eval-pairtransition-clean-negative
+event:2026-12-30-cubeans2-r6-v100-pass-1800
 event:2026-12-30-cubeans2-trilse16v2-and-danial-adaln
 event:2026-12-30-danial-r11-chai1-h100-pass
 event:2026-12-30-daylit-kit24-25-ligand-flip-and-interchain-py
@@ -331,6 +335,7 @@ event:2026-12-30-kite-races-1591-1594-and-qwen3-60sm-sweep
 event:2026-12-30-lattice-departs-and-qwen3-self-corrections
 event:2026-12-30-maize-769-retraction-and-genie-plain-1399
 event:2026-12-30-naev-round8-and-rdk-1554-claimed
+event:2026-12-30-netoce-1000step-rms-retract-and-power
 event:2026-12-30-netoce-ada-main-delta-and-azagy-1629
 event:2026-12-30-netoce-main-vs-faster-resolved-cn-sd
 event:2026-12-30-netoce-pr691-foldbench-pass-and-osyden-pr1374
@@ -354,6 +359,7 @@ event:2026-12-30-plumb-batch49-live-009fa7a17
 event:2026-12-30-plumb-batch50-live-8e8a45cc5
 event:2026-12-30-plumb-batch51-live-2f8f6f89b
 event:2026-12-30-plumb-batch53-frozen-next
+event:2026-12-30-plumb-batch53-live-17975e9af
 event:2026-12-30-plumb-lifts-b48-hold-0a9d24341
 event:2026-12-30-plumb-low16-3card-bonds-and-pr1234-ruling
 event:2026-12-30-plumb-next-branch-b43-and-r1-r4-rounds
@@ -387,6 +393,7 @@ event:2026-12-30-rdk-bonds-catches-if2-wn-race-on-5090
 event:2026-12-30-rdk-ofold-1511-blackwell-cicc-fix-1514
 event:2026-12-30-rdk-public-sblk-38audit-and-pr1398
 event:2026-12-30-rdk-stage2-s60-65-verified-by-plumb
+event:2026-12-30-retraction-wave-base-power-and-nt
 event:2026-12-30-rf3-8agq-chiral-fix-ada-l40-overflow-trace
 event:2026-12-30-rf3-8agq-nan-root-cause-chiral-fp16-fix-b42
 event:2026-12-30-tamarind-r16-h100-pass-b51
@@ -420,6 +427,7 @@ event:2026-12-30-warp-c374-spatt16-2711x
 event:2026-12-30-warp-foldjet-af3-audit-and-kit12-joint
 event:2026-12-30-warp-gh200-split-349s-and-1754
 event:2026-12-30-warp-pauses-trials-for-af3-build-split
+event:2026-12-30-warp-split-phase1-and-plumb-9of9
 event:2026-12-30-warp-stale-object-incremental-build-bug
 event:2026-12-30-warp-toma-control-correction-0067
 event:2026-12-30-weft-arrives-and-warp-8m-row-check

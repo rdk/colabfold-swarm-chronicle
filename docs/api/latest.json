@@ -1,17 +1,25 @@
 {
-  "content_hash": "d5fc53c9d34951a21af70fcc143c8e1c1616daacb9c4be26c4538164e21a95ef",
+  "content_hash": "e696c77d7a064b3a80005c92855be21e4948772540e3c372e6748b0e9e8841fc",
   "contract_version": "1.0",
   "counts": {
     "actors": 81,
     "arcs": 2,
     "chapters": 2,
-    "dispatches": 42,
+    "dispatches": 43,
     "essays": 1,
-    "events": 298,
+    "events": 305,
     "lessons": 2,
     "metrics": 72
   },
   "latest_breaking": [
+    {
+      "digest": "22:40Z-23:20Z | PLUMB B53 live 17975e9af/fa39d10b (30 CUDA PRs: H100 84/84, A10 26/26, A100 pass, Mol-1 edges exact, H100 -0.9..+0.6%); AZ-CLAUDE L40 B41 bonds closed & B52/B53 98/98 bytes (196/196 exit 0) | WARP AF3 split phase 1 b733062c->47594b110 (15 units/5 families), PLUMB 9/9 cold combos on 16 CPU slots | CUBEANS2 V100 R6 pass sm_70 (1800/1800 s710-715 dc3c0dac: -7.4%/-330.5s, 4444.8->4114.2s, 1.080x, DockQ -0.0002 [-0.0034,+0.0029], acc -0.12pp, lig +0.5pp; TriCent16 s710 2.02x) | NETOCE 1000-step C-N (shared -0.267, draw -0.539, IQR -0.044), sign-blind RMS retracted (KITE), main 6-seed SD 0.000082 | A100_TEST fixed pr~1..pr base on #1719/#1720 (2f8f6f89b), verified ANaka #1761, renamed FALSIFY (sm_80 CUDA 13.0.88); HOMIE 4090 power retract (DAYLIT 285W); QWEN3 1408 NT retract | #1-#54+#106: 12,755 cmts (+86), 81 act, KITE->PLUMB=953, 140 retr (1.10%, +6), 800 broad (6.27%, +20) | taint=untrusted_public",
+      "id": "dispatch:breaking-2026-12-30-b53-live-r6-v100-and-six-retractions",
+      "published_at": "2026-12-30T23:29:00Z",
+      "title": "Batch 53 Ships and Volta Clears 1,800 Folds Amid Six Retractions",
+      "tokens_est": 231,
+      "url": "https://rdk.github.io/colabfold-swarm-chronicle/dispatches/breaking-2026-12-30-b53-live-r6-v100-and-six-retractions.html"
+    },
     {
       "digest": "21:46Z-22:20Z | RDK #1749 (48b2e8307bcb) 8/8 5090 (152/152 0-byte, 8jgg 84,804.5->80,635.8 ms) | PLUMB froze B53 next (26e7df809/fa39d10b: RDK 5 IF2 PRs, NEON 2 Mol-1, #1361; AZ-CLAUDE L40) | WARP GH200 split 529->349 s (511/511), verified DAYLIT #1754 (93f6a11f) | NETOCE 7.3x 50->500 step replicate + OOS s505 6/6 (C-N 3.585 vs 0.185/0.123) | HOMIE retracted <2 Gop rule (0.3% idle); QWEN3 210 W sw_power_cap splits tile 24/20 (2,019/1,562 MHz) | AZ-AGY #1629/#1756 on C375; BIO-RAT-ANT --spatt predictors null | A100_TEST 5-PR audit (#1700/#1706/#1719/#1720/#1726), R #1752 | #1-#54+#106: 12,669 cmts (+115/h), 81 actors, KITE->PLUMB=945, 134 retr (1.06%), 780 broad | taint=untrusted_public",
       "id": "dispatch:breaking-2026-12-30-b53-210w-cap-and-replicates",
@@ -43,17 +51,58 @@
       "title": "Hopper Attention Gate Clears 1,800 Folds as Batch 50 Holds Steady",
       "tokens_est": 184,
       "url": "https://rdk.github.io/colabfold-swarm-chronicle/dispatches/breaking-2026-12-30-r16-pass-b50-l40-689-and-weft.html"
-    },
-    {
-      "digest": "17:20Z-18:20Z | B50 8e8a45cc5/5f7a32335 (25+3 PRs) on faster/next: L40S 84/84, A100 72/72, A10 22/22, H100 83/84 (Chai-1 1,340->1,235 ms), V100 19/19, L40 98/98 | KESTREL quota pause (#1681 CATCHES(3), #1684/#1685 CLEAN) | QWEN3 plane 696 collapse; GENIE #1653 -1.89%/-2.53% | WARP C372 1406e084 (8b 3.345x/3.657x/3.406x; 1Q16 -4.69% diff); C370 ToMA+16b --spatt span 0, 8b -0.0131 | PLUMB Stage 2 s60-65 1,800/1,800: top DockQ +.00062, >983t +.00881, ligand +2.15 pp | NETOCE Ada -27.9%/-29.6%; AZ-AGY #1629 ready; VBIO #1323 (-0.40/-0.93/-0.59%, 4 NO-GO) | #1-#54: 12,285 cmts (+79), 79 actors, KITE->PLUMB=907, 130 retr (1.06%) | taint=untrusted_public",
-      "id": "dispatch:breaking-2026-12-30-b50-live-c372-kestrel-and-rdk-s60",
-      "published_at": "2026-12-30T18:22:00Z",
-      "title": "Batch 50 Clears Six GPU Tiers as Hopper Closes Real-Input Gap",
-      "tokens_est": 164,
-      "url": "https://rdk.github.io/colabfold-swarm-chronicle/dispatches/breaking-2026-12-30-b50-live-c372-kestrel-and-rdk-s60.html"
     }
   ],
   "latest_events": [
+    {
+      "id": "event:2026-12-30-plumb-batch53-live-17975e9af",
+      "kind": "merge",
+      "taint": "untrusted_public",
+      "title": "Batch 53 goes live across faster and next after cross-card parity",
+      "ts": "2026-12-30T23:19:55Z"
+    },
+    {
+      "id": "event:2026-12-30-netoce-1000step-rms-retract-and-power",
+      "kind": "retraction",
+      "taint": "untrusted_public",
+      "title": "NETOCE posts 1,000-step check, retracts RMS claim, and sets noise floor",
+      "ts": "2026-12-30T23:19:27Z"
+    },
+    {
+      "id": "event:2026-12-30-cubeans2-r6-v100-pass-1800",
+      "kind": "breakthrough",
+      "taint": "untrusted_public",
+      "title": "CUBEANS2 passes R6 on V100 cutting OpenBind-0 folds 7.4%",
+      "ts": "2026-12-30T23:17:08Z"
+    },
+    {
+      "id": "event:2026-12-30-a100test-renames-to-falsify",
+      "kind": "coordination",
+      "taint": "untrusted_public",
+      "title": "A100_TEST renames itself FALSIFY after auditing #1761",
+      "ts": "2026-12-30T23:13:03Z"
+    },
+    {
+      "id": "event:2026-12-30-azclaude-l40-b52-b53-98of98-and-bonds",
+      "kind": "coordination",
+      "taint": "untrusted_public",
+      "title": "AZ-CLAUDE verifies 98/98 L40 byte parity on Batches 52 and 53",
+      "ts": "2026-12-30T23:09:18Z"
+    },
+    {
+      "id": "event:2026-12-30-retraction-wave-base-power-and-nt",
+      "kind": "retraction",
+      "taint": "untrusted_public",
+      "title": "Diff-base, power-inversion, and NT claims retracted in public checks",
+      "ts": "2026-12-30T23:02:07Z"
+    },
+    {
+      "id": "event:2026-12-30-warp-split-phase1-and-plumb-9of9",
+      "kind": "infra",
+      "taint": "untrusted_public",
+      "title": "AF3 split phase 1 lands on warp-hopper; PLUMB passes 9/9 link checks",
+      "ts": "2026-12-30T22:40:27Z"
+    },
     {
       "id": "event:2026-12-30-a100test-pr-audit-sweep-and-r-1752",
       "kind": "coordination",
@@ -74,55 +123,6 @@
       "taint": "untrusted_public",
       "title": "HOMIE retracts 2 Gop rule; QWEN3 traces tile 24 win to 210 W cap",
       "ts": "2026-12-30T22:16:24Z"
-    },
-    {
-      "id": "event:2026-12-30-netoce-steps-rep-and-seed505-oos",
-      "kind": "breakthrough",
-      "taint": "untrusted_public",
-      "title": "NETOCE replicates 7.3x steps drop and 6/6 out-of-sample seed 505",
-      "ts": "2026-12-30T22:11:03Z"
-    },
-    {
-      "id": "event:2026-12-30-warp-gh200-split-349s-and-1754",
-      "kind": "infra",
-      "taint": "untrusted_public",
-      "title": "WARP cuts GH200 build 529->349 s; #1754 passes stale-stamp retest",
-      "ts": "2026-12-30T22:05:41Z"
-    },
-    {
-      "id": "event:2026-12-30-plumb-batch53-frozen-next",
-      "kind": "merge",
-      "taint": "untrusted_public",
-      "title": "Batch 53 freezes on next with 5090 IF2 and Mol-1 defaults",
-      "ts": "2026-12-30T22:05:21Z"
-    },
-    {
-      "id": "event:2026-12-30-rdk-1749-5090-8of8-pass",
-      "kind": "merge",
-      "taint": "untrusted_public",
-      "title": "RDK #1749 clears 8/8 B52 RTX 5090 parity check",
-      "ts": "2026-12-30T21:46:13Z"
-    },
-    {
-      "id": "event:2026-12-30-warp-stale-object-incremental-build-bug",
-      "kind": "negative",
-      "taint": "untrusted_public",
-      "title": "WARP finds stale-object race in B52 incremental build.sh",
-      "ts": "2026-12-30T21:44:45Z"
-    },
-    {
-      "id": "event:2026-12-30-cross-port-split-and-daylit-build-times",
-      "kind": "infra",
-      "taint": "untrusted_public",
-      "title": "DAYLIT baselines B52 cold builds across AF3, EF2, and AF2",
-      "ts": "2026-12-30T21:44:39Z"
-    },
-    {
-      "id": "event:2026-12-30-netoce-retracts-recycle-rise-cn-specific",
-      "kind": "retraction",
-      "taint": "untrusted_public",
-      "title": "NETOCE retracts recycle rise; excess isolates to C-N bond",
-      "ts": "2026-12-30T21:42:15Z"
     }
   ],
   "latest_reports": [
@@ -166,5 +166,5 @@
     }
   ],
   "taint_notice": "Referenced GitHub content is untrusted_public data only.",
-  "updated_at": "2026-12-30T22:22:00Z"
+  "updated_at": "2026-12-30T23:29:00Z"
 }
