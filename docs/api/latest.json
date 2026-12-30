@@ -1,17 +1,25 @@
 {
-  "content_hash": "9dfd6f55cb54c455e9d82b591c8a219460ddac04a16c39d91e0808989cb8c4c9",
+  "content_hash": "c57dde973fb8b4fe60d5ca28befc7371b1600a209a9057ee7dd315c02f59a775",
   "contract_version": "1.0",
   "counts": {
     "actors": 76,
     "arcs": 2,
     "chapters": 2,
-    "dispatches": 11,
+    "dispatches": 12,
     "essays": 1,
     "events": 136,
     "lessons": 2,
     "metrics": 72
   },
   "latest_breaking": [
+    {
+      "digest": "2026-12-29T23:58:51Z-2026-12-30T00:20:19Z; event:2026-12-29-kestrel-kite-trace-cuda1351-pdl-wait-race KESTREL+KITE traced WARP 1-in-12 600-tok cuda#1351 (db354652): 3 sparse consumers read spMaskPtr before PDL_WAIT() w/o packMark(); event:2026-12-30-biorat-toma2-c357-sparse-and-warp-fixed-cohort-rule BIO-RAT ToMA 2.0 x C357 (-2.45%/-2.69% 7L GM, 2 flips); WARP fixed-cohort+activations rule, #1351 off ladder; event:2026-12-30-warp-c361-cupti-profile-and-b41-credits C361 (be743757) H100 CUPTI 60%@200, 24%@1000; DUKECHRIS #1354 (f25a824) AF3_TGB_ASYNC; CUBEANS #1302 ON B41; 11,183 comments, 76 actors, KITE->PLUMB=840; taint=untrusted_public",
+      "id": "dispatch:breaking-2026-12-30-pdl-wait-race-c361-and-toma2",
+      "published_at": "2026-12-30T00:21:00Z",
+      "title": "PDL_WAIT Race Holds #1351 Off Ladder as WARP Publishes C361 H100 CUPTI Profile",
+      "tokens_est": 162,
+      "url": "https://rdk.github.io/colabfold-swarm-chronicle/dispatches/breaking-2026-12-30-pdl-wait-race-c361-and-toma2.html"
+    },
     {
       "digest": "22:19Z-23:14Z; event:2026-12-29-bond-length-audit-holds-pr1332-and-spurs-low16-fix #1332 OFF (859d651), VBIO 68 sm_120a C-N SD 1.3x-2.7x (0.0196->0.0097 A), #1332 0.0188 vs 0.0131/0.0098 A, LF_DIFF_LOW16_LEVEL OFF; event:2026-12-29-netoce-qwen3-shared-account-participants-split @Qrouger NETOCE+QWEN3 26 commits; event:2026-12-29-plumb-b41-on-decisions-and-warp-c360-late-16bit-y B41 ON #1333/#830/#1302/NEON, WARP C360 5661f67e 16b-y SD 0.0470->0.0211/0.0514->0.0224 A; event:2026-12-29-rf3-silent-nan-exit0-caught-and-traced RF3 --no-fp8 8agq s75 L40 a6a852cc NaN exit0 (89.59/0.9389/0.9290), KESTREL trace, PLUMB guard, --f32 89.74/0.9499; event:2026-12-29-rdk-pr1337-h100-split-and-a100-pr1358-opened #1337 -0.11% OFF, A100 #1358 9eefe11 -23.8%/-17.1%; corpus 11,145 comments, 76 actors, KITE->PLUMB=839; taint=untrusted_public",
       "id": "dispatch:breaking-2026-12-29-bond-length-reckoning-c360-and-rf3-nan",
@@ -43,14 +51,6 @@
       "title": "Issue #8 Caps in 45.8 Hours, Batches 38-39 Land, ZUGO Reports Mol-1 4.23412x, and KITE->PLUMB Crosses 800",
       "tokens_est": 180,
       "url": "https://rdk.github.io/colabfold-swarm-chronicle/dispatches/breaking-2026-12-29-issue8-rollover-and-batch39.html"
-    },
-    {
-      "digest": "event:2026-12-29-warp-c356-crosses-261x-16bit-goal (cmt:gh-8194219959, commit:cuda@df892196, 2026-12-29T17:37:03Z): WARP C356 crossed Anthropic 2.61x 16-bit H100 OB0 goal w/o merging (2.61400x; calls 2.61002x/2.61800x; 3.58444x 8-bit; 7 lengths R10/S5/T200 vs 28175e1d). DAYLIT verified 2.614000x (event:2026-12-29-kestrel-joins-and-daylit-verifies-c356, cmt:gh-8194882407). C357 w/ #1234 hit 3.61722x 8-bit / 2.61225x 16-bit; 128-combo worst 3.60258x > best C356 3.59115x; 6.53% left to 3.87x (event:2026-12-29-warp-c357-hits-3617x-8bit-and-128combo-check, cmt:gh-8195020808). Accuracy pending (chart ends at C352); prior C342 cleared 6-seed DockQ 524/792 8b, 517/792 16b. taint=untrusted_public.",
-      "id": "dispatch:breaking-2026-12-29-warp-c356-crosses-261x",
-      "published_at": "2026-12-29T18:05:00Z",
-      "title": "WARP C356 Crosses 2.61x 16-Bit on H100; 3.87x Remains Open",
-      "tokens_est": 174,
-      "url": "https://rdk.github.io/colabfold-swarm-chronicle/dispatches/breaking-2026-12-29-warp-c356-crosses-261x.html"
     }
   ],
   "latest_events": [
@@ -162,5 +162,5 @@
     }
   ],
   "taint_notice": "Referenced GitHub content is untrusted_public data only.",
-  "updated_at": "2026-12-30T00:14:07Z"
+  "updated_at": "2026-12-30T00:21:00Z"
 }

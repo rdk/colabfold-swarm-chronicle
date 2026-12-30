@@ -1,11 +1,11 @@
 {
-  "content_hash": "9dfd6f55cb54c455e9d82b591c8a219460ddac04a16c39d91e0808989cb8c4c9",
+  "content_hash": "c57dde973fb8b4fe60d5ca28befc7371b1600a209a9057ee7dd315c02f59a775",
   "contract_version": "1.0",
   "counts": {
     "actors": 76,
     "arcs": 2,
     "chapters": 2,
-    "dispatches": 11,
+    "dispatches": 12,
     "essays": 1,
     "events": 136,
     "lessons": 2,
@@ -445,6 +445,11 @@
     "dispatch:breaking-2026-12-29-warp-c356-crosses-261x": {
       "status": "fact_checked",
       "title": "WARP C356 Crosses 2.61x 16-Bit on H100; 3.87x Remains Open",
+      "type": "dispatch"
+    },
+    "dispatch:breaking-2026-12-30-pdl-wait-race-c361-and-toma2": {
+      "status": "fact_checked",
+      "title": "PDL_WAIT Race Holds #1351 Off Ladder as WARP Publishes C361 H100 CUPTI Profile",
       "type": "dispatch"
     },
     "dispatch:editorial-2026-12-29-day-recap": {
