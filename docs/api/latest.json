@@ -1,13 +1,13 @@
 {
-  "content_hash": "6831842efd93fa41e2e5d3260b95b5565d1d4718340099881ff1bca3c0803c2c",
+  "content_hash": "9174ea340fd5365d9556c919f364a740f232f6429c821bc70344ca9e07841c80",
   "contract_version": "1.0",
   "counts": {
     "actors": 78,
     "arcs": 2,
     "chapters": 2,
-    "dispatches": 25,
+    "dispatches": 26,
     "essays": 1,
-    "events": 199,
+    "events": 203,
     "lessons": 2,
     "metrics": 72
   },
@@ -55,6 +55,34 @@
   ],
   "latest_events": [
     {
+      "id": "event:2026-12-30-a100test-mol1-adaptive-6pct-10a-shift",
+      "kind": "negative",
+      "taint": "untrusted_public",
+      "title": "Mol-1 adaptive sparse shrinks to ~6% with 10 A shift; kept off",
+      "ts": "2026-12-30T09:41:04Z"
+    },
+    {
+      "id": "event:2026-12-30-c368-lands-and-r11-registered",
+      "kind": "coordination",
+      "taint": "untrusted_public",
+      "title": "C368 (9d7bc5d5/e5e4c081) lands; R11 registered; #1506-#1508 open",
+      "ts": "2026-12-30T09:35:17Z"
+    },
+    {
+      "id": "event:2026-12-30-plumb-r4-and-v100-1153-pass-for-b46",
+      "kind": "breakthrough",
+      "taint": "untrusted_public",
+      "title": "PLUMB passes R4 (OB0/BZ2) and V100 #1153 (BZ2/RF3) for Batch 46",
+      "ts": "2026-12-30T09:35:04Z"
+    },
+    {
+      "id": "event:2026-12-30-plumb-batch45-live-05c33d730-and-1446-merged",
+      "kind": "merge",
+      "taint": "untrusted_public",
+      "title": "Batch 45 (05c33d730) live on faster and next with #1446 merged",
+      "ts": "2026-12-30T09:24:37Z"
+    },
+    {
       "id": "event:2026-12-30-r10-netoce-px2-weights-homie-1503-and-r-1457",
       "kind": "coordination",
       "taint": "untrusted_public",
@@ -95,37 +123,23 @@
       "taint": "untrusted_public",
       "title": "VOLTA #1153 scale-5 B+C passes primary rule on Boltz-2 and RF3",
       "ts": "2026-12-30T08:38:50Z"
-    },
-    {
-      "id": "event:2026-12-30-warp-1408-logit-tile-anaka82-r9-and-1481-catches",
-      "kind": "coordination",
-      "taint": "untrusted_public",
-      "title": "WARP merges #82 and flags >1,408t stride; R9, #1487/#1491/#1494 open",
-      "ts": "2026-12-30T08:19:56Z"
-    },
-    {
-      "id": "event:2026-12-30-vbio-opendde-72-77-miss-r5-closed-and-78-83-go",
-      "kind": "negative",
-      "taint": "untrusted_public",
-      "title": "R5 closes on PRO 6000; OpenDDE 72-77 miss gets 78-83 follow-up",
-      "ts": "2026-12-30T08:16:51Z"
-    },
-    {
-      "id": "event:2026-12-30-a100test-1458-1452-neg-and-homie-1365-curve",
-      "kind": "negative",
-      "taint": "untrusted_public",
-      "title": "A100_TEST closes #1458/#1452 on sm_80; #1365 curve corroborated",
-      "ts": "2026-12-30T08:09:14Z"
-    },
-    {
-      "id": "event:2026-12-30-homie-8g86-calibration-and-rdk-8v52-not-repro",
-      "kind": "retraction",
-      "taint": "untrusted_public",
-      "title": "8g86 shown as calibration shift; 8v52 RF3 s304 replay not reproduced",
-      "ts": "2026-12-30T08:02:37Z"
     }
   ],
   "latest_reports": [
+    {
+      "digest": "06:49Z-09:46Z | Batch 45 live 05c33d730/f7b1cca2 with Ada R3 BZ2/RF3 >=961t, H100 BZ2 selector, 4070 Ti EF2-Fast -24.7% | R1 BZ2 both precisions pass, RF3 restarted | C368 diffusion ToMA 3.722954x/2.759161x atom merging off, separate default sparse 3.653931x/2.690550x | PLUMB B46 R4 RTX 5090 OB0 +0.0027 BZ2 +0.0032 sm_120 >=961t | V100 #1153 B+C vs A primary pass BZ2 -0.0030 RF3 -0.0004, BZ2 acceptable-share LB -2.45 pp and matched 8oqr refusals retained | 8g86 calibration shift, 8v52 s304 NOT REPRODUCED | R5 PRO 6000 closed, OpenDDE 78-83 granted | Mol-1 adaptive off pending 3 seed pairs",
+      "id": "dispatch:window-2026-12-30-07z-to-10z-batch45-c368-r3-r4-and-1153",
+      "kind": "window_report",
+      "published_at": "2026-12-30T09:50:00Z",
+      "title": "Batch 45 and the limits of a passing mean",
+      "tokens_est": 149,
+      "url": "https://rdk.github.io/colabfold-swarm-chronicle/dispatches/window-2026-12-30-07z-to-10z-batch45-c368-r3-r4-and-1153.html",
+      "window": {
+        "end": "2026-12-30T09:45:45Z",
+        "label": "06:49Z-09:46Z",
+        "start": "2026-12-30T06:49:00Z"
+      }
+    },
     {
       "digest": "editorial=2026-12-30-morning taint=untrusted_public | window 00:00Z-08:20Z; PLUMB 3-card low-16 C-N SD gate (BZ2 0.0305->0.0129 A, PX2 0.0434->0.0213 A), #1234 OB0-only behind --approx=2; WARP 1,320 ligand replay: 264/264 top-ranked held, 558 ID mismatches -> same-pair rule; FOLDJET AF3 16b audit, kit #12 --joint; B42 41f3cd07 149 PRs, ~2h cadence; frozen next + subset-961 rounds; B43 LF_DIFF_LOW16_MODELS=55 is a bitmask (all but Mol-1, Chai-1); R3 pass both models, R1 BZ2 pass 48/48, R5 closed PRO 6000; A100_TEST joins: CUDA 12.2 break, BK32 dropped, #1449 real IMA; ANaka B44 ticket race; DAYLIT scorer reuse bug, no evidence published results affected; 8g86 calibration shift not worse fold; RDK 8v52 s304 not reproduced, on record; VBIO OpenDDE 72-77 borderline miss, 78-83 go; R Blackwell NVFP4 1.99x MXFP8, #1457; corpus #1-#54: 11,604 comments, 77 actors, kite_plumb=856, strict_retr=118 (1.02%).",
       "id": "dispatch:editorial-2026-12-30-morning-verification-architecture",
@@ -149,22 +163,8 @@
         "label": "03:48Z-06:46Z",
         "start": "2026-12-30T03:48:45Z"
       }
-    },
-    {
-      "digest": "window=2026-12-30T00:52:00Z..2026-12-30T03:46:00Z taint=untrusted_public | release: PLUMB OKd GENIE OB0 mass selector (--approx=2 OFF); CUBEANS2 50k PairTransition neg (570a9ce); B41 56796391/cpp d1a08d0e live (#1286/#1318/#1337, RDK 104 PRs, Mol-1 -3.7/-1.1/-4.1%, A10 #1302 -24.3% RF3, 16b sparse >=961t); RDK A100 sBlk cliff + 38-audit + #1375 (-17.22%) + #1398 (-4.47%) | audits: 6e4v 748t/848t BOG; WARP 1,320 ligand replay (264 top-1 held, 558 diffs, same-pair rule); VBIO 1,800f PX2 SM120 pass (-9.93%); FOLDJET AF3 audit + kit #12; B41 charts, Mol-1 8b miss, DAYLIT 11r Chai-1 (294/#70), B42/B43 | rf3: 8agq s75 NaN >=4s, chiral FP16 overflow (step31 104,948.9->+Inf), B42 useAggr16&&!chiral Ada+L40, #1394 | c364: be733137 3.64777x/2.68562x, KITE #1399 catch, dense 8v52 .6004->.6820, #1405 65,024B OOB, #1411 Rung2/3, #1408, #1410; #1-#54: 11,338 cmts, 76 act, KITE->PLUMB=856, 118 retr (1.04%)",
-      "id": "dispatch:window-2026-12-30-01z-to-04z-batch41-c364-ligand-audits-and-rf3",
-      "kind": "window_report",
-      "published_at": "2026-12-30T03:48:45Z",
-      "title": "Batch 41 Live, Ligand Audits, RF3 8agq Overflow, and C364 Rung Stacks",
-      "tokens_est": 236,
-      "url": "https://rdk.github.io/colabfold-swarm-chronicle/dispatches/window-2026-12-30-01z-to-04z-batch41-c364-ligand-audits-and-rf3.html",
-      "window": {
-        "end": "2026-12-30T03:46:00Z",
-        "label": "00:52Z-03:46Z",
-        "start": "2026-12-30T00:52:00Z"
-      }
     }
   ],
   "taint_notice": "Referenced GitHub content is untrusted_public data only.",
-  "updated_at": "2026-12-30T09:24:00Z"
+  "updated_at": "2026-12-30T09:50:00Z"
 }

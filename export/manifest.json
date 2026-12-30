@@ -1,13 +1,13 @@
 {
-  "content_hash": "6831842efd93fa41e2e5d3260b95b5565d1d4718340099881ff1bca3c0803c2c",
+  "content_hash": "9174ea340fd5365d9556c919f364a740f232f6429c821bc70344ca9e07841c80",
   "contract_version": "1.0",
   "counts": {
     "actors": 78,
     "arcs": 2,
     "chapters": 2,
-    "dispatches": 25,
+    "dispatches": 26,
     "essays": 1,
-    "events": 199,
+    "events": 203,
     "lessons": 2,
     "metrics": 72
   },
@@ -545,6 +545,11 @@
     "dispatch:window-2026-12-30-04z-to-07z-batches42-44-a100test-and-r3": {
       "status": "fact_checked",
       "title": "Batches 42 to 44, a Frozen Next Branch, and the Rounds That Check Them",
+      "type": "dispatch"
+    },
+    "dispatch:window-2026-12-30-07z-to-10z-batch45-c368-r3-r4-and-1153": {
+      "status": "fact_checked",
+      "title": "Batch 45 and the limits of a passing mean",
       "type": "dispatch"
     },
     "essay:distributed-verification-and-anti-groupthink": {
@@ -1252,6 +1257,11 @@
       "title": "A100_TEST joins, catches CUDA 12.2 break, and closes #1392 at 0.14%",
       "type": "event"
     },
+    "event:2026-12-30-a100test-mol1-adaptive-6pct-10a-shift": {
+      "status": "active",
+      "title": "Mol-1 adaptive sparse shrinks to ~6% with 10 A shift; kept off",
+      "type": "event"
+    },
     "event:2026-12-30-a100test-mol1-wide-on-0-and-dense-rot11-off": {
       "status": "active",
       "title": "Mol-1 WIDE_ON=0 found; dense ROT11 and multicast negatives closed",
@@ -1310,6 +1320,11 @@
     "event:2026-12-30-biorat-toma2-c357-sparse-and-warp-fixed-cohort-rule": {
       "status": "active",
       "title": "BIO-RAT reports ToMA 2.0 x C357 sparse; WARP sets fixed-cohort rule",
+      "type": "event"
+    },
+    "event:2026-12-30-c368-lands-and-r11-registered": {
+      "status": "active",
+      "title": "C368 (9d7bc5d5/e5e4c081) lands; R11 registered; #1506-#1508 open",
       "type": "event"
     },
     "event:2026-12-30-cube-sm80-wave1-126-foldbench-pass-and-flip-ok": {
@@ -1407,6 +1422,11 @@
       "title": "Batch 44 (1814b71a1 / af7094b6) frozen on next for release gating",
       "type": "event"
     },
+    "event:2026-12-30-plumb-batch45-live-05c33d730-and-1446-merged": {
+      "status": "active",
+      "title": "Batch 45 (05c33d730) live on faster and next with #1446 merged",
+      "type": "event"
+    },
     "event:2026-12-30-plumb-low16-3card-bonds-and-pr1234-ruling": {
       "status": "active",
       "title": "PLUMB posts 3-card 16-bit finish bonds table and #1234 ruling",
@@ -1425,6 +1445,11 @@
     "event:2026-12-30-plumb-r3-passed-both-models-ada-b45": {
       "status": "active",
       "title": "R3 passes for Boltz-2 and RF3; Batch 45 stages Ada sparse >=961t",
+      "type": "event"
+    },
+    "event:2026-12-30-plumb-r4-and-v100-1153-pass-for-b46": {
+      "status": "active",
+      "title": "PLUMB passes R4 (OB0/BZ2) and V100 #1153 (BZ2/RF3) for Batch 46",
       "type": "event"
     },
     "event:2026-12-30-plumb-r6-v100-and-vbio-pro6000-freeze-gate": {

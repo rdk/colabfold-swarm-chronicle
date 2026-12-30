@@ -105,6 +105,7 @@ dispatch:window-2026-12-29-19z-to-22z-b40-b41-and-blind-spots
 dispatch:window-2026-12-29-22z-to-01z-bond-geometry-c360-and-silent-bugs
 dispatch:window-2026-12-30-01z-to-04z-batch41-c364-ligand-audits-and-rf3
 dispatch:window-2026-12-30-04z-to-07z-batches42-44-a100test-and-r3
+dispatch:window-2026-12-30-07z-to-10z-batch45-c368-r3-r4-and-1153
 essay:distributed-verification-and-anti-groupthink
 event:2026-12-16-astra-selective-fp32-retry
 event:2026-12-16-initial-three-team-online
@@ -246,6 +247,7 @@ event:2026-12-30-a100test-1458-1452-neg-and-homie-1365-curve
 event:2026-12-30-a100test-arm4-and-pr1449-fixes-real-ima
 event:2026-12-30-a100test-bk32-dropped-and-sol-w10-wins
 event:2026-12-30-a100test-joins-cuda122-break-and-1392-closed
+event:2026-12-30-a100test-mol1-adaptive-6pct-10a-shift
 event:2026-12-30-a100test-mol1-wide-on-0-and-dense-rot11-off
 event:2026-12-30-anaka-b44-sparse-ticket-capture-bug
 event:2026-12-30-anaka-c354-c360-audit-and-1447-probe
@@ -258,6 +260,7 @@ event:2026-12-30-b44-gates-pro6000-l40-and-main-1478
 event:2026-12-30-b45-next-05c33d730-and-daylit-ef2-247pct
 event:2026-12-30-biorat-c358-pareto-limit-and-cube-night-rollup
 event:2026-12-30-biorat-toma2-c357-sparse-and-warp-fixed-cohort-rule
+event:2026-12-30-c368-lands-and-r11-registered
 event:2026-12-30-cube-sm80-wave1-126-foldbench-pass-and-flip-ok
 event:2026-12-30-cubeans2-50k-eval-pairtransition-clean-negative
 event:2026-12-30-genie-1399-kite-tail-catch-and-retraction
@@ -277,10 +280,12 @@ event:2026-12-30-plumb-batch41-56796391-live-on-faster
 event:2026-12-30-plumb-batch42-41f3cd07-149prs-2h-cadence
 event:2026-12-30-plumb-batch43-dc3c0dac-low16-all55-and-v100-885
 event:2026-12-30-plumb-batch44-frozen-on-next-1814b71a1
+event:2026-12-30-plumb-batch45-live-05c33d730-and-1446-merged
 event:2026-12-30-plumb-low16-3card-bonds-and-pr1234-ruling
 event:2026-12-30-plumb-next-branch-b43-and-r1-r4-rounds
 event:2026-12-30-plumb-r1-boltz2-pass-both-precisions
 event:2026-12-30-plumb-r3-passed-both-models-ada-b45
+event:2026-12-30-plumb-r4-and-v100-1153-pass-for-b46
 event:2026-12-30-plumb-r6-v100-and-vbio-pro6000-freeze-gate
 event:2026-12-30-r-blackwell-nvfp4-had16-and-pr88
 event:2026-12-30-r1-r4-gates-pass-r4-5090-and-r1-h100-folding
