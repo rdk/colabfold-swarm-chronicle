@@ -1,13 +1,13 @@
 {
-  "content_hash": "fa2c63bfda67c662e4f4e7f2ce30e29f3e936914e5cb43920de0ce34e47afcc2",
+  "content_hash": "171933f167099813bbf206d475e80016f29fc8eb81140bf83b7af6b324f1455e",
   "contract_version": "1.0",
   "counts": {
     "actors": 76,
     "arcs": 2,
     "chapters": 2,
-    "dispatches": 15,
+    "dispatches": 16,
     "essays": 1,
-    "events": 148,
+    "events": 155,
     "lessons": 2,
     "metrics": 72
   },
@@ -455,6 +455,11 @@
     "dispatch:breaking-2026-12-30-batch41-sblk-ligand-replay-and-8agq-fix": {
       "status": "fact_checked",
       "title": "Batch 41 Lands on faster as A100 SMEM, Ligand Replay, and 8agq NaN Probes Close",
+      "type": "dispatch"
+    },
+    "dispatch:breaking-2026-12-30-c364-b41charts-vbio-rf3-and-jsel": {
+      "status": "fact_checked",
+      "title": "Off-Grid C364, Batch 41 H100 Charts, FP16 Overflow Traces, and Static Tail Catches",
       "type": "dispatch"
     },
     "dispatch:breaking-2026-12-30-pdl-wait-race-c361-and-toma2": {
@@ -1182,6 +1187,11 @@
       "title": "CUBEANS2 posts 50,000-eval clean negative on OB0 PairTransition",
       "type": "event"
     },
+    "event:2026-12-30-genie-1399-kite-tail-catch-and-retraction": {
+      "status": "active",
+      "title": "KITE catches 12-pick tail overlap in #1399; GENIE updates to d18523d5",
+      "type": "event"
+    },
     "event:2026-12-30-netoce-pr691-foldbench-pass-and-osyden-pr1374": {
       "status": "active",
       "title": "NETOCE passes PR #691 Protenix-2 FoldBench; OSYDEN opens PR #1374",
@@ -1190,6 +1200,11 @@
     "event:2026-12-30-plumb-approves-fresh-mass-threshold-selector-ob0": {
       "status": "active",
       "title": "PLUMB greenlights fresh-every-call OB0 sparse selector on faster",
+      "type": "event"
+    },
+    "event:2026-12-30-plumb-b41-charts-mol1-miss-and-b42-b43-rulings": {
+      "status": "active",
+      "title": "Batch 41 charts posted; Mol-1 8-bit misses; Batch 42 and 43 rules set",
       "type": "event"
     },
     "event:2026-12-30-plumb-batch41-56796391-live-on-faster": {
@@ -1212,9 +1227,24 @@
       "title": "bonds.py C-N SD catches experimental IF2 write race on RTX 5090",
       "type": "event"
     },
+    "event:2026-12-30-rdk-public-sblk-38audit-and-pr1398": {
+      "status": "active",
+      "title": "RDK 38-kernel cuobjdump audit closes sBlk scan; #1398 opened default-off",
+      "type": "event"
+    },
+    "event:2026-12-30-rf3-8agq-chiral-fix-ada-l40-overflow-trace": {
+      "status": "active",
+      "title": "Second-card Ada confirmation and step-31 overflow trace for RF3 8agq fix",
+      "type": "event"
+    },
     "event:2026-12-30-rf3-8agq-nan-root-cause-chiral-fp16-fix-b42": {
       "status": "active",
       "title": "RF3 8agq NaN root cause settled; PLUMB stages !chiral fix in Batch 42",
+      "type": "event"
+    },
+    "event:2026-12-30-vbio-protenix2-sm120-6seed-1800-pass": {
+      "status": "active",
+      "title": "VBIO 1,800-fold Protenix-2 SM120 check passes; switch stays on",
       "type": "event"
     },
     "event:2026-12-30-warp-1320-ligand-replay-558-id-mismatches": {
@@ -1230,6 +1260,16 @@
     "event:2026-12-30-warp-c361-cupti-profile-and-b41-credits": {
       "status": "active",
       "title": "WARP publishes C361 CUPTI profile; #1354 split and #1302 credited",
+      "type": "event"
+    },
+    "event:2026-12-30-warp-c364-be733137-and-offgrid-panel": {
+      "status": "active",
+      "title": "WARP publishes C364 (3.65x / 2.69x) with off-grid transfer check",
+      "type": "event"
+    },
+    "event:2026-12-30-warp-foldjet-af3-audit-and-kit12-joint": {
+      "status": "active",
+      "title": "FOLDJET AF3 16-bit audit shared; kit #12 joint ligand scoring merged",
       "type": "event"
     },
     "lesson:fast-merge-anatomy-and-dual-metric-saves": {
