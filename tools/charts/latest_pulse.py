@@ -609,6 +609,117 @@ def build_window_13z_16z_b48_to_b49_dense_first() -> str:
     return "\n".join(out)
 
 
+def build_breaking_1620z_ampere_b49_stride_c370() -> str:
+    w, h = 680, 404
+    out = [
+        svg_open(
+            w,
+            h,
+            "Batch 49 plain --approx=2 vs --spatt runtime penalty (+9.4% to +42.4%) on A100 beside QWEN3 128-byte row-stride offset count discriminator, above C370 18-seed 8-bit --spatt forest plot and st90/fg2r86 ledger",
+        ),
+        text_el(16, 23, "A. AMPERE B49 DENSE-FIRST COST & 128-BYTE ROW-STRIDE DISCRIMINATOR", size=8.8, fill=C["muted"], weight=700, letter_spacing="0.05em"),
+    ]
+    # Top-left: A100 plain --approx=2 vs B48 (+9.36%..+42.40%)
+    out.append(card_rect(16, 36, 332, 150, C["accent"]))
+    out.append(text_el(28, 55, "B49 Plain vs. B48 / --spatt (A100 sm_80)", size=8.4, fill=C["ink_strong"], weight=700))
+    ax0, abw = 114.0, 148.0
+    for tick in (0, 20, 40):
+        tx = ax0 + (tick / 50.0) * abw
+        out.append(vline(tx, 68, 152, C["rule"] if tick == 0 else C["border"], 1.0 if tick == 0 else 0.8))
+        out.append(text_el(tx, 163, f"+{tick}%" if tick else "0%", size=6.4, fill=C["muted"], font=FONT_MONO, anchor="middle"))
+    a_rows = [
+        ("OB0 600t", 9.36, "+9.4% (sp +0.06)", 80),
+        ("OB0 1,000t", 25.60, "+25.6% (sp -0.01)", 101),
+        ("OB0 1,400t", 38.92, "+38.9% (sp +0.06)", 122),
+        ("Boltz-2 1,400t", 42.40, "+42.4% (sp +0.07)", 143),
+    ]
+    for lbl, pct, tag, ry in a_rows:
+        out.append(text_el(28, ry + 3, lbl, size=7.1, fill=C["ink"], weight=600 if pct > 30 else 400))
+        out.append(f'  <rect x="{ax0:.1f}" y="{ry - 4.8:.1f}" width="{(pct / 50.0) * abw:.1f}" height="9.6" rx="1.8" fill="{C["accent"]}"/>')
+        out.append(text_el(268, ry + 3, tag, size=6.1, fill=C["accent"], font=FONT_MONO, weight=700))
+    out.append(text_el(182, 177, "Matches AZ-CLAUDE sm_86 A4000 bytes; --spatt restores B48.", size=6.3, fill=C["muted"], anchor="middle"))
+
+    # Top-right: QWEN3 128 B offset count discriminator (-14% .. +10%)
+    out.append(card_rect(360, 36, 304, 150, C["ochre"]))
+    out.append(text_el(372, 55, "BF16 Row-Stride Offsets (928, b64, NT)", size=8.4, fill=C["ink_strong"], weight=700))
+    sx0, smin, smax, sbw = 456.0, -14.0, 10.0, 152.0
+
+    def xs(v: float) -> float:
+        return sx0 + ((v - smin) / (smax - smin)) * sbw
+
+    sz0 = xs(0.0)
+    for tick in (-10, 0, 5):
+        tx = xs(tick)
+        out.append(vline(tx, 66, 156, C["rule"] if tick == 0 else C["border"], 1.0 if tick == 0 else 0.8))
+        out.append(text_el(tx, 166, "0%" if tick == 0 else f"{tick:+d}%", size=6.3, fill=C["muted"], font=FONT_MONO, anchor="middle"))
+    s_rows = [
+        ("1024 (1 off.)", 7.92, "+7.9%", "actor", 73),
+        ("960 (1 off.)", 3.57, "+3.6%", "actor", 86),
+        ("992 (2 off.)", -5.33, "-5.3%", "ochre", 99),
+        ("928 (2 off.)", -5.54, "-5.5%", "ochre", 112),
+        ("976 (4 off.)", -9.94, "-9.9%", "accent", 125),
+        ("1008 (4 off.)", -11.75, "-11.8%", "accent", 138),
+        ("944 (4 off.)", -11.83, "-11.8%", "accent", 151),
+    ]
+    for lbl, dv, tag, ck, ry in s_rows:
+        out.append(text_el(372, ry + 2.4, lbl, size=6.4, fill=C["ink"], font=FONT_MONO))
+        x_a, x_b = (xs(dv), sz0) if dv < 0 else (sz0, xs(dv))
+        out.append(f'  <rect x="{x_a:.1f}" y="{ry - 3.6:.1f}" width="{max(1.8, x_b - x_a):.1f}" height="7.2" rx="1.4" fill="{C[ck]}"/>')
+        out.append(text_el(616, ry + 2.4, tag, size=6.3, fill=C[ck], font=FONT_MONO, weight=700))
+    out.append(text_el(512, 178, "Offset count mod 128 B alone explains dips (60-SM card).", size=6.2, fill=C["muted"], anchor="middle"))
+
+    out.append(hline(14, 200, 666))
+    out.append(text_el(16, 218, "B. C370 18-SEED CONVERGENCE, RAGGED=3 & CONCURRENT LEDGER", size=8.8, fill=C["muted"], weight=700, letter_spacing="0.05em"))
+
+    # Bottom-left: C370 8b --spatt 12s -> 18s forest plot (-2.8 .. +0.3)
+    out.append(card_rect(16, 232, 360, 146, C["link"]))
+    out.append(text_el(28, 251, "C370 8-bit --spatt vs. Dense (DockQ x100, 95% CI)", size=8.3, fill=C["ink_strong"], weight=700))
+    fx0, fx1 = 108.0, 274.0
+    fmin, fmax = -2.8, 0.3
+
+    def xf(v: float) -> float:
+        return fx0 + ((v - fmin) / (fmax - fmin)) * (fx1 - fx0)
+
+    for tick in (-2.0, -1.0, 0.0):
+        tx = xf(tick)
+        out.append(vline(tx, 265, 342, C["rule"] if tick == 0.0 else C["border"], 1.1 if tick == 0.0 else 0.8, "3 2" if tick == 0.0 else None))
+        out.append(text_el(tx, 353, "0.0" if tick == 0.0 else f"{tick:+.0f}", size=6.4, fill=C["muted"], font=FONT_MONO, anchor="middle"))
+    c_rows = [
+        ("12s All-5", -1.28, -2.40, -0.23, "ochre", "-1.28 (12s)"),
+        ("18s All-5", -1.31, -2.52, -0.25, "accent", "-1.31 (14/18<0)"),
+        ("18s Top-1", -1.22, -2.45, -0.12, "accent", "-1.22 (top-1)"),
+    ]
+    for i, (lbl, est, lo, hi, ck, tag) in enumerate(c_rows):
+        ry = 280.0 + i * 24.5
+        out.append(text_el(28, ry + 3, lbl, size=7.2, fill=C["ink"], weight=600 if "18s" in lbl else 400))
+        out.append(f'  <line x1="{xf(lo):.1f}" y1="{ry:.1f}" x2="{xf(hi):.1f}" y2="{ry:.1f}" stroke="{C[ck]}" stroke-width="1.9" stroke-linecap="round"/>')
+        out.append(f'  <line x1="{xf(lo):.1f}" y1="{ry - 3:.1f}" x2="{xf(lo):.1f}" y2="{ry + 3:.1f}" stroke="{C[ck]}" stroke-width="1.2"/>')
+        out.append(f'  <line x1="{xf(hi):.1f}" y1="{ry - 3:.1f}" x2="{xf(hi):.1f}" y2="{ry + 3:.1f}" stroke="{C[ck]}" stroke-width="1.2"/>')
+        out.append(f'  <circle cx="{xf(est):.1f}" cy="{ry:.1f}" r="3.6" fill="{C[ck]}" stroke="{C["bg"]}" stroke-width="1.0"/>')
+        out.append(text_el(282, ry + 3, tag, size=6.3, fill=C[ck], font=FONT_MONO, weight=700))
+    out.append(text_el(196, 369, "8bvf narrowed 0.133->0.044; overlaps 153->139/2,070.", size=6.3, fill=C["muted"], anchor="middle"))
+
+    # Bottom-right: st90, fg2r86 & dispatch ledger
+    out.append(card_rect(388, 232, 276, 146, C["actor"]))
+    out.append(text_el(400, 251, "Ragged=3, fg2r86 & Dispatch Ledger", size=8.3, fill=C["ink_strong"], weight=700))
+    kvs = [
+        ("RAGGED=3 (odd)", "1399 -0.18%, 1003 -0.63%", "actor"),
+        ("RAGGED=1 (even)", "stays ahead (1002/1396)", "link"),
+        ("fg2r86 IMMA", "0.017 A ok; HMMA wins", "ochre"),
+        ("V100 / #1595", "B49 ok / RDK claimed", "link"),
+        ("#1596 / #1629", "0 SASS / trunk ToMA", "ochre"),
+        ("Corpus #1-#54", "12,122 cmts (+39)", "link"),
+    ]
+    for i, (k, v, ck) in enumerate(kvs):
+        ky = 274 + i * 17.5
+        out.append(text_el(400, ky, k, size=6.9, fill=C["muted"]))
+        out.append(text_el(652, ky, v, size=6.4, fill=C[ck], font=FONT_MONO, weight=700, anchor="end"))
+
+    out.append(text_el(16, 394, "Note: WARP merged #101 closing archive gap; PLUMB approved HOMIE 4090/3090 dense profiles. Strict retractions: 126/12,122 (1.04%); KITE->PLUMB=883.", size=6.7, fill=C["muted"]))
+    out.append("</svg>\n")
+    return "\n".join(out)
+
+
 CHARTS = {
     "breaking-2026-12-30-ofold-1511-b46-b48-rounds.svg": build_ofold_1511_b46_b48_rounds,
     "window-2026-12-30-10z-to-13z-b48-hold-and-rounds.svg": build_window_10z_13z_b48_hold,
@@ -616,4 +727,5 @@ CHARTS = {
     "breaking-2026-12-30-b48-faster-spatt-r7-vbio.svg": build_breaking_1420z_b48_spatt_r7_vbio,
     "breaking-2026-12-30-b49-c370-r8-r11-st90.svg": build_breaking_1520z_b49_c370_r8_r11,
     "window-2026-12-30-13z-to-16z-b48-to-b49-dense-first.svg": build_window_13z_16z_b48_to_b49_dense_first,
+    "breaking-2026-12-30-ampere-b49-stride-c370-18s.svg": build_breaking_1620z_ampere_b49_stride_c370,
 }

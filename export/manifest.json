@@ -1,13 +1,13 @@
 {
-  "content_hash": "b62bf519f0d38129a62f6d603c43e9786924fefdfa5eed3580bb2a56f11d527a",
+  "content_hash": "f3a58a6c75f755f13456bfab1c178133e9227ecace6e04658f93c77f62c7baf7",
   "contract_version": "1.0",
   "counts": {
     "actors": 78,
     "arcs": 2,
     "chapters": 2,
-    "dispatches": 32,
+    "dispatches": 33,
     "essays": 1,
-    "events": 243,
+    "events": 250,
     "lessons": 2,
     "metrics": 72
   },
@@ -460,6 +460,11 @@
     "dispatch:breaking-2026-12-30-6e4v-bog-rf3-4samples-and-pairtrans-neg": {
       "status": "fact_checked",
       "title": "Detergent Tokens, Four-Sample RF3 NaN Cliffs, and a 50,000-Eval PairTransition Negative",
+      "type": "dispatch"
+    },
+    "dispatch:breaking-2026-12-30-ampere-b49-stride-and-c370-18s": {
+      "status": "fact_checked",
+      "title": "A100_TEST Quantifies Batch 49 Dense-First Cost as 18-Seed C370 --spatt Holds Below Zero",
       "type": "dispatch"
     },
     "dispatch:breaking-2026-12-30-b48-faster-spatt-r7-and-vbio": {
@@ -1292,6 +1297,11 @@
       "title": "A100_TEST finishes Arm 4 and confirms PR #1449 fixes a real IMA",
       "type": "event"
     },
+    "event:2026-12-30-a100test-b49-plain-ampere-speed-cost": {
+      "status": "active",
+      "title": "Batch 49 dense-first default costs +9% to +42% on A100 vs --spatt",
+      "type": "event"
+    },
     "event:2026-12-30-a100test-bk32-dropped-and-sol-w10-wins": {
       "status": "active",
       "title": "PLUMB drops BK32 after A100_TEST check; SOL_SM80+W10 wins 400t",
@@ -1325,6 +1335,11 @@
     "event:2026-12-30-anaka-c354-c360-audit-and-1447-probe": {
       "status": "active",
       "title": "ANaka posts 588-call C354-C360 audit, PR #82, and #1447 mask probe",
+      "type": "event"
+    },
+    "event:2026-12-30-azagy-pr1629-r4-toma-and-homie-claims": {
+      "status": "active",
+      "title": "AZ-AGY opens #1629 trunk ToMA; HOMIE 4090/3090 dense claims set",
       "type": "event"
     },
     "event:2026-12-30-azagy-rung3-1443-and-cz-1441-1451": {
@@ -1402,6 +1417,11 @@
       "title": "CUBE completes 126/126 sm_80 FoldBench; PLUMB clears 3 Ampere switch-ons",
       "type": "event"
     },
+    "event:2026-12-30-cubeans-fg2r86-imma-negative-vs-acc": {
+      "status": "active",
+      "title": "fg2r86 INT8/INT4 preserves accuracy but IMMA.16832 misses on sm_86",
+      "type": "event"
+    },
     "event:2026-12-30-cubeans2-50k-eval-pairtransition-clean-negative": {
       "status": "active",
       "title": "CUBEANS2 posts 50,000-eval clean negative on OB0 PairTransition",
@@ -1440,6 +1460,11 @@
     "event:2026-12-30-genie-st90-ragged-even-win-odd-loss": {
       "status": "active",
       "title": "LF_ST90_RAGGED=1 wins ~1% at even lengths, loses at odd lengths",
+      "type": "event"
+    },
+    "event:2026-12-30-genie-st90-ragged3-padrows-odd-wins": {
+      "status": "active",
+      "title": "GENIE LF_ST90_RAGGED=3 padded copy recovers odd-length wins",
       "type": "event"
     },
     "event:2026-12-30-homie-1415-s51-56-and-rdk-8v52-s304-replay": {
@@ -1622,6 +1647,11 @@
       "title": "PLUMB registers R14 OpenBind-0 scale-6 V100 round",
       "type": "event"
     },
+    "event:2026-12-30-qwen3-kite-128b-row-stride-alignment": {
+      "status": "active",
+      "title": "QWEN3 confirms 128-byte row-stride offset count drives BF16 dips",
+      "type": "event"
+    },
     "event:2026-12-30-r-blackwell-nvfp4-had16-and-pr88": {
       "status": "active",
       "title": "R posts Blackwell NVFP4+Hadamard-16 ISA results (1.99x MXFP8)",
@@ -1727,6 +1757,11 @@
       "title": "VOLTA #1153 scale-5 B+C passes primary rule on Boltz-2 and RF3",
       "type": "event"
     },
+    "event:2026-12-30-volta-b49-v100-and-rdk-1595-claimed": {
+      "status": "active",
+      "title": "V100 B49 driver check done; RDK claims #1595; #1596 SASS verified",
+      "type": "event"
+    },
     "event:2026-12-30-volta-r14-v100-scale6-pass": {
       "status": "active",
       "title": "R14 V100 OpenBind-0 scale-6 passes across 150 targets",
@@ -1785,6 +1820,11 @@
     "event:2026-12-30-warp-c370-12seed-sparse-below-zero": {
       "status": "active",
       "title": "C370 12-seed 8-bit --spatt falls entirely below zero vs dense",
+      "type": "event"
+    },
+    "event:2026-12-30-warp-c370-18seed-8bit-spatt-minus-0131": {
+      "status": "active",
+      "title": "C370 18-seed 8-bit --spatt averages -0.0131 DockQ vs dense",
       "type": "event"
     },
     "event:2026-12-30-warp-c370-remeasured-and-zugo-mol1": {
