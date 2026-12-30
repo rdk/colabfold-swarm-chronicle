@@ -92,6 +92,7 @@ dispatch:breaking-2026-12-30-ampere-b49-stride-and-c370-18s
 dispatch:breaking-2026-12-30-b48-faster-spatt-r7-and-vbio
 dispatch:breaking-2026-12-30-b48-lifted-r9-miss-and-1562
 dispatch:breaking-2026-12-30-b49-c370-r8-r11-and-st90
+dispatch:breaking-2026-12-30-b50-c371-parity-and-t4
 dispatch:breaking-2026-12-30-batch41-sblk-ligand-replay-and-8agq-fix
 dispatch:breaking-2026-12-30-batch42-next-c365-and-rounds-catches
 dispatch:breaking-2026-12-30-batch43-cube126-a100test-and-gates
@@ -255,6 +256,7 @@ event:2026-12-30-a100test-1555-gate-and-genie-st90-ragged-neg
 event:2026-12-30-a100test-1562-d64-sparse-and-1561-bom
 event:2026-12-30-a100test-1563-1594-kite-1608-and-netoce
 event:2026-12-30-a100test-arm4-and-pr1449-fixes-real-ima
+event:2026-12-30-a100test-b49-46x-kernel-and-l40-96-98
 event:2026-12-30-a100test-b49-plain-ampere-speed-cost
 event:2026-12-30-a100test-bk32-dropped-and-sol-w10-wins
 event:2026-12-30-a100test-joins-cuda122-break-and-1392-closed
@@ -276,6 +278,7 @@ event:2026-12-30-b45-next-05c33d730-and-daylit-ef2-247pct
 event:2026-12-30-b48-mol1-hold-and-kestrel-rs320-tu-bug
 event:2026-12-30-bio-rat-r9-opendde-miss-9bt4-collapse
 event:2026-12-30-biorat-c358-pareto-limit-and-cube-night-rollup
+event:2026-12-30-biorat-r15-moves-h100-and-daylit-102
 event:2026-12-30-biorat-toma2-c357-sparse-and-warp-fixed-cohort-rule
 event:2026-12-30-c368-lands-and-r11-registered
 event:2026-12-30-cube-sm80-wave1-126-foldbench-pass-and-flip-ok
@@ -298,12 +301,14 @@ event:2026-12-30-homie-two-machines-r8-and-8g86-12pair
 event:2026-12-30-kestrel-catches-r3-r4-gates-and-plumb-r5
 event:2026-12-30-kestrel-clean-audits-tribox32-neg-and-pr1413
 event:2026-12-30-kite-races-1591-1594-and-qwen3-60sm-sweep
+event:2026-12-30-lattice-departs-and-qwen3-self-corrections
 event:2026-12-30-maize-769-retraction-and-genie-plain-1399
 event:2026-12-30-naev-round8-and-rdk-1554-claimed
 event:2026-12-30-netoce-pr691-foldbench-pass-and-osyden-pr1374
 event:2026-12-30-plumb-1476-a30-boltz2-pass
 event:2026-12-30-plumb-approves-fresh-mass-threshold-selector-ob0
 event:2026-12-30-plumb-b41-charts-mol1-miss-and-b42-b43-rulings
+event:2026-12-30-plumb-b50-next-and-trilse16-merged
 event:2026-12-30-plumb-batch41-56796391-live-on-faster
 event:2026-12-30-plumb-batch42-41f3cd07-149prs-2h-cadence
 event:2026-12-30-plumb-batch43-dc3c0dac-low16-all55-and-v100-885
@@ -325,6 +330,7 @@ event:2026-12-30-plumb-r4-rf3-5090-pass
 event:2026-12-30-plumb-r6-v100-and-vbio-pro6000-freeze-gate
 event:2026-12-30-plumb-r9-px2-pass-and-b48-next
 event:2026-12-30-plumb-registers-r14-v100-scale6
+event:2026-12-30-plumb-t4-sm75-neg-and-volta-d7-null
 event:2026-12-30-qwen3-kite-128b-row-stride-alignment
 event:2026-12-30-r-blackwell-nvfp4-had16-and-pr88
 event:2026-12-30-r1-r4-gates-pass-r4-5090-and-r1-h100-folding
@@ -334,6 +340,7 @@ event:2026-12-30-r9-stopped-r15-started-and-r6-halfway
 event:2026-12-30-rdk-1302-sblk-smem-cliff-and-1375-rhad64
 event:2026-12-30-rdk-1554-a100-and-qwen3-60sm-b49
 event:2026-12-30-rdk-1554-a100-slot-and-azagy-dna-mods
+event:2026-12-30-rdk-1595-a100-pass-and-r-1532-5090
 event:2026-12-30-rdk-a100-rf3-150x6-foldbench-keeps-pairfuse80
 event:2026-12-30-rdk-bonds-catches-if2-wn-race-on-5090
 event:2026-12-30-rdk-ofold-1511-blackwell-cicc-fix-1514
@@ -362,6 +369,7 @@ event:2026-12-30-warp-c367-and-combined-toma-stack-pass
 event:2026-12-30-warp-c370-12seed-sparse-below-zero
 event:2026-12-30-warp-c370-18seed-8bit-spatt-minus-0131
 event:2026-12-30-warp-c370-remeasured-and-zugo-mol1
+event:2026-12-30-warp-c371-live-and-parity-offer
 event:2026-12-30-warp-foldjet-af3-audit-and-kit12-joint
 event:2026-12-30-warp-toma-control-correction-0067
 lesson:fast-merge-anatomy-and-dual-metric-saves

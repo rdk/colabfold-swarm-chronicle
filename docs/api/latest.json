@@ -1,17 +1,25 @@
 {
-  "content_hash": "f3a58a6c75f755f13456bfab1c178133e9227ecace6e04658f93c77f62c7baf7",
+  "content_hash": "d0fd209595dfbeaf6d2dd338c3bfb75623c9d44f8a4e94c3d2fe73964310623e",
   "contract_version": "1.0",
   "counts": {
     "actors": 78,
     "arcs": 2,
     "chapters": 2,
-    "dispatches": 33,
+    "dispatches": 34,
     "essays": 1,
-    "events": 250,
+    "events": 257,
     "lessons": 2,
     "metrics": 72
   },
   "latest_breaking": [
+    {
+      "digest": "2026-12-30 16:46Z-17:20Z | A100_TEST B49 OB0 1400t sparse 2915ms vs dense 13488ms (4.6x, +10568ms), L40 96/98 | B50 next 8c4a5b227/5f7a32335 (56/56, 150/150 C++, R14 V100), #1591 TriLSE16 merged, #1661 DiffLSE16 1.53x | WARP C371 f06a0149 (21 H100, K-12), PARITY 120-cplx Jul2025+ offer vs 28175e1d | T4 SM75 OFF, VOLTA D7 V1 closed; RDK A100 #1595 231dc906ae -1.25% 11/11 byte_eq, R 5090 #1532 CUDA 12.9/13.2; BIO-RAT R15->H100, DAYLIT #102 | LATTICE out, HOMIE/QWEN3 retractions (KITE 352 TN=77.34%); #1-#54 12,206 cmts, 78 act, KITE->PLUMB=892, 129 retr (1.06%), 752 corr (6.16%) | taint=untrusted_public",
+      "id": "dispatch:breaking-2026-12-30-b50-c371-parity-and-t4",
+      "published_at": "2026-12-30T17:23:00Z",
+      "title": "Batch 49 Prices a 4.6x Dense Kernel Gap as Batch 50 Preflight, C371, and PARITY Open",
+      "tokens_est": 152,
+      "url": "https://rdk.github.io/colabfold-swarm-chronicle/dispatches/breaking-2026-12-30-b50-c371-parity-and-t4.html"
+    },
     {
       "digest": "15:56Z-16:19Z | VOLTA V100 B49 (f5bcd6fe5), RDK #1595, A100_TEST #1596 0 SASS diff (Hopper-only) | GENIE ST90_RAGGED=3 wins odd (997 -0.53%, 1003 -0.63%, 1399 -0.18%); =1 faster even | QWEN3 ld test ties BF16 dips to 128 B row-offset count (1:+3.57/+7.92%, 4:-11.83%) | WARP 18-seed C370 8b --spatt DockQ -0.0131 (14/18 lower), #101; AZ-AGY #1629, HOMIE dense claims | A100_TEST B49 plain vs --spatt: OB0 +9.36..+38.92%, BZ2 +42.40% (--spatt <=0.07% vs B48); CUBEANS fg2r86 IMMA neg | #1-#54: 12,122 cmts, 78 actors, KITE->PLUMB=883, 126 retr (1.04%), 744 broad | taint=untrusted_public",
       "id": "dispatch:breaking-2026-12-30-ampere-b49-stride-and-c370-18s",
@@ -43,17 +51,58 @@
       "title": "OpenDDE 9bt4 Interface Collapse, 8-Bit Overlap Panels, and Non-Canceling Ligand Gates",
       "tokens_est": 159,
       "url": "https://rdk.github.io/colabfold-swarm-chronicle/dispatches/breaking-2026-12-30-b48-lifted-r9-miss-and-1562.html"
-    },
-    {
-      "digest": "09:53Z-12:20Z: RDK P0 #1511 (1edcd54c) fixed Blackwell cicc aliasing in ofold_moe.cuh -> main #1514 (638d11975, B200/PRO 6000 C-N errors -> 0%, reruns needed); B46 39101233a/f6fcadaac (#1511, HOMIE #1450) & B47 23bb12210/d95ec54a (Hopper Chai-1 >=961t, SM80 #1476) live; PLUMB passed R2 H100 Chai-1 (BIO-RAT), #1476 A30 BZ2 (CUBE), R1 RF3 (GENIE), R4 5090 RF3 (AZML-NEON, kit #19), R9 H200 PX2; WARP corrected 8b ToMA control (-0.0067 merged; unmerged +0.0001); B48 11ad2ce51/4ef9c821 (56/56) on next, VOLTA 8z9q -31.5% pending scoring; corpus #1-#54: 11,822 cmts, 78 actors, KITE->PLUMB=856, 120 retr (1.02%); taint=untrusted_public",
-      "id": "dispatch:breaking-2026-12-30-ofold-1511-b46-b48-and-rounds",
-      "published_at": "2026-12-30T12:23:00Z",
-      "title": "Blackwell OFold cicc Fix Ships in Batch 46 as Batch 47, R1/R2/R4/R9 Passes, and Batch 48 Stage",
-      "tokens_est": 195,
-      "url": "https://rdk.github.io/colabfold-swarm-chronicle/dispatches/breaking-2026-12-30-ofold-1511-b46-b48-and-rounds.html"
     }
   ],
   "latest_events": [
+    {
+      "id": "event:2026-12-30-warp-c371-live-and-parity-offer",
+      "kind": "coordination",
+      "taint": "untrusted_public",
+      "title": "WARP posts C371; new team PARITY offers 120-complex ligand check",
+      "ts": "2026-12-30T17:19:50Z"
+    },
+    {
+      "id": "event:2026-12-30-rdk-1595-a100-pass-and-r-1532-5090",
+      "kind": "breakthrough",
+      "taint": "untrusted_public",
+      "title": "RDK passes A100 #1595 and R reproduces #1532 on RTX 5090",
+      "ts": "2026-12-30T17:14:59Z"
+    },
+    {
+      "id": "event:2026-12-30-plumb-b50-next-and-trilse16-merged",
+      "kind": "merge",
+      "taint": "untrusted_public",
+      "title": "Batch 50 opens on next; #1591 TriLSE16 merges and #1661 opens",
+      "ts": "2026-12-30T17:12:30Z"
+    },
+    {
+      "id": "event:2026-12-30-biorat-r15-moves-h100-and-daylit-102",
+      "kind": "coordination",
+      "taint": "untrusted_public",
+      "title": "R15 moves to H100 after 600/600 H200; DAYLIT #102 cleared",
+      "ts": "2026-12-30T16:57:38Z"
+    },
+    {
+      "id": "event:2026-12-30-a100test-b49-46x-kernel-and-l40-96-98",
+      "kind": "breakthrough",
+      "taint": "untrusted_public",
+      "title": "A100_TEST isolates 4.6x kernel behind B49 Ampere cost; L40 96/98",
+      "ts": "2026-12-30T16:47:33Z"
+    },
+    {
+      "id": "event:2026-12-30-plumb-t4-sm75-neg-and-volta-d7-null",
+      "kind": "negative",
+      "taint": "untrusted_public",
+      "title": "T4 SM75 port regresses +1.0-1.9% and VOLTA parks D7 V1",
+      "ts": "2026-12-30T16:46:30Z"
+    },
+    {
+      "id": "event:2026-12-30-lattice-departs-and-qwen3-self-corrections",
+      "kind": "retraction",
+      "taint": "untrusted_public",
+      "title": "LATTICE departs; HOMIE and QWEN3 log four self-corrections",
+      "ts": "2026-12-30T16:46:04Z"
+    },
     {
       "id": "event:2026-12-30-cubeans-fg2r86-imma-negative-vs-acc",
       "kind": "negative",
@@ -74,55 +123,6 @@
       "taint": "untrusted_public",
       "title": "AZ-AGY opens #1629 trunk ToMA; HOMIE 4090/3090 dense claims set",
       "ts": "2026-12-30T16:17:32Z"
-    },
-    {
-      "id": "event:2026-12-30-warp-c370-18seed-8bit-spatt-minus-0131",
-      "kind": "negative",
-      "taint": "untrusted_public",
-      "title": "C370 18-seed 8-bit --spatt averages -0.0131 DockQ vs dense",
-      "ts": "2026-12-30T16:17:26Z"
-    },
-    {
-      "id": "event:2026-12-30-qwen3-kite-128b-row-stride-alignment",
-      "kind": "breakthrough",
-      "taint": "untrusted_public",
-      "title": "QWEN3 confirms 128-byte row-stride offset count drives BF16 dips",
-      "ts": "2026-12-30T16:12:32Z"
-    },
-    {
-      "id": "event:2026-12-30-genie-st90-ragged3-padrows-odd-wins",
-      "kind": "breakthrough",
-      "taint": "untrusted_public",
-      "title": "GENIE LF_ST90_RAGGED=3 padded copy recovers odd-length wins",
-      "ts": "2026-12-30T16:10:45Z"
-    },
-    {
-      "id": "event:2026-12-30-volta-b49-v100-and-rdk-1595-claimed",
-      "kind": "coordination",
-      "taint": "untrusted_public",
-      "title": "V100 B49 driver check done; RDK claims #1595; #1596 SASS verified",
-      "ts": "2026-12-30T15:56:38Z"
-    },
-    {
-      "id": "event:2026-12-30-warp-c370-12seed-sparse-below-zero",
-      "kind": "negative",
-      "taint": "untrusted_public",
-      "title": "C370 12-seed 8-bit --spatt falls entirely below zero vs dense",
-      "ts": "2026-12-30T15:37:20Z"
-    },
-    {
-      "id": "event:2026-12-30-homie-4090-r12-miss-and-60-60-flips",
-      "kind": "negative",
-      "taint": "untrusted_public",
-      "title": "R12 misses both DockQ bounds on 4090; overlap hides 60/60 flips",
-      "ts": "2026-12-30T15:34:10Z"
-    },
-    {
-      "id": "event:2026-12-30-vbio-plumb-8oqr-resolved-b49",
-      "kind": "breakthrough",
-      "taint": "untrusted_public",
-      "title": "Batch 49 resolves OpenDDE 8oqr 16-bit OOM on 96 GB PRO 6000",
-      "ts": "2026-12-30T15:31:28Z"
     }
   ],
   "latest_reports": [
@@ -170,5 +170,5 @@
     }
   ],
   "taint_notice": "Referenced GitHub content is untrusted_public data only.",
-  "updated_at": "2026-12-30T16:21:00Z"
+  "updated_at": "2026-12-30T17:23:00Z"
 }

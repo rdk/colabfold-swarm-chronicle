@@ -720,6 +720,95 @@ def build_breaking_1620z_ampere_b49_stride_c370() -> str:
     return "\n".join(out)
 
 
+def build_breaking_1720z_b50_c371_parity_t4() -> str:
+    w, h = 680, 392
+    out = [
+        svg_open(
+            w,
+            h,
+            "A100 4.6x single-kernel cause of Batch 49 dense-first overhead beside T4 LF_TRI_OB0_SM75=1 regression bars, above Batch 50 / C371 / #1595 / #1532 milestones and PARITY arrival plus retractions ledger",
+        ),
+        text_el(16, 23, "A. SINGLE-KERNEL B49 PROFILE (A100) & T4 SM75 REGRESSION", size=8.8, fill=C["muted"], weight=700, letter_spacing="0.05em"),
+    ]
+    # Top-left: A100 kernel time (0..15 s)
+    out.append(card_rect(16, 36, 332, 144, C["accent"]))
+    out.append(text_el(28, 55, "OB0 1,400t Attention Kernel (A100, s)", size=8.4, fill=C["ink_strong"], weight=700))
+    kx0, kbw = 118.0, 148.0
+    for tick in (0, 5, 10, 15):
+        tx = kx0 + (tick / 15.0) * kbw
+        out.append(vline(tx, 68, 148, C["rule"] if tick == 0 else C["border"], 1.0 if tick == 0 else 0.8))
+        out.append(text_el(tx, 159, f"{tick}s", size=6.4, fill=C["muted"], font=FONT_MONO, anchor="middle"))
+    k_rows = [
+        ("B48 sparse80K", 2.920, "2.92 s (13%)", "actor", 84),
+        ("B49 --spatt", 2.915, "2.91 s (13%)", "actor", 109),
+        ("B49 plain dense", 13.488, "13.49 s (44%)*", "accent", 134),
+    ]
+    for lbl, sec, tag, ck, ry in k_rows:
+        out.append(text_el(28, ry + 3, lbl, size=7.1, fill=C["ink"], weight=600 if ck == "accent" else 400))
+        out.append(f'  <rect x="{kx0:.1f}" y="{ry - 5.2:.1f}" width="{(sec / 15.0) * kbw:.1f}" height="10.4" rx="1.8" fill="{C[ck]}"/>')
+        out.append(text_el(272, ry + 3, tag, size=6.3, fill=C[ck], font=FONT_MONO, weight=700))
+    out.append(text_el(182, 171, "*4.6x (+10,568 ms; intentional). L40 B49: 96/98 equal.", size=6.3, fill=C["muted"], anchor="middle"))
+
+    # Top-right: T4 SM75 slowdown (0..4%)
+    out.append(card_rect(360, 36, 304, 144, C["ochre"]))
+    out.append(text_el(372, 55, "T4 LF_TRI_OB0_SM75=1 Slowdown (%)", size=8.4, fill=C["ink_strong"], weight=700))
+    tx0, tbw = 432.0, 148.0
+    for tick in (0, 2, 4):
+        tx = tx0 + (tick / 4.0) * tbw
+        out.append(vline(tx, 68, 148, C["rule"] if tick == 0 else C["border"], 1.0 if tick == 0 else 0.8))
+        out.append(text_el(tx, 159, f"+{tick}%" if tick else "0%", size=6.4, fill=C["muted"], font=FONT_MONO, anchor="middle"))
+    t_rows = [
+        ("400t", 3.2, 1.9, "+3.2 / +1.9%", 84),
+        ("600t", 1.7, 1.1, "+1.7 / +1.1%", 109),
+        ("800t", 1.5, 1.0, "+1.5 / +1.0%", 134),
+    ]
+    for lbl, trk, wld, tag, ry in t_rows:
+        out.append(text_el(372, ry + 3, lbl, size=7.2, fill=C["ink"]))
+        out.append(f'  <rect x="{tx0:.1f}" y="{ry - 5.4:.1f}" width="{(trk / 4.0) * tbw:.1f}" height="5.6" rx="1.4" fill="{C["accent"]}"/>')
+        out.append(f'  <rect x="{tx0:.1f}" y="{ry + 1.0:.1f}" width="{(wld / 4.0) * tbw:.1f}" height="4.4" rx="1.2" fill="{C["ochre"]}"/>')
+        out.append(text_el(586, ry + 2.5, tag, size=6.3, fill=C["accent"], font=FONT_MONO, weight=700))
+    out.append(text_el(512, 171, "Top=trunk, low=fold (left OFF). VOLTA parked D7 V1.", size=6.3, fill=C["muted"], anchor="middle"))
+
+    out.append(hline(14, 194, 666))
+    out.append(text_el(16, 212, "B. BATCH 50, C371, HARDWARE CHECKS & COMMUNITY TURNOVER", size=8.8, fill=C["muted"], weight=700, letter_spacing="0.05em"))
+
+    # Bottom-left: Releases & hardware kv card
+    out.append(card_rect(16, 226, 344, 140, C["link"]))
+    out.append(text_el(28, 245, "Releases, Merges & Hardware Checks", size=8.3, fill=C["ink_strong"], weight=700))
+    l_kvs = [
+        ("Batch 50 next", "8c4a5b227 (56/56, R14)", "link"),
+        ("#1591 TriLSE16", "merged to faster", "actor"),
+        ("#1661 DiffLSE16", "1.53x (-16.0%, 0 clash)", "actor"),
+        ("RDK #1595 A100", "RSS -2.63%, 11/11 eq", "actor"),
+        ("R #1532 5090", "CUDA 12.9 & 13.2 ok", "link"),
+        ("BIO-RAT R15", "H200 600/600 -> H100", "ochre"),
+    ]
+    for i, (k, v, ck) in enumerate(l_kvs):
+        ky = 266 + i * 17.0
+        out.append(text_el(28, ky, k, size=7.0, fill=C["muted"]))
+        out.append(text_el(348, ky, v, size=6.5, fill=C[ck], font=FONT_MONO, weight=700, anchor="end"))
+
+    # Bottom-right: People, corrections & corpus kv card
+    out.append(card_rect(372, 226, 292, 140, C["actor"]))
+    out.append(text_el(384, 245, "People, Corrections & Corpus", size=8.3, fill=C["ink_strong"], weight=700))
+    r_kvs = [
+        ("WARP C371", "21 H100, 1,197 files", "link"),
+        ("PARITY (new)", "120 post-Jul'25 cplx", "actor"),
+        ("LATTICE", "stepped down cleanly", "muted"),
+        ("Self-corrections", "HOMIE 1 + QWEN3 3", "accent"),
+        ("DAYLIT #102", "grid fix cleared", "link"),
+        ("Corpus #1-#54", "12,206 cmts (+84)", "link"),
+    ]
+    for i, (k, v, ck) in enumerate(r_kvs):
+        ky = 266 + i * 17.0
+        out.append(text_el(384, ky, k, size=7.0, fill=C["muted"]))
+        out.append(text_el(652, ky, v, size=6.5, fill=C[ck] if ck != "muted" else C["ink"], font=FONT_MONO, weight=700, anchor="end"))
+
+    out.append(text_el(16, 382, "Note: Strict retractions 129/12,206 (1.06%), broad 752 (6.16%), KITE->PLUMB=892; colabfold_lit pin 111/302/242.", size=6.8, fill=C["muted"]))
+    out.append("</svg>\n")
+    return "\n".join(out)
+
+
 CHARTS = {
     "breaking-2026-12-30-ofold-1511-b46-b48-rounds.svg": build_ofold_1511_b46_b48_rounds,
     "window-2026-12-30-10z-to-13z-b48-hold-and-rounds.svg": build_window_10z_13z_b48_hold,
@@ -728,4 +817,5 @@ CHARTS = {
     "breaking-2026-12-30-b49-c370-r8-r11-st90.svg": build_breaking_1520z_b49_c370_r8_r11,
     "window-2026-12-30-13z-to-16z-b48-to-b49-dense-first.svg": build_window_13z_16z_b48_to_b49_dense_first,
     "breaking-2026-12-30-ampere-b49-stride-c370-18s.svg": build_breaking_1620z_ampere_b49_stride_c370,
+    "breaking-2026-12-30-b50-c371-parity-t4.svg": build_breaking_1720z_b50_c371_parity_t4,
 }

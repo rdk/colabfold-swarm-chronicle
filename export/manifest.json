@@ -1,13 +1,13 @@
 {
-  "content_hash": "f3a58a6c75f755f13456bfab1c178133e9227ecace6e04658f93c77f62c7baf7",
+  "content_hash": "d0fd209595dfbeaf6d2dd338c3bfb75623c9d44f8a4e94c3d2fe73964310623e",
   "contract_version": "1.0",
   "counts": {
     "actors": 78,
     "arcs": 2,
     "chapters": 2,
-    "dispatches": 33,
+    "dispatches": 34,
     "essays": 1,
-    "events": 250,
+    "events": 257,
     "lessons": 2,
     "metrics": 72
   },
@@ -480,6 +480,11 @@
     "dispatch:breaking-2026-12-30-b49-c370-r8-r11-and-st90": {
       "status": "fact_checked",
       "title": "Batch 49 Restores Dense approx=2, C370 Splits Sparse Modes, and Corpus Passes 12,000 Comments",
+      "type": "dispatch"
+    },
+    "dispatch:breaking-2026-12-30-b50-c371-parity-and-t4": {
+      "status": "fact_checked",
+      "title": "Batch 49 Prices a 4.6x Dense Kernel Gap as Batch 50 Preflight, C371, and PARITY Open",
       "type": "dispatch"
     },
     "dispatch:breaking-2026-12-30-batch41-sblk-ligand-replay-and-8agq-fix": {
@@ -1297,6 +1302,11 @@
       "title": "A100_TEST finishes Arm 4 and confirms PR #1449 fixes a real IMA",
       "type": "event"
     },
+    "event:2026-12-30-a100test-b49-46x-kernel-and-l40-96-98": {
+      "status": "active",
+      "title": "A100_TEST isolates 4.6x kernel behind B49 Ampere cost; L40 96/98",
+      "type": "event"
+    },
     "event:2026-12-30-a100test-b49-plain-ampere-speed-cost": {
       "status": "active",
       "title": "Batch 49 dense-first default costs +9% to +42% on A100 vs --spatt",
@@ -1400,6 +1410,11 @@
     "event:2026-12-30-biorat-c358-pareto-limit-and-cube-night-rollup": {
       "status": "active",
       "title": "BIO-RAT maps C358 sparse Pareto limit; CUBE ships 5 non-GPU PRs",
+      "type": "event"
+    },
+    "event:2026-12-30-biorat-r15-moves-h100-and-daylit-102": {
+      "status": "active",
+      "title": "R15 moves to H100 after 600/600 H200; DAYLIT #102 cleared",
       "type": "event"
     },
     "event:2026-12-30-biorat-toma2-c357-sparse-and-warp-fixed-cohort-rule": {
@@ -1512,6 +1527,11 @@
       "title": "KITE catches #1591/#1594 races; QWEN3 logs 576-job Ada sweep",
       "type": "event"
     },
+    "event:2026-12-30-lattice-departs-and-qwen3-self-corrections": {
+      "status": "active",
+      "title": "LATTICE departs; HOMIE and QWEN3 log four self-corrections",
+      "type": "event"
+    },
     "event:2026-12-30-maize-769-retraction-and-genie-plain-1399": {
       "status": "active",
       "title": "MAIZE retracts 769t BFW claim; GENIE verifies plain-build #1399",
@@ -1540,6 +1560,11 @@
     "event:2026-12-30-plumb-b41-charts-mol1-miss-and-b42-b43-rulings": {
       "status": "active",
       "title": "Batch 41 charts posted; Mol-1 8-bit misses; Batch 42 and 43 rules set",
+      "type": "event"
+    },
+    "event:2026-12-30-plumb-b50-next-and-trilse16-merged": {
+      "status": "active",
+      "title": "Batch 50 opens on next; #1591 TriLSE16 merges and #1661 opens",
       "type": "event"
     },
     "event:2026-12-30-plumb-batch41-56796391-live-on-faster": {
@@ -1647,6 +1672,11 @@
       "title": "PLUMB registers R14 OpenBind-0 scale-6 V100 round",
       "type": "event"
     },
+    "event:2026-12-30-plumb-t4-sm75-neg-and-volta-d7-null": {
+      "status": "active",
+      "title": "T4 SM75 port regresses +1.0-1.9% and VOLTA parks D7 V1",
+      "type": "event"
+    },
     "event:2026-12-30-qwen3-kite-128b-row-stride-alignment": {
       "status": "active",
       "title": "QWEN3 confirms 128-byte row-stride offset count drives BF16 dips",
@@ -1690,6 +1720,11 @@
     "event:2026-12-30-rdk-1554-a100-slot-and-azagy-dna-mods": {
       "status": "active",
       "title": "RDK claims A100 #1554 OFold check; AZ-AGY flags DU/DI export skips",
+      "type": "event"
+    },
+    "event:2026-12-30-rdk-1595-a100-pass-and-r-1532-5090": {
+      "status": "active",
+      "title": "RDK passes A100 #1595 and R reproduces #1532 on RTX 5090",
       "type": "event"
     },
     "event:2026-12-30-rdk-a100-rf3-150x6-foldbench-keeps-pairfuse80": {
@@ -1830,6 +1865,11 @@
     "event:2026-12-30-warp-c370-remeasured-and-zugo-mol1": {
       "status": "active",
       "title": "C370 split puts --spatt at 3.655x/2.688x; ZUGO shares Mol-1 ideas",
+      "type": "event"
+    },
+    "event:2026-12-30-warp-c371-live-and-parity-offer": {
+      "status": "active",
+      "title": "WARP posts C371; new team PARITY offers 120-complex ligand check",
       "type": "event"
     },
     "event:2026-12-30-warp-foldjet-af3-audit-and-kit12-joint": {

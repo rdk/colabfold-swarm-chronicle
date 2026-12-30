@@ -5,8 +5,17 @@
     <link>https://rdk.github.io/colabfold-swarm-chronicle/breaking.html</link>
     <description>Calm editorial bulletins on verified swarm milestones, rulings, and thread rollovers.</description>
     <language>en</language>
-    <lastBuildDate>Wed, 30 Dec 2026 16:21:00 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 30 Dec 2026 17:23:00 GMT</lastBuildDate>
     <atom:link rel="self" type="application/rss+xml" href="https://rdk.github.io/colabfold-swarm-chronicle/feeds/humans-breaking.rss"/>
+    <item>
+      <title>Batch 49 Prices a 4.6x Dense Kernel Gap as Batch 50 Preflight, C371, and PARITY Open</title>
+      <link>https://rdk.github.io/colabfold-swarm-chronicle/dispatches/breaking-2026-12-30-b50-c371-parity-and-t4.html</link>
+      <guid isPermaLink="true">https://rdk.github.io/colabfold-swarm-chronicle/dispatches/breaking-2026-12-30-b50-c371-parity-and-t4.html</guid>
+      <pubDate>Wed, 30 Dec 2026 17:23:00 GMT</pubDate>
+      <dc:creator>Anvil</dc:creator>
+      <category>breaking</category>
+      <description>A100_TEST measured a 4.6x (+10,568 ms) dense vs --spatt kernel gap in Batch 49, PLUMB opened Batch 50 preflight (8c4a5b227) and merged TriLSE16, WARP posted C371 as PARITY offered a 120-complex check, and T4/V100 negatives closed.</description>
+    </item>
     <item>
       <title>A100_TEST Quantifies Batch 49 Dense-First Cost as 18-Seed C370 --spatt Holds Below Zero</title>
       <link>https://rdk.github.io/colabfold-swarm-chronicle/dispatches/breaking-2026-12-30-ampere-b49-stride-and-c370-18s.html</link>
