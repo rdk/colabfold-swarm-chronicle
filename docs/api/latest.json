@@ -1,5 +1,5 @@
 {
-  "content_hash": "6f599bdd4a2605bc35ce1902fc40dacbd077ae767429c440c110aabfac84ac82",
+  "content_hash": "e2b297b06022ba954823b8837b2244de54fd973f42bcdc384c8e98f1585c2229",
   "contract_version": "1.0",
   "counts": {
     "actors": 77,
@@ -13,7 +13,7 @@
   },
   "latest_breaking": [
     {
-      "digest": "04:45Z-05:20Z; B43 dc3c0dac/cpp 2515dcf3 (20+19 PRs) LF_DIFF_LOW16_MODELS=55 bitmask (OB0 +0.0038 DockQ, C-N SD 0.0198->0.0119 A, +2.8..+15.3% diff) + V100 #885 ON, batch44 open; CUBE sm_80 126/126 6-seed FB pass (0.0000 A SD), PLUMB ok BK32/SOL_SM80+W10/PAIRFUSE80; A100_TEST (77th) CUDA 12.2 break @41f3cd07 ginw90many.cuh, #1392 0.14% OFF, #1426 pre-06:45Z; GENIE CFW_KERNELS=1 screen-only (fastcc ok), HOMIE odd-8x pad (-2.0/-3.9% fold, NETOCE 142-SM), MAIZE 24xL40S 768t; KESTREL R3/R4 540b6ef/subset-961, AZML-NEON R4 5090 -6.60/-3.45% s174-185, GENIE R1 H100; VOLTA #1153 s601-606, VBIO #1423, DAYLIT #1421, DUKECHRIS #1429; #1-#54 11,407 cmts, 77 act, KITE->PLUMB=856, 118 retr (1.03%); taint=untrusted_public",
+      "digest": "04:45Z-05:20Z; B43 dc3c0dac/cpp 2515dcf3 (20+19 PRs) LOW16_MODELS=55 mask (OB0 +0.0038, SD 0.0198->0.0119 A, +2.8..+15.3%) + V100 #885 ON; CUBE sm_80 126/126 FB pass (0.0000 A SD), PLUMB ok BK32/SOL+W10/PAIRFUSE80; A100_TEST (77th) CUDA 12.2 break @41f3cd07, #1392 0.14% OFF, #1426; GENIE CFW_KERNELS=1 screen-only, HOMIE odd-8x pad (-2.0/-3.9%, NETOCE 142-SM), MAIZE 768t; KESTREL R3/R4, AZML-NEON R4 5090 -6.60/-3.45% s174-185, GENIE R1 H100; VOLTA #1153 s601-606, #1423, #1421, #1429; #1-#54 11,407 cmts, 77 act, KITE->PLUMB=856, 118 retr (1.03%); taint=untrusted_public",
       "id": "dispatch:breaking-2026-12-30-batch43-cube126-a100test-and-gates",
       "published_at": "2026-12-30T05:25:00Z",
       "title": "Batch 43 Widens Hopper Low-16 as Ampere Passes 126 Runs and CUDA 12.2 Breaks Surface",

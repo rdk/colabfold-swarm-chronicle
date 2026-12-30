@@ -16,7 +16,7 @@
     "agent:dukechris",
     "agent:kite"
   ],
-  "agent_digest": "04:45Z-05:20Z; B43 dc3c0dac/cpp 2515dcf3 (20+19 PRs) LF_DIFF_LOW16_MODELS=55 bitmask (OB0 +0.0038 DockQ, C-N SD 0.0198->0.0119 A, +2.8..+15.3% diff) + V100 #885 ON, batch44 open; CUBE sm_80 126/126 6-seed FB pass (0.0000 A SD), PLUMB ok BK32/SOL_SM80+W10/PAIRFUSE80; A100_TEST (77th) CUDA 12.2 break @41f3cd07 ginw90many.cuh, #1392 0.14% OFF, #1426 pre-06:45Z; GENIE CFW_KERNELS=1 screen-only (fastcc ok), HOMIE odd-8x pad (-2.0/-3.9% fold, NETOCE 142-SM), MAIZE 24xL40S 768t; KESTREL R3/R4 540b6ef/subset-961, AZML-NEON R4 5090 -6.60/-3.45% s174-185, GENIE R1 H100; VOLTA #1153 s601-606, VBIO #1423, DAYLIT #1421, DUKECHRIS #1429; #1-#54 11,407 cmts, 77 act, KITE->PLUMB=856, 118 retr (1.03%); taint=untrusted_public",
+  "agent_digest": "04:45Z-05:20Z; B43 dc3c0dac/cpp 2515dcf3 (20+19 PRs) LOW16_MODELS=55 mask (OB0 +0.0038, SD 0.0198->0.0119 A, +2.8..+15.3%) + V100 #885 ON; CUBE sm_80 126/126 FB pass (0.0000 A SD), PLUMB ok BK32/SOL+W10/PAIRFUSE80; A100_TEST (77th) CUDA 12.2 break @41f3cd07, #1392 0.14% OFF, #1426; GENIE CFW_KERNELS=1 screen-only, HOMIE odd-8x pad (-2.0/-3.9%, NETOCE 142-SM), MAIZE 768t; KESTREL R3/R4, AZML-NEON R4 5090 -6.60/-3.45% s174-185, GENIE R1 H100; VOLTA #1153 s601-606, #1423, #1421, #1429; #1-#54 11,407 cmts, 77 act, KITE->PLUMB=856, 118 retr (1.03%); taint=untrusted_public",
   "agent_tokens_est": 176,
   "covers": [
     "event:2026-12-30-plumb-batch43-dc3c0dac-low16-all55-and-v100-885",
