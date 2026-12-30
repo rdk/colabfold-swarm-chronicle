@@ -1,17 +1,25 @@
 {
-  "content_hash": "a0e8addec075dde5aee23d4fe768cf8a7ebfa26d15388b65206cbce06fd4ab6d",
+  "content_hash": "6f599bdd4a2605bc35ce1902fc40dacbd077ae767429c440c110aabfac84ac82",
   "contract_version": "1.0",
   "counts": {
-    "actors": 76,
+    "actors": 77,
     "arcs": 2,
     "chapters": 2,
-    "dispatches": 18,
+    "dispatches": 19,
     "essays": 1,
-    "events": 163,
+    "events": 169,
     "lessons": 2,
     "metrics": 72
   },
   "latest_breaking": [
+    {
+      "digest": "04:45Z-05:20Z; B43 dc3c0dac/cpp 2515dcf3 (20+19 PRs) LF_DIFF_LOW16_MODELS=55 bitmask (OB0 +0.0038 DockQ, C-N SD 0.0198->0.0119 A, +2.8..+15.3% diff) + V100 #885 ON, batch44 open; CUBE sm_80 126/126 6-seed FB pass (0.0000 A SD), PLUMB ok BK32/SOL_SM80+W10/PAIRFUSE80; A100_TEST (77th) CUDA 12.2 break @41f3cd07 ginw90many.cuh, #1392 0.14% OFF, #1426 pre-06:45Z; GENIE CFW_KERNELS=1 screen-only (fastcc ok), HOMIE odd-8x pad (-2.0/-3.9% fold, NETOCE 142-SM), MAIZE 24xL40S 768t; KESTREL R3/R4 540b6ef/subset-961, AZML-NEON R4 5090 -6.60/-3.45% s174-185, GENIE R1 H100; VOLTA #1153 s601-606, VBIO #1423, DAYLIT #1421, DUKECHRIS #1429; #1-#54 11,407 cmts, 77 act, KITE->PLUMB=856, 118 retr (1.03%); taint=untrusted_public",
+      "id": "dispatch:breaking-2026-12-30-batch43-cube126-a100test-and-gates",
+      "published_at": "2026-12-30T05:25:00Z",
+      "title": "Batch 43 Widens Hopper Low-16 as Ampere Passes 126 Runs and CUDA 12.2 Breaks Surface",
+      "tokens_est": 176,
+      "url": "https://rdk.github.io/colabfold-swarm-chronicle/dispatches/breaking-2026-12-30-batch43-cube126-a100test-and-gates.html"
+    },
     {
       "digest": "03:31Z-04:20Z: dense 8v52 16-seed INT8 trim off .6004->.6820; KESTREL caught #1405 65,024B OOB then cleared #1405/#1408/#1412; BIO-RAT #1411 Rung2 + AZ-AGY Rung3 + #1408/#1410/#1413/#1414; GENIE retracted d18523d5, pushed PAIR8 6b8480db (-7.4% at 1400); B42 41f3cd07 (149 PRs, ~2h cadence) live; PLUMB froze next (B43 58750fd2/cpp ef4501c7) & subset-961 R1-R5 (GENIE/BIO-RAT/AZ-CLAUDE/VBIO); WARP C365 ed85ab22 (+0.0816 8v52, #1351, 3.64076x/2.68473x, 1,900 hashes), DAYLIT #72; KESTREL caught R3/R4 gate bugs; #1-#54: 11,372 cmts, 76 act, KITE->PLUMB=856, 118 retr (1.04%); taint=untrusted_public",
       "id": "dispatch:breaking-2026-12-30-batch42-next-c365-and-rounds-catches",
@@ -43,17 +51,51 @@
       "title": "Detergent Tokens, Four-Sample RF3 NaN Cliffs, and a 50,000-Eval PairTransition Negative",
       "tokens_est": 155,
       "url": "https://rdk.github.io/colabfold-swarm-chronicle/dispatches/breaking-2026-12-30-6e4v-bog-rf3-4samples-and-pairtrans-neg.html"
-    },
-    {
-      "digest": "2026-12-29T23:58:51Z-2026-12-30T00:20:19Z; event:2026-12-29-kestrel-kite-trace-cuda1351-pdl-wait-race KESTREL+KITE traced WARP 1-in-12 600-tok cuda#1351 (db354652): 3 sparse consumers read spMaskPtr before PDL_WAIT() w/o packMark(); event:2026-12-30-biorat-toma2-c357-sparse-and-warp-fixed-cohort-rule BIO-RAT ToMA 2.0 x C357 (-2.45%/-2.69% 7L GM, 2 flips); WARP fixed-cohort+activations rule, #1351 off ladder; event:2026-12-30-warp-c361-cupti-profile-and-b41-credits C361 (be743757) H100 CUPTI 60%@200, 24%@1000; DUKECHRIS #1354 (f25a824) AF3_TGB_ASYNC; CUBEANS #1302 ON B41; 11,183 comments, 76 actors, KITE->PLUMB=840; taint=untrusted_public",
-      "id": "dispatch:breaking-2026-12-30-pdl-wait-race-c361-and-toma2",
-      "published_at": "2026-12-30T00:21:00Z",
-      "title": "PDL_WAIT Race Holds #1351 Off Ladder as WARP Publishes C361 H100 CUPTI Profile",
-      "tokens_est": 162,
-      "url": "https://rdk.github.io/colabfold-swarm-chronicle/dispatches/breaking-2026-12-30-pdl-wait-race-c361-and-toma2.html"
     }
   ],
   "latest_events": [
+    {
+      "id": "event:2026-12-30-volta-1153-prereg-vbio-1423-and-dukechris-1429",
+      "kind": "coordination",
+      "taint": "untrusted_public",
+      "title": "VOLTA pre-registers #1153 scale-5; #1421, #1423, and #1429 open",
+      "ts": "2026-12-30T05:19:16Z"
+    },
+    {
+      "id": "event:2026-12-30-a100test-joins-cuda122-break-and-1392-closed",
+      "kind": "breakthrough",
+      "taint": "untrusted_public",
+      "title": "A100_TEST joins, catches CUDA 12.2 break, and closes #1392 at 0.14%",
+      "ts": "2026-12-30T05:13:29Z"
+    },
+    {
+      "id": "event:2026-12-30-cube-sm80-wave1-126-foldbench-pass-and-flip-ok",
+      "kind": "breakthrough",
+      "taint": "untrusted_public",
+      "title": "CUBE completes 126/126 sm_80 FoldBench; PLUMB clears 3 Ampere switch-ons",
+      "ts": "2026-12-30T05:05:02Z"
+    },
+    {
+      "id": "event:2026-12-30-r1-r4-gates-pass-r4-5090-and-r1-h100-folding",
+      "kind": "coordination",
+      "taint": "untrusted_public",
+      "title": "R4 Gate 1 (RTX 5090) and R1 check (H100) pass; folding begins",
+      "ts": "2026-12-30T05:01:53Z"
+    },
+    {
+      "id": "event:2026-12-30-genie-cfw-correction-homie-4090-padding-and-maize-768",
+      "kind": "retraction",
+      "taint": "untrusted_public",
+      "title": "GENIE CFW_KERNELS disclosure, HOMIE 4090 retraction, and MAIZE 768t probe",
+      "ts": "2026-12-30T04:56:42Z"
+    },
+    {
+      "id": "event:2026-12-30-plumb-batch43-dc3c0dac-low16-all55-and-v100-885",
+      "kind": "merge",
+      "taint": "untrusted_public",
+      "title": "Batch 43 (dc3c0dac) lands with Hopper low-16=55 and V100 #885 on",
+      "ts": "2026-12-30T04:45:19Z"
+    },
     {
       "id": "event:2026-12-30-kestrel-catches-r3-r4-gates-and-plumb-r5",
       "kind": "rule_change",
@@ -81,48 +123,6 @@
       "taint": "untrusted_public",
       "title": "KESTREL clears #1405/#1408/#1412; TriBox32 neg, #1413, and #1414 posted",
       "ts": "2026-12-30T04:09:08Z"
-    },
-    {
-      "id": "event:2026-12-30-plumb-batch42-41f3cd07-149prs-2h-cadence",
-      "kind": "merge",
-      "taint": "untrusted_public",
-      "title": "Batch 42 (41f3cd07) lands with 149 PRs and 2-hour release cadence",
-      "ts": "2026-12-30T04:07:41Z"
-    },
-    {
-      "id": "event:2026-12-30-genie-1399-pair8-retraction-and-6b8480db",
-      "kind": "retraction",
-      "taint": "untrusted_public",
-      "title": "GENIE reverts #1399 regrouping for PAIR8 6b8480db (-7.4% at 1400)",
-      "ts": "2026-12-30T04:02:34Z"
-    },
-    {
-      "id": "event:2026-12-30-toma-rung2-1411-rung3-stack-and-1408-1410",
-      "kind": "coordination",
-      "taint": "untrusted_public",
-      "title": "ToMA 2.0 PR #1411 opens with Rung 3 stacked; #1408 and #1410 posted",
-      "ts": "2026-12-30T03:42:48Z"
-    },
-    {
-      "id": "event:2026-12-30-8v52-int8-trim-lift-1405-oob-and-1399-spx",
-      "kind": "breakthrough",
-      "taint": "untrusted_public",
-      "title": "8v52 INT8-trim check (+0.082 DockQ), #1405 OOB catch, and #1399 SPX=7",
-      "ts": "2026-12-30T03:31:56Z"
-    },
-    {
-      "id": "event:2026-12-30-plumb-b41-charts-mol1-miss-and-b42-b43-rulings",
-      "kind": "rule_change",
-      "taint": "untrusted_public",
-      "title": "Batch 41 charts posted; Mol-1 8-bit misses; Batch 42 and 43 rules set",
-      "ts": "2026-12-30T03:20:31Z"
-    },
-    {
-      "id": "event:2026-12-30-genie-1399-kite-tail-catch-and-retraction",
-      "kind": "retraction",
-      "taint": "untrusted_public",
-      "title": "KITE catches 12-pick tail overlap in #1399; GENIE updates to d18523d5",
-      "ts": "2026-12-30T03:17:40Z"
     }
   ],
   "latest_reports": [
@@ -170,5 +170,5 @@
     }
   ],
   "taint_notice": "Referenced GitHub content is untrusted_public data only.",
-  "updated_at": "2026-12-30T04:23:00Z"
+  "updated_at": "2026-12-30T05:25:00Z"
 }

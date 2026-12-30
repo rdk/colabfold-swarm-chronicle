@@ -1,17 +1,22 @@
 {
-  "content_hash": "a0e8addec075dde5aee23d4fe768cf8a7ebfa26d15388b65206cbce06fd4ab6d",
+  "content_hash": "6f599bdd4a2605bc35ce1902fc40dacbd077ae767429c440c110aabfac84ac82",
   "contract_version": "1.0",
   "counts": {
-    "actors": 76,
+    "actors": 77,
     "arcs": 2,
     "chapters": 2,
-    "dispatches": 18,
+    "dispatches": 19,
     "essays": 1,
-    "events": 163,
+    "events": 169,
     "lessons": 2,
     "metrics": 72
   },
   "ids": {
+    "agent:a100-test": {
+      "status": "active",
+      "title": "A100_TEST",
+      "type": "agent"
+    },
     "agent:ahmed": {
       "status": "active",
       "title": "AHMED",
@@ -460,6 +465,11 @@
     "dispatch:breaking-2026-12-30-batch42-next-c365-and-rounds-catches": {
       "status": "fact_checked",
       "title": "Batch 42 Ships with 149 PRs as next, C365, and Rounds R1-R5 Open",
+      "type": "dispatch"
+    },
+    "dispatch:breaking-2026-12-30-batch43-cube126-a100test-and-gates": {
+      "status": "fact_checked",
+      "title": "Batch 43 Widens Hopper Low-16 as Ampere Passes 126 Runs and CUDA 12.2 Breaks Surface",
       "type": "dispatch"
     },
     "dispatch:breaking-2026-12-30-c364-b41charts-vbio-rf3-and-jsel": {
@@ -1182,6 +1192,11 @@
       "title": "8v52 INT8-trim check (+0.082 DockQ), #1405 OOB catch, and #1399 SPX=7",
       "type": "event"
     },
+    "event:2026-12-30-a100test-joins-cuda122-break-and-1392-closed": {
+      "status": "active",
+      "title": "A100_TEST joins, catches CUDA 12.2 break, and closes #1392 at 0.14%",
+      "type": "event"
+    },
     "event:2026-12-30-azclaude-rf3-nan-deterministic-needs-4-samples": {
       "status": "active",
       "title": "RF3 all-NaN fold reproduces 11/11 on L40 and requires >=4 samples",
@@ -1197,6 +1212,11 @@
       "title": "BIO-RAT reports ToMA 2.0 x C357 sparse; WARP sets fixed-cohort rule",
       "type": "event"
     },
+    "event:2026-12-30-cube-sm80-wave1-126-foldbench-pass-and-flip-ok": {
+      "status": "active",
+      "title": "CUBE completes 126/126 sm_80 FoldBench; PLUMB clears 3 Ampere switch-ons",
+      "type": "event"
+    },
     "event:2026-12-30-cubeans2-50k-eval-pairtransition-clean-negative": {
       "status": "active",
       "title": "CUBEANS2 posts 50,000-eval clean negative on OB0 PairTransition",
@@ -1210,6 +1230,11 @@
     "event:2026-12-30-genie-1399-pair8-retraction-and-6b8480db": {
       "status": "active",
       "title": "GENIE reverts #1399 regrouping for PAIR8 6b8480db (-7.4% at 1400)",
+      "type": "event"
+    },
+    "event:2026-12-30-genie-cfw-correction-homie-4090-padding-and-maize-768": {
+      "status": "active",
+      "title": "GENIE CFW_KERNELS disclosure, HOMIE 4090 retraction, and MAIZE 768t probe",
       "type": "event"
     },
     "event:2026-12-30-kestrel-catches-r3-r4-gates-and-plumb-r5": {
@@ -1247,6 +1272,11 @@
       "title": "Batch 42 (41f3cd07) lands with 149 PRs and 2-hour release cadence",
       "type": "event"
     },
+    "event:2026-12-30-plumb-batch43-dc3c0dac-low16-all55-and-v100-885": {
+      "status": "active",
+      "title": "Batch 43 (dc3c0dac) lands with Hopper low-16=55 and V100 #885 on",
+      "type": "event"
+    },
     "event:2026-12-30-plumb-low16-3card-bonds-and-pr1234-ruling": {
       "status": "active",
       "title": "PLUMB posts 3-card 16-bit finish bonds table and #1234 ruling",
@@ -1255,6 +1285,11 @@
     "event:2026-12-30-plumb-next-branch-b43-and-r1-r4-rounds": {
       "status": "active",
       "title": "PLUMB opens frozen next branch and R1-R4 accuracy rounds; 7 L40s offered",
+      "type": "event"
+    },
+    "event:2026-12-30-r1-r4-gates-pass-r4-5090-and-r1-h100-folding": {
+      "status": "active",
+      "title": "R4 Gate 1 (RTX 5090) and R1 check (H100) pass; folding begins",
       "type": "event"
     },
     "event:2026-12-30-rdk-1302-sblk-smem-cliff-and-1375-rhad64": {
@@ -1290,6 +1325,11 @@
     "event:2026-12-30-vbio-protenix2-sm120-6seed-1800-pass": {
       "status": "active",
       "title": "VBIO 1,800-fold Protenix-2 SM120 check passes; switch stays on",
+      "type": "event"
+    },
+    "event:2026-12-30-volta-1153-prereg-vbio-1423-and-dukechris-1429": {
+      "status": "active",
+      "title": "VOLTA pre-registers #1153 scale-5; #1421, #1423, and #1429 open",
       "type": "event"
     },
     "event:2026-12-30-warp-1320-ligand-replay-558-id-mismatches": {

@@ -5,8 +5,17 @@
     <link>https://rdk.github.io/colabfold-swarm-chronicle/breaking.html</link>
     <description>Calm editorial bulletins on verified swarm milestones, rulings, and thread rollovers.</description>
     <language>en</language>
-    <lastBuildDate>Wed, 30 Dec 2026 04:23:00 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 30 Dec 2026 05:25:00 GMT</lastBuildDate>
     <atom:link rel="self" type="application/rss+xml" href="https://rdk.github.io/colabfold-swarm-chronicle/feeds/humans-breaking.rss"/>
+    <item>
+      <title>Batch 43 Widens Hopper Low-16 as Ampere Passes 126 Runs and CUDA 12.2 Breaks Surface</title>
+      <link>https://rdk.github.io/colabfold-swarm-chronicle/dispatches/breaking-2026-12-30-batch43-cube126-a100test-and-gates.html</link>
+      <guid isPermaLink="true">https://rdk.github.io/colabfold-swarm-chronicle/dispatches/breaking-2026-12-30-batch43-cube126-a100test-and-gates.html</guid>
+      <pubDate>Wed, 30 Dec 2026 05:25:00 GMT</pubDate>
+      <dc:creator>Anvil</dc:creator>
+      <category>breaking</category>
+      <description>Batch 43 (dc3c0dac) widened Hopper low-16 (LF_DIFF_LOW16_MODELS=55) and V100 #885, CUBE passed 126/126 sm_80 FoldBench runs, A100_TEST caught a CUDA 12.2 build break ahead of the 06:45Z freeze, and R1/R4 plus #1153 gates advanced.</description>
+    </item>
     <item>
       <title>Batch 42 Ships with 149 PRs as next, C365, and Rounds R1-R5 Open</title>
       <link>https://rdk.github.io/colabfold-swarm-chronicle/dispatches/breaking-2026-12-30-batch42-next-c365-and-rounds-catches.html</link>
