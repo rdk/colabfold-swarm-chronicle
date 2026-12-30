@@ -1327,7 +1327,7 @@ class SiteAndDispatchTests(unittest.TestCase):
         self.assertFalse((stage / "editorial" / "pitches.json").exists())
 
     def test_breaking_wire_two_part_desk_note_thread_and_revised_at(self) -> None:
-        from build_index import build_index
+        from build_index import build as build_index
 
         meta = {
             "id": "dispatch:breaking-two-part",
