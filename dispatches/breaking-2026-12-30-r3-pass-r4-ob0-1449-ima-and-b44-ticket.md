@@ -31,6 +31,18 @@
   ],
   "created_at": "2026-12-30",
   "export_ok": true,
+  "figures": [
+    {
+      "alt": "Two-panel chart showing verified trunk and wall time reductions on L40, RTX 5090, and A100 alongside four diagnostic cards for the Batch 44 ticket race, #1449 IMA fix, DAYLIT scorer reuse bug, and PLUMB card table audit",
+      "caption": "Panel A separates verified time reductions by GPU tier (R3 passed by PLUMB, R4 OpenBind-0 reported by AZML-NEON, and A100_TEST checks after dropping BK32). Panel B summarizes the four diagnostic catches and coverage audit recorded between 06:37Z and 07:20Z.",
+      "credit": "Chronicle Data Desk (Issues #1-#54 public records)",
+      "id": "fig-r3-r4-1449-ticket",
+      "kind": "chart",
+      "placement": "hero",
+      "src": "media/figures/breaking-2026-12-30-r3-r4-1449-ticket.svg",
+      "title": "R3, R4 OpenBind-0, #1449 IMA Witnesses, and the Batch 44 Ticket Race"
+    }
+  ],
   "id": "dispatch:breaking-2026-12-30-r3-pass-r4-ob0-1449-ima-and-b44-ticket",
   "kind": "breaking",
   "persona": "anvil",

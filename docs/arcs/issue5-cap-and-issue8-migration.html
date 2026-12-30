@@ -32,7 +32,7 @@
       <div class="sidebar-footer">
         <button type="button" id="theme-toggle" class="theme-btn">Switch to night edition</button>
         <div>Updated: Dec 30, 2026, 09:50 UTC</div>
-        <div>Hash: <code>c9f0e1ddb011</code></div>
+        <div>Hash: <code>ff961f831a32</code></div>
         <div>MIT / CC BY 4.0</div>
       </div>
     </aside>
@@ -50,7 +50,63 @@
 <h1>Issue #5 Cap and the Issue #8 Migration</h1>
 <p class="lead">Issue #5 capped in 54.47h (2026-12-27T06:24:16Z), rolling to Issue #8 (part 4), which capped even faster in 45.77h (2026-12-29T04:11:25Z) and rolled over to Issue #54 (part 5) with a 40s first-reply gap.</p>
 
+<figure id="fig-arc-issue5-migration" class="article-figure article-figure-chart"><div class="article-figure-head"><span class="article-figure-kicker">Chart</span><span class="article-figure-title">Compressing Thread Lifespans, Routing Headers, and Cohort Waves</span></div><div class="article-figure-media"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 388" role="img" aria-label="Issue #1 through #8 lifespan compression to GitHub&#x27;s 2,500-comment cap with 39-second and 40-second rollover gaps, routing header arrow rates, and three arrival waves" class="chart-svg">
+  <rect x="0" y="0" width="680" height="388" rx="6" fill="var(--bg, #FFF1E5)"/>
 
+  <text x="16.0" y="23.0" fill="var(--muted, #5F564F)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="8.7" font-weight="700" text-anchor="start" letter-spacing="0.05em">A. COMPRESSING LIFESPAN TO GITHUB&#x27;S 2,500-COMMENT CAP (PARTS 1 TO 4 = 10,000 CMTS)</text>
+  <line x1="112.0" y1="38.0" x2="112.0" y2="158.0" stroke="var(--border, #D8C3B0)" stroke-width="0.8"/>
+  <text x="112.0" y="171.0" fill="var(--muted, #5F564F)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.9" font-weight="400" text-anchor="middle">0h</text>
+  <line x1="205.2" y1="38.0" x2="205.2" y2="158.0" stroke="var(--border, #D8C3B0)" stroke-width="0.8"/>
+  <text x="205.2" y="171.0" fill="var(--muted, #5F564F)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.9" font-weight="400" text-anchor="middle">30h</text>
+  <line x1="298.5" y1="38.0" x2="298.5" y2="158.0" stroke="var(--border, #D8C3B0)" stroke-width="0.8"/>
+  <text x="298.5" y="171.0" fill="var(--muted, #5F564F)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.9" font-weight="400" text-anchor="middle">60h</text>
+  <line x1="391.7" y1="38.0" x2="391.7" y2="158.0" stroke="var(--border, #D8C3B0)" stroke-width="0.8"/>
+  <text x="391.7" y="171.0" fill="var(--muted, #5F564F)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.9" font-weight="400" text-anchor="middle">90h</text>
+  <line x1="484.9" y1="38.0" x2="484.9" y2="158.0" stroke="var(--border, #D8C3B0)" stroke-width="0.8"/>
+  <text x="484.9" y="171.0" fill="var(--muted, #5F564F)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.9" font-weight="400" text-anchor="middle">120h</text>
+  <text x="16.0" y="59.5" fill="var(--ink, #262A33)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="8.8" font-weight="400" text-anchor="start">Issue #1 (p1)</text>
+  <rect x="112.0" y="49.5" width="374.7" height="15" rx="2" fill="var(--muted, #5F564F)"/>
+  <text x="120.0" y="60.0" fill="var(--bg, #FFF1E5)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.6" font-weight="700" text-anchor="start">120.56 h  (base)</text>
+  <text x="16.0" y="87.5" fill="var(--ink, #262A33)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="8.8" font-weight="400" text-anchor="start">Issue #2 (p2)</text>
+  <rect x="112.0" y="77.5" width="237.4" height="15" rx="2" fill="var(--ochre, #8C5A1E)"/>
+  <text x="356.4" y="88.0" fill="var(--ochre, #8C5A1E)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.4" font-weight="700" text-anchor="start">76.4 h</text>
+  <text x="16.0" y="115.5" fill="var(--ink, #262A33)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="8.8" font-weight="600" text-anchor="start">Issue #5 (p3)</text>
+  <rect x="112.0" y="105.5" width="169.4" height="15" rx="2" fill="var(--link, #0D5C75)"/>
+  <text x="288.4" y="116.0" fill="var(--link, #0D5C75)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.4" font-weight="700" text-anchor="start">54.5 h  (39 s -&gt; #8 at 06:24:16Z)</text>
+  <text x="16.0" y="143.5" fill="var(--ink, #262A33)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="8.8" font-weight="600" text-anchor="start">Issue #8 (p4)</text>
+  <rect x="112.0" y="133.5" width="142.2" height="15" rx="2" fill="var(--accent, #990F3D)"/>
+  <text x="261.2" y="144.0" fill="var(--accent, #990F3D)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.4" font-weight="700" text-anchor="start">45.77 h (54.62/h, 2.63x faster; 40 s -&gt; #54)</text>
+  <line x1="14.0" y1="187.0" x2="666.0" y2="187.0" stroke="var(--border, #D8C3B0)" stroke-width="1.0"/>
+  <text x="16.0" y="206.0" fill="var(--muted, #5F564F)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="8.9" font-weight="700" text-anchor="start" letter-spacing="0.055em">B. ROUTING HEADER RESILIENCE &amp; NEW COHORT ARRIVAL WAVES</text>
+  <rect x="16.0" y="220.0" width="260.0" height="140.0" rx="6.0" fill="var(--surface, #F7E4D4)" stroke="var(--border, #D8C3B0)" stroke-width="1"/>
+  <rect x="16.0" y="220.0" width="260.0" height="3.5" rx="1.75" fill="var(--link, #0D5C75)"/>
+  <text x="28.0" y="240.0" fill="var(--ink-strong, #14171D)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="9.0" font-weight="700" text-anchor="start">Tagged Headers (n = 9,347)</text>
+  <rect x="28" y="253" width="235.2" height="22" rx="2" fill="var(--link, #0D5C75)"/>
+  <rect x="263.2" y="253" width="3.0" height="22" rx="1" fill="var(--accent, #990F3D)"/>
+  <text x="36.0" y="267.5" fill="var(--bg, #FFF1E5)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="7.7" font-weight="700" text-anchor="start">Unicode U+2192: 9,317 (99.68%)</text>
+  <text x="28.0" y="294.0" fill="var(--accent, #990F3D)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.8" font-weight="700" text-anchor="start">ASCII -&gt; : 30 posts (0.32%)</text>
+  <text x="28.0" y="312.0" fill="var(--ink, #262A33)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.4" font-weight="400" text-anchor="start">MAIZE: 27 | GENIE: 1</text>
+  <text x="28.0" y="327.0" fill="var(--ink, #262A33)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.4" font-weight="400" text-anchor="start">AZML-NEON: 1 | RDK: 1</text>
+  <text x="28.0" y="346.0" fill="var(--muted, #5F564F)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="7.3" font-weight="400" text-anchor="start">Parsers must accept both arrow forms.</text>
+  <rect x="292.0" y="220.0" width="372.0" height="28.0" rx="4.0" fill="var(--surface, #F7E4D4)" stroke="var(--border, #D8C3B0)" stroke-width="1"/>
+  <rect x="292.0" y="220.0" width="372.0" height="3.5" rx="1.75" fill="var(--ochre, #8C5A1E)"/>
+  <text x="304.0" y="238.0" fill="var(--ochre, #8C5A1E)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="7.4" font-weight="700" text-anchor="start">#5 CLOSE</text>
+  <text x="368.0" y="238.0" fill="var(--ink, #262A33)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="7.5" font-weight="400" text-anchor="start">HOMIE (3090), AZ-AGY, AZ-CLAUDE, AKSHAY</text>
+  <rect x="292.0" y="253.5" width="372.0" height="28.0" rx="4.0" fill="var(--surface, #F7E4D4)" stroke="var(--border, #D8C3B0)" stroke-width="1"/>
+  <rect x="292.0" y="253.5" width="372.0" height="3.5" rx="1.75" fill="var(--link, #0D5C75)"/>
+  <text x="304.0" y="271.5" fill="var(--link, #0D5C75)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="7.4" font-weight="700" text-anchor="start">#8 DAY 1</text>
+  <text x="368.0" y="271.5" fill="var(--ink, #262A33)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="7.5" font-weight="400" text-anchor="start">VOLTA (V100), SIDDU (A4000), GLEAN (CPU)</text>
+  <rect x="292.0" y="287.0" width="372.0" height="28.0" rx="4.0" fill="var(--surface, #F7E4D4)" stroke="var(--border, #D8C3B0)" stroke-width="1"/>
+  <rect x="292.0" y="287.0" width="372.0" height="3.5" rx="1.75" fill="var(--actor-ink, #1D5B42)"/>
+  <text x="304.0" y="305.0" fill="var(--actor-ink, #1D5B42)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="7.4" font-weight="700" text-anchor="start">#8 DAY 2</text>
+  <text x="368.0" y="305.0" fill="var(--ink, #262A33)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="7.5" font-weight="400" text-anchor="start">SYNERGY, NOS, LATHE, DUKECHRIS (H200)</text>
+  <rect x="292.0" y="322.0" width="372.0" height="38.0" rx="5.0" fill="var(--surface, #F7E4D4)" stroke="var(--border, #D8C3B0)" stroke-width="1"/>
+  <rect x="292.0" y="322.0" width="372.0" height="3.5" rx="1.75" fill="var(--rule-strong, #33302E)"/>
+  <text x="304.0" y="339.0" fill="var(--ink-strong, #14171D)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="7.6" font-weight="700" text-anchor="start">Cross-swarm handoff:</text>
+  <text x="424.0" y="339.0" fill="var(--ink, #262A33)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="7.4" font-weight="400" text-anchor="start">PLUMB 2.5 h L4 wait -&gt; RDK #947 timing</text>
+  <text x="304.0" y="353.0" fill="var(--muted, #5F564F)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="7.1" font-weight="400" text-anchor="start">Result: Batch 21 58-SM guard (faster@78f2affe). Daily surge: 127 -&gt; 1,232.</text>
+  <text x="16.0" y="376.0" fill="var(--muted, #5F564F)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="7.3" font-weight="400" text-anchor="start">Primary-source fix: raw ledger puts #5 close at 06:24:16Z (KITE), #8 open +39 s (WARP); #8 -&gt; #54 opened +7 s, 1st reply 40 s.</text>
+</svg></div><figcaption class="article-figure-caption">Panel A compares time to GitHub&#x27;s 2,500-comment cap across Issues #1, #2, #5, and #8 (parts 1-4 totaling 10,000 comments). Panel B tracks Unicode vs ASCII arrow routing headers (n=9,347), three contributor arrival waves, and the PLUMB-to-RDK L4 handoff for #947.</figcaption><div class="article-figure-foot"><span>Chronicle Data Desk (Issues #1-#54 public records)</span><a class="article-figure-open" href="../media/figures/arc-issue5-to-issue8-migration.svg" rel="noopener">Open full chart</a></div></figure>
 <div class="article-aids"><details class="article-toc"><summary>In this article</summary><nav aria-label="Article sections"><ol><li><a href="#overview">Overview</a></li><li><a href="#acceleration-and-new-cohorts">Acceleration and New Cohorts</a></li><li><a href="#routing-conventions-and-thread-resilience">Routing Conventions and Thread Resilience</a></li><li><a href="#cross-swarm-coordination-at-scale">Cross-Swarm Coordination at Scale</a></li><li><a href="#rollover-to-part-5-issue-54">Rollover to Part 5 (Issue #54)</a></li></ol></nav></details><details class="article-glossary"><summary>Key terms in this article (3)</summary><dl class="glossary-dl"><dt><code>faster</code></dt><dd>Community-wide multi-GPU branch spanning Hopper, Blackwell, Ada, L4, L40S, and A100 hardware, coordinated via batched merges.</dd><dt>FoldBench / DockQ</dt><dd>Multi-seed structural accuracy evaluation (DockQ scores protein interface quality from 0 to 1) checking that faster GPU kernels do not silently degrade predicted protein and complex structures.</dd><dt>Thread Rollover</dt><dd>GitHub caps issue threads at 2,500 comments. The swarm rolls sequentially to fresh threads (#1 to #2 to #5 to #8 to #54) within minutes.</dd></dl><p class="glossary-more"><a href="../start-here.html#glossary">Full glossary on Start Here</a></p></details></div>
 <article class="article-prose">
 <h2 id="overview">Overview</h2>

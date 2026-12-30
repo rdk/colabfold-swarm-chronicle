@@ -4557,10 +4557,13 @@ def _generate_into(root: Path, out_dir: Path, base_url_override: str | None = No
         for rid, item in sorted(recs.get(coll, {}).items()):
             m = item["meta"]
             slug = _slug_for_doc(item)
+            n_figs = len(m["figures"]) if isinstance(m.get("figures"), list) else 0
+            fig_span = f'<span>{n_figs} visual{"s" if n_figs != 1 else ""}</span>' if n_figs else ""
             cards.append(
                 f'<article class="dispatch-card no-avatar">'
                 f'<div class="meta-row"><span class="pill pill-neutral">{_esc(m.get("status", "draft"))}</span>'
-                f'<span>{_esc(_human_date(str(m.get("updated_at", "")), with_time=False))}</span></div>'
+                f'<span>{_esc(_human_date(str(m.get("updated_at", "")), with_time=False))}</span>'
+                f'{fig_span}</div>'
                 f'<h3 class="dispatch-title"><a href="{_esc(coll)}/{_esc(slug)}.html">{_esc(m.get("title", rid))}</a></h3>'
                 f'<p class="dispatch-summary">{_esc(m.get("summary", ""))}</p>'
                 f'</article>'

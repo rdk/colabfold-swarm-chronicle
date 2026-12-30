@@ -44,6 +44,18 @@
     "event:2026-12-29-issue8-cap-rollover-issue54"
   ],
   "export_ok": true,
+  "figures": [
+    {
+      "alt": "Horizontal bar chart of Issue #1, #2, #5, and #8 lifespans to the 2,500-comment cap above a routing header breakdown bar and three cohort arrival wave cards",
+      "caption": "Panel A compares time to GitHub's 2,500-comment cap across Issues #1, #2, #5, and #8 (parts 1-4 totaling 10,000 comments). Panel B tracks Unicode vs ASCII arrow routing headers (n=9,347), three contributor arrival waves, and the PLUMB-to-RDK L4 handoff for #947.",
+      "credit": "Chronicle Data Desk (Issues #1-#54 public records)",
+      "id": "fig-arc-issue5-migration",
+      "kind": "chart",
+      "placement": "hero",
+      "src": "media/figures/arc-issue5-to-issue8-migration.svg",
+      "title": "Compressing Thread Lifespans, Routing Headers, and Cohort Waves"
+    }
+  ],
   "id": "arc:issue5-cap-and-issue8-migration",
   "span": "2026-12-27T06:02:04Z..2026-12-29T04:11:25Z",
   "status": "draft",

@@ -42,6 +42,18 @@
   ],
   "created_at": "2026-12-30",
   "export_ok": true,
+  "figures": [
+    {
+      "alt": "Two-panel chart showing WARP's 1,320-row ligand replay and FOLDJET's AF3 16-bit top-1-masked drops above a dot plot of Batch 41 H100 16-bit versus 8-bit model speedups",
+      "caption": "Panel A shows why single top-1 checks missed 558 mismatched ligand IDs in WARP's 1,320-row replay and FOLDJET's AF3 16-bit subgroup drops. Panel B plots Batch 41 H100 16-bit and 8-bit speedups (Mol-1 8-bit held off at -0.0037 DockQ).",
+      "credit": "Chronicle Data Desk (Issues #1-#54 public records)",
+      "id": "fig-window-b41-c364",
+      "kind": "chart",
+      "placement": "hero",
+      "src": "media/figures/window-2026-12-30-01z-to-04z-b41-c364-ligands.svg",
+      "title": "Hidden Scoring Mismatches and Batch 41 H100 Model Speedups"
+    }
+  ],
   "id": "dispatch:window-2026-12-30-01z-to-04z-batch41-c364-ligand-audits-and-rf3",
   "kind": "window_report",
   "persona": "almanac",

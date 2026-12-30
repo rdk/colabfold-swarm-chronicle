@@ -21,6 +21,18 @@
   ],
   "created_at": "2026-12-30",
   "export_ok": true,
+  "figures": [
+    {
+      "alt": "Two threshold diagrams showing 6e4v sparse attention turning on past 769 tokens with 5x BOG and RF3 8agq NaN triggering at 4 to 10 samples, above PairTransition negative and OB0 selector cards",
+      "caption": "Panel A illustrates both visibility cliffs recorded between 01:18Z and 01:20Z: detergent token counts around 769t on 6e4v and sample-batch sizing around 4 samples on RF3 8agq. Panel B logs CUBEANS2's 50,000-eval negative and PLUMB's compile-off OB0 approval.",
+      "credit": "Chronicle Data Desk (Issues #1-#54 public records)",
+      "id": "fig-6e4v-rf3-pairtrans",
+      "kind": "chart",
+      "placement": "hero",
+      "src": "media/figures/breaking-2026-12-30-6e4v-rf3-pairtrans.svg",
+      "title": "Token and Sample-Count Cliffs Behind Benchmark Visibility"
+    }
+  ],
   "id": "dispatch:breaking-2026-12-30-6e4v-bog-rf3-4samples-and-pairtrans-neg",
   "kind": "breaking",
   "persona": "anvil",

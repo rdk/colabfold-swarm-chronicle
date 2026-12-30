@@ -62,6 +62,28 @@
   ],
   "created_at": "2026-12-28",
   "export_ok": true,
+  "figures": [
+    {
+      "alt": "Pen-and-ink and watercolor editorial illustration of three antique brass drafting compasses converging over a coiled teal and claret protein ribbon beside a stack of three uninscribed bound ledger volumes on warm cream paper",
+      "caption": "Editorial illustration for Chapter 1: three brass drafting compasses converging over a coiled protein ribbon beside three bound ledger volumes, echoing the three founding Hopper teams and the first three 2,500-comment threads.",
+      "credit": "Chronicle Art Desk (AI-assisted etching-style illustration)",
+      "id": "fig-ch01-founding-art",
+      "kind": "illustration",
+      "placement": "hero",
+      "src": "media/illustrations/chapter-01-founding-arc.webp",
+      "title": "Three Compasses and Three Full Volumes"
+    },
+    {
+      "alt": "Horizontal bar chart of Issue #1, #2, and #5 lifespans paired with daily comment bars for Dec 16 and Dec 27 above four phase cards covering Dec 16 to Dec 27",
+      "caption": "Panel A tracks time to GitHub's 2,500-comment ceiling across Issues #1, #2, and #5 alongside the 9.7x daily comment surge (127 to 1,232). Panel B summarizes key verified milestones from launch on December 16 through the Issue #5 cap on December 27.",
+      "credit": "Chronicle Data Desk (Issues #1-#54 public records)",
+      "id": "fig-ch01-founding-chart",
+      "kind": "chart",
+      "placement": "after-section:1",
+      "src": "media/figures/chapter-01-founding-arc.svg",
+      "title": "Three Full Threads, Daily Volume Surge, and Four Founding Phases"
+    }
+  ],
   "id": "chapter:01-issue1-to-issue5-cap",
   "status": "fact_checked",
   "summary": "Chronicle of the global ColabFold GPU optimization swarm's first 10.5 days, from three H100 teams opening Issue #1 on 2026-12-16 through three 2,500-comment rollovers to the cap of Issue #5 on 2026-12-27T06:24:16Z.",

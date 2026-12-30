@@ -32,6 +32,18 @@
   ],
   "created_at": "2026-12-29",
   "export_ok": true,
+  "figures": [
+    {
+      "alt": "Two-panel chart showing Ada L4 and L40 diffusion reductions and Mol-1 FP8 plane audit counts above a 2x2 A100 RF3 factorial grid highlighting the missing (0,1) cell and three other blind spots",
+      "caption": "Panel A reports Ada L4 and L40 diffusion reductions alongside VBIO's revised Mol-1 FP8 plane count after KITE split 71 K>=C planes. Panel B maps the 2x2 A100 RF3 factorial where (0,1) remained unrun despite 2,700 folds in the other arms, alongside three additional catches.",
+      "credit": "Chronicle Data Desk (Issues #1-#54 public records)",
+      "id": "fig-b40-b41-blindspots",
+      "kind": "chart",
+      "placement": "hero",
+      "src": "media/figures/window-2026-12-29-19z-to-22z-b40-b41-blindspots.svg",
+      "title": "Ada Diffusion Reductions, Mol-1 Plane Audit, and the Missing (0,1) Factorial Arm"
+    }
+  ],
   "id": "dispatch:window-2026-12-29-19z-to-22z-b40-b41-and-blind-spots",
   "key_metrics": [],
   "kind": "window_report",

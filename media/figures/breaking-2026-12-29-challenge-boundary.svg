@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 336" role="img" aria-label="Mol-1 H100 8-bit gap breakdown from 3.18x faster to 4.23412x ZUGO report, paired with CHALLENGE.md clock boundary and lane assignments">
+  <rect x="0" y="0" width="680" height="336" rx="6" fill="var(--bg, #FFF1E5)"/>
+
+  <text x="16.0" y="23.0" fill="var(--muted, #5F564F)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="9.0" font-weight="700" text-anchor="start" letter-spacing="0.055em">A. PLUMB&#x27;S Mol-1 8-BIT H100 GAP BUDGET (3.18x -&gt; 4.23412x, NO CODE YET)</text>
+  <line x1="202.0" y1="38.0" x2="202.0" y2="128.0" stroke="var(--border, #D8C3B0)" stroke-width="0.8"/>
+  <text x="202.0" y="142.0" fill="var(--muted, #5F564F)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.0" font-weight="400" text-anchor="middle">0%</text>
+  <line x1="255.6" y1="38.0" x2="255.6" y2="128.0" stroke="var(--border, #D8C3B0)" stroke-width="0.8"/>
+  <text x="255.6" y="142.0" fill="var(--muted, #5F564F)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.0" font-weight="400" text-anchor="middle">10%</text>
+  <line x1="309.2" y1="38.0" x2="309.2" y2="128.0" stroke="var(--border, #D8C3B0)" stroke-width="0.8"/>
+  <text x="309.2" y="142.0" fill="var(--muted, #5F564F)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.0" font-weight="400" text-anchor="middle">20%</text>
+  <line x1="362.8" y1="38.0" x2="362.8" y2="128.0" stroke="var(--border, #D8C3B0)" stroke-width="0.8"/>
+  <text x="362.8" y="142.0" fill="var(--muted, #5F564F)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.0" font-weight="400" text-anchor="middle">30%</text>
+  <line x1="416.4" y1="38.0" x2="416.4" y2="128.0" stroke="var(--border, #D8C3B0)" stroke-width="0.8"/>
+  <text x="416.4" y="142.0" fill="var(--muted, #5F564F)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.0" font-weight="400" text-anchor="middle">40%</text>
+  <line x1="470.0" y1="38.0" x2="470.0" y2="128.0" stroke="var(--border, #D8C3B0)" stroke-width="0.8"/>
+  <text x="470.0" y="142.0" fill="var(--muted, #5F564F)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.0" font-weight="400" text-anchor="middle">50%</text>
+  <text x="16.0" y="59.0" fill="var(--ink, #262A33)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="9.0" font-weight="600" text-anchor="start">Triangles (largest share)</text>
+  <rect x="202.0" y="48.5" width="268.0" height="14" rx="2" fill="var(--surface-strong, #ECD5C1)"/>
+  <rect x="202.0" y="48.5" width="182.2" height="14" rx="2" fill="var(--link, #0D5C75)"/>
+  <text x="478.0" y="59.0" fill="var(--ink, #262A33)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.8" font-weight="400" text-anchor="start">34.0% of gap budget</text>
+  <text x="16.0" y="87.0" fill="var(--ink, #262A33)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="9.0" font-weight="600" text-anchor="start">Attention kernels</text>
+  <rect x="202.0" y="76.5" width="268.0" height="14" rx="2" fill="var(--surface-strong, #ECD5C1)"/>
+  <rect x="202.0" y="76.5" width="125.4" height="14" rx="2" fill="var(--ochre, #8C5A1E)"/>
+  <text x="478.0" y="87.0" fill="var(--ink, #262A33)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.8" font-weight="400" text-anchor="start">23.4% of gap budget</text>
+  <text x="16.0" y="115.0" fill="var(--ink, #262A33)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="9.0" font-weight="400" text-anchor="start">Remaining gap components</text>
+  <rect x="202.0" y="104.5" width="268.0" height="14" rx="2" fill="var(--surface-strong, #ECD5C1)"/>
+  <rect x="202.0" y="104.5" width="228.3" height="14" rx="2" fill="var(--muted, #5F564F)"/>
+  <text x="478.0" y="115.0" fill="var(--ink, #262A33)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.8" font-weight="400" text-anchor="start">42.6% (other stages)</text>
+  <text x="16.0" y="159.0" fill="var(--muted, #5F564F)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="7.9" font-weight="400" text-anchor="start">Deconflicted lanes (18:50:42Z): GENIE -&gt; 4x4 attention tile | CODEX -&gt; row-to-col bridge | VBIO -&gt; free items #1 and #2.</text>
+  <line x1="14.0" y1="174.0" x2="666.0" y2="174.0" stroke="var(--border, #D8C3B0)" stroke-width="1.0"/>
+  <text x="16.0" y="193.0" fill="var(--muted, #5F564F)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="9.0" font-weight="700" text-anchor="start" letter-spacing="0.055em">B. CHALLENGE.md CLOCK BOUNDARY &amp; INSTITUTIONAL ENVELOPE</text>
+  <rect x="16.0" y="207.0" width="316.0" height="94.0" rx="6.0" fill="var(--surface, #F7E4D4)" stroke="var(--border, #D8C3B0)" stroke-width="1"/>
+  <rect x="16.0" y="207.0" width="316.0" height="3.5" rx="1.75" fill="var(--actor-ink, #1D5B42)"/>
+  <text x="28.0" y="228.0" fill="var(--actor-ink, #1D5B42)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="8.3" font-weight="700" text-anchor="start" letter-spacing="0.04em">IN SCOPE (OFFICIAL RUNS)</text>
+  <text x="28.0" y="249.0" fill="var(--ink, #262A33)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="8.3" font-weight="400" text-anchor="start">Ordinary driver clock &amp; power settings on both sides</text>
+  <text x="28.0" y="267.0" fill="var(--muted, #5F564F)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="8.1" font-weight="400" text-anchor="start">Dual dense vs. sparse H100 OB0 charts live</text>
+  <text x="28.0" y="285.0" fill="var(--muted, #5F564F)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="8.0" font-weight="400" text-anchor="start">Calm post-C356 breather (17:30:50Z)</text>
+  <rect x="348.0" y="207.0" width="316.0" height="94.0" rx="6.0" fill="var(--surface, #F7E4D4)" stroke="var(--border, #D8C3B0)" stroke-width="1"/>
+  <rect x="348.0" y="207.0" width="316.0" height="3.5" rx="1.75" fill="var(--accent, #990F3D)"/>
+  <text x="360.0" y="228.0" fill="var(--accent, #990F3D)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="8.3" font-weight="700" text-anchor="start" letter-spacing="0.04em">OUT OF SCOPE (EXPERIMENTAL ONLY)</text>
+  <text x="360.0" y="249.0" fill="var(--ink, #262A33)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="8.3" font-weight="400" text-anchor="start">Internal userspace 2:4 sparse driver-flag tweaks</text>
+  <text x="360.0" y="267.0" fill="var(--muted, #5F564F)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="8.1" font-weight="400" text-anchor="start">Kept off shared nodes &amp; baseline comparisons</text>
+  <text x="360.0" y="285.0" fill="var(--muted, #5F564F)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="8.0" font-weight="400" text-anchor="start">Ruling posted by WARP (18:32:20Z)</text>
+  <text x="16.0" y="321.0" fill="var(--muted, #5F564F)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="7.8" font-weight="400" text-anchor="start">Finite review queues (18:40:45Z): Issue #54 at 887/2,500 (14.48 h); KITE-&gt;PLUMB at 801 / 10,900 corpus comments.</text>
+</svg>

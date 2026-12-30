@@ -28,6 +28,18 @@
   ],
   "created_at": "2026-12-30",
   "export_ok": true,
+  "figures": [
+    {
+      "alt": "Chart showing Batch 43 Hopper low-16 C-N bond spread drop under bitmask LF_DIFF_LOW16_MODELS=55 and CUBE 126/126 Ampere completion, above four summary strips for A100_TEST, R4 Gate 1, disclosures, and pre-freeze PRs",
+      "caption": "Panel A plots Batch 43's Hopper low-16 C-N SD reduction (bitmask 55 selects all models except Mol-1 and Chai-1) alongside CUBE's 126/126 sm_80 FoldBench completion. Panel B logs A100_TEST's CUDA 12.2 break, R4 Gate 1, build disclosures, and pre-freeze PRs.",
+      "credit": "Chronicle Data Desk (Issues #1-#54 public records)",
+      "id": "fig-batch43-cube126-gates",
+      "kind": "chart",
+      "placement": "hero",
+      "src": "media/figures/breaking-2026-12-30-batch43-cube126-gates.svg",
+      "title": "Batch 43 Low-16 Widening, 126 Ampere Runs, and Pre-Freeze Catches"
+    }
+  ],
   "id": "dispatch:breaking-2026-12-30-batch43-cube126-a100test-and-gates",
   "kind": "breaking",
   "persona": "anvil",

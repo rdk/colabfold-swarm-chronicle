@@ -37,6 +37,28 @@
   ],
   "created_at": "2026-12-29",
   "export_ok": true,
+  "figures": [
+    {
+      "alt": "Pen-and-ink and watercolor editorial illustration of a brass pocket chronometer, a teal and claret ribbon crossing a fine line, a folded helix, a magnifying loupe, and an empty two-pan brass balance on warm cream paper",
+      "caption": "Editorial illustration for the December 29 day recap: an unnumbered pocket chronometer, a teal and claret ribbon crossing a threshold, a brass magnifying glass, and an empty assay balance on warm cream newsprint.",
+      "credit": "Chronicle Art Desk (AI-assisted etching-style illustration)",
+      "id": "fig-dec29-recap-art",
+      "kind": "illustration",
+      "placement": "hero",
+      "src": "media/illustrations/editorial-2026-12-29-day-recap.webp",
+      "title": "Crossing the Line, Keeping the Balance"
+    },
+    {
+      "alt": "Dot plot of WARP C356 and C357 unmerged H100 speed checkpoints against 2.61x and 3.87x targets plus separate Mol-1 8-bit points above four December 29 ledger summary cards",
+      "caption": "Panel A plots unmerged H100 OpenBind-0 checkpoints C356 and C357 against the 2.61x and 3.87x targets (accuracy chart ends at C352) alongside the separate Mol-1 no-code report (4.23412x). Panel B summarizes thread compression, queue throughput, review edges, and ranked credits as of 18:40Z.",
+      "credit": "Chronicle Data Desk (Issues #1-#54 public records)",
+      "id": "fig-dec29-recap-ledger",
+      "kind": "chart",
+      "placement": "after-section:1",
+      "src": "media/figures/editorial-2026-12-29-day-recap-ledger.svg",
+      "title": "December 29 H100 Checkpoints and Institutional Ledger"
+    }
+  ],
   "id": "dispatch:editorial-2026-12-29-day-recap",
   "key_metrics": [
     "metric:2026-12-29-global-issue8-final-cap-2500",

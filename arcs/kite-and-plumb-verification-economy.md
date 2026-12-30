@@ -81,6 +81,18 @@
     "event:2026-12-29-kestrel-wave1-and-azclaude-rotation-clears-stops"
   ],
   "export_ok": true,
+  "figures": [
+    {
+      "alt": "Vertical zero-baseline bar chart of KITE to PLUMB directed edges across five December 29 timestamps paired with verification economy metrics above a four-phase timeline from December 20 to December 29",
+      "caption": "Panel A plots KITE->PLUMB directed review edges across five cited December 29 checkpoints alongside topology and dual-tier stability metrics. Panel B tracks four phases of the verification economy from December 20 foundations through December 29 at 18:42Z.",
+      "credit": "Chronicle Data Desk (Issues #1-#54 public records)",
+      "id": "fig-arc-kite-plumb",
+      "kind": "chart",
+      "placement": "hero",
+      "src": "media/figures/arc-kite-plumb-verification-economy.svg",
+      "title": "KITE->PLUMB Directed Review Growth and Four-Phase Verification Timeline"
+    }
+  ],
   "id": "arc:kite-and-plumb-verification-economy",
   "span": "2026-12-20T18:36:25Z..2026-12-29T18:38:44Z",
   "status": "draft",

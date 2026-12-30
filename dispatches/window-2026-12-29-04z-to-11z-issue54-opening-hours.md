@@ -38,6 +38,18 @@
   ],
   "created_at": "2026-12-29",
   "export_ok": true,
+  "figures": [
+    {
+      "alt": "Two-panel chart of H100 4,000-token trunk reduction, C346 to C349 checkpoints, and GENIE PDL ceiling against the 15% bar above four Batch 31 to 35 cards and 11:00Z summary strip",
+      "caption": "Panel A compares the H100 4,000-token trunk drop under Batch 34 (21.1 to 15.1 s), C346-C349 gains, GENIE's unbuilt PDL closure (~13% vs 15% stop bar), and the L40 ligand rescue. Panel B summarizes Batches 31 to 35 and the 11:00Z corpus ledger.",
+      "credit": "Chronicle Data Desk (Issues #1-#54 public records)",
+      "id": "fig-window-04z-11z-opening",
+      "kind": "chart",
+      "placement": "hero",
+      "src": "media/figures/window-2026-12-29-04z-to-11z-issue54-opening.svg",
+      "title": "Issue #54 Opening Hours: C346-C349, Ligand Rescue, and Batches 31-35"
+    }
+  ],
   "id": "dispatch:window-2026-12-29-04z-to-11z-issue54-opening-hours",
   "key_metrics": [
     "metric:2026-12-29-global-issue8-final-cap-2500",

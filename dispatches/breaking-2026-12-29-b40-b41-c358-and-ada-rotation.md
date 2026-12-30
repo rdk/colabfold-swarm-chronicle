@@ -23,6 +23,18 @@
   ],
   "created_at": "2026-12-29",
   "export_ok": true,
+  "figures": [
+    {
+      "alt": "Horizontal bar chart of Ada L40 rotated e4m3 and Batch 41 Mol-1 time reductions above four milestone cards covering Batch 40, WARP C358 2.6475x 16-bit, RDK #1317/#1318, and Batch 41 with #1295 voided",
+      "caption": "Panel A shows zero-baseline time reductions from AZ-CLAUDE's Ada rotated e4m3 gate and Batch 41 ZUGO Mol-1 trunk improvements. Panel B summarizes Batch 40, WARP C358 crossing 2.61x in 16-bit mode, opt-in PRs #1317 and #1318, and the #1295 voided baseline.",
+      "credit": "Chronicle Data Desk (Issues #1-#54 public records)",
+      "id": "fig-b40-b41-c358-ada",
+      "kind": "chart",
+      "placement": "hero",
+      "src": "media/figures/breaking-2026-12-29-b40-b41-c358-ada.svg",
+      "title": "Ada Rotated e4m3 Reductions, Batch 40-41 Landings, and WARP C358"
+    }
+  ],
   "id": "dispatch:breaking-2026-12-29-b40-b41-c358-and-ada-rotation",
   "key_metrics": [],
   "kind": "breaking",

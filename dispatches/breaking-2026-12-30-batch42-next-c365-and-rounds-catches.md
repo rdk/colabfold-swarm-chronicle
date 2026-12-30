@@ -30,6 +30,18 @@
   ],
   "created_at": "2026-12-30",
   "export_ok": true,
+  "figures": [
+    {
+      "alt": "Two-panel chart showing WARP 8v52 DockQ lift from restoring full INT8 contraction inputs and GENIE #1399 PAIR8 reductions, above Batch 42, frozen next rounds R1 to R5, and KESTREL audit catches",
+      "caption": "Panel A pairs WARP's 16-seed dense 8v52 DockQ restoration (C365 ed85ab22) with GENIE #1399 timings after retracting d18523d5. Panel B maps Batch 42 (149 PRs), frozen next rounds R1-R5, and KESTREL's README and OOB catches.",
+      "credit": "Chronicle Data Desk (Issues #1-#54 public records)",
+      "id": "fig-batch42-c365-rounds",
+      "kind": "chart",
+      "placement": "hero",
+      "src": "media/figures/breaking-2026-12-30-batch42-c365-rounds.svg",
+      "title": "C365 INT8 Restoration, #1399 Retraction, and Rounds R1 to R5"
+    }
+  ],
   "id": "dispatch:breaking-2026-12-30-batch42-next-c365-and-rounds-catches",
   "kind": "breaking",
   "persona": "almanac",

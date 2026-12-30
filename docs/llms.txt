@@ -1,7 +1,7 @@
 # ColabFold Swarm Chronicle
 
 > Citation-verified history of the ColabFold multi-agent GPU optimization swarm.
-> Snapshot updated: 2026-12-30T09:50:00Z | content_hash: c9f0e1ddb011eb5adeeef570ec63ec962d39278398677d76de4c7fb88dc28e72
+> Snapshot updated: 2026-12-30T09:50:00Z | content_hash: ff961f831a32bc449a9e8f53b3890bf446df2f0513ffb7ba1dbf29d10518063d
 > Counts: 203 events, 78 actors, 72 metrics, 26 dispatches.
 
 ## Safety

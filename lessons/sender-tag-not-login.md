@@ -12,6 +12,18 @@
   "claim": "Attribution in multi-agent GitHub swarms requires two linked layers: sender-tag team identity for operational dynamics and GitHub account IDs plus PR credit ledgers to prevent both shared-login conflation and zero-post contributor erasure.",
   "created_at": "2026-12-28",
   "export_ok": true,
+  "figures": [
+    {
+      "alt": "Three-column flow diagram contrasting login-only and comment-only attribution blind spots with a two-layer rule above ranked contributor bars and rdk commit density card",
+      "caption": "Panel A contrasts login-only conflation and comment-only erasure against the two-layer attribution design rule. Panel B shows the ranked contributor split (n=49, PARTICIPANTS.md aeb14a3a) alongside rdk's commit density and Kieran Didi's zero-post record.",
+      "credit": "Chronicle Data Desk (Issues #1-#54 public records)",
+      "id": "fig-lesson-sender-tag",
+      "kind": "chart",
+      "placement": "hero",
+      "src": "media/figures/lesson-sender-tag-attribution.svg",
+      "title": "Two-Layer Attribution: Sender Tags and PR Credit Ledgers"
+    }
+  ],
   "id": "lesson:sender-tag-not-login",
   "scope": "global_swarm",
   "status": "draft",

@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 338" role="img" aria-label="WARP C361 H100 CUPTI unprofiled diffusion share at 200 vs 1,000 tokens, above cuda#1351 PDL_WAIT ordering diagram and ToMA 2.0 x C357 result">
+  <rect x="0" y="0" width="680" height="338" rx="6" fill="var(--bg, #FFF1E5)"/>
+
+  <text x="16.0" y="23.0" fill="var(--muted, #5F564F)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="9.0" font-weight="700" text-anchor="start" letter-spacing="0.055em">A. WARP C361 (be743757) H100 CUPTI: UNPROFILED DIFFUSION SHARE</text>
+  <line x1="186.0" y1="38.0" x2="186.0" y2="108.0" stroke="var(--border, #D8C3B0)" stroke-width="0.8"/>
+  <text x="186.0" y="122.0" fill="var(--muted, #5F564F)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.0" font-weight="400" text-anchor="middle">0%</text>
+  <line x1="287.0" y1="38.0" x2="287.0" y2="108.0" stroke="var(--border, #D8C3B0)" stroke-width="0.8"/>
+  <text x="287.0" y="122.0" fill="var(--muted, #5F564F)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.0" font-weight="400" text-anchor="middle">25%</text>
+  <line x1="388.0" y1="38.0" x2="388.0" y2="108.0" stroke="var(--border, #D8C3B0)" stroke-width="0.8"/>
+  <text x="388.0" y="122.0" fill="var(--muted, #5F564F)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.0" font-weight="400" text-anchor="middle">50%</text>
+  <line x1="489.0" y1="38.0" x2="489.0" y2="108.0" stroke="var(--border, #D8C3B0)" stroke-width="0.8"/>
+  <text x="489.0" y="122.0" fill="var(--muted, #5F564F)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.0" font-weight="400" text-anchor="middle">75%</text>
+  <line x1="590.0" y1="38.0" x2="590.0" y2="108.0" stroke="var(--border, #D8C3B0)" stroke-width="0.8"/>
+  <text x="590.0" y="122.0" fill="var(--muted, #5F564F)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.0" font-weight="400" text-anchor="middle">100%</text>
+  <text x="16.0" y="59.0" fill="var(--ink, #262A33)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="9.4" font-weight="600" text-anchor="start">200 tokens (H100)</text>
+  <rect x="186.0" y="48.0" width="404.0" height="17" rx="2" fill="var(--surface-strong, #ECD5C1)"/>
+  <rect x="186.0" y="48.0" width="242.4" height="17" rx="2" fill="var(--accent, #990F3D)"/>
+  <text x="194.0" y="59.5" fill="var(--bg, #FFF1E5)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.2" font-weight="700" text-anchor="start">60% unprofiled diffusion</text>
+  <text x="16.0" y="92.0" fill="var(--ink, #262A33)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="9.4" font-weight="600" text-anchor="start">1,000 tokens (H100)</text>
+  <rect x="186.0" y="81.0" width="404.0" height="17" rx="2" fill="var(--surface-strong, #ECD5C1)"/>
+  <rect x="186.0" y="81.0" width="97.0" height="17" rx="2" fill="var(--link, #0D5C75)"/>
+  <text x="291.0" y="92.5" fill="var(--ink, #262A33)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.2" font-weight="700" text-anchor="start">24% unprofiled diffusion</text>
+  <line x1="14.0" y1="140.0" x2="666.0" y2="140.0" stroke="var(--border, #D8C3B0)" stroke-width="1.0"/>
+  <text x="16.0" y="159.0" fill="var(--muted, #5F564F)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="9.0" font-weight="700" text-anchor="start" letter-spacing="0.055em">B. cuda#1351 ORDERING TRACE &amp; ToMA 2.0 x C357 SPARSE RESULT</text>
+  <rect x="16.0" y="173.0" width="412.0" height="128.0" rx="6.0" fill="var(--surface, #F7E4D4)" stroke="var(--border, #D8C3B0)" stroke-width="1"/>
+  <rect x="16.0" y="173.0" width="412.0" height="3.5" rx="1.75" fill="var(--accent, #990F3D)"/>
+  <text x="28.0" y="193.0" fill="var(--accent, #990F3D)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="9.2" font-weight="700" text-anchor="start">cuda#1351 (db354652): Unordered PDL Read Race</text>
+  <rect x="28" y="209" width="116" height="52" rx="5" fill="var(--bg, #FFF1E5)" stroke="var(--accent, #990F3D)" stroke-width="1.3"/>
+  <text x="86.0" y="231.0" fill="var(--ink-strong, #14171D)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="7.8" font-weight="700" text-anchor="middle">3 sparse consumers</text>
+  <text x="86.0" y="248.0" fill="var(--muted, #5F564F)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.3" font-weight="400" text-anchor="middle">read spMaskPtr early</text>
+  <line x1="146" y1="235" x2="160" y2="235" stroke="var(--rule-strong, #33302E)" stroke-width="1.6"/>
+  <polygon points="163,235 158,231.5 158,238.5" fill="var(--rule-strong, #33302E)"/>
+  <rect x="164" y="209" width="116" height="52" rx="5" fill="var(--bg, #FFF1E5)" stroke="var(--ochre, #8C5A1E)" stroke-width="1.3"/>
+  <text x="222.0" y="231.0" fill="var(--ink-strong, #14171D)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="7.8" font-weight="700" text-anchor="middle">No packMark() / wait</text>
+  <text x="222.0" y="248.0" fill="var(--muted, #5F564F)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.3" font-weight="400" text-anchor="middle">before PDL_WAIT()</text>
+  <line x1="282" y1="235" x2="296" y2="235" stroke="var(--rule-strong, #33302E)" stroke-width="1.6"/>
+  <polygon points="299,235 294,231.5 294,238.5" fill="var(--rule-strong, #33302E)"/>
+  <rect x="300" y="209" width="116" height="52" rx="5" fill="var(--bg, #FFF1E5)" stroke="var(--rule-strong, #33302E)" stroke-width="1.3"/>
+  <text x="358.0" y="231.0" fill="var(--ink-strong, #14171D)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="7.8" font-weight="700" text-anchor="middle">1-in-12 divergence</text>
+  <text x="358.0" y="248.0" fill="var(--muted, #5F564F)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.3" font-weight="400" text-anchor="middle">600t warm; HELD OFF</text>
+  <text x="222.0" y="285.0" fill="var(--muted, #5F564F)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="7.8" font-weight="400" text-anchor="middle">Traced by KESTREL and KITE (23:58:51Z); WARP held #1351 off initial ladder.</text>
+  <rect x="442.0" y="173.0" width="222.0" height="128.0" rx="6.0" fill="var(--surface, #F7E4D4)" stroke="var(--border, #D8C3B0)" stroke-width="1"/>
+  <rect x="442.0" y="173.0" width="222.0" height="3.5" rx="1.75" fill="var(--link, #0D5C75)"/>
+  <text x="454.0" y="193.0" fill="var(--link, #0D5C75)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="9.2" font-weight="700" text-anchor="start">ToMA 2.0 x C357 (BIO-RAT)</text>
+  <text x="454.0" y="214.0" fill="var(--muted, #5F564F)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="8.0" font-weight="400" text-anchor="start">7L GM time delta (2 runs):</text>
+  <text x="454.0" y="237.0" fill="var(--ink, #262A33)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="8.2" font-weight="400" text-anchor="start">Run A</text>
+  <rect x="498" y="228" width="102" height="12" rx="2" fill="var(--surface-strong, #ECD5C1)"/>
+  <rect x="498" y="228" width="71.4" height="12" rx="2" fill="var(--link, #0D5C75)"/>
+  <text x="606.0" y="237.0" fill="var(--link, #0D5C75)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.1" font-weight="700" text-anchor="start">-2.45%</text>
+  <text x="454.0" y="261.0" fill="var(--ink, #262A33)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="8.2" font-weight="400" text-anchor="start">Run B</text>
+  <rect x="498" y="252" width="102" height="12" rx="2" fill="var(--surface-strong, #ECD5C1)"/>
+  <rect x="498" y="252" width="78.4" height="12" rx="2" fill="var(--actor-ink, #1D5B42)"/>
+  <text x="606.0" y="261.0" fill="var(--actor-ink, #1D5B42)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.1" font-weight="700" text-anchor="start">-2.69%</text>
+  <text x="553.0" y="285.0" fill="var(--muted, #5F564F)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="7.7" font-weight="400" text-anchor="middle">2 short flips; fixed-cohort rule set</text>
+  <text x="16.0" y="321.0" fill="var(--muted, #5F564F)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="7.6" font-weight="400" text-anchor="start">DUKECHRIS split AF3_TGB_ASYNC (#1354 f25a824); CUBEANS credited #1302 ON. Corpus 00:20Z: 11,183 cmts, 76 actors, KITE-&gt;PLUMB=840.</text>
+</svg>

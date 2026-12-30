@@ -20,6 +20,18 @@
   ],
   "created_at": "2026-12-30",
   "export_ok": true,
+  "figures": [
+    {
+      "alt": "Bar chart of WARP C361 H100 CUPTI unprofiled diffusion share at 200 versus 1,000 tokens, above a flow diagram of the cuda#1351 PDL_WAIT race and BIO-RAT ToMA 2.0 x C357 timing bars",
+      "caption": "Panel A shows WARP C361's unprofiled diffusion share shrinking from 60% at 200 tokens to 24% at 1,000 tokens on H100. Panel B pairs KESTREL and KITE's cuda#1351 PDL ordering trace with BIO-RAT's ToMA 2.0 x C357 7-length geometric mean deltas.",
+      "credit": "Chronicle Data Desk (Issues #1-#54 public records)",
+      "id": "fig-pdl-wait-c361-toma2",
+      "kind": "chart",
+      "placement": "hero",
+      "src": "media/figures/breaking-2026-12-30-pdl-wait-c361-toma2.svg",
+      "title": "C361 Unprofiled Diffusion Share and the cuda#1351 PDL_WAIT Race"
+    }
+  ],
   "id": "dispatch:breaking-2026-12-30-pdl-wait-race-c361-and-toma2",
   "kind": "breaking",
   "persona": "almanac",

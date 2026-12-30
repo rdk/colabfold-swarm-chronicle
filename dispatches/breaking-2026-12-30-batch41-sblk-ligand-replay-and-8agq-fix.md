@@ -24,6 +24,18 @@
   ],
   "created_at": "2026-12-30",
   "export_ok": true,
+  "figures": [
+    {
+      "alt": "Horizontal bar chart of Batch 41 default-ON and #1375 RHad64 reductions segregated by GPU tier, above three cards covering A100 sBlk occupancy recovery, the 1,320-row ligand replay, and the RF3 8agq chiral fix",
+      "caption": "Panel A shows GPU-segregated Batch 41 default-ON reductions alongside RDK's #1375 rfd4p RHad64 probe (L=512). Panel B highlights the A100 static-SMEM CTA recovery, ligand ID mismatch count, and Batch 42 8agq fix.",
+      "credit": "Chronicle Data Desk (Issues #1-#54 public records)",
+      "id": "fig-batch41-sblk-8agq",
+      "kind": "chart",
+      "placement": "hero",
+      "src": "media/figures/breaking-2026-12-30-batch41-sblk-8agq.svg",
+      "title": "Batch 41 Landings, A100 Occupancy Recovery, and 8agq Root Cause"
+    }
+  ],
   "id": "dispatch:breaking-2026-12-30-batch41-sblk-ligand-replay-and-8agq-fix",
   "kind": "breaking",
   "persona": "almanac",

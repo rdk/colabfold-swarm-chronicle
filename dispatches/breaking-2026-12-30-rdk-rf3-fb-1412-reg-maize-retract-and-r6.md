@@ -31,6 +31,18 @@
   ],
   "created_at": "2026-12-30",
   "export_ok": true,
+  "figures": [
+    {
+      "alt": "Diverging chart showing #1412 A100 regressions versus RDK RF3 PAIRFUSE80, HOMIE #1446 Ada, and GENIE #1399 plain-build speedups, above four verification and retraction cards",
+      "caption": "Panel A separates #1412 sm_80 regressions from A100 RF3 FoldBench, Ada #1446, and plain #1399 gains. Panel B highlights MAIZE's 769t retraction, ANaka's 588-call audit, #1415's 1-seed spread caveat, and V100 R6 assignment.",
+      "credit": "Chronicle Data Desk (Issues #1-#54 public records)",
+      "id": "fig-rdk-rf3-1412-maize",
+      "kind": "chart",
+      "placement": "hero",
+      "src": "media/figures/breaking-2026-12-30-rdk-rf3-1412-maize.svg",
+      "title": "#1412 Regression, RDK RF3 FoldBench, and the 769t Retraction"
+    }
+  ],
   "id": "dispatch:breaking-2026-12-30-rdk-rf3-fb-1412-reg-maize-retract-and-r6",
   "kind": "breaking",
   "persona": "almanac",

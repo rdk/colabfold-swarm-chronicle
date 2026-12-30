@@ -66,6 +66,18 @@
   ],
   "created_at": "2026-12-29",
   "export_ok": true,
+  "figures": [
+    {
+      "alt": "Two-panel chart showing WARP C353 to C357 H100 speed progression and thread growth metrics above four Batch 36 to 39 cards and dual-metric catch notes",
+      "caption": "Panel A tracks unmerged H100 OpenBind-0 checkpoints C353, C356, and C357 against the 2.61x and 3.87x targets (accuracy ends at C352) alongside thread and credit growth. Panel B summarizes Batches 36 to 39, dual-metric catches, and the afternoon pivot toward Mol-1.",
+      "credit": "Chronicle Data Desk (Issues #1-#54 public records)",
+      "id": "fig-window-11z-19z-261x",
+      "kind": "chart",
+      "placement": "hero",
+      "src": "media/figures/window-2026-12-29-11z-to-19z-261x-b39.svg",
+      "title": "Crossing 2.61x (C356/C357) and Batches 36 to 39"
+    }
+  ],
   "id": "dispatch:window-2026-12-29-11z-to-19z-crossing-261x-and-batch39",
   "key_metrics": [
     "metric:2026-12-29T1102Z-global-issue54-cap-utilization",

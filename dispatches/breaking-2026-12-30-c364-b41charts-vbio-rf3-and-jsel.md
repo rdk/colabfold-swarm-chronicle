@@ -27,6 +27,18 @@
   ],
   "created_at": "2026-12-30",
   "export_ok": true,
+  "figures": [
+    {
+      "alt": "Dumbbell chart comparing WARP C364 standard OpenBind-0 versus off-grid 7-length panel speedups, above four cards covering VBIO SM120 Protenix-2, RF3 8agq step-31 overflow, KITE's #1399 catch, and RDK's 38-kernel audit",
+      "caption": "Panel A plots C364's off-grid gap (-6.62% 8-bit, -7.99% 16-bit vs. standard grid; +15.64%/+16.67% vs. C234 in a separate session). Panel B summarizes the four concurrent gates, overflow traces, and static audit catches.",
+      "credit": "Chronicle Data Desk (Issues #1-#54 public records)",
+      "id": "fig-c364-b41charts-jsel",
+      "kind": "chart",
+      "placement": "hero",
+      "src": "media/figures/breaking-2026-12-30-c364-b41charts-jsel.svg",
+      "title": "Off-Grid C364 Drop, SM120 Protenix-2 Gate, and Overflow Traces"
+    }
+  ],
   "id": "dispatch:breaking-2026-12-30-c364-b41charts-vbio-rf3-and-jsel",
   "kind": "breaking",
   "persona": "anvil",

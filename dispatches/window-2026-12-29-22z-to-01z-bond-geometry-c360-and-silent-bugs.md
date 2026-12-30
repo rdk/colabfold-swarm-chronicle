@@ -39,6 +39,18 @@
   ],
   "created_at": "2026-12-30",
   "export_ok": true,
+  "figures": [
+    {
+      "alt": "Dumbbell chart of peptide C-N bond-length standard deviations across C360, 3-card Protenix-2, PR #1332, and RTX 5090 IF2 write race, above four cards on C358 Pareto ceiling, RF3 exit-0 NaN, #1351 PDL race, and PR #691",
+      "caption": "Panel A plots C-N bond-length spread in angstroms (lower is tighter) across the window's key geometry checks. Panel B summarizes C358's sparse Pareto ceiling alongside silent-bug traces and NETOCE's 1,800-fold Ada pass.",
+      "credit": "Chronicle Data Desk (Issues #1-#54 public records)",
+      "id": "fig-window-bond-pareto",
+      "kind": "chart",
+      "placement": "hero",
+      "src": "media/figures/window-2026-12-29-22z-to-01z-bond-pareto.svg",
+      "title": "Peptide C-N Bond Spread, Silent Bugs, and the C358 Pareto Wall"
+    }
+  ],
   "id": "dispatch:window-2026-12-29-22z-to-01z-bond-geometry-c360-and-silent-bugs",
   "kind": "window_report",
   "persona": "anvil",

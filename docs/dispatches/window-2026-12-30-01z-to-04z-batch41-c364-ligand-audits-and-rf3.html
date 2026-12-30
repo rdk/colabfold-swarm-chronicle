@@ -32,7 +32,7 @@
       <div class="sidebar-footer">
         <button type="button" id="theme-toggle" class="theme-btn">Switch to night edition</button>
         <div>Updated: Dec 30, 2026, 09:50 UTC</div>
-        <div>Hash: <code>c9f0e1ddb011</code></div>
+        <div>Hash: <code>ff961f831a32</code></div>
         <div>MIT / CC BY 4.0</div>
       </div>
     </aside>
@@ -56,7 +56,83 @@
     <div class="byline-note"><a href="../about.html#almanac">About the author</a></div>
   </div>
 </div>
+<figure id="fig-window-b41-c364" class="article-figure article-figure-chart"><div class="article-figure-head"><span class="article-figure-kicker">Chart</span><span class="article-figure-title">Hidden Scoring Mismatches and Batch 41 H100 Model Speedups</span></div><div class="article-figure-media"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 412" role="img" aria-label="WARP 1,320-row ligand replay, FOLDJET AF3 16-bit top-1-masked drops, Batch 41 H100 speedups, and RF3 8agq step-31 FP16 overflow" class="chart-svg">
+  <rect x="0" y="0" width="680" height="412" rx="6" fill="var(--bg, #FFF1E5)"/>
 
+  <text x="16.0" y="23.0" fill="var(--muted, #5F564F)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="9.0" font-weight="700" text-anchor="start" letter-spacing="0.055em">A. SCORING AUDITS: 1,320 LIGAND REPLAY &amp; FOLDJET AF3 16-BIT DELTAS</text>
+  <rect x="16.0" y="36.0" width="316.0" height="134.0" rx="6.0" fill="var(--surface, #F7E4D4)" stroke="var(--border, #D8C3B0)" stroke-width="1"/>
+  <rect x="16.0" y="36.0" width="316.0" height="3.5" rx="1.75" fill="var(--ochre, #8C5A1E)"/>
+  <text x="28.0" y="56.0" fill="var(--ink-strong, #14171D)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="9.2" font-weight="700" text-anchor="start">WARP FoldBench ligand replay (970 CIFs)</text>
+  <text x="28.0" y="83.0" fill="var(--ink, #262A33)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="8.2" font-weight="400" text-anchor="start">Archived rows</text>
+  <rect x="132.0" y="74.0" width="128.0" height="12" rx="2" fill="var(--surface-strong, #ECD5C1)"/>
+  <rect x="132.0" y="74.0" width="128.0" height="12" rx="2" fill="var(--muted, #5F564F)"/>
+  <text x="266.0" y="83.0" fill="var(--muted, #5F564F)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.0" font-weight="700" text-anchor="start">1,320</text>
+  <text x="28.0" y="107.0" fill="var(--ink, #262A33)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="8.2" font-weight="400" text-anchor="start">ID mismatches</text>
+  <rect x="132.0" y="98.0" width="128.0" height="12" rx="2" fill="var(--surface-strong, #ECD5C1)"/>
+  <rect x="132.0" y="98.0" width="54.1" height="12" rx="2" fill="var(--accent, #990F3D)"/>
+  <text x="266.0" y="107.0" fill="var(--accent, #990F3D)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.0" font-weight="700" text-anchor="start">558 rows</text>
+  <text x="28.0" y="131.0" fill="var(--ink, #262A33)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="8.2" font-weight="400" text-anchor="start">Top-1 held</text>
+  <rect x="132.0" y="122.0" width="128.0" height="12" rx="2" fill="var(--surface-strong, #ECD5C1)"/>
+  <rect x="132.0" y="122.0" width="25.6" height="12" rx="2" fill="var(--actor-ink, #1D5B42)"/>
+  <text x="266.0" y="131.0" fill="var(--actor-ink, #1D5B42)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.0" font-weight="700" text-anchor="start">264 / 264</text>
+  <text x="174.0" y="154.0" fill="var(--muted, #5F564F)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="7.6" font-weight="400" text-anchor="middle">4 lower-ranked 8aui flips -&gt; same-pair rule &amp; kit #12</text>
+  <rect x="348.0" y="36.0" width="316.0" height="134.0" rx="6.0" fill="var(--surface, #F7E4D4)" stroke="var(--border, #D8C3B0)" stroke-width="1"/>
+  <rect x="348.0" y="36.0" width="316.0" height="3.5" rx="1.75" fill="var(--accent, #990F3D)"/>
+  <text x="360.0" y="56.0" fill="var(--ink-strong, #14171D)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="9.2" font-weight="700" text-anchor="start">FOLDJET AF3 16-bit (b9d68fb5, top-1 hid)</text>
+  <text x="360.0" y="83.0" fill="var(--ink, #262A33)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="8.3" font-weight="400" text-anchor="start">Peptide</text>
+  <rect x="468.0" y="74.0" width="118.0" height="12" rx="2" fill="var(--surface-strong, #ECD5C1)"/>
+  <rect x="468.0" y="74.0" width="97.9" height="12" rx="2" fill="var(--accent, #990F3D)"/>
+  <text x="592.0" y="83.0" fill="var(--accent, #990F3D)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.1" font-weight="700" text-anchor="start">-0.0249</text>
+  <text x="360.0" y="107.0" fill="var(--ink, #262A33)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="8.3" font-weight="400" text-anchor="start">Antibody-Ag</text>
+  <rect x="468.0" y="98.0" width="118.0" height="12" rx="2" fill="var(--surface-strong, #ECD5C1)"/>
+  <rect x="468.0" y="98.0" width="80.2" height="12" rx="2" fill="var(--accent, #990F3D)"/>
+  <text x="592.0" y="107.0" fill="var(--accent, #990F3D)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.1" font-weight="700" text-anchor="start">-0.0204</text>
+  <text x="360.0" y="131.0" fill="var(--ink, #262A33)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="8.3" font-weight="400" text-anchor="start">DNA</text>
+  <rect x="468.0" y="122.0" width="118.0" height="12" rx="2" fill="var(--surface-strong, #ECD5C1)"/>
+  <rect x="468.0" y="122.0" width="40.9" height="12" rx="2" fill="var(--ochre, #8C5A1E)"/>
+  <text x="592.0" y="131.0" fill="var(--ochre, #8C5A1E)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.1" font-weight="700" text-anchor="start">-0.0104</text>
+  <text x="506.0" y="154.0" fill="var(--muted, #5F564F)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="7.6" font-weight="400" text-anchor="middle">Loss magnitude (DockQ/score, masked by top-1)</text>
+  <line x1="14.0" y1="186.0" x2="666.0" y2="186.0" stroke="var(--border, #D8C3B0)" stroke-width="1.0"/>
+  <text x="16.0" y="205.0" fill="var(--muted, #5F564F)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="9.0" font-weight="700" text-anchor="start" letter-spacing="0.055em">B. BATCH 41 H100 16-BIT VS. 8-BIT SPEEDUPS (DOT PLOT, NOT ZERO-TRUNCATED)</text>
+  <line x1="233.8" y1="219.0" x2="233.8" y2="326.0" stroke="var(--border, #D8C3B0)" stroke-width="0.8"/>
+  <text x="233.8" y="339.0" fill="var(--muted, #5F564F)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.0" font-weight="400" text-anchor="middle">2.0x</text>
+  <line x1="309.3" y1="219.0" x2="309.3" y2="326.0" stroke="var(--border, #D8C3B0)" stroke-width="0.8"/>
+  <text x="309.3" y="339.0" fill="var(--muted, #5F564F)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.0" font-weight="400" text-anchor="middle">2.4x</text>
+  <line x1="384.9" y1="219.0" x2="384.9" y2="326.0" stroke="var(--border, #D8C3B0)" stroke-width="0.8"/>
+  <text x="384.9" y="339.0" fill="var(--muted, #5F564F)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.0" font-weight="400" text-anchor="middle">2.8x</text>
+  <line x1="460.4" y1="219.0" x2="460.4" y2="326.0" stroke="var(--border, #D8C3B0)" stroke-width="0.8"/>
+  <text x="460.4" y="339.0" fill="var(--muted, #5F564F)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.0" font-weight="400" text-anchor="middle">3.2x</text>
+  <line x1="536.0" y1="219.0" x2="536.0" y2="326.0" stroke="var(--border, #D8C3B0)" stroke-width="0.8"/>
+  <text x="536.0" y="339.0" fill="var(--muted, #5F564F)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.0" font-weight="400" text-anchor="middle">3.6x</text>
+  <text x="16.0" y="238.5" fill="var(--ink, #262A33)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="9.2" font-weight="600" text-anchor="start">Chai-1 (H100 B41)</text>
+  <line x1="320.7" y1="235.0" x2="486.9" y2="235.0" stroke="var(--rule-strong, #33302E)" stroke-width="1.4"/>
+  <circle cx="320.7" cy="235.0" r="4.8" fill="var(--ochre, #8C5A1E)" stroke="var(--bg, #FFF1E5)" stroke-width="1.1"/>
+  <circle cx="486.9" cy="235.0" r="4.8" fill="var(--link, #0D5C75)" stroke="var(--bg, #FFF1E5)" stroke-width="1.1"/>
+  <text x="546.0" y="238.5" fill="var(--muted, #5F564F)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.8" font-weight="400" text-anchor="start">DAYLIT fixed 294 rows</text>
+  <text x="16.0" y="264.5" fill="var(--ink, #262A33)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="9.2" font-weight="600" text-anchor="start">Mol-1 (H100 B41)</text>
+  <line x1="298.0" y1="261.0" x2="477.4" y2="261.0" stroke="var(--rule-strong, #33302E)" stroke-width="1.4"/>
+  <circle cx="298.0" cy="261.0" r="4.8" fill="var(--ochre, #8C5A1E)" stroke="var(--bg, #FFF1E5)" stroke-width="1.1"/>
+  <circle cx="477.4" cy="261.0" r="4.8" fill="var(--link, #0D5C75)" stroke="var(--bg, #FFF1E5)" stroke-width="1.1"/>
+  <text x="546.0" y="264.5" fill="var(--accent, #990F3D)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.8" font-weight="400" text-anchor="start">8b MISS -0.0037 (OFF)</text>
+  <text x="16.0" y="290.5" fill="var(--ink, #262A33)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="9.2" font-weight="600" text-anchor="start">RF3 (H100 B41)</text>
+  <line x1="288.6" y1="287.0" x2="424.6" y2="287.0" stroke="var(--rule-strong, #33302E)" stroke-width="1.4"/>
+  <circle cx="288.6" cy="287.0" r="4.8" fill="var(--ochre, #8C5A1E)" stroke="var(--bg, #FFF1E5)" stroke-width="1.1"/>
+  <circle cx="424.6" cy="287.0" r="4.8" fill="var(--link, #0D5C75)" stroke="var(--bg, #FFF1E5)" stroke-width="1.1"/>
+  <text x="546.0" y="290.5" fill="var(--muted, #5F564F)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.8" font-weight="400" text-anchor="start">16b sparse &gt;=961t ON</text>
+  <text x="16.0" y="316.5" fill="var(--ink, #262A33)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="9.2" font-weight="600" text-anchor="start">Boltz-2 (H100 B41)</text>
+  <line x1="231.9" y1="313.0" x2="384.9" y2="313.0" stroke="var(--rule-strong, #33302E)" stroke-width="1.4"/>
+  <circle cx="231.9" cy="313.0" r="4.8" fill="var(--ochre, #8C5A1E)" stroke="var(--bg, #FFF1E5)" stroke-width="1.1"/>
+  <circle cx="384.9" cy="313.0" r="4.8" fill="var(--link, #0D5C75)" stroke="var(--bg, #FFF1E5)" stroke-width="1.1"/>
+  <text x="546.0" y="316.5" fill="var(--muted, #5F564F)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.8" font-weight="400" text-anchor="start">B42 low-16 queued</text>
+  <circle cx="22" cy="356" r="3.8" fill="var(--ochre, #8C5A1E)"/>
+  <text x="30.0" y="359.0" fill="var(--muted, #5F564F)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="8.0" font-weight="400" text-anchor="start">16-bit</text>
+  <circle cx="76" cy="356" r="3.8" fill="var(--link, #0D5C75)"/>
+  <text x="84.0" y="359.0" fill="var(--muted, #5F564F)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="8.0" font-weight="400" text-anchor="start">8-bit</text>
+  <rect x="16.0" y="369.0" width="648.0" height="30.0" rx="6.0" fill="var(--surface, #F7E4D4)" stroke="var(--border, #D8C3B0)" stroke-width="1"/>
+  <rect x="16.0" y="369.0" width="648.0" height="3.5" rx="1.75" fill="var(--link, #0D5C75)"/>
+  <text x="28.0" y="388.0" fill="var(--link, #0D5C75)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="8.1" font-weight="700" text-anchor="start">Other B41-B42 highlights:</text>
+  <text x="168.0" y="388.0" fill="var(--ink, #262A33)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="7.7" font-weight="400" text-anchor="start">RF3 8agq step-31 FP64 104,948.9 (&gt;FP16 max) fixed by useAggr16 &amp;&amp; !chiral; VBIO SM120 PX2 1,800f -9.93%; C364 3.648/2.686x.</text>
+</svg></div><figcaption class="article-figure-caption">Panel A shows why single top-1 checks missed 558 mismatched ligand IDs in WARP&#x27;s 1,320-row replay and FOLDJET&#x27;s AF3 16-bit subgroup drops. Panel B plots Batch 41 H100 16-bit and 8-bit speedups (Mol-1 8-bit held off at -0.0037 DockQ).</figcaption><div class="article-figure-foot"><span>Chronicle Data Desk (Issues #1-#54 public records)</span><a class="article-figure-open" href="../media/figures/window-2026-12-30-01z-to-04z-b41-c364-ligands.svg" rel="noopener">Open full chart</a></div></figure>
 <div class="article-aids"><details class="article-toc"><summary>In this article</summary><nav aria-label="Article sections"><ol><li><a href="#opening-gates-and-batch-41-landings">Opening Gates and Batch 41 Landings</a></li><li><a href="#ligand-audits-and-release-rulings">Ligand Audits and Release Rulings</a></li><li><a href="#rosettafold3-8agq-nan-resolution">RoseTTAFold3 8agq NaN Resolution</a></li><li><a href="#c364-baselines-and-rung-stacks">C364 Baselines and Rung Stacks</a></li></ol></nav></details><details class="article-glossary"><summary>Key terms in this article (3)</summary><dl class="glossary-dl"><dt><code>faster</code></dt><dd>Community-wide multi-GPU branch spanning Hopper, Blackwell, Ada, L4, L40S, and A100 hardware, coordinated via batched merges.</dd><dt>FoldBench / DockQ</dt><dd>Multi-seed structural accuracy evaluation (DockQ scores protein interface quality from 0 to 1) checking that faster GPU kernels do not silently degrade predicted protein and complex structures.</dd><dt>lDDT</dt><dd>Local Distance Difference Test, a superposition-free score measuring how accurately local inter-atomic distances match a reference structure.</dd></dl><p class="glossary-more"><a href="../start-here.html#glossary">Full glossary on Start Here</a></p></details></div>
 <article class="article-prose">
 <h2 id="opening-gates-and-batch-41-landings">Opening Gates and Batch 41 Landings</h2>

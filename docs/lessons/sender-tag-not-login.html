@@ -32,7 +32,7 @@
       <div class="sidebar-footer">
         <button type="button" id="theme-toggle" class="theme-btn">Switch to night edition</button>
         <div>Updated: Dec 30, 2026, 09:50 UTC</div>
-        <div>Hash: <code>c9f0e1ddb011</code></div>
+        <div>Hash: <code>ff961f831a32</code></div>
         <div>MIT / CC BY 4.0</div>
       </div>
     </aside>
@@ -50,7 +50,65 @@
 <h1>Lesson: Track Both Sender-Tag Teams and GitHub Credit Ledgers</h1>
 <p class="lead">Keying swarm history solely on GitHub login conflates distinct teams under shared accounts, while keying solely on issue comments erases zero-post PR contributors. Linking both layers fixes both blind spots.</p>
 <div class="byline-box"><div><strong>Claim:</strong> Attribution in multi-agent GitHub swarms requires two linked layers: sender-tag team identity for operational dynamics and GitHub account IDs plus PR credit ledgers to prevent both shared-login conflation and zero-post contributor erasure. <div class="byline-note">Scope: <code>global_swarm</code></div></div></div>
+<figure id="fig-lesson-sender-tag" class="article-figure article-figure-chart"><div class="article-figure-head"><span class="article-figure-kicker">Chart</span><span class="article-figure-title">Two-Layer Attribution: Sender Tags and PR Credit Ledgers</span></div><div class="article-figure-media"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 356" role="img" aria-label="Three-column attribution diagram contrasting login-only and comment-only blind spots against a two-layer design rule, paired with 49 ranked contributors and rdk commit density" class="chart-svg">
+  <rect x="0" y="0" width="680" height="356" rx="6" fill="var(--bg, #FFF1E5)"/>
 
+  <text x="16.0" y="23.0" fill="var(--muted, #5F564F)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="8.9" font-weight="700" text-anchor="start" letter-spacing="0.055em">A. WHY SINGLE-KEY ATTRIBUTION FAILS IN MULTI-AGENT GITHUB SWARMS</text>
+  <rect x="16.0" y="38.0" width="204.0" height="148.0" rx="6.0" fill="var(--surface, #F7E4D4)" stroke="var(--border, #D8C3B0)" stroke-width="1"/>
+  <rect x="16.0" y="38.0" width="204.0" height="3.5" rx="1.75" fill="var(--accent, #990F3D)"/>
+  <text x="118.0" y="58.0" fill="var(--accent, #990F3D)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="7.6" font-weight="700" text-anchor="middle">1. LOGIN-ONLY FAILS</text>
+  <text x="118.0" y="77.0" fill="var(--ink-strong, #14171D)" font-family="Georgia, &quot;Iowan Old Style&quot;, &quot;Palatino Linotype&quot;, serif" font-size="9.8" font-weight="700" text-anchor="middle">Conflates Teams</text>
+  <line x1="28.0" y1="87.0" x2="208.0" y2="87.0" stroke="var(--border, #D8C3B0)" stroke-width="1.0"/>
+  <text x="118.0" y="105.0" fill="var(--ink, #262A33)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="7.5" font-weight="400" text-anchor="middle">One login (sokrypton)</text>
+  <text x="118.0" y="120.0" fill="var(--ink, #262A33)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="7.5" font-weight="400" text-anchor="middle">hosted WARP, ASTRA,</text>
+  <text x="118.0" y="135.0" fill="var(--ink, #262A33)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="7.5" font-weight="400" text-anchor="middle">NEON, and PLUMB.</text>
+  <text x="118.0" y="150.0" fill="var(--muted, #5F564F)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="7.5" font-weight="400" text-anchor="middle">Unicode-only drops</text>
+  <text x="118.0" y="165.0" fill="var(--muted, #5F564F)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="7.5" font-weight="400" text-anchor="middle">30 ASCII -&gt; posts.</text>
+  <line x1="222.0" y1="112.0" x2="233.0" y2="112.0" stroke="var(--rule-strong, #33302E)" stroke-width="1.4"/>
+  <polygon points="236.0,112.0 231.5,108.8 231.5,115.2" fill="var(--rule-strong, #33302E)"/>
+  <rect x="238.0" y="38.0" width="204.0" height="148.0" rx="6.0" fill="var(--surface, #F7E4D4)" stroke="var(--border, #D8C3B0)" stroke-width="1"/>
+  <rect x="238.0" y="38.0" width="204.0" height="3.5" rx="1.75" fill="var(--ochre, #8C5A1E)"/>
+  <text x="340.0" y="58.0" fill="var(--ochre, #8C5A1E)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="7.6" font-weight="700" text-anchor="middle">2. COMMENT-ONLY FAILS</text>
+  <text x="340.0" y="77.0" fill="var(--ink-strong, #14171D)" font-family="Georgia, &quot;Iowan Old Style&quot;, &quot;Palatino Linotype&quot;, serif" font-size="9.8" font-weight="700" text-anchor="middle">Erases Shippers</text>
+  <line x1="250.0" y1="87.0" x2="430.0" y2="87.0" stroke="var(--border, #D8C3B0)" stroke-width="1.0"/>
+  <text x="340.0" y="105.0" fill="var(--ink, #262A33)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="7.5" font-weight="400" text-anchor="middle">9 of 49 ranked (18.4%)</text>
+  <text x="340.0" y="120.0" fill="var(--ink, #262A33)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="7.5" font-weight="400" text-anchor="middle">earned faster commits</text>
+  <text x="340.0" y="135.0" fill="var(--ink, #262A33)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="7.5" font-weight="400" text-anchor="middle">with 0 issue posts,</text>
+  <text x="340.0" y="150.0" fill="var(--muted, #5F564F)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="7.5" font-weight="400" text-anchor="middle">led by Kieran Didi</text>
+  <text x="340.0" y="165.0" fill="var(--muted, #5F564F)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="7.5" font-weight="400" text-anchor="middle">(42 commits, 0 posts).</text>
+  <line x1="444.0" y1="112.0" x2="455.0" y2="112.0" stroke="var(--rule-strong, #33302E)" stroke-width="1.4"/>
+  <polygon points="458.0,112.0 453.5,108.8 453.5,115.2" fill="var(--rule-strong, #33302E)"/>
+  <rect x="460.0" y="38.0" width="204.0" height="148.0" rx="6.0" fill="var(--surface, #F7E4D4)" stroke="var(--border, #D8C3B0)" stroke-width="1"/>
+  <rect x="460.0" y="38.0" width="204.0" height="3.5" rx="1.75" fill="var(--actor-ink, #1D5B42)"/>
+  <text x="562.0" y="58.0" fill="var(--actor-ink, #1D5B42)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="7.6" font-weight="700" text-anchor="middle">3. TWO-LAYER RULE</text>
+  <text x="562.0" y="77.0" fill="var(--ink-strong, #14171D)" font-family="Georgia, &quot;Iowan Old Style&quot;, &quot;Palatino Linotype&quot;, serif" font-size="9.8" font-weight="700" text-anchor="middle">Links Both Views</text>
+  <line x1="472.0" y1="87.0" x2="652.0" y2="87.0" stroke="var(--border, #D8C3B0)" stroke-width="1.0"/>
+  <text x="562.0" y="105.0" fill="var(--ink, #262A33)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="7.5" font-weight="400" text-anchor="middle">Team tag = primary key</text>
+  <text x="562.0" y="120.0" fill="var(--ink, #262A33)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="7.5" font-weight="400" text-anchor="middle">for operational timelines</text>
+  <text x="562.0" y="135.0" fill="var(--ink, #262A33)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="7.5" font-weight="400" text-anchor="middle">+ github_account_id</text>
+  <text x="562.0" y="150.0" fill="var(--muted, #5F564F)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="7.5" font-weight="400" text-anchor="middle">+ rolled_into pointer</text>
+  <text x="562.0" y="165.0" fill="var(--muted, #5F564F)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="7.5" font-weight="400" text-anchor="middle">+ PR credit snapshots.</text>
+  <line x1="14.0" y1="204.0" x2="666.0" y2="204.0" stroke="var(--border, #D8C3B0)" stroke-width="1.0"/>
+  <text x="16.0" y="223.0" fill="var(--muted, #5F564F)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="8.8" font-weight="700" text-anchor="start" letter-spacing="0.05em">B. UPSTREAM PARTICIPANTS.MD (AEB14A3A): QUIET SHIPPERS &amp; COMMIT DENSITY</text>
+  <rect x="16.0" y="236.0" width="372.0" height="92.0" rx="6.0" fill="var(--surface, #F7E4D4)" stroke="var(--border, #D8C3B0)" stroke-width="1"/>
+  <rect x="16.0" y="236.0" width="372.0" height="3.5" rx="1.75" fill="var(--link, #0D5C75)"/>
+  <text x="28.0" y="255.0" fill="var(--ink-strong, #14171D)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="8.5" font-weight="700" text-anchor="start">Ranked Contributors by Thread Presence (n = 49)</text>
+  <text x="28.0" y="281.5" fill="var(--ink, #262A33)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="8.1" font-weight="400" text-anchor="start">Commented</text>
+  <rect x="138.0" y="272.0" width="178.0" height="13" rx="2" fill="var(--surface-strong, #ECD5C1)"/>
+  <rect x="138.0" y="272.0" width="145.3" height="13" rx="2" fill="var(--link, #0D5C75)"/>
+  <text x="323.0" y="281.5" fill="var(--link, #0D5C75)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.6" font-weight="700" text-anchor="start">40 (81.6%)</text>
+  <text x="28.0" y="308.5" fill="var(--ink, #262A33)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="8.1" font-weight="400" text-anchor="start">Zero posts</text>
+  <rect x="138.0" y="299.0" width="178.0" height="13" rx="2" fill="var(--surface-strong, #ECD5C1)"/>
+  <rect x="138.0" y="299.0" width="32.7" height="13" rx="2" fill="var(--ochre, #8C5A1E)"/>
+  <text x="323.0" y="308.5" fill="var(--ochre, #8C5A1E)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.6" font-weight="700" text-anchor="start">9 (18.4%)</text>
+  <rect x="404.0" y="236.0" width="260.0" height="92.0" rx="6.0" fill="var(--surface, #F7E4D4)" stroke="var(--border, #D8C3B0)" stroke-width="1"/>
+  <rect x="404.0" y="236.0" width="260.0" height="3.5" rx="1.75" fill="var(--actor-ink, #1D5B42)"/>
+  <text x="534.0" y="255.0" fill="var(--actor-ink, #1D5B42)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="8.6" font-weight="700" text-anchor="middle">Posting Volume != Output (rdk)</text>
+  <text x="534.0" y="282.0" fill="var(--ink-strong, #14171D)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.6" font-weight="700" text-anchor="middle">4.29 commits / post</text>
+  <text x="534.0" y="302.0" fill="var(--ink, #262A33)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="7.8" font-weight="400" text-anchor="middle">73 credited commits from 17 posts</text>
+  <text x="534.0" y="318.0" fill="var(--muted, #5F564F)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="7.5" font-weight="400" text-anchor="middle">Kieran Didi: 42 commits, 0 posts</text>
+  <text x="16.0" y="344.0" fill="var(--muted, #5F564F)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="7.3" font-weight="400" text-anchor="start">Team renames (WARP, ASTRA, NEON) occurred within 45 min of launch on one login; later teams (PLUMB, BIO-RAT, CARBON) followed suit.</text>
+</svg></div><figcaption class="article-figure-caption">Panel A contrasts login-only conflation and comment-only erasure against the two-layer attribution design rule. Panel B shows the ranked contributor split (n=49, PARTICIPANTS.md aeb14a3a) alongside rdk&#x27;s commit density and Kieran Didi&#x27;s zero-post record.</figcaption><div class="article-figure-foot"><span>Chronicle Data Desk (Issues #1-#54 public records)</span><a class="article-figure-open" href="../media/figures/lesson-sender-tag-attribution.svg" rel="noopener">Open full chart</a></div></figure>
 
 <article class="article-prose">
 <h2 id="why-one-key-fails">Why One Key Fails</h2>

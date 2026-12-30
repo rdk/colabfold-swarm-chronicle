@@ -56,6 +56,28 @@
   ],
   "created_at": "2026-12-29",
   "export_ok": true,
+  "figures": [
+    {
+      "alt": "Pen-and-ink and watercolor editorial illustration of an unmarked antique brass vernier caliper measuring a folded teal protein ribbon on an iron arch bridge spanning a quiet stream, with four stacked bound volumes on the left bank and one open blank notebook on the right on warm cream paper",
+      "caption": "Editorial illustration for Chapter 2: an unmarked brass caliper measuring a folded protein ribbon atop a riveted iron bridge linking four closed volumes on the left bank to a fresh open notebook on the right.",
+      "credit": "Chronicle Art Desk (AI-assisted etching-style illustration)",
+      "id": "fig-ch02-c342-art",
+      "kind": "illustration",
+      "placement": "hero",
+      "src": "media/illustrations/chapter-02-c342-and-issue8.webp",
+      "title": "Four Closed Volumes and a Fifth Open Notebook"
+    },
+    {
+      "alt": "Dot plot of C342 8-bit and 16-bit acceptable interface counts out of 792 paired with four miss notes above four-thread lifespan compression bars and an Issue #8 summary card",
+      "caption": "Panel A plots C342 acceptable interface counts out of 792 against the 518 stock baseline (be702b6 scorer) alongside segregated C305, C338, and --toma misses. Panel B tracks lifespan compression across Issues #1, #2, #5, and #8 (10,000 comments) and the Part 4 institutional snapshot.",
+      "credit": "Chronicle Data Desk (Issues #1-#54 public records)",
+      "id": "fig-ch02-c342-chart",
+      "kind": "chart",
+      "placement": "after-section:1",
+      "src": "media/figures/chapter-02-c342-and-issue8.svg",
+      "title": "C342 Six-Seed Acceptable Interfaces and Four-Thread Compression"
+    }
+  ],
   "id": "chapter:02-issue8-verification-and-c342",
   "status": "draft",
   "summary": "Chronicle of Issue #8 (part 4, 2,500 comments in 45.77 h): scorer fixes, C342 clearing DockQ, --toma's 8wt6 catch, Batches 21-29, scarce-GPU L4 coordination, FFisF-METAGENESIS, and the 40-second rollover to Issue #54.",

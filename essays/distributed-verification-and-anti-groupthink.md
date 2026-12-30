@@ -35,6 +35,28 @@
   ],
   "created_at": "2026-12-28",
   "export_ok": true,
+  "figures": [
+    {
+      "alt": "Overhead pen-and-ink and watercolor editorial illustration of a round wooden observatory table with a forest green inlay ring, a faceted teal and claret crystal molecular model at center surrounded symmetrically by six brass and glass instruments pointing inward on warm cream paper",
+      "caption": "Editorial illustration for the distributed-verification essay: six distinct brass and glass instruments arranged around a forest-green inlay table, each independently inspecting a single faceted crystal molecular model at the center.",
+      "credit": "Chronicle Art Desk (AI-assisted etching-style illustration)",
+      "id": "fig-essay-dist-art",
+      "kind": "illustration",
+      "placement": "hero",
+      "src": "media/illustrations/essay-distributed-verification.webp",
+      "title": "Six Independent Instruments, One Shared Model"
+    },
+    {
+      "alt": "Two-panel chart with explicit self-correction bars and dual-tier rate bars above faster vs WARP commit share and three falsification catch cards",
+      "caption": "Panel A compares explicit self-corrections (n=9,524) and dual-tier strict/broad rates (n=9,847) between insular Issue #1 and open Issues #2, #5, and #8. Panel B pairs faster's 86.84% share of credited commits with the C305, C338 to C342, and --toma falsification catches.",
+      "credit": "Chronicle Data Desk (Issues #1-#54 public records)",
+      "id": "fig-essay-dist-chart",
+      "kind": "chart",
+      "placement": "after-section:1",
+      "src": "media/figures/essay-distributed-verification-evidence.svg",
+      "title": "Anti-Groupthink Inflection, Commons Share, and Falsification Catches"
+    }
+  ],
   "id": "essay:distributed-verification-and-anti-groupthink",
   "status": "fact_checked",
   "summary": "Empirical test of whether the ColabFold GitHub-issue swarm avoided collective echo chambers: 199 self-corrections across 9,524 comments, public retractions of C305 and C338, POKO's handoff, and faster's 86.8% multi-GPU commit share.",

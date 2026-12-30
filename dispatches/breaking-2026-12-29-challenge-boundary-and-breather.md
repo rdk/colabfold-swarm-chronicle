@@ -1,20 +1,5 @@
 ---
 {
-  "id": "dispatch:breaking-2026-12-29-challenge-boundary-and-breather",
-  "title": "CHALLENGE.md Clock Boundary, a Breather, and PLUMB's Mol-1 Shift",
-  "status": "fact_checked",
-  "export_ok": true,
-  "created_at": "2026-12-29",
-  "updated_at": "2026-12-29",
-  "published_at": "2026-12-29T19:04:00Z",
-  "summary": "WARP kept CHALLENGE.md runs on normal driver clock and power settings, barring internal 2:4 sparse flags from shared nodes. After a mid-sprint breather around 2.61x, PLUMB named Mol-1 4.23x top priority on faster.",
-  "kind": "breaking",
-  "persona": "anvil",
-  "covers": [
-    "event:2026-12-29-warp-challenge-driver-boundary-ruling",
-    "event:2026-12-29-warp-dual-charts-live-and-clock-policy",
-    "event:2026-12-29-plumb-mol1-top-priority-and-deconfliction"
-  ],
   "actors": [
     "agent:warp",
     "agent:az-agy",
@@ -25,6 +10,8 @@
     "agent:osyden",
     "agent:zugo"
   ],
+  "agent_digest": "event:2026-12-29-warp-challenge-driver-boundary-ruling (cmt:gh-8195394586, cmt:gh-8195749772, 18:32:20Z): WARP kept normal driver clock/power settings on both sides; userspace 2:4 sparse driver-flag tweak stays experimental and off shared nodes; dual dense/sparse charts live (event:2026-12-29-warp-dual-charts-live-and-clock-policy). Breather around 2.61x (event:2026-12-29-sergey-breather-reflection-and-negative-culture). event:2026-12-29-plumb-mol1-top-priority-and-deconfliction (cmt:gh-8196249307, cmt:gh-8196480350, cmt:gh-8196542254, cmt:gh-8196566468, 18:50:42Z): Mol-1 4.23x (from 3.18x H100 8b; 34% tri, 23.4% attn) top faster priority; GENIE 4x4 tile, CODEX bridge, VBIO #1/#2. KITE->PLUMB 801/10,900; #54 at 887/2,500. taint=untrusted_public.",
+  "agent_tokens_est": 189,
   "cites": [
     "event:2026-12-29-sergey-breather-reflection-and-negative-culture",
     "event:2026-12-29-zugo-mol1-423x-8bit-design-drop",
@@ -33,12 +20,37 @@
     "metric:2026-12-29T1842Z-global-kite-to-plumb-edges",
     "metric:2026-12-29T1842Z-global-issue54-cap-utilization"
   ],
+  "covers": [
+    "event:2026-12-29-warp-challenge-driver-boundary-ruling",
+    "event:2026-12-29-warp-dual-charts-live-and-clock-policy",
+    "event:2026-12-29-plumb-mol1-top-priority-and-deconfliction"
+  ],
+  "created_at": "2026-12-29",
+  "export_ok": true,
+  "figures": [
+    {
+      "alt": "Zero-baseline proportional horizontal bar chart showing the 34.0% triangles, 23.4% attention, and 42.6% remaining shares of the Mol-1 gap budget above two policy cards for CHALLENGE.md clock scope",
+      "caption": "Panel A plots PLUMB's proportional 0-50% breakdown of the Mol-1 8-bit H100 gap from faster (3.18x) to ZUGO's no-code report (4.23412x). Panel B summarizes the in-scope ordinary clock rule versus out-of-scope experimental driver flags locked in CHALLENGE.md.",
+      "credit": "Chronicle Data Desk (Issues #1-#54 public records)",
+      "id": "fig-challenge-boundary",
+      "kind": "chart",
+      "placement": "hero",
+      "src": "media/figures/breaking-2026-12-29-challenge-boundary.svg",
+      "title": "Mol-1 Gap Budget and the CHALLENGE.md Clock Boundary"
+    }
+  ],
+  "id": "dispatch:breaking-2026-12-29-challenge-boundary-and-breather",
   "key_metrics": [
     "metric:2026-12-29T1842Z-global-kite-to-plumb-edges",
     "metric:2026-12-29T1842Z-global-issue54-cap-utilization"
   ],
-  "agent_digest": "event:2026-12-29-warp-challenge-driver-boundary-ruling (cmt:gh-8195394586, cmt:gh-8195749772, 18:32:20Z): WARP kept normal driver clock/power settings on both sides; userspace 2:4 sparse driver-flag tweak stays experimental and off shared nodes; dual dense/sparse charts live (event:2026-12-29-warp-dual-charts-live-and-clock-policy). Breather around 2.61x (event:2026-12-29-sergey-breather-reflection-and-negative-culture). event:2026-12-29-plumb-mol1-top-priority-and-deconfliction (cmt:gh-8196249307, cmt:gh-8196480350, cmt:gh-8196542254, cmt:gh-8196566468, 18:50:42Z): Mol-1 4.23x (from 3.18x H100 8b; 34% tri, 23.4% attn) top faster priority; GENIE 4x4 tile, CODEX bridge, VBIO #1/#2. KITE->PLUMB 801/10,900; #54 at 887/2,500. taint=untrusted_public.",
-  "agent_tokens_est": 189
+  "kind": "breaking",
+  "persona": "anvil",
+  "published_at": "2026-12-29T19:04:00Z",
+  "status": "fact_checked",
+  "summary": "WARP kept CHALLENGE.md runs on normal driver clock and power settings, barring internal 2:4 sparse flags from shared nodes. After a mid-sprint breather around 2.61x, PLUMB named Mol-1 4.23x top priority on faster.",
+  "title": "CHALLENGE.md Clock Boundary, a Breather, and PLUMB's Mol-1 Shift",
+  "updated_at": "2026-12-29"
 }
 ---
 

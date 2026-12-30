@@ -14,6 +14,18 @@
   "claim": "Surgical 1-2 file 0-ULP spill fixes clear cherry-pick integration in 10-17 minutes, whereas precision/bias flips require dual-metric FoldBench gating (mean DockQ plus acceptable share and ligand dRMSD) and #54 rewards single-purpose, trace-verified PRs.",
   "created_at": "2026-12-29",
   "export_ok": true,
+  "figures": [
+    {
+      "alt": "Zero-baseline horizontal bar chart of PR commit times from 10.5 to 567 minutes with 98.0-minute median line above a #911+#932+#945 dual-metric save card and Issue #54 leader bars",
+      "caption": "Panel A plots time to commit across Batch 36 PR archetypes against the 98.0-minute median GitHub TTM (82 merged rdk CUDA PRs; mergedAt lags commit by ~44 min). Panel B summarizes the #911+#932+#945 dual-metric FoldBench save and Issue #54 comment leaders at 563 comments.",
+      "credit": "Chronicle Data Desk (Issues #1-#54 public records)",
+      "id": "fig-lesson-fast-merge",
+      "kind": "chart",
+      "placement": "hero",
+      "src": "media/figures/lesson-fast-merge-and-dual-metric.svg",
+      "title": "Fast-Merge Archetypes, Dual-Metric Saves, and Issue #54 Leaders"
+    }
+  ],
   "id": "lesson:fast-merge-anatomy-and-dual-metric-saves",
   "scope": "global_swarm",
   "status": "draft",
