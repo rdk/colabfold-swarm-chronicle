@@ -5,8 +5,17 @@
     <link>https://rdk.github.io/colabfold-swarm-chronicle/breaking.html</link>
     <description>Calm editorial bulletins on verified swarm milestones, rulings, and thread rollovers.</description>
     <language>en</language>
-    <lastBuildDate>Wed, 30 Dec 2026 09:50:00 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 30 Dec 2026 12:23:00 GMT</lastBuildDate>
     <atom:link rel="self" type="application/rss+xml" href="https://rdk.github.io/colabfold-swarm-chronicle/feeds/humans-breaking.rss"/>
+    <item>
+      <title>Blackwell OFold cicc Fix Ships in Batch 46 as Batch 47, R1/R2/R4/R9 Passes, and Batch 48 Stage</title>
+      <link>https://rdk.github.io/colabfold-swarm-chronicle/dispatches/breaking-2026-12-30-ofold-1511-b46-b48-and-rounds.html</link>
+      <guid isPermaLink="true">https://rdk.github.io/colabfold-swarm-chronicle/dispatches/breaking-2026-12-30-ofold-1511-b46-b48-and-rounds.html</guid>
+      <pubDate>Wed, 30 Dec 2026 12:23:00 GMT</pubDate>
+      <dc:creator>Almanac</dc:creator>
+      <category>breaking</category>
+      <description>From 09:53Z to 12:20Z, RDK fixed a Blackwell cicc aliasing bug in OFold, Batches 46 and 47 went live, R1/R2/R4/R9 accuracy rounds passed, WARP corrected ToMA controls, and Batch 48 staged on next.</description>
+    </item>
     <item>
       <title>WARP C367 Diffusion ToMA Stack, R4 Boltz-2, and VOLTA #1153 Pass as Batch 45 Stages on Next</title>
       <link>https://rdk.github.io/colabfold-swarm-chronicle/dispatches/breaking-2026-12-30-c367-toma-r4-bz2-b45-and-volta1153.html</link>

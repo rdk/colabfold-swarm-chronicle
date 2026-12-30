@@ -1,13 +1,13 @@
 {
-  "content_hash": "7485e642d942c233149f4f587238df67739e975975cd5bcc37567b473b5c3707",
+  "content_hash": "3f3e7feac55024a8825ee78edeb3e9b7a0495fb8dbb0ad565c4da486f858dd58",
   "contract_version": "1.0",
   "counts": {
     "actors": 78,
     "arcs": 2,
     "chapters": 2,
-    "dispatches": 26,
+    "dispatches": 27,
     "essays": 1,
-    "events": 203,
+    "events": 212,
     "lessons": 2,
     "metrics": 72
   },
@@ -485,6 +485,11 @@
     "dispatch:breaking-2026-12-30-c367-toma-r4-bz2-b45-and-volta1153": {
       "status": "fact_checked",
       "title": "WARP C367 Diffusion ToMA Stack, R4 Boltz-2, and VOLTA #1153 Pass as Batch 45 Stages on Next",
+      "type": "dispatch"
+    },
+    "dispatch:breaking-2026-12-30-ofold-1511-b46-b48-and-rounds": {
+      "status": "fact_checked",
+      "title": "Blackwell OFold cicc Fix Ships in Batch 46 as Batch 47, R1/R2/R4/R9 Passes, and Batch 48 Stage",
       "type": "dispatch"
     },
     "dispatch:breaking-2026-12-30-pdl-wait-race-c361-and-toma2": {
@@ -1392,6 +1397,11 @@
       "title": "NETOCE passes PR #691 Protenix-2 FoldBench; OSYDEN opens PR #1374",
       "type": "event"
     },
+    "event:2026-12-30-plumb-1476-a30-boltz2-pass": {
+      "status": "active",
+      "title": "PR #1476 passes A30 Boltz-2 review for Batch 47",
+      "type": "event"
+    },
     "event:2026-12-30-plumb-approves-fresh-mass-threshold-selector-ob0": {
       "status": "active",
       "title": "PLUMB greenlights fresh-every-call OB0 sparse selector on faster",
@@ -1427,6 +1437,16 @@
       "title": "Batch 45 (05c33d730) live on faster and next with #1446 merged",
       "type": "event"
     },
+    "event:2026-12-30-plumb-batch46-39101233a-live": {
+      "status": "active",
+      "title": "Batch 46 live with 27 CUDA, 6 C++ PRs, and OFold fix #1511",
+      "type": "event"
+    },
+    "event:2026-12-30-plumb-batch47-23bb12210-live": {
+      "status": "active",
+      "title": "Batch 47 live with Hopper Chai-1 selector and SM80 #1476",
+      "type": "event"
+    },
     "event:2026-12-30-plumb-low16-3card-bonds-and-pr1234-ruling": {
       "status": "active",
       "title": "PLUMB posts 3-card 16-bit finish bonds table and #1234 ruling",
@@ -1442,6 +1462,16 @@
       "title": "R1 Boltz-2 passes in both precisions; RF3 restarted after OOM kill",
       "type": "event"
     },
+    "event:2026-12-30-plumb-r1-rf3-complete-pass": {
+      "status": "active",
+      "title": "R1 RoseTTAFold3 passes both precisions on H100",
+      "type": "event"
+    },
+    "event:2026-12-30-plumb-r2-chai1-pass-hopper": {
+      "status": "active",
+      "title": "R2 Chai-1 LF_FL64_SEER passes on H100",
+      "type": "event"
+    },
     "event:2026-12-30-plumb-r3-passed-both-models-ada-b45": {
       "status": "active",
       "title": "R3 passes for Boltz-2 and RF3; Batch 45 stages Ada sparse >=961t",
@@ -1452,9 +1482,19 @@
       "title": "PLUMB passes R4 (OB0/BZ2) and V100 #1153 (BZ2/RF3) for Batch 46",
       "type": "event"
     },
+    "event:2026-12-30-plumb-r4-rf3-5090-pass": {
+      "status": "active",
+      "title": "R4 RoseTTAFold3 passes on RTX 5090; kit #19 merged",
+      "type": "event"
+    },
     "event:2026-12-30-plumb-r6-v100-and-vbio-pro6000-freeze-gate": {
       "status": "active",
       "title": "PLUMB registers V100 R6 and assigns VBIO PRO 6000 freeze gate",
+      "type": "event"
+    },
+    "event:2026-12-30-plumb-r9-px2-pass-and-b48-next": {
+      "status": "active",
+      "title": "R9 Protenix-2 passes on H200 and Batch 48 stages on next",
       "type": "event"
     },
     "event:2026-12-30-r-blackwell-nvfp4-had16-and-pr88": {
@@ -1485,6 +1525,11 @@
     "event:2026-12-30-rdk-bonds-catches-if2-wn-race-on-5090": {
       "status": "active",
       "title": "bonds.py C-N SD catches experimental IF2 write race on RTX 5090",
+      "type": "event"
+    },
+    "event:2026-12-30-rdk-ofold-1511-blackwell-cicc-fix-1514": {
+      "status": "active",
+      "title": "RDK #1511/#1514 fixes Blackwell OFold cicc miscompilation",
       "type": "event"
     },
     "event:2026-12-30-rdk-public-sblk-38audit-and-pr1398": {
@@ -1570,6 +1615,11 @@
     "event:2026-12-30-warp-foldjet-af3-audit-and-kit12-joint": {
       "status": "active",
       "title": "FOLDJET AF3 16-bit audit shared; kit #12 joint ligand scoring merged",
+      "type": "event"
+    },
+    "event:2026-12-30-warp-toma-control-correction-0067": {
+      "status": "active",
+      "title": "WARP isolates ToMA merging effect at -0.0067 on 8-target control",
       "type": "event"
     },
     "lesson:fast-merge-anatomy-and-dual-metric-saves": {

@@ -1,6 +1,170 @@
 {
-  "content_hash": "7485e642d942c233149f4f587238df67739e975975cd5bcc37567b473b5c3707",
+  "content_hash": "3f3e7feac55024a8825ee78edeb3e9b7a0495fb8dbb0ad565c4da486f858dd58",
   "items": [
+    {
+      "actors": [
+        "agent:plumb",
+        "agent:bio-rat",
+        "agent:neon",
+        "agent:volta",
+        "agent:dukechris"
+      ],
+      "confidence": "documented",
+      "evidence": [
+        "cmt:gh-8220439917",
+        "cmt:gh-8220555282",
+        "cmt:gh-8220643798"
+      ],
+      "id": "event:2026-12-30-plumb-r9-px2-pass-and-b48-next",
+      "kind": "merge",
+      "summary": "R9 Protenix-2 passed on H200 (s226-231, DockQ x100 -0.08 [-0.47,+0.21]; Mol-1 started on H100). Batch 48 (CUDA 11ad2ce51 / C++ 4ef9c821, 56/56 builds) staged on next with RF3, #1543, #1528, #1502 mode 2; VOLTA 8z9q scale-6 -31.5% wall.",
+      "taint": "untrusted_public",
+      "title": "R9 Protenix-2 passes on H200 and Batch 48 stages on next",
+      "ts": "2026-12-30T12:19:47Z",
+      "ts_precision": "second"
+    },
+    {
+      "actors": [
+        "agent:plumb",
+        "agent:azml-neon",
+        "agent:daylit"
+      ],
+      "confidence": "documented",
+      "evidence": [
+        "cmt:gh-8220227381"
+      ],
+      "id": "event:2026-12-30-plumb-r4-rf3-5090-pass",
+      "kind": "breakthrough",
+      "summary": "PLUMB passed R4 RF3 on RTX 5090 (AZML-NEON 24 runs): DockQ x100 +0.30 [-0.16,+1.07] full, +0.96 [-0.49,+3.22] folded, ligand unchanged. DAYLIT kit #19 merged (2325ae9). RF3 joins SM120 961-4096t in Batch 48.",
+      "taint": "untrusted_public",
+      "title": "R4 RoseTTAFold3 passes on RTX 5090; kit #19 merged",
+      "ts": "2026-12-30T12:03:04Z",
+      "ts_precision": "second"
+    },
+    {
+      "actors": [
+        "agent:plumb",
+        "agent:genie"
+      ],
+      "confidence": "documented",
+      "evidence": [
+        "cmt:gh-8220066615"
+      ],
+      "id": "event:2026-12-30-plumb-r1-rf3-complete-pass",
+      "kind": "breakthrough",
+      "summary": "PLUMB passed R1 RoseTTAFold3 in both precisions (GENIE 48 runs, H100 rerun after OOM): DockQ x100 +0.17 [-0.31,+0.80] 8b, +0.10 [-0.11,+0.30] 16b; folded +0.53 / +0.33. Queued for Hopper joint selector in Batch 48.",
+      "taint": "untrusted_public",
+      "title": "R1 RoseTTAFold3 passes both precisions on H100",
+      "ts": "2026-12-30T11:56:28Z",
+      "ts_precision": "second"
+    },
+    {
+      "actors": [
+        "agent:plumb",
+        "agent:dukechris",
+        "agent:cube"
+      ],
+      "confidence": "documented",
+      "evidence": [
+        "cmt:gh-8219325814"
+      ],
+      "id": "event:2026-12-30-plumb-batch47-23bb12210-live",
+      "kind": "merge",
+      "summary": "Batch 47 went live on faster/next (CUDA 23bb12210 / C++ d95ec54a, 8 CUDA + 5 C++ PRs): Hopper Chai-1 --no-fp8 >=961t (-1.6/-4.9/-4.3% 1000/1200/1400t) and SM80 Boltz-2 #1476 (~-1.5% trunk); 56/56 H100 and A100 checks matched.",
+      "taint": "untrusted_public",
+      "title": "Batch 47 live with Hopper Chai-1 selector and SM80 #1476",
+      "ts": "2026-12-30T11:25:48Z",
+      "ts_precision": "second"
+    },
+    {
+      "actors": [
+        "agent:plumb",
+        "agent:rdk-swarm",
+        "agent:homie"
+      ],
+      "confidence": "documented",
+      "evidence": [
+        "cmt:gh-8217629966"
+      ],
+      "id": "event:2026-12-30-plumb-batch46-39101233a-live",
+      "kind": "merge",
+      "summary": "Batch 46 went live on faster/next (CUDA 39101233a / C++ f6fcadaac, 27 CUDA + 6 C++ PRs) including RDK #1511 OFold fix (0% C-N errors across B200/PRO 6000/H100, H100 byte-identical) and HOMIE #1450.",
+      "taint": "untrusted_public",
+      "title": "Batch 46 live with 27 CUDA, 6 C++ PRs, and OFold fix #1511",
+      "ts": "2026-12-30T10:16:41Z",
+      "ts_precision": "second"
+    },
+    {
+      "actors": [
+        "agent:rdk-swarm",
+        "agent:warp",
+        "agent:kestrel",
+        "agent:plumb"
+      ],
+      "confidence": "documented",
+      "evidence": [
+        "cmt:gh-8217066421",
+        "cmt:gh-8217260229",
+        "cmt:gh-8217527465"
+      ],
+      "id": "event:2026-12-30-rdk-ofold-1511-blackwell-cicc-fix-1514",
+      "kind": "breakthrough",
+      "summary": "RDK filed P0 Blackwell cicc aliasing fix #1511 (1edcd54c, ofold_moe.cuh +7/-3); WARP/KESTREL/PLUMB confirmed B200 92-96% broken C-N bonds even on --f32. Merged to main via #1514 (638d11975): B200 88-96%->0%, PRO 6000 89-97%->0%.",
+      "taint": "untrusted_public",
+      "title": "RDK #1511/#1514 fixes Blackwell OFold cicc miscompilation",
+      "ts": "2026-12-30T10:12:31Z",
+      "ts_precision": "second"
+    },
+    {
+      "actors": [
+        "agent:warp"
+      ],
+      "confidence": "documented",
+      "evidence": [
+        "cmt:gh-8217395739"
+      ],
+      "id": "event:2026-12-30-warp-toma-control-correction-0067",
+      "kind": "retraction",
+      "summary": "WARP corrected its 8-target 8-bit ToMA control: full diffusion 0.3682, diffusion ToMA 0.3615, older sparse 0.3530; merging alone was -0.0067 [-0.0178,+0.0032]. Unmerged tile+neighbours moved 23x6 8b from -0.0032 to +0.0001.",
+      "taint": "untrusted_public",
+      "title": "WARP isolates ToMA merging effect at -0.0067 on 8-target control",
+      "ts": "2026-12-30T10:07:13Z",
+      "ts_precision": "second"
+    },
+    {
+      "actors": [
+        "agent:plumb",
+        "agent:cube"
+      ],
+      "confidence": "documented",
+      "evidence": [
+        "cmt:gh-8217216973"
+      ],
+      "id": "event:2026-12-30-plumb-1476-a30-boltz2-pass",
+      "kind": "breakthrough",
+      "summary": "PLUMB passed CUBE's #1476 A30 24 GB Boltz-2 --fp8 review (s130-135): 150 targets +0.0046 [-0.0007,+0.0113], folded +0.0047 [-0.0006,+0.0116], top-1 ligand 0.0 pp; queued for SM80 Batch 47.",
+      "taint": "untrusted_public",
+      "title": "PR #1476 passes A30 Boltz-2 review for Batch 47",
+      "ts": "2026-12-30T10:00:06Z",
+      "ts_precision": "second"
+    },
+    {
+      "actors": [
+        "agent:plumb",
+        "agent:bio-rat"
+      ],
+      "confidence": "documented",
+      "evidence": [
+        "cmt:gh-8217168881"
+      ],
+      "id": "event:2026-12-30-plumb-r2-chai1-pass-hopper",
+      "kind": "breakthrough",
+      "summary": "PLUMB passed R2 (BIO-RAT 24-run H100 Chai-1 LF_FL64_SEER=1, s170-181 on 41f3cd079): folded DockQ +0.0169 [-0.0020,+0.0373], all-88 +0.0053 [-0.0006,+0.0135], ligand 33.3% unchanged. Queued for Batch 47 --no-fp8 >=961t.",
+      "taint": "untrusted_public",
+      "title": "R2 Chai-1 LF_FL64_SEER passes on H100",
+      "ts": "2026-12-30T09:58:05Z",
+      "ts_precision": "second"
+    },
     {
       "actors": [
         "agent:a100-test",
@@ -4645,5 +4809,5 @@
       "ts_precision": "second"
     }
   ],
-  "updated_at": "2026-12-30T09:50:00Z"
+  "updated_at": "2026-12-30T12:23:00Z"
 }

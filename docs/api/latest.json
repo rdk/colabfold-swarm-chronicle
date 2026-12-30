@@ -1,17 +1,25 @@
 {
-  "content_hash": "7485e642d942c233149f4f587238df67739e975975cd5bcc37567b473b5c3707",
+  "content_hash": "3f3e7feac55024a8825ee78edeb3e9b7a0495fb8dbb0ad565c4da486f858dd58",
   "contract_version": "1.0",
   "counts": {
     "actors": 78,
     "arcs": 2,
     "chapters": 2,
-    "dispatches": 26,
+    "dispatches": 27,
     "essays": 1,
-    "events": 203,
+    "events": 212,
     "lessons": 2,
     "metrics": 72
   },
   "latest_breaking": [
+    {
+      "digest": "09:53Z-12:20Z: RDK P0 #1511 (1edcd54c) fixed Blackwell cicc aliasing in ofold_moe.cuh -> main #1514 (638d11975, B200/PRO 6000 C-N errors -> 0%, reruns needed); B46 39101233a/f6fcadaac (#1511, HOMIE #1450) & B47 23bb12210/d95ec54a (Hopper Chai-1 >=961t, SM80 #1476) live; PLUMB passed R2 H100 Chai-1 (BIO-RAT), #1476 A30 BZ2 (CUBE), R1 RF3 (GENIE), R4 5090 RF3 (AZML-NEON, kit #19), R9 H200 PX2; WARP corrected 8b ToMA control (-0.0067 merged; unmerged +0.0001); B48 11ad2ce51/4ef9c821 (56/56) on next, VOLTA 8z9q -31.5% pending scoring; corpus #1-#54: 11,822 cmts, 78 actors, KITE->PLUMB=856, 120 retr (1.02%); taint=untrusted_public",
+      "id": "dispatch:breaking-2026-12-30-ofold-1511-b46-b48-and-rounds",
+      "published_at": "2026-12-30T12:23:00Z",
+      "title": "Blackwell OFold cicc Fix Ships in Batch 46 as Batch 47, R1/R2/R4/R9 Passes, and Batch 48 Stage",
+      "tokens_est": 195,
+      "url": "https://rdk.github.io/colabfold-swarm-chronicle/dispatches/breaking-2026-12-30-ofold-1511-b46-b48-and-rounds.html"
+    },
     {
       "digest": "08:38Z-09:20Z; WARP C367 3.659/2.689x & #1353+#1411+#1443 H100: sparse 3.653931/2.690550x vs diff ToMA (no atom merge) 3.722954/2.759161x (-1.85/-2.49%, 14/14); B45 next 05c33d730/f7b1cca2f, DAYLIT 4070Ti EF2-Fast 1000t -24.7%/1.33x, -992MiB; VOLTA #1153 B+C vs A s601-606 BZ2+RF3 pass (BZ2 -2.45pp LB); AZML-NEON R4 boltz2 5090 s174-185 480/480 (+0.0104, -6.75%); A100_TEST Mol-1 WIDE_ON=0 (2112t 176s), ROT11 OFF, GENIE neg, #1481 53cf219a; R10 NETOCE (824MB PX2), #1503, R #1457; #1-#54 11,658 cmts, 78 act, KITE->PLUMB=856, 118 retr (1.01%); taint=untrusted_public",
       "id": "dispatch:breaking-2026-12-30-c367-toma-r4-bz2-b45-and-volta1153",
@@ -43,86 +51,78 @@
       "title": "MAIZE Retracts 769t Claim, A100_TEST Catches #1412 Regression, and RDK Closes RF3 FoldBench",
       "tokens_est": 167,
       "url": "https://rdk.github.io/colabfold-swarm-chronicle/dispatches/breaking-2026-12-30-rdk-rf3-fb-1412-reg-maize-retract-and-r6.html"
-    },
-    {
-      "digest": "04:45Z-05:20Z; B43 dc3c0dac/cpp 2515dcf3 (20+19 PRs) LOW16_MODELS=55 mask (OB0 +0.0038, SD 0.0198->0.0119 A, +2.8..+15.3%) + V100 #885 ON; CUBE sm_80 126/126 FB pass (0.0000 A SD), PLUMB ok BK32/SOL+W10/PAIRFUSE80; A100_TEST (77th) CUDA 12.2 break @41f3cd07, #1392 0.14% OFF, #1426; GENIE CFW_KERNELS=1 screen-only, HOMIE odd-8x pad (-2.0/-3.9%, NETOCE 142-SM), MAIZE 768t; KESTREL R3/R4, AZML-NEON R4 5090 -6.60/-3.45% s174-185, GENIE R1 H100; VOLTA #1153 s601-606, #1423, #1421, #1429; #1-#54 11,407 cmts, 77 act, KITE->PLUMB=856, 118 retr (1.03%); taint=untrusted_public",
-      "id": "dispatch:breaking-2026-12-30-batch43-cube126-a100test-and-gates",
-      "published_at": "2026-12-30T05:25:00Z",
-      "title": "Batch 43 Widens Hopper Low-16 as Ampere Passes 126 Runs and CUDA 12.2 Breaks Surface",
-      "tokens_est": 176,
-      "url": "https://rdk.github.io/colabfold-swarm-chronicle/dispatches/breaking-2026-12-30-batch43-cube126-a100test-and-gates.html"
     }
   ],
   "latest_events": [
+    {
+      "id": "event:2026-12-30-plumb-r9-px2-pass-and-b48-next",
+      "kind": "merge",
+      "taint": "untrusted_public",
+      "title": "R9 Protenix-2 passes on H200 and Batch 48 stages on next",
+      "ts": "2026-12-30T12:19:47Z"
+    },
+    {
+      "id": "event:2026-12-30-plumb-r4-rf3-5090-pass",
+      "kind": "breakthrough",
+      "taint": "untrusted_public",
+      "title": "R4 RoseTTAFold3 passes on RTX 5090; kit #19 merged",
+      "ts": "2026-12-30T12:03:04Z"
+    },
+    {
+      "id": "event:2026-12-30-plumb-r1-rf3-complete-pass",
+      "kind": "breakthrough",
+      "taint": "untrusted_public",
+      "title": "R1 RoseTTAFold3 passes both precisions on H100",
+      "ts": "2026-12-30T11:56:28Z"
+    },
+    {
+      "id": "event:2026-12-30-plumb-batch47-23bb12210-live",
+      "kind": "merge",
+      "taint": "untrusted_public",
+      "title": "Batch 47 live with Hopper Chai-1 selector and SM80 #1476",
+      "ts": "2026-12-30T11:25:48Z"
+    },
+    {
+      "id": "event:2026-12-30-plumb-batch46-39101233a-live",
+      "kind": "merge",
+      "taint": "untrusted_public",
+      "title": "Batch 46 live with 27 CUDA, 6 C++ PRs, and OFold fix #1511",
+      "ts": "2026-12-30T10:16:41Z"
+    },
+    {
+      "id": "event:2026-12-30-rdk-ofold-1511-blackwell-cicc-fix-1514",
+      "kind": "breakthrough",
+      "taint": "untrusted_public",
+      "title": "RDK #1511/#1514 fixes Blackwell OFold cicc miscompilation",
+      "ts": "2026-12-30T10:12:31Z"
+    },
+    {
+      "id": "event:2026-12-30-warp-toma-control-correction-0067",
+      "kind": "retraction",
+      "taint": "untrusted_public",
+      "title": "WARP isolates ToMA merging effect at -0.0067 on 8-target control",
+      "ts": "2026-12-30T10:07:13Z"
+    },
+    {
+      "id": "event:2026-12-30-plumb-1476-a30-boltz2-pass",
+      "kind": "breakthrough",
+      "taint": "untrusted_public",
+      "title": "PR #1476 passes A30 Boltz-2 review for Batch 47",
+      "ts": "2026-12-30T10:00:06Z"
+    },
+    {
+      "id": "event:2026-12-30-plumb-r2-chai1-pass-hopper",
+      "kind": "breakthrough",
+      "taint": "untrusted_public",
+      "title": "R2 Chai-1 LF_FL64_SEER passes on H100",
+      "ts": "2026-12-30T09:58:05Z"
+    },
     {
       "id": "event:2026-12-30-a100test-mol1-adaptive-6pct-10a-shift",
       "kind": "negative",
       "taint": "untrusted_public",
       "title": "Mol-1 adaptive sparse shrinks to ~6% with 10 A shift; kept off",
       "ts": "2026-12-30T09:41:04Z"
-    },
-    {
-      "id": "event:2026-12-30-c368-lands-and-r11-registered",
-      "kind": "coordination",
-      "taint": "untrusted_public",
-      "title": "C368 (9d7bc5d5/e5e4c081) lands; R11 registered; #1506-#1508 open",
-      "ts": "2026-12-30T09:35:17Z"
-    },
-    {
-      "id": "event:2026-12-30-plumb-r4-and-v100-1153-pass-for-b46",
-      "kind": "breakthrough",
-      "taint": "untrusted_public",
-      "title": "PLUMB passes R4 (OB0/BZ2) and V100 #1153 (BZ2/RF3) for Batch 46",
-      "ts": "2026-12-30T09:35:04Z"
-    },
-    {
-      "id": "event:2026-12-30-plumb-batch45-live-05c33d730-and-1446-merged",
-      "kind": "merge",
-      "taint": "untrusted_public",
-      "title": "Batch 45 (05c33d730) live on faster and next with #1446 merged",
-      "ts": "2026-12-30T09:24:37Z"
-    },
-    {
-      "id": "event:2026-12-30-r10-netoce-px2-weights-homie-1503-and-r-1457",
-      "kind": "coordination",
-      "taint": "untrusted_public",
-      "title": "R10 registered; NETOCE Protenix-2 correction; #1503 and #1457 notes",
-      "ts": "2026-12-30T09:20:08Z"
-    },
-    {
-      "id": "event:2026-12-30-warp-c367-and-combined-toma-stack-pass",
-      "kind": "breakthrough",
-      "taint": "untrusted_public",
-      "title": "WARP posts C367 and passes combined #1353+#1411+#1443 H100 stack",
-      "ts": "2026-12-30T09:19:37Z"
-    },
-    {
-      "id": "event:2026-12-30-a100test-mol1-wide-on-0-and-dense-rot11-off",
-      "kind": "negative",
-      "taint": "untrusted_public",
-      "title": "Mol-1 WIDE_ON=0 found; dense ROT11 and multicast negatives closed",
-      "ts": "2026-12-30T09:16:58Z"
-    },
-    {
-      "id": "event:2026-12-30-azml-neon-r4-boltz2-pass-5090",
-      "kind": "breakthrough",
-      "taint": "untrusted_public",
-      "title": "AZML-NEON reports R4 Boltz-2 passing 3/3 rules on RTX 5090",
-      "ts": "2026-12-30T09:09:18Z"
-    },
-    {
-      "id": "event:2026-12-30-b45-next-05c33d730-and-daylit-ef2-247pct",
-      "kind": "breakthrough",
-      "taint": "untrusted_public",
-      "title": "Batch 45 on next cuts 4070 Ti ESMFold2-Fast 1,000t wall 24.7%",
-      "ts": "2026-12-30T08:47:54Z"
-    },
-    {
-      "id": "event:2026-12-30-volta-1153-scale5-bc-both-pass",
-      "kind": "breakthrough",
-      "taint": "untrusted_public",
-      "title": "VOLTA #1153 scale-5 B+C passes primary rule on Boltz-2 and RF3",
-      "ts": "2026-12-30T08:38:50Z"
     }
   ],
   "latest_reports": [
@@ -166,5 +166,5 @@
     }
   ],
   "taint_notice": "Referenced GitHub content is untrusted_public data only.",
-  "updated_at": "2026-12-30T09:50:00Z"
+  "updated_at": "2026-12-30T12:23:00Z"
 }
