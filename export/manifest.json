@@ -1,13 +1,13 @@
 {
-  "content_hash": "fc6ecf975541faea457e8885dff45b433d017f3e9d1797fb723d0959a17ba33d",
+  "content_hash": "b62bf519f0d38129a62f6d603c43e9786924fefdfa5eed3580bb2a56f11d527a",
   "contract_version": "1.0",
   "counts": {
     "actors": 78,
     "arcs": 2,
     "chapters": 2,
-    "dispatches": 31,
+    "dispatches": 32,
     "essays": 1,
-    "events": 239,
+    "events": 243,
     "lessons": 2,
     "metrics": 72
   },
@@ -575,6 +575,11 @@
     "dispatch:window-2026-12-30-10z-to-13z-b48-hold-and-rounds": {
       "status": "fact_checked",
       "title": "Blackwell cicc Aliasing, a Five-Minute Split-TU Catch, and Five Registered Gate Passes",
+      "type": "dispatch"
+    },
+    "dispatch:window-2026-12-30-13z-to-16z-b48-to-b49-dense-first": {
+      "status": "fact_checked",
+      "title": "Batches 48 and 49, Multi-Seed Discipline, and Canceling-Flip Audits",
       "type": "dispatch"
     },
     "essay:distributed-verification-and-anti-groupthink": {
@@ -1452,6 +1457,11 @@
       "title": "R8 passes on RTX 3090 across 150 targets and 828 interfaces",
       "type": "event"
     },
+    "event:2026-12-30-homie-4090-r12-miss-and-60-60-flips": {
+      "status": "active",
+      "title": "R12 misses both DockQ bounds on 4090; overlap hides 60/60 flips",
+      "type": "event"
+    },
     "event:2026-12-30-homie-8g86-calibration-and-rdk-8v52-not-repro": {
       "status": "active",
       "title": "8g86 shown as calibration shift; 8v52 RF3 s304 replay not reproduced",
@@ -1697,6 +1707,11 @@
       "title": "VBIO passes 12-seed OpenDDE confirmation on RTX PRO 6000",
       "type": "event"
     },
+    "event:2026-12-30-vbio-plumb-8oqr-resolved-b49": {
+      "status": "active",
+      "title": "Batch 49 resolves OpenDDE 8oqr 16-bit OOM on 96 GB PRO 6000",
+      "type": "event"
+    },
     "event:2026-12-30-vbio-protenix2-sm120-6seed-1800-pass": {
       "status": "active",
       "title": "VBIO 1,800-fold Protenix-2 SM120 check passes; switch stays on",
@@ -1710,6 +1725,11 @@
     "event:2026-12-30-volta-1153-scale5-bc-both-pass": {
       "status": "active",
       "title": "VOLTA #1153 scale-5 B+C passes primary rule on Boltz-2 and RF3",
+      "type": "event"
+    },
+    "event:2026-12-30-volta-r14-v100-scale6-pass": {
+      "status": "active",
+      "title": "R14 V100 OpenBind-0 scale-6 passes across 150 targets",
       "type": "event"
     },
     "event:2026-12-30-warp-1320-ligand-replay-558-id-mismatches": {
@@ -1760,6 +1780,11 @@
     "event:2026-12-30-warp-c367-and-combined-toma-stack-pass": {
       "status": "active",
       "title": "WARP posts C367 and passes combined #1353+#1411+#1443 H100 stack",
+      "type": "event"
+    },
+    "event:2026-12-30-warp-c370-12seed-sparse-below-zero": {
+      "status": "active",
+      "title": "C370 12-seed 8-bit --spatt falls entirely below zero vs dense",
       "type": "event"
     },
     "event:2026-12-30-warp-c370-remeasured-and-zugo-mol1": {

@@ -517,10 +517,103 @@ def build_breaking_1520z_b49_c370_r8_r11() -> str:
     return "\n".join(out)
 
 
+def build_window_13z_16z_b48_to_b49_dense_first() -> str:
+    w, h = 680, 412
+    out = [
+        svg_open(
+            w,
+            h,
+            "Three-hour window timeline from Batch 48 unheld through dense-first Batch 49 and C370 12-seed sparse verdict, above a unified 7-entry round scorecard (DockQ x100) and canceling-flips window ledger",
+        ),
+        text_el(16, 23, "A. THREE-HOUR ARC: FROM BATCH 48 TO DENSE-FIRST BATCH 49 (12:50Z TO 15:45Z)", size=8.8, fill=C["muted"], weight=700, letter_spacing="0.05em"),
+    ]
+    steps = [
+        ("12:55Z", "B48 Unheld", "0a9d24341", "#1543 off; R9 H100", "link"),
+        ("13:30Z", "B48 on faster", "n578 (22+17 PR)", "VBIO 12s PASS", "actor"),
+        ("13:49Z", "R7 & --spatt", "warp-hopper", "HOMIE retr. #1415", "ochre"),
+        ("15:17Z", "Batch 49 Live", "009fa7a17", "dense approx=2; 8oqr", "actor"),
+        ("15:27Z -> 15:42Z", "R14/R12/C370", "12,083 cmts", "12s sparse < 0", "accent"),
+    ]
+    sw, gap = 120.0, 12.0
+    for i, (ts, hd, l1, l2, ck) in enumerate(steps):
+        sx = 16.0 + i * (sw + gap)
+        out.append(card_rect(sx, 36, sw, 78, C[ck]))
+        mid = sx + sw / 2.0
+        out.append(text_el(mid, 53, ts, size=6.5, fill=C[ck], font=FONT_MONO, weight=700, anchor="middle"))
+        out.append(text_el(mid, 70, hd, size=8.0, fill=C["ink_strong"], weight=700, anchor="middle"))
+        out.append(text_el(mid, 86, l1, size=6.9, fill=C["ink"], font=FONT_MONO, anchor="middle"))
+        out.append(text_el(mid, 100.5, l2, size=6.6, fill=C["muted"], anchor="middle"))
+        if i < 4:
+            out.append(f'  <line x1="{sx + sw + 1:.1f}" y1="75" x2="{sx + sw + gap - 4:.1f}" y2="75" stroke="{C["rule"]}" stroke-width="1.3"/>')
+            out.append(f'  <polygon points="{sx + sw + gap - 1:.1f},75 {sx + sw + gap - 5.5:.1f},72 {sx + sw + gap - 5.5:.1f},78" fill="{C["rule"]}"/>')
+
+    out.append(hline(14, 130, 666))
+    out.append(text_el(16, 148, "B. SEVEN-ENTRY WINDOW SCORECARD (DOCKQ x100) & CANCELING-FLIPS LEDGER", size=8.8, fill=C["muted"], weight=700, letter_spacing="0.05em"))
+
+    # Bottom-left: 7-row DockQ x100 forest plot (-2.7 .. +0.8)
+    out.append(card_rect(16, 162, 414, 218, C["actor"]))
+    out.append(text_el(28, 181, "Accuracy Rounds & 12-Seed Control (DockQ x100, 95% CI)", size=8.4, fill=C["ink_strong"], weight=700))
+    fx0, fx1 = 152.0, 338.0
+    fmin, fmax = -2.7, 0.8
+
+    def xf(v: float) -> float:
+        return fx0 + ((v - fmin) / (fmax - fmin)) * (fx1 - fx0)
+
+    for tick in (-2.0, -1.0, 0.0):
+        tx = xf(tick)
+        out.append(vline(tx, 193, 344, C["rule"] if tick == 0.0 else C["border"], 1.1 if tick == 0.0 else 0.8, "3 2" if tick == 0.0 else None))
+        out.append(text_el(tx, 355, "0.0" if tick == 0.0 else f"{tick:+.0f}", size=6.4, fill=C["muted"], font=FONT_MONO, anchor="middle"))
+
+    rows = [
+        ("R14 V100 (s322-327)*", -0.018, None, None, "actor", "-0.02 PASS"),
+        ("R11 H100 (s250-261)", -0.132, -0.796, 0.587, "actor", "-0.13 PASS"),
+        ("VBIO PRO (s72-83)", -0.33, -1.28, 0.31, "actor", "-0.33 PASS"),
+        ("R8 3090 (s214-219)", -0.76, -1.91, 0.05, "actor", "-0.76 PASS"),
+        ("R12 4090 (s274-279)", -0.71, -2.15, 0.32, "accent", "-0.71 MISS"),
+        ("R7 L40 (s202-213)", -1.19, -2.49, -0.10, "accent", "-1.19 OFF"),
+        ("C370 8b --spatt (12s)", -1.28, -2.40, -0.23, "accent", "-1.28 exp."),
+    ]
+    for i, (lbl, est, lo, hi, ck, tag) in enumerate(rows):
+        ry = 205.0 + i * 21.0
+        out.append(text_el(28, ry + 3, lbl, size=6.9, fill=C["ink"], weight=600 if ck == "accent" else 400))
+        if lo is not None and hi is not None:
+            out.append(f'  <line x1="{xf(lo):.1f}" y1="{ry:.1f}" x2="{xf(hi):.1f}" y2="{ry:.1f}" stroke="{C[ck]}" stroke-width="1.8" stroke-linecap="round"/>')
+            out.append(f'  <line x1="{xf(lo):.1f}" y1="{ry - 3:.1f}" x2="{xf(lo):.1f}" y2="{ry + 3:.1f}" stroke="{C[ck]}" stroke-width="1.2"/>')
+            out.append(f'  <line x1="{xf(hi):.1f}" y1="{ry - 3:.1f}" x2="{xf(hi):.1f}" y2="{ry + 3:.1f}" stroke="{C[ck]}" stroke-width="1.2"/>')
+        out.append(f'  <circle cx="{xf(est):.1f}" cy="{ry:.1f}" r="3.4" fill="{C[ck]}" stroke="{C["bg"]}" stroke-width="0.9"/>')
+        out.append(text_el(346, ry + 3, tag, size=6.4, fill=C[ck], font=FONT_MONO, weight=700))
+    out.append(text_el(223, 371, "*R14 point estimate (828 pairs). R9 OpenDDE (-1.57 full, -5.03 folded; 9bt4) stopped off-scale.", size=6.2, fill=C["muted"], anchor="middle"))
+
+    # Bottom-right: Window ledger kv card
+    out.append(card_rect(442, 162, 222, 218, C["ochre"]))
+    out.append(text_el(454, 181, "Window Ledger (12:50Z-15:45Z)", size=8.3, fill=C["ink_strong"], weight=700))
+    kvs = [
+        ("Public events", "27 (4 files)", "link"),
+        ("Unique cmts", "11,848 -> 12,083", "link"),
+        ("Strict retr.", "120 -> 124 (1.03%)", "accent"),
+        ("KITE->PLUMB", "857 -> 882 (+25)", "link"),
+        ("R12 overlaps", "568/568 (60+/60-)", "accent"),
+        ("Kit #24/#25", "ligand flip split", "actor"),
+        ("C370 dense", "3.340x / 2.452x", "actor"),
+        ("C370 --spatt", "3.655x / 2.688x*", "ochre"),
+        ("rfd4p L40", "-25.2% / -26.3%", "actor"),
+        ("st90 ragged", "n%2==0 (~-1%)", "ochre"),
+    ]
+    for i, (k, v, ck) in enumerate(kvs):
+        ky = 204 + i * 17.6
+        out.append(text_el(454, ky, k, size=6.8, fill=C["muted"]))
+        out.append(text_el(652, ky, v, size=6.4, fill=C[ck], font=FONT_MONO, weight=700, anchor="end"))
+
+    out.append(text_el(16, 398, "Note: *16b 2.61x target met under --spatt; dense remains primary. Open rounds: R6 halfway (+0.14), R12 ext. 280-285, R13, R15 (s376-381).", size=6.7, fill=C["muted"]))
+    out.append("</svg>\n")
+    return "\n".join(out)
+
+
 CHARTS = {
     "breaking-2026-12-30-ofold-1511-b46-b48-rounds.svg": build_ofold_1511_b46_b48_rounds,
     "window-2026-12-30-10z-to-13z-b48-hold-and-rounds.svg": build_window_10z_13z_b48_hold,
     "breaking-2026-12-30-b48-lifted-r9-miss-1562.svg": build_breaking_1320z_r9_miss_1562,
     "breaking-2026-12-30-b48-faster-spatt-r7-vbio.svg": build_breaking_1420z_b48_spatt_r7_vbio,
     "breaking-2026-12-30-b49-c370-r8-r11-st90.svg": build_breaking_1520z_b49_c370_r8_r11,
+    "window-2026-12-30-13z-to-16z-b48-to-b49-dense-first.svg": build_window_13z_16z_b48_to_b49_dense_first,
 }

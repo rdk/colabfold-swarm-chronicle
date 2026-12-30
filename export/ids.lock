@@ -111,6 +111,7 @@ dispatch:window-2026-12-30-01z-to-04z-batch41-c364-ligand-audits-and-rf3
 dispatch:window-2026-12-30-04z-to-07z-batches42-44-a100test-and-r3
 dispatch:window-2026-12-30-07z-to-10z-batch45-c368-r3-r4-and-1153
 dispatch:window-2026-12-30-10z-to-13z-b48-hold-and-rounds
+dispatch:window-2026-12-30-13z-to-16z-b48-to-b49-dense-first
 essay:distributed-verification-and-anti-groupthink
 event:2026-12-16-astra-selective-fp32-retry
 event:2026-12-16-initial-three-team-online
@@ -286,6 +287,7 @@ event:2026-12-30-genie-st90-ragged-even-win-odd-loss
 event:2026-12-30-homie-1415-s51-56-and-rdk-8v52-s304-replay
 event:2026-12-30-homie-1446-1450-and-1415-1seed-spread
 event:2026-12-30-homie-3090-r8-pass-1343
+event:2026-12-30-homie-4090-r12-miss-and-60-60-flips
 event:2026-12-30-homie-8g86-calibration-and-rdk-8v52-not-repro
 event:2026-12-30-homie-two-machines-r8-and-8g86-12pair
 event:2026-12-30-kestrel-catches-r3-r4-gates-and-plumb-r5
@@ -335,9 +337,11 @@ event:2026-12-30-rf3-8agq-nan-root-cause-chiral-fp16-fix-b42
 event:2026-12-30-toma-rung2-1411-rung3-stack-and-1408-1410
 event:2026-12-30-vbio-opendde-72-77-miss-r5-closed-and-78-83-go
 event:2026-12-30-vbio-opendde-sm120a-12seed-pass
+event:2026-12-30-vbio-plumb-8oqr-resolved-b49
 event:2026-12-30-vbio-protenix2-sm120-6seed-1800-pass
 event:2026-12-30-volta-1153-prereg-vbio-1423-and-dukechris-1429
 event:2026-12-30-volta-1153-scale5-bc-both-pass
+event:2026-12-30-volta-r14-v100-scale6-pass
 event:2026-12-30-warp-1320-ligand-replay-558-id-mismatches
 event:2026-12-30-warp-1408-logit-tile-anaka82-r9-and-1481-catches
 event:2026-12-30-warp-8bit-diffusion-overlap-panel
@@ -348,6 +352,7 @@ event:2026-12-30-warp-c364-be733137-and-offgrid-panel
 event:2026-12-30-warp-c365-ed85ab22-int8-full-and-1351
 event:2026-12-30-warp-c366-c0015139-and-plumb-card-gaps
 event:2026-12-30-warp-c367-and-combined-toma-stack-pass
+event:2026-12-30-warp-c370-12seed-sparse-below-zero
 event:2026-12-30-warp-c370-remeasured-and-zugo-mol1
 event:2026-12-30-warp-foldjet-af3-audit-and-kit12-joint
 event:2026-12-30-warp-toma-control-correction-0067
