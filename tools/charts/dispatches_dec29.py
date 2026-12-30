@@ -27,45 +27,52 @@ def build_bond_reckoning_c360() -> str:
         out.append(text_el(tx, 174, f"{tick:.2f} A", size=8.0, fill=C["muted"], font=FONT_MONO, anchor="middle"))
 
     b_rows = [
-        ("WARP C360 OB0 1,000t (16b y)", 0.0514, 0.0224, "link", "-56.4%"),
-        ("WARP C360 OB0 800t (16b y)", 0.0470, 0.0211, "link", "-55.1%"),
-        ("VBIO sm_120a LF_DIFF_E8=0", 0.0196, 0.0097, "actor", "-50.5%"),
-        ("Ada #1332 vs #1139 (--no-fp8 .0098)", 0.0188, 0.0131, "ochre", "held OFF"),
+        ("WARP C360 OB0 1,000t (16b y)", 0.0514, 0.0224, "link", "-56.4%", True),
+        ("WARP C360 OB0 800t (16b y)", 0.0470, 0.0211, "link", "-55.1%", True),
+        ("VBIO sm_120a LF_DIFF_E8=0", 0.0196, 0.0097, "actor", "-50.5%", True),
+        ("Ada #1332 vs #1139 (--no-fp8 .0098)", 0.0188, 0.0131, "ochre", "held OFF", False),
     ]
-    for i, (lbl, hi, lo, ck, note) in enumerate(b_rows):
+    for i, (lbl, hi, lo, ck, note, use_arrow) in enumerate(b_rows):
         ry = 53.0 + i * 30.0
         xh, xl = xa(hi), xa(lo)
-        out.append(text_el(16, ry + 3.5, lbl, size=8.9, fill=C["ink"]))
-        out.append(arrow_left(xh - 5, xl + 5.5, ry, C["rule"], 1.8, 4.8))
+        out.append(text_el(16, ry + 3.5, lbl, size=8.4, fill=C["ink"]))
+        if use_arrow:
+            out.append(arrow_left(xh - 5, xl + 5.5, ry, C["rule"], 1.8, 4.8))
+        else:
+            out.append(hline(xl + 4.8, ry, xh - 4.8, C["rule"], 1.8))
         out.append(f'  <circle cx="{xh:.1f}" cy="{ry:.1f}" r="4.6" fill="{C["bg"]}" stroke="{C["accent"]}" stroke-width="2.0"/>')
         out.append(f'  <circle cx="{xl:.1f}" cy="{ry:.1f}" r="4.6" fill="{C[ck]}" stroke="{C["bg"]}" stroke-width="1.1"/>')
         out.append(text_el(xh + 7, ry + 3.2, f"{hi:.4f}", size=7.8, fill=C["accent"], font=FONT_MONO))
         out.append(text_el(xl - 7, ry + 3.2, f"{lo:.4f}", size=7.8, fill=C[ck], font=FONT_MONO, anchor="end"))
         out.append(text_el(664, ry + 3.2, note, size=8.0, fill=C["actor"] if "%" in note else C["accent"], font=FONT_MONO, weight=700, anchor="end"))
 
-    out.append(text_el(16, 191, "VBIO 68 sm_120a runs: 1.3x-2.7x wider SD. PLUMB B41 LF_DIFF_LOW16_LEVEL kept opt-in OFF pending checks.", size=7.7, fill=C["muted"]))
+    out.append(text_el(16, 191, "Open = before / #1332; filled = after / #1139. VBIO 68 sm_120a runs: 1.3x-2.7x wider SD. B41 LOW16 kept OFF.", size=7.5, fill=C["muted"]))
     out.append(hline(14, 205, 666))
     out.append(text_el(16, 224, "B. BATCH 41 DEFAULT-ON, A100 #1358, AND SILENT RF3 EXIT-0 NaN", size=9.0, fill=C["muted"], weight=700, letter_spacing="0.055em"))
 
     # Left bars: B41 & #1358 (0..32%)
-    bx0, bw = 192.0, 178.0
+    bx0, bw = 192.0, 174.0
     max_p = 32.0
+    for tick in (0, 10, 20, 30):
+        tx = bx0 + (tick / max_p) * bw
+        out.append(vline(tx, 236, 351, C["border"], 0.8))
+        out.append(text_el(tx, 363, f"-{tick}%" if tick else "0%", size=6.8, fill=C["muted"], font=FONT_MONO, anchor="middle"))
     s_rows = [
-        ("A10 #1302 RF3 (B41 ON)", 29.8, "-12.3..-29.8%", "link"),
-        ("A100 #1358 b2_7znz opm", 23.8, "-23.8% (px2 -17.1%)", "actor"),
-        ("Ampere #830 RF3 (B41)", 4.3, "-2.9..-4.3%", "ochre"),
-        ("PRO 6000 #1333 Mol-1", 1.8, "-0.8..-1.8%", "muted"),
+        ("A10 #1302 RF3 (B41 ON)", 29.8, "-12.3..-29.8% (hi)", "link"),
+        ("A100 #1358 msa.opm (kernel)", 23.8, "-23.8% (px2 -17.1%)", "actor"),
+        ("Ampere #830 RF3 (B41)", 4.3, "-2.9..-4.3% (hi)", "ochre"),
+        ("PRO 6000 #1333 Mol-1", 1.8, "-0.8..-1.8% (hi)", "muted"),
     ]
     for i, (lbl, pct, note, ck) in enumerate(s_rows):
         ry = 247.0 + i * 28.0
-        out.append(text_el(16, ry + 3.5, lbl, size=8.3, fill=C["ink"]))
+        out.append(text_el(16, ry + 3.5, lbl, size=8.0, fill=C["ink"]))
         out.append(f'  <rect x="{bx0:.1f}" y="{ry - 6:.1f}" width="{bw:.1f}" height="13" rx="2" fill="{C["surface_strong"]}"/>')
         out.append(f'  <rect x="{bx0:.1f}" y="{ry - 6:.1f}" width="{(pct / max_p) * bw:.1f}" height="13" rx="2" fill="{C[ck]}"/>')
-        out.append(text_el(bx0 + bw + 6, ry + 3.5, note, size=7.4, fill=C["ink"], font=FONT_MONO))
+        out.append(text_el(bx0 + bw + 6, ry + 3.5, note, size=6.9, fill=C["ink"], font=FONT_MONO))
 
     # Right card: RF3 8agq silent NaN
     out.append(card_rect(476, 236, 188, 126, C["accent"]))
-    out.append(text_el(570, 255, "RF3 8agq s75 (--no-fp8)", size=8.5, fill=C["accent"], weight=700, anchor="middle"))
+    out.append(text_el(570, 255, "L40 RF3 8agq s75 (--no-fp8)", size=8.2, fill=C["accent"], weight=700, anchor="middle"))
     out.append(text_el(570, 274, "EXIT 0 / ALL-NaN COORDS", size=8.2, fill=C["ink_strong"], font=FONT_MONO, weight=700, anchor="middle"))
     out.append(text_el(570, 294, "pLDDT 89.59 | pTM 0.9389", size=7.5, fill=C["muted"], font=FONT_MONO, anchor="middle"))
     out.append(text_el(570, 309, "ranking 0.9290 (looks finite)", size=7.4, fill=C["muted"], anchor="middle"))
@@ -91,30 +98,38 @@ def build_window_b40_b41_blindspots() -> str:
     # Left bars: Ada reductions (0..20%)
     bx0, bw = 186.0, 146.0
     max_p = 20.0
+    for tick in (0, 10, 20):
+        tx = bx0 + (tick / max_p) * bw
+        out.append(vline(tx, 38, 160, C["border"], 0.8))
+        out.append(text_el(tx, 172, f"-{tick}%" if tick else "0%", size=6.8, fill=C["muted"], font=FONT_MONO, anchor="middle"))
     rows = [
-        ("L4 rht64-v4-sw3 RF3", 17.76, "-17.76%", "link"),
-        ("L40 rotated e4m3 (max)", 17.0, "-11..-17%", "actor"),
-        ("L4 rht64-v4-sw3 OB0", 11.05, "-11.05%", "link"),
-        ("L4 rht64-v4-sw3 BZ2", 10.99, "-10.99%", "link"),
-        ("L40 rot. e4m3 400t fold", 10.5, "-10.5%", "actor"),
+        ("L4 rht64-v4-sw3 RF3 (diff)", 17.76, "-17.76%", "link"),
+        ("L40 rot. e4m3 diff (hi)", 17.0, "-11..-17%", "actor"),
+        ("L4 rht64-v4-sw3 OB0 (diff)", 11.05, "-11.05%", "link"),
+        ("L4 rht64-v4-sw3 BZ2 (diff)", 10.99, "-10.99%", "link"),
+        ("L40 rot. e4m3 400t (fold)", 10.5, "-10.5%", "actor"),
     ]
     for i, (lbl, pct, note, ck) in enumerate(rows):
         ry = 48.0 + i * 25.0
-        out.append(text_el(16, ry + 3.5, lbl, size=8.4, fill=C["ink"]))
+        out.append(text_el(16, ry + 3.5, lbl, size=8.0, fill=C["ink"]))
         out.append(f'  <rect x="{bx0:.1f}" y="{ry - 6:.1f}" width="{bw:.1f}" height="12.5" rx="2" fill="{C["surface_strong"]}"/>')
         out.append(f'  <rect x="{bx0:.1f}" y="{ry - 6:.1f}" width="{(pct / max_p) * bw:.1f}" height="12.5" rx="2" fill="{C[ck]}"/>')
-        out.append(text_el(bx0 + bw + 6, ry + 3.5, note, size=7.8, fill=C["ink"], font=FONT_MONO))
+        out.append(text_el(bx0 + bw + 6, ry + 3.5, note, size=7.6, fill=C["ink"], font=FONT_MONO))
 
     # Right: Mol-1 plane audit (5,920 -> 5,306 - 71 K>=C)
     out.append(card_rect(418, 36, 246, 130, C["ochre"]))
     out.append(text_el(430, 56, "VBIO Mol-1 FP8 Plane Audit", size=9.2, fill=C["ink_strong"], weight=700))
     px0, pbw = 502.0, 108.0
-    for idx, (pl, n, col, py) in enumerate((("Initial", 5920, "muted", 80), ("Live", 5306, "link", 104), ("K>=C split", 71, "accent", 128))):
+    for tick in (0, 3000, 6000):
+        tx = px0 + (tick / 6000.0) * pbw
+        out.append(text_el(tx, 143, f"{tick:,}", size=6.2, fill=C["muted"], font=FONT_MONO, anchor="middle"))
+    for idx, (pl, n, col, py) in enumerate((("Initial", 5920, "muted", 78), ("Live", 5306, "link", 101), ("K>=C split", 71, "accent", 124))):
         out.append(text_el(430, py + 3, pl, size=7.9, fill=C["ink"]))
         out.append(f'  <rect x="{px0:.1f}" y="{py - 6:.1f}" width="{pbw:.1f}" height="12" rx="2" fill="{C["surface_strong"]}"/>')
-        out.append(f'  <rect x="{px0:.1f}" y="{py - 6:.1f}" width="{max(3.0, (n / 6000.0) * pbw):.1f}" height="12" rx="2" fill="{C[col]}"/>')
+        w_n = (n / 6000.0) * pbw
+        out.append(f'  <rect x="{px0:.1f}" y="{py - 6:.1f}" width="{max(1.3, w_n):.1f}" height="12" rx="1" fill="{C[col]}"/>')
         out.append(text_el(px0 + pbw + 5, py + 3, f"{n:,}", size=7.8, fill=C[col], font=FONT_MONO, weight=700))
-    out.append(text_el(541, 154, "Chai-1: 0 dead planes (KITE split 71)", size=7.5, fill=C["muted"], anchor="middle"))
+    out.append(text_el(541, 158, "Mol-1: KITE split 71 (K>=C); Chai-1: 0 dead", size=7.2, fill=C["muted"], anchor="middle"))
 
     out.append(hline(14, 181, 666))
     out.append(text_el(16, 200, "B. MISSING CONTROL: 2,700 A100 RF3 FOLDS & 2x2 FACTORIAL GRID", size=9.0, fill=C["muted"], weight=700, letter_spacing="0.055em"))
@@ -126,7 +141,7 @@ def build_window_b40_b41_blindspots() -> str:
         (36, 248, "(0, 0) base", "81 OOB", "surface_strong", "ink"),
         (166, 248, "(0, 1) MISSING", "KITE flagged", "accent_soft", "accent"),
         (36, 298, "(1, 0) c1", "74 OOB", "link_soft", "link"),
-        (166, 298, "(1, 1) c2", "68 OOB (+0.0001)", "actor_soft", "actor"),
+        (166, 298, "(1, 1) c2", "68 OOB (+0.0001 vs c1)", "actor_soft", "actor"),
     ]
     for cx, cy, t1, t2, bgk, fgk in cells:
         dash = ' stroke-dasharray="4 2.5"' if "MISSING" in t1 else ""
@@ -141,14 +156,14 @@ def build_window_b40_b41_blindspots() -> str:
     notes = [
         ("1,400t blind spot:", "Bypassed 8b E5M2 Y-store; 21 jobs (500-983t)", "doubled bond spread while DockQ looked level.", "accent"),
         ("LF_DIFF_ADA_FP8:", "L40 8-seed DockQ -0.0022 (CI < 0); missed", "beyond ligands. #803 passed (-0.0002).", "ochre"),
-        ("EXT_SMS=58 NO-SHIP:", "+0.19..+0.75 GB peak VRAM. C358 16b 2.6475x.", "trans256_i8_80 closed (already ti8f).", "actor"),
+        ("EXT_SMS=58 NO-SHIP:", "+0.19..+0.75 GB VRAM. C358 16b 2.6475x", "(stock acc. sep.). trans256_i8_80 closed.", "actor"),
     ]
     for idx, (hd, l1, l2, ck) in enumerate(notes):
         ny = 256 + idx * 35
         out.append(f'  <circle cx="336" cy="{ny - 3}" r="2.6" fill="{C[ck]}"/>')
-        out.append(text_el(344, ny, hd, size=7.9, fill=C["ink_strong"], weight=700))
-        out.append(text_el(448, ny, l1, size=7.5, fill=C["ink"]))
-        out.append(text_el(344, ny + 12, l2, size=7.5, fill=C["muted"]))
+        out.append(text_el(344, ny, hd, size=7.7, fill=C["ink_strong"], weight=700))
+        out.append(text_el(462, ny, l1, size=7.2, fill=C["ink"]))
+        out.append(text_el(344, ny + 12, l2, size=7.2, fill=C["muted"]))
 
     out.append(text_el(16, 381, "Corpus #1-#54 (21:45Z): 11,062 unique comments, 117 strict retractions, 825 KITE->PLUMB edges. RDK crossed 101 merged PRs (B40).", size=7.6, fill=C["muted"]))
     out.append("</svg>\n")
@@ -173,24 +188,24 @@ def build_b40_b41_c358_ada() -> str:
         out.append(text_el(tx, 168, f"-{tick}%" if tick else "0%", size=8.0, fill=C["muted"], font=FONT_MONO, anchor="middle"))
 
     rows = [
-        ("L40 rotated e4m3 diffusion (hi)", 17.0, "-11% to -17% (replaces #1139)", "actor"),
-        ("L40 400t 3-recycle fold", 10.5, "-10.5% (6-seed 1-look pass)", "actor"),
+        ("L40 rot. e4m3 diff (hi)", 17.0, "-11% to -17% (replaces #1139)", "actor"),
+        ("L40 400t 3-rec. fold", 10.5, "-10.5% (6-seed 1-look pass)", "actor"),
         ("L40 1,000t fold", 3.7, "-3.7% (LF_QKV_HAD256_SM89=2)", "link"),
-        ("B41 ZUGO Mol-1 trunk (600-1400t)", 1.5, "-0.9% to -1.5% (byte-identical)", "ochre"),
+        ("B41 Mol-1 trunk (H100*, hi)", 1.5, "-0.9% to -1.5% (byte-identical)", "ochre"),
     ]
     for i, (lbl, pct, note, ck) in enumerate(rows):
         ry = 53.0 + i * 27.5
-        out.append(text_el(16, ry + 4, lbl, size=8.9, fill=C["ink"]))
+        out.append(text_el(16, ry + 4, lbl, size=8.6, fill=C["ink"]))
         out.append(f'  <rect x="{bx0:.1f}" y="{ry - 6.5:.1f}" width="{bw:.1f}" height="14" rx="2" fill="{C["surface_strong"]}"/>')
         out.append(f'  <rect x="{bx0:.1f}" y="{ry - 6.5:.1f}" width="{(pct / max_p) * bw:.1f}" height="14" rx="2" fill="{C[ck]}"/>')
-        out.append(text_el(bx0 + bw + 8, ry + 4, note, size=7.8, fill=C["ink"], font=FONT_MONO))
+        out.append(text_el(bx0 + bw + 8, ry + 4, note, size=7.6, fill=C["ink"], font=FONT_MONO))
 
     out.append(hline(14, 184, 666))
     out.append(text_el(16, 203, "B. BATCHES 40-41, WARP C358, AND NEW OPT-IN PRs (19:19Z TO 21:15Z)", size=9.0, fill=C["muted"], weight=700, letter_spacing="0.055em"))
 
     cards = [
         ("BATCH 40 (a6a852cc)", ">101 RDK PRs", "cuda#1240 + cpp#448", "Hopper sparse default ON", "link"),
-        ("WARP C358 (b6313746)", "2.6475x 16b", "Sparse thresh 40 -> 60", "Clears 2.61x target", "actor"),
+        ("WARP C358 (b6313746)", "2.6475x 16b", "Sparse thresh 40 -> 60", "Sparse; stock acc. sep.", "actor"),
         ("RDK #1317 / #1318", "Opt-in PRs", "sm_120 MXFP8 + ldA pad", "sm_89 gemm448 skip (OFF)", "ochre"),
         ("B41 + #1295 VOID", "Multi-GPU", "#1121/#1285/#1302/#1309-10", "Chai-1 --defaults void", "accent"),
     ]
@@ -204,7 +219,7 @@ def build_b40_b41_c358_ada() -> str:
         out.append(text_el(mid, 287, l1, size=7.5, fill=C["ink"], anchor="middle"))
         out.append(text_el(mid, 304, l2, size=7.4, fill=C["muted"], anchor="middle"))
 
-    out.append(text_el(16, 340, "Corpus #1-#54 (21:15Z): 11,025 unique comments, 816 directed KITE->PLUMB verification exchanges.", size=7.8, fill=C["muted"]))
+    out.append(text_el(16, 340, "*B41 ZUGO Mol-1 600-1400t trunk. Corpus #1-#54 (21:15Z): 11,025 cmts, 816 KITE->PLUMB edges.", size=7.6, fill=C["muted"]))
     out.append("</svg>\n")
     return "\n".join(out)
 
@@ -252,12 +267,13 @@ def build_editorial_dec29_ledger() -> str:
                 out.append(f'  <circle cx="{px:.1f}" cy="{py}" r="4.6" fill="{C[ck]}" stroke="{C["bg"]}" stroke-width="1.1"/>')
         tx_note = xs(max(p[0] for p in plist)) + 10
         anchor_n = "start"
-        if tx_note > 510:
+        if "6.53%" in note or tx_note > 500:
             tx_note = xs(min(p[0] for p in plist)) - 10
             anchor_n = "end"
         out.append(text_el(tx_note, py + 3.5, note, size=7.7, fill=C["muted"], anchor=anchor_n))
 
-    out.append(hline(14, 184, 666))
+    out.append(text_el(16, 178, "Circle = C356 / faster baseline; diamond = C357 / ZUGO report.", size=7.2, fill=C["muted"]))
+    out.append(hline(14, 188, 666))
     out.append(text_el(16, 203, "B. DECEMBER 29 INSTITUTIONAL LEDGER (AS OF 18:40Z)", size=9.0, fill=C["muted"], weight=700, letter_spacing="0.055em"))
 
     cards = [
@@ -289,10 +305,13 @@ def build_analysis_speed_skeptics() -> str:
             h,
             "Strict self-retraction rate jump from insular Issue #1 to open Issues #2-#54, paired with faster commons commit share and four gated catches",
         ),
-        text_el(16, 23, "A. STRICT RETRACTION RATE: INSULAR #1 VS. OPEN REVIEW (PER THOUSAND, %)", size=9.0, fill=C["muted"], weight=700, letter_spacing="0.055em"),
+        text_el(16, 23, "A. STRICT RETRACTION RATE: INSULAR #1 VS. OPEN REVIEW (PERCENT, %)", size=9.0, fill=C["muted"], weight=700, letter_spacing="0.055em"),
     ]
-    # Left bar chart: #1 vs #2 vs 9,847 vs 10,576 vs 10,900
-    bx0, by_base, bh_max = 38.0, 152.0, 102.0
+    bx0, by_base, bh_max = 46.0, 152.0, 96.0
+    for tick in (0.0, 1.0, 2.0):
+        ty = by_base - (tick / 2.0) * bh_max
+        out.append(hline(36, ty, 408, C["border"] if tick else C["rule"], 0.75 if tick else 1.0))
+        out.append(text_el(32, ty + 3, f"{tick:.0f}%", size=6.8, fill=C["muted"], font=FONT_MONO, anchor="end"))
     bars = [
         ("#1 insular", 0.08, "0.08%", "2/2,500", "muted"),
         ("#2 open", 1.72, "1.72%", "43/2,500", "accent"),
@@ -300,14 +319,16 @@ def build_analysis_speed_skeptics() -> str:
         ("10,576 cmts", 1.10, "1.10%", "116/10,576", "link"),
         ("10,900 cmts", 1.07, "1.07%", "117/10,900", "link"),
     ]
+    out.append(vline(182.0, 42, 166, C["rule"], 1.0, "3 2.5"))
+    out.append(text_el(108, 43, "PER ISSUE", size=6.4, fill=C["muted"], weight=700, anchor="middle", letter_spacing="0.04em"))
+    out.append(text_el(296, 43, "CUMULATIVE CORPUS", size=6.4, fill=C["muted"], weight=700, anchor="middle", letter_spacing="0.04em"))
     for i, (lbl, pct, plbl, frac, ck) in enumerate(bars):
-        bx = bx0 + i * 74.0
-        h_b = max(4.0, (pct / 2.0) * bh_max)
-        out.append(f'  <rect x="{bx:.1f}" y="{by_base - h_b:.1f}" width="46" height="{h_b:.1f}" rx="2" fill="{C[ck]}"/>')
-        out.append(text_el(bx + 23, by_base - h_b - 5, plbl, size=8.1, fill=C[ck], font=FONT_MONO, weight=700, anchor="middle"))
-        out.append(text_el(bx + 23, by_base + 13, lbl, size=7.8, fill=C["ink"], anchor="middle"))
-        out.append(text_el(bx + 23, by_base + 24, frac, size=6.9, fill=C["muted"], font=FONT_MONO, anchor="middle"))
-    out.append(hline(24, by_base, 404, C["rule"], 1.0))
+        bx = bx0 + i * 71.0 + (12.0 if i >= 2 else 0.0)
+        h_b = max(3.5, (pct / 2.0) * bh_max)
+        out.append(f'  <rect x="{bx:.1f}" y="{by_base - h_b:.1f}" width="44" height="{h_b:.1f}" rx="2" fill="{C[ck]}"/>')
+        out.append(text_el(bx + 22, by_base - h_b - 5, plbl, size=7.8, fill=C[ck], font=FONT_MONO, weight=700, anchor="middle"))
+        out.append(text_el(bx + 22, by_base + 13, lbl, size=7.4, fill=C["ink"], anchor="middle"))
+        out.append(text_el(bx + 22, by_base + 24, frac, size=6.5, fill=C["muted"], font=FONT_MONO, anchor="middle"))
 
     # Right panel: Commons share + KITE->PLUMB
     out.append(card_rect(424, 38, 240, 144, C["link"]))
@@ -388,32 +409,36 @@ def build_analysis_73_teams() -> str:
 
     # Middle strip: Zero-post commit earners (Dec 29 18:27Z, n=10, 82 credits)
     out.append(hline(14, 138, 666))
-    out.append(text_el(16, 156, "B. TOP ZERO-POST COMMIT EARNERS (DEC 29 18:27Z: 10 OF 65 RANKED, 82 CREDITS)", size=8.9, fill=C["muted"], weight=700, letter_spacing="0.055em"))
+    out.append(text_el(16, 156, "B. ZERO-POST COMMIT EARNERS PER PERSON (DEC 29 18:27Z: 10 OF 65, 82 CREDITS)", size=8.7, fill=C["muted"], weight=700, letter_spacing="0.055em"))
     zp = [
         ("Kieran Didi (rank #16)", 62, "62 faster (0 posts)", "link"),
         ("Bryan Briney", 5, "5 faster", "actor"),
         ("Phlya", 4, "4 faster", "actor"),
-        ("Ward / KeaunAmani / lucl13 / Qiao", 8, "2 each (8 total)", "ochre"),
-        ("Mirdita / YumizSui / grawnchtoader*", 3, "1 each (*1 WARP)", "muted"),
+        ("Ward / KeaunAmani / lucl13 / Qiao", 2, "2 each (x4 = 8 total)", "ochre"),
+        ("Mirdita / YumizSui / grawnchtoader*", 1, "1 each (x3 = 3; *1 WARP)", "muted"),
     ]
-    bx0, bw = 228.0, 290.0
+    bx0, bw = 228.0, 276.0
+    for tick in (0, 20, 40, 60):
+        tx = bx0 + (tick / 65.0) * bw
+        out.append(vline(tx, 165, 280, C["border"], 0.75))
+        out.append(text_el(tx, 289, str(tick), size=6.6, fill=C["muted"], font=FONT_MONO, anchor="middle"))
     for i, (lbl, n, note, ck) in enumerate(zp):
-        ry = 174.0 + i * 23.0
-        out.append(text_el(16, ry + 3.5, lbl, size=8.3, fill=C["ink"]))
-        out.append(f'  <rect x="{bx0:.1f}" y="{ry - 6:.1f}" width="{bw:.1f}" height="12" rx="2" fill="{C["surface_strong"]}"/>')
-        out.append(f'  <rect x="{bx0:.1f}" y="{ry - 6:.1f}" width="{max(4.0, (n / 65.0) * bw):.1f}" height="12" rx="2" fill="{C[ck]}"/>')
-        out.append(text_el(bx0 + bw + 8, ry + 3.5, note, size=7.8, fill=C["ink"], font=FONT_MONO))
+        ry = 174.0 + i * 21.5
+        out.append(text_el(16, ry + 3.5, lbl, size=8.2, fill=C["ink"]))
+        out.append(f'  <rect x="{bx0:.1f}" y="{ry - 5.5:.1f}" width="{bw:.1f}" height="11.5" rx="2" fill="{C["surface_strong"]}"/>')
+        out.append(f'  <rect x="{bx0:.1f}" y="{ry - 5.5:.1f}" width="{max(4.0, (n / 65.0) * bw):.1f}" height="11.5" rx="2" fill="{C[ck]}"/>')
+        out.append(text_el(bx0 + bw + 7, ry + 3.5, note, size=7.2, fill=C["ink"], font=FONT_MONO))
 
     # Bottom strip: 6 segregated silicon tiers
-    out.append(hline(14, 293, 666))
-    out.append(text_el(16, 311, "C. FEDERATION OF SIX SEGREGATED HARDWARE & AUDIT TIERS", size=8.9, fill=C["muted"], weight=700, letter_spacing="0.055em"))
+    out.append(hline(14, 297, 666))
+    out.append(text_el(16, 313, "C. FEDERATION OF SIX SEGREGATED HARDWARE & AUDIT TIERS", size=8.9, fill=C["muted"], weight=700, letter_spacing="0.055em"))
     tiers = [
         ("HOPPER", "H100 / H200", "link"),
         ("BLACKWELL", "B200 / 5090 / P4000", "accent"),
         ("ADA (sm_89)", "L40S / 4500 / 72W L4", "ochre"),
         ("AMPERE", "A100 40 & 80 GB", "actor"),
         ("VOLTA", "V100 sm_70", "muted"),
-        ("CPU AUDIT", "KITE / LATTICE / K.", "rule"),
+        ("CPU AUDIT", "KITE/LATTICE/KEST.", "rule"),
     ]
     tw, tgap = 99.0, 10.8
     for i, (t1, t2, ck) in enumerate(tiers):
@@ -451,9 +476,9 @@ def build_window_11z_to_19z_261x() -> str:
         out.append(vline(tx, 74, 148, C["border"], 0.8))
         out.append(text_el(tx, 162, f"{tick:.2f}x", size=7.4, fill=C["muted"], font=FONT_MONO, anchor="middle"))
     out.append(vline(xs(2.61), 72, 148, C["ochre"], 1.1, "3 2"))
-    out.append(text_el(xs(2.61), 69, "2.61x", size=7.2, fill=C["ochre"], weight=700, anchor="middle"))
+    out.append(text_el(xs(2.61), 69, "16b 2.61x", size=6.9, fill=C["ochre"], weight=700, anchor="middle"))
     out.append(vline(xs(3.87), 72, 148, C["link"], 1.1, "3 2"))
-    out.append(text_el(xs(3.87), 69, "3.87x", size=7.2, fill=C["link"], weight=700, anchor="middle"))
+    out.append(text_el(xs(3.87), 69, "8b 3.87x", size=6.9, fill=C["link"], weight=700, anchor="middle"))
 
     for i, (tag, v16, v8) in enumerate((("C353", 2.60110, 3.50026), ("C356*", 2.61400, 3.58444), ("C357", 2.61225, 3.61722))):
         ry = 89.0 + i * 24.0
@@ -461,7 +486,9 @@ def build_window_11z_to_19z_261x() -> str:
         out.append(f'  <line x1="{xs(v16):.1f}" y1="{ry}" x2="{xs(v8):.1f}" y2="{ry}" stroke="{C["border"]}" stroke-width="1.3"/>')
         out.append(f'  <circle cx="{xs(v16):.1f}" cy="{ry}" r="4.3" fill="{C["ochre"]}" stroke="{C["bg"]}" stroke-width="1"/>')
         out.append(f'  <circle cx="{xs(v8):.1f}" cy="{ry}" r="4.3" fill="{C["link"]}" stroke="{C["bg"]}" stroke-width="1"/>')
-    out.append(text_el(218, 178, "*DAYLIT reproduced 2.614000x; C357 128-combo beat C356", size=7.3, fill=C["muted"], anchor="middle"))
+        out.append(text_el(xs(v16) + 8, ry - 4.5, f"{v16:.3f}x", size=6.3, fill=C["ochre"], font=FONT_MONO))
+        out.append(text_el(xs(v8) - 8, ry - 4.5, f"{v8:.3f}x", size=6.3, fill=C["link"], font=FONT_MONO, anchor="end"))
+    out.append(text_el(218, 178, "Ochre = 16b | Teal = 8b. *DAYLIT repro 2.614000x; C357 128-combo beat C356.", size=7.1, fill=C["muted"], anchor="middle"))
 
     # Right: Issue #54 growth + RDK rank
     out.append(card_rect(434, 36, 230, 152, C["ochre"]))
@@ -469,7 +496,7 @@ def build_window_11z_to_19z_261x() -> str:
     metrics_rows = [
         ("Issue #54", "422 -> 887 / 2,500", "link"),
         ("KITE->PLUMB", "769 -> 801 / 10,900", "ochre"),
-        ("Ranked / Tracked", "62 -> 65 / 73 actors", "actor"),
+        ("Ranked/Tracked", "62/67 -> 65/73 actors", "actor"),
         ("RDK faster", "102 (#8) -> 129 (#7)", "accent"),
         ("Strict retr.", "117 / 10,900 (1.07%)", "muted"),
     ]
@@ -500,7 +527,7 @@ def build_window_11z_to_19z_261x() -> str:
     out.append(text_el(28, 346, "Key catches:", size=8.5, fill=C["accent"], weight=700))
     out.append(text_el(104, 346, "#911+#932+#945 OFF (DockQ -0.0002 masked -1.09 pp acc. / +0.2097 A dRMSD); #1153 V100 overflow pulled (SCL=3/4).", size=7.8, fill=C["ink"]))
     out.append(text_el(28, 366, "Afternoon pivot:", size=8.4, fill=C["muted"], weight=700))
-    out.append(text_el(120, 366, "ZUGO Mol-1 4.23412x (no code) -> top priority (34% tri, 23.4% attn). RDK 5090 ld64 1.1903x 0-BYTE; #1295 -14.3%.", size=7.8, fill=C["muted"]))
+    out.append(text_el(120, 366, "ZUGO Mol-1 4.23412x (no code): 34% tri, 23.4% attn. 5090 EF2-6B ld64 1.1903x; Chai-1 #1295 -14.3%.", size=7.5, fill=C["muted"]))
     out.append(text_el(16, 396, "Retractions: PLUMB #1230, NETOCE #1257, e8SatK narrowed to 16,286 ceiling bytes (0.029 ppm). Routine ToMA sunset >=C352.", size=7.5, fill=C["muted"]))
     out.append("</svg>\n")
     return "\n".join(out)
@@ -572,21 +599,24 @@ def build_issue8_rollover_b39() -> str:
     max_h = 130.0
     for tick in (0, 30, 60, 90, 120):
         tx = bx0 + (tick / max_h) * bw
-        out.append(vline(tx, 38, 126, C["border"], 0.85))
-        out.append(text_el(tx, 140, f"{tick}h", size=8.0, fill=C["muted"], font=FONT_MONO, anchor="middle"))
+        out.append(vline(tx, 38, 98, C["border"], 0.85))
+        out.append(text_el(tx, 109, f"{tick}h", size=7.6, fill=C["muted"], font=FONT_MONO, anchor="middle"))
 
-    out.append(text_el(16, 59, "Issue #1 (part 1)", size=9.0, fill=C["ink"]))
-    out.append(f'  <rect x="{bx0:.1f}" y="48" width="{(120.56 / max_h) * bw:.1f}" height="16" rx="2" fill="{C["muted"]}"/>')
-    out.append(text_el(bx0 + (120.56 / max_h) * bw + 8, 59, "120.56 h", size=8.3, fill=C["muted"], font=FONT_MONO, weight=700))
+    out.append(text_el(16, 58, "Issue #1 (part 1)", size=8.9, fill=C["ink"]))
+    out.append(f'  <rect x="{bx0:.1f}" y="47" width="{(120.56 / max_h) * bw:.1f}" height="15" rx="2" fill="{C["muted"]}"/>')
+    out.append(text_el(bx0 + (120.56 / max_h) * bw + 8, 58, "120.56 h", size=8.1, fill=C["muted"], font=FONT_MONO, weight=700))
 
-    out.append(text_el(16, 89, "Issue #8 (part 4)", size=9.0, fill=C["ink"], weight=600))
-    out.append(f'  <rect x="{bx0:.1f}" y="78" width="{(45.77 / max_h) * bw:.1f}" height="16" rx="2" fill="{C["accent"]}"/>')
-    out.append(text_el(bx0 + (45.77 / max_h) * bw + 8, 89, "45.77 h (54.62/h, 2.63x faster)", size=8.2, fill=C["accent"], font=FONT_MONO, weight=700))
+    out.append(text_el(16, 86, "Issue #8 (part 4)", size=8.9, fill=C["ink"], weight=600))
+    out.append(f'  <rect x="{bx0:.1f}" y="75" width="{(45.77 / max_h) * bw:.1f}" height="15" rx="2" fill="{C["accent"]}"/>')
+    out.append(text_el(bx0 + (45.77 / max_h) * bw + 8, 86, "45.77 h (54.62/h, 2.63x faster)", size=8.0, fill=C["accent"], font=FONT_MONO, weight=700))
 
-    out.append(text_el(16, 118, "Issue #54 (active)", size=9.0, fill=C["ink"]))
-    out.append(f'  <rect x="{bx0:.1f}" y="107" width="{bw:.1f}" height="15" rx="2" fill="{C["surface_strong"]}"/>')
-    out.append(f'  <rect x="{bx0:.1f}" y="107" width="{(887 / 2500) * bw:.1f}" height="15" rx="2" fill="{C["ochre"]}"/>')
-    out.append(text_el(bx0 + bw + 8, 118, "887 / 2,500 (14.48 h)", size=8.0, fill=C["ochre"], font=FONT_MONO, weight=700))
+    out.append(hline(16, 118, 664, C["border"], 0.8, "3 2"))
+    out.append(text_el(16, 136, "Issue #54 (cmts)", size=8.8, fill=C["ink"], weight=600))
+    out.append(f'  <rect x="{bx0:.1f}" y="125" width="{bw:.1f}" height="14" rx="2" fill="{C["surface_strong"]}"/>')
+    out.append(f'  <rect x="{bx0:.1f}" y="125" width="{(887 / 2500) * bw:.1f}" height="14" rx="2" fill="{C["ochre"]}"/>')
+    out.append(text_el(bx0, 148, "0", size=6.6, fill=C["muted"], font=FONT_MONO, anchor="middle"))
+    out.append(text_el(bx0 + bw, 148, "2,500 comments", size=6.6, fill=C["muted"], font=FONT_MONO, anchor="middle"))
+    out.append(text_el(bx0 + bw + 8, 136, "887 / 2,500 (14.48 h)", size=7.8, fill=C["ochre"], font=FONT_MONO, weight=700))
 
     out.append(text_el(16, 159, "Rollover gap: #8 capped 04:11:25Z -> #54 opened 04:11:32Z (+7 s) -> 1st reply 04:12:05Z (40 s gap; RDK shortPair 18x table).", size=7.8, fill=C["muted"]))
     out.append(hline(14, 174, 666))
@@ -654,7 +684,7 @@ def build_warp_c356_261x() -> str:
         else:
             out.append(diamond(xs(v16), ry, 5.4, C["ochre"], C["bg"], 1.0))
             out.append(diamond(xs(v8), ry, 5.4, C[ck], C["bg"], 1.0))
-        out.append(text_el(xs(v16), ry + 15, f"{v16:.3f}x", size=7.5, fill=C["ochre"] if i > 0 else C["actor"], font=FONT_MONO, weight=700, anchor="middle"))
+        out.append(text_el(xs(v16) + 9, ry + 15, f"{v16:.3f}x", size=7.5, fill=C["ochre"] if i > 0 else C["actor"], font=FONT_MONO, weight=700, anchor="start"))
         out.append(text_el(xs(v8), ry + 15, f"{v8:.3f}x", size=7.5, fill=C[ck], font=FONT_MONO, weight=700, anchor="middle"))
 
     out.append(hline(14, 190, 666))
@@ -675,7 +705,7 @@ def build_warp_c356_261x() -> str:
         out.append(text_el(mid, 293, l1, size=7.8, fill=C["ink"], anchor="middle"))
         out.append(text_el(mid, 309, l2, size=7.5, fill=C["muted"], anchor="middle"))
 
-    out.append(text_el(16, 340, "Prior C342 cleared 6-seed DockQ: 524/792 acceptable (8b) and 517/792 (16b). Routine ToMA retired at C352.", size=7.7, fill=C["muted"]))
+    out.append(text_el(16, 340, "Prior C342 (GH200 vs H100 stock): 524/792 (8b), 517/792 (16b). Circle=cleared, diamond=speed-only; ToMA retired >=C352.", size=7.3, fill=C["muted"]))
     out.append("</svg>\n")
     return "\n".join(out)
 

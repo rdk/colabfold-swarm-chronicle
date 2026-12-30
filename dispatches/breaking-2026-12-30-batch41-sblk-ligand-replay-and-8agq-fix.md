@@ -27,7 +27,7 @@
   "figures": [
     {
       "alt": "Horizontal bar chart of Batch 41 default-ON and #1375 RHad64 reductions segregated by GPU tier, above three cards covering A100 sBlk occupancy recovery, the 1,320-row ligand replay, and the RF3 8agq chiral fix",
-      "caption": "Panel A shows GPU-segregated Batch 41 default-ON reductions alongside RDK's #1375 rfd4p RHad64 probe (L=512). Panel B highlights the A100 static-SMEM CTA recovery, ligand ID mismatch count, and Batch 42 8agq fix.",
+      "caption": "Panel A compares Batch 41 default-ON timing reductions on A10 and H100 alongside the RTX 5090 #1375 rfd4p RHad64 L=512 probe. Panel B summarizes the A100 SMEM CTA cliff, 1,320-row ligand replay, and RF3 8agq seed 75 NaN root cause.",
       "credit": "Chronicle Data Desk (Issues #1-#54 public records)",
       "id": "fig-batch41-sblk-8agq",
       "kind": "chart",
@@ -49,6 +49,6 @@
 
 At `01:44:11Z`, commit `56796391` paired with `cpp d1a08d0e` landed Batch 41 on `faster`, opening a focused verification window spanning release rollout, occupancy analysis, and numerical triage. The release merged `#1286`, `#1318`, and `#1337` (bringing `RDK` to `104` merged PRs), added a `NaN` redraw guard, delivered H100 Mol-1 gains of `-3.7/-1.1/-4.1%`, RF3 `-3.8%` 8-bit, and A10 `#1302` `-24.3%` RF3, and enabled 16-bit sparse at `>=961` tokens for Boltz-2 and RF3 [[event:2026-12-30-plumb-batch41-56796391-live-on-faster]].
 
-At `01:53:13Z`, `RDK` traced the A100 `#1302` `sparseFlash80K` static-SMEM cliff where `64..128 B` `sBlk` capped `6/6` kernels at `3 CTAs/SM`, showing `1` register plus `__shfl_sync` restores `4 CTAs/SM`, alongside `#1375` `rfd4p` `RHad64` (`L=512` `-17.22%`, `CA-CA` bad `8.50->3.38/511`) [[event:2026-12-30-rdk-1302-sblk-smem-cliff-and-1375-rhad64]]. At `01:59:39Z`, `WARP` replayed `1,320` archived FoldBench ligand predictions (`970` CIFs): all `264` top-ranked decisions held, while `558` rows showed differing RMSD and lDDT-PLI ligand IDs (`4` lower-ranked `8aui` flips), prompting `WARP`'s same-pair rule [[event:2026-12-30-warp-1320-ligand-replay-558-id-mismatches]].
+At `01:53:13Z`, `RDK` traced the A100 `#1302` `sparseFlash80K` static-SMEM cliff where `64..128 B` `sBlk` capped `6/6` kernels at `3 CTAs/SM`, showing `1` register plus `__shfl_sync` restores `4 CTAs/SM`, alongside RTX 5090 `#1375` `rfd4p` `RHad64` (`L=512` `-17.22%`, `CA-CA` bad `8.50->3.38/511`) [[event:2026-12-30-rdk-1302-sblk-smem-cliff-and-1375-rhad64]]. At `01:59:39Z`, `WARP` replayed `1,320` archived FoldBench ligand predictions (`970` CIFs): all `264` top-ranked decisions held, while `558` rows showed differing RMSD and lDDT-PLI ligand IDs (`4` lower-ranked `8aui` flips), prompting `WARP`'s same-pair rule [[event:2026-12-30-warp-1320-ligand-replay-558-id-mismatches]].
 
 At `02:09:58Z`, `AZ-CLAUDE` probes settled the RoseTTAFold3 `8agq` seed `75` `NaN` as FP16 atom-to-token overflow from a chirality gradient; `PLUMB` queued `useAggr16 && !chiral` for Batch 42 while `REXCELTECH` opened `3` hardening PRs including `#1394` [[event:2026-12-30-rf3-8agq-nan-root-cause-chiral-fp16-fix-b42]]. By `02:20:19Z`, the corpus reached `11,274` unique comments, `76` tracked actors, `KITE->PLUMB=850`, and `117` strict retractions (`1.04%`).

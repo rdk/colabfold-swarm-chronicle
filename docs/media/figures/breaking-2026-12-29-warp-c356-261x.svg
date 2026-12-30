@@ -22,19 +22,19 @@
   <line x1="193.0" y1="62.0" x2="453.8" y2="62.0" stroke="var(--border, #D8C3B0)" stroke-width="1.5"/>
   <circle cx="193.0" cy="62.0" r="4.8" fill="var(--actor-ink, #1D5B42)" stroke="var(--bg, #FFF1E5)" stroke-width="1.1"/>
   <circle cx="453.8" cy="62.0" r="4.8" fill="var(--actor-ink, #1D5B42)" stroke="var(--bg, #FFF1E5)" stroke-width="1.1"/>
-  <text x="193.0" y="77.0" fill="var(--actor-ink, #1D5B42)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.5" font-weight="700" text-anchor="middle">2.437x</text>
+  <text x="202.0" y="77.0" fill="var(--actor-ink, #1D5B42)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.5" font-weight="700" text-anchor="start">2.437x</text>
   <text x="453.8" y="77.0" fill="var(--actor-ink, #1D5B42)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.5" font-weight="700" text-anchor="middle">3.314x</text>
   <text x="16.0" y="103.5" fill="var(--ink, #262A33)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="9.0" font-weight="600" text-anchor="start">C356 (df892196, speed)</text>
   <line x1="245.6" y1="100.0" x2="534.3" y2="100.0" stroke="var(--border, #D8C3B0)" stroke-width="1.5"/>
   <polygon points="245.6,94.6 251.0,100.0 245.6,105.4 240.2,100.0" fill="var(--ochre, #8C5A1E)" stroke="var(--bg, #FFF1E5)" stroke-width="1.0"/>
   <polygon points="534.3,94.6 539.7,100.0 534.3,105.4 528.9,100.0" fill="var(--link, #0D5C75)" stroke="var(--bg, #FFF1E5)" stroke-width="1.0"/>
-  <text x="245.6" y="115.0" fill="var(--ochre, #8C5A1E)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.5" font-weight="700" text-anchor="middle">2.614x</text>
+  <text x="254.6" y="115.0" fill="var(--ochre, #8C5A1E)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.5" font-weight="700" text-anchor="start">2.614x</text>
   <text x="534.3" y="115.0" fill="var(--link, #0D5C75)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.5" font-weight="700" text-anchor="middle">3.584x</text>
   <text x="16.0" y="141.5" fill="var(--ink, #262A33)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="9.0" font-weight="600" text-anchor="start">C357 (+#1234, speed)</text>
   <line x1="245.1" y1="138.0" x2="544.0" y2="138.0" stroke="var(--border, #D8C3B0)" stroke-width="1.5"/>
   <polygon points="245.1,132.6 250.5,138.0 245.1,143.4 239.7,138.0" fill="var(--ochre, #8C5A1E)" stroke="var(--bg, #FFF1E5)" stroke-width="1.0"/>
   <polygon points="544.0,132.6 549.4,138.0 544.0,143.4 538.6,138.0" fill="var(--accent, #990F3D)" stroke="var(--bg, #FFF1E5)" stroke-width="1.0"/>
-  <text x="245.1" y="153.0" fill="var(--ochre, #8C5A1E)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.5" font-weight="700" text-anchor="middle">2.612x</text>
+  <text x="254.1" y="153.0" fill="var(--ochre, #8C5A1E)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.5" font-weight="700" text-anchor="start">2.612x</text>
   <text x="544.0" y="153.0" fill="var(--accent, #990F3D)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.5" font-weight="700" text-anchor="middle">3.617x</text>
   <line x1="14.0" y1="190.0" x2="666.0" y2="190.0" stroke="var(--border, #D8C3B0)" stroke-width="1.0"/>
   <text x="16.0" y="209.0" fill="var(--muted, #5F564F)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="9.0" font-weight="700" text-anchor="start" letter-spacing="0.055em">B. REPRODUCIBILITY &amp; PENDING ACCURACY CHECKS</text>
@@ -56,5 +56,5 @@
   <text x="561.0" y="271.0" fill="var(--ink-strong, #14171D)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.8" font-weight="700" text-anchor="middle">Ends at C352</text>
   <text x="561.0" y="293.0" fill="var(--ink, #262A33)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="7.8" font-weight="400" text-anchor="middle">C356/C357 pending 6-seed</text>
   <text x="561.0" y="309.0" fill="var(--muted, #5F564F)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="7.5" font-weight="400" text-anchor="middle">Prior: C338 -0.01799 miss</text>
-  <text x="16.0" y="340.0" fill="var(--muted, #5F564F)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="7.7" font-weight="400" text-anchor="start">Prior C342 cleared 6-seed DockQ: 524/792 acceptable (8b) and 517/792 (16b). Routine ToMA retired at C352.</text>
+  <text x="16.0" y="340.0" fill="var(--muted, #5F564F)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="7.3" font-weight="400" text-anchor="start">Prior C342 (GH200 vs H100 stock): 524/792 (8b), 517/792 (16b). Circle=cleared, diamond=speed-only; ToMA retired &gt;=C352.</text>
 </svg>

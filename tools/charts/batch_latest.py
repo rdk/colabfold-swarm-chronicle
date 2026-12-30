@@ -36,8 +36,8 @@ def build_caliper_passing_mean() -> str:
     rows = [
         ("R3 Boltz-2 (Ada, s150-161)", 0.0022, 0.0003, 0.0048, "link", "ci", "+0.0022  PASS, Batch 45"),
         ("R3 RF3 (Ada, s150-161)", 0.0006, -0.0060, 0.0083, "link", "ci", "+0.0006  PASS, Batch 45"),
-        ("R1 Boltz-2 8b (H100, 48/48)", 0.0000, -0.0023, 0.0020, "link", "ci", "-0.00*   B45 (RF3 OOM 23/48)"),
-        ("R1 Boltz-2 16b (H100, 48/48)", 0.0004, -0.0004, 0.0013, "link", "ci", "+0.04*   PASS, Batch 45"),
+        ("R1 Boltz-2 8b (H100, 48/48)", 0.0000, -0.0023, 0.0020, "link", "ci", "0.0000   B45 (RF3 OOM 23/48)"),
+        ("R1 Boltz-2 16b (H100, 48/48)", 0.0004, -0.0004, 0.0013, "link", "ci", "+0.0004  PASS, Batch 45"),
         ("R4 OpenBind-0 (5090, 504/504)", 0.0027, None, None, "link", "pt", "+0.0027  B46 (0 OOM)"),
         ("R4 Boltz-2 (5090, 480/480)", 0.0032, None, None, "ochre", "pt", "+0.0032  B46 (8oqr OOM excl.)"),
         ("V100 #1153 RF3 (B+C vs A)", -0.0004, None, None, "link", "pt", "-0.0004  PASS, Batch 46"),
@@ -65,7 +65,7 @@ def build_caliper_passing_mean() -> str:
     out.append(text_el(31, 267, "Mean with CI bar (R3, R1)", size=8.4, fill=C["muted"]))
     out.append(f'  <polygon points="154,260 158,264 154,268 150,264" fill="{C["ochre"]}"/>')
     out.append(text_el(163, 267, "Point est. from PLUMB B46 ruling (CI not in summary)", size=8.4, fill=C["muted"]))
-    out.append(text_el(664, 267, "*R1 scaled from x100 DockQ", size=8.2, fill=C["muted"], anchor="end"))
+    out.append(text_el(664, 267, "*R1 converted from x100 DockQ (-0.00 / +0.04)", size=8.0, fill=C["muted"], anchor="end"))
 
     out.append(f'  <line x1="14" y1="281" x2="666" y2="281" stroke="{C["border"]}" stroke-width="1.0"/>')
     out.append(text_el(16, 299, "B. WHERE A SINGLE SUMMARY NUMBER WOULD MISLEAD", size=9.2, fill=C["muted"], weight=700, letter_spacing="0.06em"))
@@ -73,13 +73,15 @@ def build_caliper_passing_mean() -> str:
     out.append(f'  <rect x="16" y="310" width="316" height="118" rx="6" fill="{C["surface"]}" stroke="{C["border"]}" stroke-width="1"/>')
     out.append(f'  <rect x="16" y="310" width="316" height="3" rx="1.5" fill="{C["ochre"]}"/>')
     out.append(text_el(28, 330, "#1415 on 8g86 (12 pairs, 960 interfaces)", size=10.0, fill=C["ink_strong"], weight=700))
-    out.append(text_el(28, 349, "Confidence (pLDDT)", size=8.8, fill=C["muted"]))
-    out.append(f'  <line x1="176" y1="340" x2="176" y2="386" stroke="{C["rule"]}" stroke-width="1.0" stroke-dasharray="2.5 2"/>')
+    out.append(text_el(28, 349, "Confidence (0-100)", size=8.4, fill=C["muted"]))
+    out.append(f'  <line x1="176" y1="340" x2="176" y2="358" stroke="{C["rule"]}" stroke-width="1.0" stroke-dasharray="2.5 2"/>')
     out.append(f'  <rect x="122" y="342" width="54" height="12" rx="2" fill="{C["ochre"]}"/>')
-    out.append(text_el(184, 352, "-4.61 pLDDT", size=9.0, fill=C["ochre"], font=FONT_MONO, weight=700))
-    out.append(text_el(28, 376, "Structure (mean lDDT)", size=8.8, fill=C["muted"]))
-    out.append(f'  <rect x="176" y="368" width="24" height="12" rx="2" fill="{C["actor"]}"/>')
-    out.append(text_el(208, 378, "+0.0083 lDDT", size=9.0, fill=C["actor"], font=FONT_MONO, weight=700))
+    out.append(text_el(184, 352, "-4.61 pLDDT", size=8.9, fill=C["ochre"], font=FONT_MONO, weight=700))
+    out.append(text_el(28, 373, "Structure (0-1 scale)", size=8.4, fill=C["muted"]))
+    out.append(f'  <line x1="176" y1="364" x2="176" y2="382" stroke="{C["rule"]}" stroke-width="1.0" stroke-dasharray="2.5 2"/>')
+    out.append(f'  <rect x="176" y="366" width="10" height="12" rx="2" fill="{C["actor"]}"/>')
+    out.append(text_el(193, 376, "+0.0083 lDDT", size=8.9, fill=C["actor"], font=FONT_MONO, weight=700))
+    out.append(text_el(174, 390, "Separate native scales (direction only; 4.61% vs 0.83%)", size=7.1, fill=C["muted"], anchor="middle"))
     out.append(f'  <rect x="28" y="395" width="292" height="22" rx="4" fill="{C["actor_soft"]}"/>')
     out.append(text_el(174, 410, "Calibration shift, not a confirmed worse fold", size=8.7, fill=C["actor"], weight=700, anchor="middle"))
 
@@ -88,15 +90,18 @@ def build_caliper_passing_mean() -> str:
     out.append(text_el(360, 330, "Mol-1 LF_SPARSE_GRID80_ADAPTIVE=1", size=9.8, fill=C["ink_strong"], font=FONT_MONO, weight=700))
     bx0, bw_max = 456.0, 132.0
     m_bars = [
-        ("#1150 ref.", 10.31, "-10.31%", "muted", 349),
-        ("1,000t wall", 6.1, "-6.1%", "link", 367),
-        ("1,400t wall", 6.6, "-6.6%", "link", 385),
+        ("#1150 ref.", 10.31, "-10.31%", "muted", 344),
+        ("1,000t wall", 6.1, "-6.1%", "link", 360),
+        ("1,400t wall", 6.6, "-6.6%", "link", 376),
     ]
     for ml, pct, val, ck, my in m_bars:
-        out.append(text_el(360, my + 3, ml, size=8.6, fill=C["muted"]))
-        out.append(f'  <rect x="{bx0:.1f}" y="{my - 6:.1f}" width="{bw_max:.1f}" height="11" rx="2" fill="{C["surface_strong"]}"/>')
-        out.append(f'  <rect x="{bx0:.1f}" y="{my - 6:.1f}" width="{(pct / 11.0) * bw_max:.1f}" height="11" rx="2" fill="{C[ck]}"/>')
-        out.append(text_el(bx0 + bw_max + 7, my + 3, val, size=8.6, fill=C[ck], font=FONT_MONO, weight=700))
+        out.append(text_el(360, my + 3, ml, size=8.4, fill=C["muted"]))
+        out.append(f'  <rect x="{bx0:.1f}" y="{my - 5.5:.1f}" width="{bw_max:.1f}" height="10.5" rx="2" fill="{C["surface_strong"]}"/>')
+        out.append(f'  <rect x="{bx0:.1f}" y="{my - 5.5:.1f}" width="{(pct / 11.0) * bw_max:.1f}" height="10.5" rx="2" fill="{C[ck]}"/>')
+        out.append(text_el(bx0 + bw_max + 7, my + 3, val, size=8.4, fill=C[ck], font=FONT_MONO, weight=700))
+    out.append(text_el(bx0, 390.5, "0%", size=6.6, fill=C["muted"], font=FONT_MONO, anchor="middle"))
+    out.append(text_el(bx0 + (5.0 / 11.0) * bw_max, 390.5, "-5%", size=6.6, fill=C["muted"], font=FONT_MONO, anchor="middle"))
+    out.append(text_el(bx0 + (10.0 / 11.0) * bw_max, 390.5, "-10%", size=6.6, fill=C["muted"], font=FONT_MONO, anchor="middle"))
     out.append(f'  <rect x="360" y="395" width="292" height="22" rx="4" fill="{C["accent_soft"]}"/>')
     out.append(text_el(506, 410, "conf +20%, 10 A shift: KEPT OFF (3 seed pairs)", size=8.5, fill=C["accent"], weight=700, anchor="middle"))
 
@@ -159,29 +164,32 @@ def build_anvil_c367_hardware() -> str:
     out.append(f'  <line x1="14" y1="175" x2="666" y2="175" stroke="{C["border"]}" stroke-width="1.0"/>')
     out.append(text_el(16, 194, "B. CROSS-CARD TIME REDUCTIONS & MEMORY RELIEF", size=9.1, fill=C["muted"], weight=700, letter_spacing="0.055em"))
 
-    bx0, bw = 236.0, 240.0
+    bx0, bw = 236.0, 224.0
     max_pct = 28.0
-    for tick in (0, 10, 20):
+    for tick in (0, 10, 20, 28):
         tx = bx0 + (tick / max_pct) * bw
-        out.append(f'  <line x1="{tx:.1f}" y1="205" x2="{tx:.1f}" y2="338" stroke="{C["border"]}" stroke-width="0.85"/>')
-        out.append(text_el(tx, 352, f"-{tick}%" if tick else "0%", size=8.2, fill=C["muted"], font=FONT_MONO, anchor="middle"))
+        out.append(f'  <line x1="{tx:.1f}" y1="205" x2="{tx:.1f}" y2="342" stroke="{C["border"]}" stroke-width="0.85"/>')
+        out.append(text_el(tx, 355, f"-{tick}%" if tick else "0%", size=8.0, fill=C["muted"], font=FONT_MONO, anchor="middle"))
 
     b_rows = [
-        ("RTX 4070 Ti (12 GB) EF2-Fast trunk", 25.8, "-25.8% (1,000t)", "link"),
-        ("RTX 4070 Ti (12 GB) EF2-Fast wall", 24.7, "-24.7% (1.33x; -992 MiB peak)", "link"),
-        ("RTX 5090 R4 RF3 Gate 1 (1,000t)", 7.19, "-7.19% trunk", "ochre"),
-        ("RTX 5090 R4 Boltz-2 trunk (480/480)", 6.75, "-6.75% (+0.0104 DockQ; 8oqr OOM)", "ochre"),
-        ("RTX 4070 Ti #1498 encoder (job share)", 0.08, "<0.08% (-4.0..-5.8% encoder)", "muted"),
+        ("RTX 4070 Ti (12 GB) EF2-Fast trunk", 25.8, "-25.8% (1,000t)", "link", 215.0),
+        ("RTX 4070 Ti (12 GB) EF2-Fast wall", 24.7, "-24.7% (1.33x; -992 MiB peak)", "link", 240.0),
+        ("RTX 4070 Ti #1498 encoder share", 0.08, "<0.08% (-4.0..-5.8% enc.)", "muted", 265.0),
+        ("RTX 5090 R4 RF3 Gate 1 (1,000t)", 7.19, "-7.19% trunk", "ochre", 299.0),
+        ("RTX 5090 R4 Boltz-2 trunk (480/480)", 6.75, "-6.75% (+0.0104* DockQ; 8oqr excl.)", "ochre", 324.0),
     ]
-    for i, (lbl, pct, val, ck) in enumerate(b_rows):
-        ry = 216.0 + i * 25.5
-        out.append(text_el(16, ry + 4, lbl, size=9.3, fill=C["ink"]))
+    out.append(f'  <line x1="16" y1="282" x2="664" y2="282" stroke="{C["border"]}" stroke-width="0.8" stroke-dasharray="3 2"/>')
+    for lbl, pct, val, ck, ry in b_rows:
+        out.append(text_el(16, ry + 4, lbl, size=9.0, fill=C["ink"]))
         out.append(f'  <rect x="{bx0:.1f}" y="{ry - 6:.1f}" width="{bw:.1f}" height="14" rx="2" fill="{C["surface_strong"]}"/>')
-        bar_len = max(3.0, (pct / max_pct) * bw)
-        out.append(f'  <rect x="{bx0:.1f}" y="{ry - 6:.1f}" width="{bar_len:.1f}" height="14" rx="2" fill="{C[ck]}"/>')
-        out.append(text_el(bx0 + bw + 8, ry + 4, val, size=8.3, fill=C["ink"], font=FONT_MONO))
+        bar_len = (pct / max_pct) * bw
+        if pct < 0.1:
+            out.append(f'  <rect x="{bx0:.1f}" y="{ry - 6:.1f}" width="{max(0.7, bar_len):.1f}" height="14" rx="0.5" fill="{C[ck]}"/>')
+        else:
+            out.append(f'  <rect x="{bx0:.1f}" y="{ry - 6:.1f}" width="{bar_len:.1f}" height="14" rx="2" fill="{C[ck]}"/>')
+        out.append(text_el(bx0 + bw + 7, ry + 4, val, size=7.8, fill=C["ink"], font=FONT_MONO))
 
-    out.append(text_el(16, 370, "Batch 45 staged on next (05c33d730 / f7b1cca2f). All timings separated strictly by GPU tier.", size=8.1, fill=C["muted"]))
+    out.append(text_el(16, 371, "Batch 45 on next (05c33d730 / f7b1cca2f). *Folded subset (all-target +0.0032 in B46 ruling; 8oqr OOM excl.).", size=7.9, fill=C["muted"]))
     out.append("</svg>\n")
     return "\n".join(out)
 
@@ -211,7 +219,7 @@ def build_folio_bond_and_layers() -> str:
     b_rows = [
         ("Boltz-2 (H100, L40S, PRO 6000)", 0.0305, 0.0129, "-57.7%"),
         ("Protenix-2 (3-card gate)", 0.0434, 0.0213, "-50.9%"),
-        ("Hopper B43 (bitmask 55*)", 0.0198, 0.0119, "-39.9%"),
+        ("OpenBind-0 Hopper B43 (mask 55*)", 0.0198, 0.0119, "-39.9%"),
     ]
     for i, (lbl, before, after, drop) in enumerate(b_rows):
         ry = 56.0 + i * 33.0
@@ -326,7 +334,7 @@ def build_almanac_nvfp4_and_b44() -> str:
     out.append(f'  <rect x="448" y="209" width="218" height="3" rx="1.5" fill="{C["link"]}"/>')
     out.append(text_el(460, 229, "Cross-Checks & Rulings", size=9.8, fill=C["ink_strong"], font=FONT_SERIF, weight=700))
     items = [
-        ("#1365 corroborated", "HOMIE -5.8% | RDK -5.83%", "link"),
+        ("#1365 corroborated", "HOMIE -5.8% vs ctrl | RDK -5.83%", "link"),
         ("8g86 (12 pairs)", "pLDDT -4.61 | lDDT +0.0083", "actor"),
         ("8v52 RF3 s304", "NOT REPRODUCED (0-BYTE)", "muted"),
         ("R5 PRO 6000", "Closed +0.58/+1.27/+0.55%", "ochre"),

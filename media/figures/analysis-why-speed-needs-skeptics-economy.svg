@@ -1,28 +1,36 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 386" role="img" aria-label="Strict self-retraction rate jump from insular Issue #1 to open Issues #2-#54, paired with faster commons commit share and four gated catches">
   <rect x="0" y="0" width="680" height="386" rx="6" fill="var(--bg, #FFF1E5)"/>
 
-  <text x="16.0" y="23.0" fill="var(--muted, #5F564F)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="9.0" font-weight="700" text-anchor="start" letter-spacing="0.055em">A. STRICT RETRACTION RATE: INSULAR #1 VS. OPEN REVIEW (PER THOUSAND, %)</text>
-  <rect x="38.0" y="147.9" width="46" height="4.1" rx="2" fill="var(--muted, #5F564F)"/>
-  <text x="61.0" y="142.9" fill="var(--muted, #5F564F)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.1" font-weight="700" text-anchor="middle">0.08%</text>
-  <text x="61.0" y="165.0" fill="var(--ink, #262A33)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="7.8" font-weight="400" text-anchor="middle">#1 insular</text>
-  <text x="61.0" y="176.0" fill="var(--muted, #5F564F)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="6.9" font-weight="400" text-anchor="middle">2/2,500</text>
-  <rect x="112.0" y="64.3" width="46" height="87.7" rx="2" fill="var(--accent, #990F3D)"/>
-  <text x="135.0" y="59.3" fill="var(--accent, #990F3D)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.1" font-weight="700" text-anchor="middle">1.72%</text>
-  <text x="135.0" y="165.0" fill="var(--ink, #262A33)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="7.8" font-weight="400" text-anchor="middle">#2 open</text>
-  <text x="135.0" y="176.0" fill="var(--muted, #5F564F)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="6.9" font-weight="400" text-anchor="middle">43/2,500</text>
-  <rect x="186.0" y="95.4" width="46" height="56.6" rx="2" fill="var(--ochre, #8C5A1E)"/>
-  <text x="209.0" y="90.4" fill="var(--ochre, #8C5A1E)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.1" font-weight="700" text-anchor="middle">1.11%</text>
-  <text x="209.0" y="165.0" fill="var(--ink, #262A33)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="7.8" font-weight="400" text-anchor="middle">9,847 cmts</text>
-  <text x="209.0" y="176.0" fill="var(--muted, #5F564F)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="6.9" font-weight="400" text-anchor="middle">109/9,847</text>
-  <rect x="260.0" y="95.9" width="46" height="56.1" rx="2" fill="var(--link, #0D5C75)"/>
-  <text x="283.0" y="90.9" fill="var(--link, #0D5C75)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.1" font-weight="700" text-anchor="middle">1.10%</text>
-  <text x="283.0" y="165.0" fill="var(--ink, #262A33)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="7.8" font-weight="400" text-anchor="middle">10,576 cmts</text>
-  <text x="283.0" y="176.0" fill="var(--muted, #5F564F)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="6.9" font-weight="400" text-anchor="middle">116/10,576</text>
-  <rect x="334.0" y="97.4" width="46" height="54.6" rx="2" fill="var(--link, #0D5C75)"/>
-  <text x="357.0" y="92.4" fill="var(--link, #0D5C75)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.1" font-weight="700" text-anchor="middle">1.07%</text>
-  <text x="357.0" y="165.0" fill="var(--ink, #262A33)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="7.8" font-weight="400" text-anchor="middle">10,900 cmts</text>
-  <text x="357.0" y="176.0" fill="var(--muted, #5F564F)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="6.9" font-weight="400" text-anchor="middle">117/10,900</text>
-  <line x1="24.0" y1="152.0" x2="404.0" y2="152.0" stroke="var(--rule-strong, #33302E)" stroke-width="1.0"/>
+  <text x="16.0" y="23.0" fill="var(--muted, #5F564F)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="9.0" font-weight="700" text-anchor="start" letter-spacing="0.055em">A. STRICT RETRACTION RATE: INSULAR #1 VS. OPEN REVIEW (PERCENT, %)</text>
+  <line x1="36.0" y1="152.0" x2="408.0" y2="152.0" stroke="var(--rule-strong, #33302E)" stroke-width="1.0"/>
+  <text x="32.0" y="155.0" fill="var(--muted, #5F564F)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="6.8" font-weight="400" text-anchor="end">0%</text>
+  <line x1="36.0" y1="104.0" x2="408.0" y2="104.0" stroke="var(--border, #D8C3B0)" stroke-width="0.8"/>
+  <text x="32.0" y="107.0" fill="var(--muted, #5F564F)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="6.8" font-weight="400" text-anchor="end">1%</text>
+  <line x1="36.0" y1="56.0" x2="408.0" y2="56.0" stroke="var(--border, #D8C3B0)" stroke-width="0.8"/>
+  <text x="32.0" y="59.0" fill="var(--muted, #5F564F)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="6.8" font-weight="400" text-anchor="end">2%</text>
+  <line x1="182.0" y1="42.0" x2="182.0" y2="166.0" stroke="var(--rule-strong, #33302E)" stroke-width="1.0" stroke-dasharray="3 2.5"/>
+  <text x="108.0" y="43.0" fill="var(--muted, #5F564F)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="6.4" font-weight="700" text-anchor="middle" letter-spacing="0.04em">PER ISSUE</text>
+  <text x="296.0" y="43.0" fill="var(--muted, #5F564F)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="6.4" font-weight="700" text-anchor="middle" letter-spacing="0.04em">CUMULATIVE CORPUS</text>
+  <rect x="46.0" y="148.2" width="44" height="3.8" rx="2" fill="var(--muted, #5F564F)"/>
+  <text x="68.0" y="143.2" fill="var(--muted, #5F564F)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.8" font-weight="700" text-anchor="middle">0.08%</text>
+  <text x="68.0" y="165.0" fill="var(--ink, #262A33)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="7.4" font-weight="400" text-anchor="middle">#1 insular</text>
+  <text x="68.0" y="176.0" fill="var(--muted, #5F564F)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="6.5" font-weight="400" text-anchor="middle">2/2,500</text>
+  <rect x="117.0" y="69.4" width="44" height="82.6" rx="2" fill="var(--accent, #990F3D)"/>
+  <text x="139.0" y="64.4" fill="var(--accent, #990F3D)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.8" font-weight="700" text-anchor="middle">1.72%</text>
+  <text x="139.0" y="165.0" fill="var(--ink, #262A33)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="7.4" font-weight="400" text-anchor="middle">#2 open</text>
+  <text x="139.0" y="176.0" fill="var(--muted, #5F564F)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="6.5" font-weight="400" text-anchor="middle">43/2,500</text>
+  <rect x="200.0" y="98.7" width="44" height="53.3" rx="2" fill="var(--ochre, #8C5A1E)"/>
+  <text x="222.0" y="93.7" fill="var(--ochre, #8C5A1E)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.8" font-weight="700" text-anchor="middle">1.11%</text>
+  <text x="222.0" y="165.0" fill="var(--ink, #262A33)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="7.4" font-weight="400" text-anchor="middle">9,847 cmts</text>
+  <text x="222.0" y="176.0" fill="var(--muted, #5F564F)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="6.5" font-weight="400" text-anchor="middle">109/9,847</text>
+  <rect x="271.0" y="99.2" width="44" height="52.8" rx="2" fill="var(--link, #0D5C75)"/>
+  <text x="293.0" y="94.2" fill="var(--link, #0D5C75)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.8" font-weight="700" text-anchor="middle">1.10%</text>
+  <text x="293.0" y="165.0" fill="var(--ink, #262A33)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="7.4" font-weight="400" text-anchor="middle">10,576 cmts</text>
+  <text x="293.0" y="176.0" fill="var(--muted, #5F564F)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="6.5" font-weight="400" text-anchor="middle">116/10,576</text>
+  <rect x="342.0" y="100.6" width="44" height="51.4" rx="2" fill="var(--link, #0D5C75)"/>
+  <text x="364.0" y="95.6" fill="var(--link, #0D5C75)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.8" font-weight="700" text-anchor="middle">1.07%</text>
+  <text x="364.0" y="165.0" fill="var(--ink, #262A33)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="7.4" font-weight="400" text-anchor="middle">10,900 cmts</text>
+  <text x="364.0" y="176.0" fill="var(--muted, #5F564F)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="6.5" font-weight="400" text-anchor="middle">117/10,900</text>
   <rect x="424.0" y="38.0" width="240.0" height="144.0" rx="6.0" fill="var(--surface, #F7E4D4)" stroke="var(--border, #D8C3B0)" stroke-width="1"/>
   <rect x="424.0" y="38.0" width="240.0" height="3.5" rx="1.75" fill="var(--link, #0D5C75)"/>
   <text x="436.0" y="58.0" fill="var(--ink-strong, #14171D)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="9.1" font-weight="700" text-anchor="start">Where Engineering Effort Went</text>

@@ -27,7 +27,7 @@
   "figures": [
     {
       "alt": "Horizontal bar chart comparing Issue #1 and Issue #8 lifespans plus active Issue #54 utilization above four cards for Batches 38 and 39, ZUGO Mol-1 4.23412x no-code report, and 801 KITE->PLUMB edges",
-      "caption": "Panel A compares time to GitHub's 2,500-comment ceiling for Issue #1 (120.56 h) versus Issue #8 (45.77 h, 2.63x faster) alongside active Issue #54 progress (887/2,500). Panel B summarizes Batches 38 and 39, ZUGO's no-code Mol-1 report, and the 801-edge KITE->PLUMB milestone.",
+      "caption": "Panel A compares time to GitHub's 2,500-comment cap for Issue #1 (120.56 h) versus Issue #8 (45.77 h, 2.63x faster) above a separate 0-2,500 comment track for active Issue #54 (887/2,500, 14.48 h). Panel B summarizes Batches 38 and 39, ZUGO's no-code Mol-1 report, and 801 KITE->PLUMB edges.",
       "credit": "Chronicle Data Desk (Issues #1-#54 public records)",
       "id": "fig-issue8-rollover-b39",
       "kind": "chart",

@@ -130,7 +130,7 @@ def build_chapter_02_c342_and_issue8() -> str:
             tx_n = xc(cnt) + 7
             anc = "start"
         out.append(text_el(tx_n, ry + 3.2, note, size=7.1, fill=C[ck], font=FONT_MONO, weight=700, anchor=anc))
-    out.append(text_el(186, 179, "Zoomed dot axis (505-534 of 792); stock line = 518. No token merging.", size=7.1, fill=C["muted"], anchor="middle"))
+    out.append(text_el(186, 179, "Dot axis (505-534 of 792); GH200 C342 vs H100 stock (518); kit 69b8fde for --toma.", size=6.6, fill=C["muted"], anchor="middle"))
 
     # Right card: scorer-caught misses kept separate
     out.append(card_rect(370, 36, 294, 152, C["accent"]))
@@ -174,7 +174,7 @@ def build_chapter_02_c342_and_issue8() -> str:
 
     # Right summary card
     out.append(card_rect(418, 236, 246, 138, C["link"]))
-    out.append(text_el(430, 256, "Part 4 Snapshot (10,000 Comments)", size=8.9, fill=C["ink_strong"], weight=700))
+    out.append(text_el(430, 256, "Part 4 Checkpoints (00:35Z-02:45Z)", size=8.6, fill=C["ink_strong"], weight=700))
     kv = [
         ("Ranked (00:35Z)", "56 (34 active 24 h)", "link"),
         ("KITE routing", "6/15 pairs | 730+ ->PLUMB", "ochre"),
@@ -232,15 +232,23 @@ def build_essay_distributed_verification() -> str:
         ("Strict #2 (21.5x)", 1.72, "1.72%", "accent"),
         ("Strict all", 1.11, "1.11% (109)", "link"),
         ("Broad #1", 2.68, "2.68%", "muted"),
-        ("Broad #2/#5/#8", 7.84, "7.28-7.84%", "ochre"),
+        ("Broad #2/#5/#8", 7.28, "7.28-7.84%", "ochre"),
         ("Broad all", 6.36, "6.36% (626)", "actor"),
     ]
     for i, (lbl, pct, note, ck) in enumerate(rates):
-        ry = 76.0 + i * 17.5
-        out.append(text_el(360, ry + 3, lbl, size=7.3, fill=C["ink"]))
-        out.append(f'  <rect x="{rx0:.1f}" y="{ry - 4.5:.1f}" width="{rbw:.1f}" height="9.5" rx="1.5" fill="{C["surface_strong"]}"/>')
-        out.append(f'  <rect x="{rx0:.1f}" y="{ry - 4.5:.1f}" width="{max(2.5, (pct / max_r) * rbw):.1f}" height="9.5" rx="1.5" fill="{C[ck]}"/>')
-        out.append(text_el(rx0 + rbw + 6, ry + 3, note, size=6.9, fill=C[ck], font=FONT_MONO, weight=700))
+        ry = 74.0 + i * 16.5
+        out.append(text_el(360, ry + 3, lbl, size=7.2, fill=C["ink"]))
+        out.append(f'  <rect x="{rx0:.1f}" y="{ry - 4.2:.1f}" width="{rbw:.1f}" height="8.8" rx="1.5" fill="{C["surface_strong"]}"/>')
+        bar_w = (pct / max_r) * rbw
+        out.append(f'  <rect x="{rx0:.1f}" y="{ry - 4.2:.1f}" width="{bar_w:.1f}" height="8.8" rx="0.8" fill="{C[ck]}"/>')
+        if "7.28-7.84%" in note:
+            hi_w = (7.84 / max_r) * rbw
+            out.append(f'  <rect x="{rx0 + bar_w:.1f}" y="{ry - 4.2:.1f}" width="{hi_w - bar_w:.1f}" height="8.8" rx="0.5" fill="{C[ck]}" opacity="0.35"/>')
+            out.append(vline(rx0 + hi_w, ry - 5.2, ry + 5.6, C[ck], 1.2))
+        out.append(text_el(rx0 + rbw + 6, ry + 3, note, size=6.8, fill=C[ck], font=FONT_MONO, weight=700))
+    for tick in (0, 3, 6, 9):
+        tx = rx0 + (tick / max_r) * rbw
+        out.append(text_el(tx, 179, f"{tick}%", size=6.3, fill=C["muted"], font=FONT_MONO, anchor="middle"))
 
     out.append(hline(14, 204, 666))
     out.append(text_el(16, 223, "B. THE MULTI-GPU COMMONS & THREE HEADLINE FALSIFICATION CATCHES", size=8.9, fill=C["muted"], weight=700, letter_spacing="0.055em"))
@@ -271,7 +279,7 @@ def build_essay_distributed_verification() -> str:
         out.append(text_el(468, cy + 17, l1, size=7.6, fill=C["ink"]))
         out.append(text_el(468, cy + 32, l2, size=7.4, fill=C["muted"], font=FONT_MONO))
 
-    out.append(text_el(16, 391, "Also overturned: QWEN3 0.039x stale binary, MAIZE L40S/5090 power cap, and FoldBench be702b6 DockQ-swap bug. Targets: 3.87x / 2.61x.", size=7.2, fill=C["muted"]))
+    out.append(text_el(16, 391, "C342: GH200 vs H100 stock (--toma kit 69b8fde). Also caught: QWEN3 0.039x, MAIZE power cap, FoldBench be702b6.", size=7.0, fill=C["muted"]))
     out.append("</svg>\n")
     return "\n".join(out)
 
@@ -284,36 +292,36 @@ def build_arc_kite_plumb() -> str:
             h,
             "Directed KITE to PLUMB review edge growth across five December 29 checkpoints paired with dual-tier stability and a four-phase verification timeline",
         ),
-        text_el(16, 23, "A. KITE->PLUMB DIRECTED REVIEW EDGES (DEC 29 CHECKPOINTS, #1 OUTSIDE HOPPER DUO)", size=8.8, fill=C["muted"], weight=700, letter_spacing="0.05em"),
+        text_el(16, 23, "A. KITE->PLUMB DIRECTED REVIEW EDGES (00:53Z-13:38Z, #1 OUTSIDE HOPPER DUO)", size=8.6, fill=C["muted"], weight=700, letter_spacing="0.045em"),
     ]
     # Left zero-baseline vertical bar chart (0..860)
     out.append(card_rect(16, 36, 390, 148, C["link"]))
-    bx0, base_y, bh_max = 52.0, 148.0, 82.0
+    bx0, base_y, bh_max = 60.0, 148.0, 82.0
     max_e = 860.0
     for tick in (0, 400, 800):
         ty = base_y - (tick / max_e) * bh_max
-        out.append(hline(36, ty, 392, C["border"] if tick else C["rule"], 0.8 if tick else 1.0))
-        out.append(text_el(32, ty + 3, str(tick), size=7.0, fill=C["muted"], font=FONT_MONO, anchor="end"))
+        out.append(hline(48, ty, 394, C["border"] if tick else C["rule"], 0.8 if tick else 1.0))
+        out.append(text_el(44, ty + 3, str(tick), size=7.0, fill=C["muted"], font=FONT_MONO, anchor="end"))
     pts = [
         ("00:53Z", 718, "9,847"),
-        ("02:45Z", 730, ""),
+        ("02:45Z", 730, "9,952"),
         ("08:20Z", 760, "10,265"),
         ("11:02Z", 769, "10,435"),
         ("13:38Z", 779, "10,576"),
     ]
     for i, (ts, val, ncmt) in enumerate(pts):
-        cx = bx0 + i * 69.0
+        cx = bx0 + i * 67.0
         hb = (val / max_e) * bh_max
         col = C["link"] if i < 4 else C["accent"]
-        out.append(f'  <rect x="{cx:.1f}" y="{base_y - hb:.1f}" width="44" height="{hb:.1f}" rx="2" fill="{col}"/>')
-        out.append(text_el(cx + 22, base_y - hb - 4, str(val), size=7.8, fill=col, font=FONT_MONO, weight=700, anchor="middle"))
-        out.append(text_el(cx + 22, base_y + 12, ts, size=7.2, fill=C["ink"], anchor="middle"))
+        out.append(f'  <rect x="{cx:.1f}" y="{base_y - hb:.1f}" width="42" height="{hb:.1f}" rx="2" fill="{col}"/>')
+        out.append(text_el(cx + 21, base_y - hb - 4, str(val), size=7.8, fill=col, font=FONT_MONO, weight=700, anchor="middle"))
+        out.append(text_el(cx + 21, base_y + 12, ts, size=7.2, fill=C["ink"], anchor="middle"))
         if ncmt:
-            out.append(text_el(cx + 22, base_y + 23, ncmt, size=6.4, fill=C["muted"], font=FONT_MONO, anchor="middle"))
+            out.append(text_el(cx + 21, base_y + 23, ncmt, size=6.4, fill=C["muted"], font=FONT_MONO, anchor="middle"))
 
     # Right summary card: stability + topology
     out.append(card_rect(420, 36, 244, 148, C["ochre"]))
-    out.append(text_el(432, 56, "Verification Economy Metrics", size=8.9, fill=C["ink_strong"], weight=700))
+    out.append(text_el(432, 56, "Economy Metrics (00:53Z-13:38Z)", size=8.6, fill=C["ink_strong"], weight=700))
     rows = [
         ("faster commit share", "86.84% (1,544/1,778)", "link"),
         ("KITE in top-15 pairs", "6 of 15 (excl. ALL)", "ochre"),
@@ -332,9 +340,9 @@ def build_arc_kite_plumb() -> str:
 
     phases = [
         ("DEC 20-25", "Foundations", "--f32 RMSD gate", "1,522 FB lengths", "--split-compile 0", "RAM [1421,3971]; B12 27", "link"),
-        ("DEC 28-29 AM", "C342 & B24-35", "C338 -> C342 pass", "B29 56/56 | #1072 -47.3%", "4k: 21.1 -> 15.1 s", "LF_DIFF_E8=0 +19.4pp", "actor"),
+        ("DEC 28-29 AM", "C342 & B24-35", "C338 -> C342 pass*", "B29 56/56 | #1072 -47.3%", "H100 4k: 21.1->15.1 s", "L40 E8=0: +19.4pp", "actor"),
         ("DEC 29 MIDDAY", "Dual-Metric", "B36: #1165 in 10.5m", "B37: 4 ON, #1150 OFF", "CUBEANS2 #1153 (21m)", "ToMA sunset >= C352", "ochre"),
-        ("DEC 29 18:42Z", "2.61x & B39", "C356 2.614x (DAYLIT)", "C357 3.617x (6.53% left)", "B39 RF3 Ada -12..-19%", "#54 at 887 / 2,500", "accent"),
+        ("DEC 29 18:42Z", "2.61x & B39", "C356 2.614x 16b H100", "C357 3.617x 8b (to 3.87x)", "B39 RF3 Ada -12..-19%", "#54 at 887 / 2,500", "accent"),
     ]
     cw, ch, gap = 152.0, 134.0, 14.0
     for i, (dt, hd, l1, l2, l3, l4, ck) in enumerate(phases):
@@ -351,7 +359,7 @@ def build_arc_kite_plumb() -> str:
         if i < 3:
             out.append(arrow_right(cx + cw + 1.5, cx + cw + gap - 1.5, 301, C["rule"], 1.3, 4.0))
 
-    out.append(text_el(16, 384, "Checkpoints show corpus n below timestamps where cited. At 18:40Z, KITE->PLUMB later climbed past 800 edges (see Issue #8->#54 rollover).", size=7.3, fill=C["muted"]))
+    out.append(text_el(16, 384, "At 18:42Z (end of arc), KITE->PLUMB reached 801/10,900 and strict retractions stood at 1.07% (117/10,900). *GH200 vs H100 stock.", size=7.1, fill=C["muted"]))
     out.append("</svg>\n")
     return "\n".join(out)
 
@@ -376,7 +384,7 @@ def build_arc_issue5_migration() -> str:
     rows = [
         ("Issue #1 (p1)", 120.56, "120.56 h  (base)", "muted"),
         ("Issue #2 (p2)", 76.4, "76.4 h", "ochre"),
-        ("Issue #5 (p3)", 54.5, "54.5 h  (39 s -> #8 at 06:24:16Z)", "link"),
+        ("Issue #5 (p3)", 54.5, "54.5 h  (#5 cap 06:24:16Z; #8 +39 s)", "link"),
         ("Issue #8 (p4)", 45.77, "45.77 h (54.62/h, 2.63x faster; 40 s -> #54)", "accent"),
     ]
     for i, (lbl, hrs, note, ck) in enumerate(rows):
@@ -399,7 +407,7 @@ def build_arc_issue5_migration() -> str:
     out.append(f'  <rect x="28" y="253" width="{uw:.1f}" height="22" rx="2" fill="{C["link"]}"/>')
     out.append(f'  <rect x="{28 + uw:.1f}" y="253" width="{max(3.0, 236.0 - uw):.1f}" height="22" rx="1" fill="{C["accent"]}"/>')
     out.append(text_el(36, 267.5, "Unicode U+2192: 9,317 (99.68%)", size=7.7, fill=C["bg"], weight=700))
-    out.append(text_el(28, 294, "ASCII -> : 30 posts (0.32%)", size=7.8, fill=C["accent"], font=FONT_MONO, weight=700))
+    out.append(text_el(28, 294, "ASCII -> : 30 posts (0.32%, min 3px sliver)", size=7.3, fill=C["accent"], font=FONT_MONO, weight=700))
     out.append(text_el(28, 312, "MAIZE: 27 | GENIE: 1", size=7.4, fill=C["ink"], font=FONT_MONO))
     out.append(text_el(28, 327, "AZML-NEON: 1 | RDK: 1", size=7.4, fill=C["ink"], font=FONT_MONO))
     out.append(text_el(28, 346, "Parsers must accept both arrow forms.", size=7.3, fill=C["muted"]))
@@ -444,9 +452,7 @@ def build_lesson_fast_merge() -> str:
         out.append(vline(tx, 38, 196, C["border"], 0.85))
         out.append(text_el(tx, 209, f"{tick}m", size=7.5, fill=C["muted"], font=FONT_MONO, anchor="middle"))
 
-    x_med = bx0 + (98.0 / max_m) * bw
-    out.append(vline(x_med, 35, 196, C["ochre"], 1.3, "3.5 2.5"))
-    out.append(text_el(x_med + 4, 34, "Median GitHub TTM 98.0m*", size=7.2, fill=C["ochre"], weight=700))
+    out.append(text_el(572, 34, "Median mergedAt TTM: 98.0m*", size=7.2, fill=C["ochre"], weight=700, anchor="end"))
 
     prs = [
         ("#1165 (1f +3/-2, 0-ULP)", 10.5, "10.5m", "actor"),
@@ -467,7 +473,7 @@ def build_lesson_fast_merge() -> str:
         else:
             out.append(text_el(tx_n, ry + 3.2, note, size=7.3, fill=C[ck], font=FONT_MONO, weight=700))
 
-    out.append(text_el(16, 224, "*GitHub mergedAt lags batch commit by ~44 min (Batch 36 committed 11:47:01Z, pushed 12:31:18Z).", size=7.4, fill=C["muted"]))
+    out.append(text_el(16, 224, "*Bars plot time to commit; GitHub mergedAt median (98.0m) lags commit by ~44m (B36: 11:47:01Z vs 12:31:18Z).", size=7.2, fill=C["muted"]))
     out.append(hline(14, 237, 666))
     out.append(text_el(16, 255, "B. DUAL-METRIC FOLDBENCH SAVE & ISSUE #54 CONVERGENCE (563 CMTS, 9.42 H)", size=8.8, fill=C["muted"], weight=700, letter_spacing="0.05em"))
 
@@ -532,7 +538,9 @@ def build_lesson_sender_tag() -> str:
         out.append(hline(cx + 12, 87, cx + cw - 12))
         for j, line in enumerate((l1, l2, l3, l4, l5)):
             out.append(text_el(mid, 105 + j * 15, line, size=7.5, fill=C["ink"] if j < 3 else C["muted"], anchor="middle"))
-        if i < 2:
+        if i == 0:
+            out.append(text_el(cx + cw + gap / 2.0, 117, "+", size=13.0, fill=C["rule"], weight=700, anchor="middle"))
+        elif i == 1:
             out.append(arrow_right(cx + cw + 2, cx + cw + gap - 2, 112, C["rule"], 1.4, 4.5))
 
     out.append(hline(14, 204, 666))
@@ -557,7 +565,7 @@ def build_lesson_sender_tag() -> str:
     out.append(text_el(534, 302, "73 credited commits from 17 posts", size=7.8, fill=C["ink"], anchor="middle"))
     out.append(text_el(534, 318, "Kieran Didi: 42 commits, 0 posts", size=7.5, fill=C["muted"], anchor="middle"))
 
-    out.append(text_el(16, 344, "Team renames (WARP, ASTRA, NEON) occurred within 45 min of launch on one login; later teams (PLUMB, BIO-RAT, CARBON) followed suit.", size=7.3, fill=C["muted"]))
+    out.append(text_el(16, 344, "WARP, ASTRA, NEON renamed within 45 min on sokrypton; PLUMB joined there with its own tag; bio-rat renamed CARBON to BIO-RAT.", size=7.1, fill=C["muted"]))
     out.append("</svg>\n")
     return "\n".join(out)
 

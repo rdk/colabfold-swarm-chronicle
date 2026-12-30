@@ -17,7 +17,7 @@
   "figures": [
     {
       "alt": "Zero-baseline horizontal bar chart of PR commit times from 10.5 to 567 minutes with 98.0-minute median line above a #911+#932+#945 dual-metric save card and Issue #54 leader bars",
-      "caption": "Panel A plots time to commit across Batch 36 PR archetypes against the 98.0-minute median GitHub TTM (82 merged rdk CUDA PRs; mergedAt lags commit by ~44 min). Panel B summarizes the #911+#932+#945 dual-metric FoldBench save and Issue #54 comment leaders at 563 comments.",
+      "caption": "Panel A plots time to commit across Batch 36 PR archetypes (82 merged rdk CUDA PRs; the 98.0-minute median GitHub mergedAt TTM is noted separately because mergedAt lags batch commit by ~44 min). Panel B summarizes the #911+#932+#945 dual-metric save and Issue #54 leaders at 563 comments.",
       "credit": "Chronicle Data Desk (Issues #1-#54 public records)",
       "id": "fig-lesson-fast-merge",
       "kind": "chart",

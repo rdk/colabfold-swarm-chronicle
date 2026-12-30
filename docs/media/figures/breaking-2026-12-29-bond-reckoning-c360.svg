@@ -14,7 +14,7 @@
   <text x="481.7" y="174.0" fill="var(--muted, #5F564F)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.0" font-weight="400" text-anchor="middle">0.04 A</text>
   <line x1="543.1" y1="38.0" x2="543.1" y2="160.0" stroke="var(--border, #D8C3B0)" stroke-width="0.8"/>
   <text x="543.1" y="174.0" fill="var(--muted, #5F564F)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.0" font-weight="400" text-anchor="middle">0.05 A</text>
-  <text x="16.0" y="56.5" fill="var(--ink, #262A33)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="8.9" font-weight="400" text-anchor="start">WARP C360 OB0 1,000t (16b y)</text>
+  <text x="16.0" y="56.5" fill="var(--ink, #262A33)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="8.4" font-weight="400" text-anchor="start">WARP C360 OB0 1,000t (16b y)</text>
   <line x1="546.7" y1="53.0" x2="382.4" y2="53.0" stroke="var(--rule-strong, #33302E)" stroke-width="1.8"/>
   <polygon points="379.1,53.0 383.9,49.9 383.9,56.1" fill="var(--rule-strong, #33302E)"/>
   <circle cx="551.7" cy="53.0" r="4.6" fill="var(--bg, #FFF1E5)" stroke="var(--accent, #990F3D)" stroke-width="2.0"/>
@@ -22,7 +22,7 @@
   <text x="558.7" y="56.2" fill="var(--accent, #990F3D)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.8" font-weight="400" text-anchor="start">0.0514</text>
   <text x="366.6" y="56.2" fill="var(--link, #0D5C75)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.8" font-weight="400" text-anchor="end">0.0224</text>
   <text x="664.0" y="56.2" fill="var(--actor-ink, #1D5B42)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.0" font-weight="700" text-anchor="end">-56.4%</text>
-  <text x="16.0" y="86.5" fill="var(--ink, #262A33)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="8.9" font-weight="400" text-anchor="start">WARP C360 OB0 800t (16b y)</text>
+  <text x="16.0" y="86.5" fill="var(--ink, #262A33)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="8.4" font-weight="400" text-anchor="start">WARP C360 OB0 800t (16b y)</text>
   <line x1="519.7" y1="83.0" x2="374.4" y2="83.0" stroke="var(--rule-strong, #33302E)" stroke-width="1.8"/>
   <polygon points="371.1,83.0 375.9,79.9 375.9,86.1" fill="var(--rule-strong, #33302E)"/>
   <circle cx="524.7" cy="83.0" r="4.6" fill="var(--bg, #FFF1E5)" stroke="var(--accent, #990F3D)" stroke-width="2.0"/>
@@ -30,7 +30,7 @@
   <text x="531.7" y="86.2" fill="var(--accent, #990F3D)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.8" font-weight="400" text-anchor="start">0.0470</text>
   <text x="358.6" y="86.2" fill="var(--link, #0D5C75)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.8" font-weight="400" text-anchor="end">0.0211</text>
   <text x="664.0" y="86.2" fill="var(--actor-ink, #1D5B42)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.0" font-weight="700" text-anchor="end">-55.1%</text>
-  <text x="16.0" y="116.5" fill="var(--ink, #262A33)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="8.9" font-weight="400" text-anchor="start">VBIO sm_120a LF_DIFF_E8=0</text>
+  <text x="16.0" y="116.5" fill="var(--ink, #262A33)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="8.4" font-weight="400" text-anchor="start">VBIO sm_120a LF_DIFF_E8=0</text>
   <line x1="351.4" y1="113.0" x2="304.4" y2="113.0" stroke="var(--rule-strong, #33302E)" stroke-width="1.8"/>
   <polygon points="301.1,113.0 305.9,109.9 305.9,116.1" fill="var(--rule-strong, #33302E)"/>
   <circle cx="356.4" cy="113.0" r="4.6" fill="var(--bg, #FFF1E5)" stroke="var(--accent, #990F3D)" stroke-width="2.0"/>
@@ -38,36 +38,43 @@
   <text x="363.4" y="116.2" fill="var(--accent, #990F3D)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.8" font-weight="400" text-anchor="start">0.0196</text>
   <text x="288.6" y="116.2" fill="var(--actor-ink, #1D5B42)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.8" font-weight="400" text-anchor="end">0.0097</text>
   <text x="664.0" y="116.2" fill="var(--actor-ink, #1D5B42)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.0" font-weight="700" text-anchor="end">-50.5%</text>
-  <text x="16.0" y="146.5" fill="var(--ink, #262A33)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="8.9" font-weight="400" text-anchor="start">Ada #1332 vs #1139 (--no-fp8 .0098)</text>
-  <line x1="346.5" y1="143.0" x2="325.3" y2="143.0" stroke="var(--rule-strong, #33302E)" stroke-width="1.8"/>
-  <polygon points="322.0,143.0 326.8,139.9 326.8,146.1" fill="var(--rule-strong, #33302E)"/>
+  <text x="16.0" y="146.5" fill="var(--ink, #262A33)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="8.4" font-weight="400" text-anchor="start">Ada #1332 vs #1139 (--no-fp8 .0098)</text>
+  <line x1="321.3" y1="143.0" x2="346.7" y2="143.0" stroke="var(--rule-strong, #33302E)" stroke-width="1.8"/>
   <circle cx="351.5" cy="143.0" r="4.6" fill="var(--bg, #FFF1E5)" stroke="var(--accent, #990F3D)" stroke-width="2.0"/>
   <circle cx="316.5" cy="143.0" r="4.6" fill="var(--ochre, #8C5A1E)" stroke="var(--bg, #FFF1E5)" stroke-width="1.1"/>
   <text x="358.5" y="146.2" fill="var(--accent, #990F3D)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.8" font-weight="400" text-anchor="start">0.0188</text>
   <text x="309.5" y="146.2" fill="var(--ochre, #8C5A1E)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.8" font-weight="400" text-anchor="end">0.0131</text>
   <text x="664.0" y="146.2" fill="var(--accent, #990F3D)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.0" font-weight="700" text-anchor="end">held OFF</text>
-  <text x="16.0" y="191.0" fill="var(--muted, #5F564F)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="7.7" font-weight="400" text-anchor="start">VBIO 68 sm_120a runs: 1.3x-2.7x wider SD. PLUMB B41 LF_DIFF_LOW16_LEVEL kept opt-in OFF pending checks.</text>
+  <text x="16.0" y="191.0" fill="var(--muted, #5F564F)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="7.5" font-weight="400" text-anchor="start">Open = before / #1332; filled = after / #1139. VBIO 68 sm_120a runs: 1.3x-2.7x wider SD. B41 LOW16 kept OFF.</text>
   <line x1="14.0" y1="205.0" x2="666.0" y2="205.0" stroke="var(--border, #D8C3B0)" stroke-width="1.0"/>
   <text x="16.0" y="224.0" fill="var(--muted, #5F564F)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="9.0" font-weight="700" text-anchor="start" letter-spacing="0.055em">B. BATCH 41 DEFAULT-ON, A100 #1358, AND SILENT RF3 EXIT-0 NaN</text>
-  <text x="16.0" y="250.5" fill="var(--ink, #262A33)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="8.3" font-weight="400" text-anchor="start">A10 #1302 RF3 (B41 ON)</text>
-  <rect x="192.0" y="241.0" width="178.0" height="13" rx="2" fill="var(--surface-strong, #ECD5C1)"/>
-  <rect x="192.0" y="241.0" width="165.8" height="13" rx="2" fill="var(--link, #0D5C75)"/>
-  <text x="376.0" y="250.5" fill="var(--ink, #262A33)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.4" font-weight="400" text-anchor="start">-12.3..-29.8%</text>
-  <text x="16.0" y="278.5" fill="var(--ink, #262A33)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="8.3" font-weight="400" text-anchor="start">A100 #1358 b2_7znz opm</text>
-  <rect x="192.0" y="269.0" width="178.0" height="13" rx="2" fill="var(--surface-strong, #ECD5C1)"/>
-  <rect x="192.0" y="269.0" width="132.4" height="13" rx="2" fill="var(--actor-ink, #1D5B42)"/>
-  <text x="376.0" y="278.5" fill="var(--ink, #262A33)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.4" font-weight="400" text-anchor="start">-23.8% (px2 -17.1%)</text>
-  <text x="16.0" y="306.5" fill="var(--ink, #262A33)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="8.3" font-weight="400" text-anchor="start">Ampere #830 RF3 (B41)</text>
-  <rect x="192.0" y="297.0" width="178.0" height="13" rx="2" fill="var(--surface-strong, #ECD5C1)"/>
-  <rect x="192.0" y="297.0" width="23.9" height="13" rx="2" fill="var(--ochre, #8C5A1E)"/>
-  <text x="376.0" y="306.5" fill="var(--ink, #262A33)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.4" font-weight="400" text-anchor="start">-2.9..-4.3%</text>
-  <text x="16.0" y="334.5" fill="var(--ink, #262A33)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="8.3" font-weight="400" text-anchor="start">PRO 6000 #1333 Mol-1</text>
-  <rect x="192.0" y="325.0" width="178.0" height="13" rx="2" fill="var(--surface-strong, #ECD5C1)"/>
-  <rect x="192.0" y="325.0" width="10.0" height="13" rx="2" fill="var(--muted, #5F564F)"/>
-  <text x="376.0" y="334.5" fill="var(--ink, #262A33)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.4" font-weight="400" text-anchor="start">-0.8..-1.8%</text>
+  <line x1="192.0" y1="236.0" x2="192.0" y2="351.0" stroke="var(--border, #D8C3B0)" stroke-width="0.8"/>
+  <text x="192.0" y="363.0" fill="var(--muted, #5F564F)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="6.8" font-weight="400" text-anchor="middle">0%</text>
+  <line x1="246.4" y1="236.0" x2="246.4" y2="351.0" stroke="var(--border, #D8C3B0)" stroke-width="0.8"/>
+  <text x="246.4" y="363.0" fill="var(--muted, #5F564F)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="6.8" font-weight="400" text-anchor="middle">-10%</text>
+  <line x1="300.8" y1="236.0" x2="300.8" y2="351.0" stroke="var(--border, #D8C3B0)" stroke-width="0.8"/>
+  <text x="300.8" y="363.0" fill="var(--muted, #5F564F)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="6.8" font-weight="400" text-anchor="middle">-20%</text>
+  <line x1="355.1" y1="236.0" x2="355.1" y2="351.0" stroke="var(--border, #D8C3B0)" stroke-width="0.8"/>
+  <text x="355.1" y="363.0" fill="var(--muted, #5F564F)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="6.8" font-weight="400" text-anchor="middle">-30%</text>
+  <text x="16.0" y="250.5" fill="var(--ink, #262A33)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="8.0" font-weight="400" text-anchor="start">A10 #1302 RF3 (B41 ON)</text>
+  <rect x="192.0" y="241.0" width="174.0" height="13" rx="2" fill="var(--surface-strong, #ECD5C1)"/>
+  <rect x="192.0" y="241.0" width="162.0" height="13" rx="2" fill="var(--link, #0D5C75)"/>
+  <text x="372.0" y="250.5" fill="var(--ink, #262A33)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="6.9" font-weight="400" text-anchor="start">-12.3..-29.8% (hi)</text>
+  <text x="16.0" y="278.5" fill="var(--ink, #262A33)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="8.0" font-weight="400" text-anchor="start">A100 #1358 msa.opm (kernel)</text>
+  <rect x="192.0" y="269.0" width="174.0" height="13" rx="2" fill="var(--surface-strong, #ECD5C1)"/>
+  <rect x="192.0" y="269.0" width="129.4" height="13" rx="2" fill="var(--actor-ink, #1D5B42)"/>
+  <text x="372.0" y="278.5" fill="var(--ink, #262A33)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="6.9" font-weight="400" text-anchor="start">-23.8% (px2 -17.1%)</text>
+  <text x="16.0" y="306.5" fill="var(--ink, #262A33)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="8.0" font-weight="400" text-anchor="start">Ampere #830 RF3 (B41)</text>
+  <rect x="192.0" y="297.0" width="174.0" height="13" rx="2" fill="var(--surface-strong, #ECD5C1)"/>
+  <rect x="192.0" y="297.0" width="23.4" height="13" rx="2" fill="var(--ochre, #8C5A1E)"/>
+  <text x="372.0" y="306.5" fill="var(--ink, #262A33)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="6.9" font-weight="400" text-anchor="start">-2.9..-4.3% (hi)</text>
+  <text x="16.0" y="334.5" fill="var(--ink, #262A33)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="8.0" font-weight="400" text-anchor="start">PRO 6000 #1333 Mol-1</text>
+  <rect x="192.0" y="325.0" width="174.0" height="13" rx="2" fill="var(--surface-strong, #ECD5C1)"/>
+  <rect x="192.0" y="325.0" width="9.8" height="13" rx="2" fill="var(--muted, #5F564F)"/>
+  <text x="372.0" y="334.5" fill="var(--ink, #262A33)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="6.9" font-weight="400" text-anchor="start">-0.8..-1.8% (hi)</text>
   <rect x="476.0" y="236.0" width="188.0" height="126.0" rx="6.0" fill="var(--surface, #F7E4D4)" stroke="var(--border, #D8C3B0)" stroke-width="1"/>
   <rect x="476.0" y="236.0" width="188.0" height="3.5" rx="1.75" fill="var(--accent, #990F3D)"/>
-  <text x="570.0" y="255.0" fill="var(--accent, #990F3D)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="8.5" font-weight="700" text-anchor="middle">RF3 8agq s75 (--no-fp8)</text>
+  <text x="570.0" y="255.0" fill="var(--accent, #990F3D)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="8.2" font-weight="700" text-anchor="middle">L40 RF3 8agq s75 (--no-fp8)</text>
   <text x="570.0" y="274.0" fill="var(--ink-strong, #14171D)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.2" font-weight="700" text-anchor="middle">EXIT 0 / ALL-NaN COORDS</text>
   <text x="570.0" y="294.0" fill="var(--muted, #5F564F)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.5" font-weight="400" text-anchor="middle">pLDDT 89.59 | pTM 0.9389</text>
   <text x="570.0" y="309.0" fill="var(--muted, #5F564F)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="7.4" font-weight="400" text-anchor="middle">ranking 0.9290 (looks finite)</text>

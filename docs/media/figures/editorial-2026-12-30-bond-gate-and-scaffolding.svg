@@ -28,7 +28,7 @@
   <text x="561.5" y="92.2" fill="var(--accent, #990F3D)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.4" font-weight="600" text-anchor="start">0.0434</text>
   <text x="379.8" y="92.2" fill="var(--link, #0D5C75)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.4" font-weight="700" text-anchor="end">0.0213</text>
   <text x="664.0" y="92.5" fill="var(--actor-ink, #1D5B42)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.2" font-weight="700" text-anchor="end">-50.9%</text>
-  <text x="16.0" y="125.5" fill="var(--ink, #262A33)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="9.7" font-weight="600" text-anchor="start">Hopper B43 (bitmask 55*)</text>
+  <text x="16.0" y="125.5" fill="var(--ink, #262A33)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="9.7" font-weight="600" text-anchor="start">OpenBind-0 Hopper B43 (mask 55*)</text>
   <line x1="371.5" y1="122.0" x2="323.2" y2="122.0" stroke="var(--rule-strong, #33302E)" stroke-width="2.0"/>
   <polygon points="322.8,122.0 328.8,118.4 328.8,125.6" fill="var(--rule-strong, #33302E)"/>
   <circle cx="376.5" cy="122.0" r="5.0" fill="var(--bg, #FFF1E5)" stroke="var(--accent, #990F3D)" stroke-width="2.2"/>

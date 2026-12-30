@@ -16,8 +16,7 @@
   <text x="506.0" y="209.0" fill="var(--muted, #5F564F)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.5" font-weight="400" text-anchor="middle">500m</text>
   <line x1="572.0" y1="38.0" x2="572.0" y2="196.0" stroke="var(--border, #D8C3B0)" stroke-width="0.8"/>
   <text x="572.0" y="209.0" fill="var(--muted, #5F564F)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.5" font-weight="400" text-anchor="middle">600m</text>
-  <line x1="240.7" y1="35.0" x2="240.7" y2="196.0" stroke="var(--ochre, #8C5A1E)" stroke-width="1.3" stroke-dasharray="3.5 2.5"/>
-  <text x="244.7" y="34.0" fill="var(--ochre, #8C5A1E)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="7.2" font-weight="700" text-anchor="start">Median GitHub TTM 98.0m*</text>
+  <text x="572.0" y="34.0" fill="var(--ochre, #8C5A1E)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="7.2" font-weight="700" text-anchor="end">Median mergedAt TTM: 98.0m*</text>
   <text x="16.0" y="54.5" fill="var(--ink, #262A33)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="8.0" font-weight="600" text-anchor="start">#1165 (1f +3/-2, 0-ULP)</text>
   <rect x="176.0" y="45.5" width="6.9" height="11.5" rx="2" fill="var(--actor-ink, #1D5B42)"/>
   <text x="188.9" y="54.2" fill="var(--actor-ink, #1D5B42)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.3" font-weight="700" text-anchor="start">10.5m</text>
@@ -39,7 +38,7 @@
   <text x="16.0" y="186.5" fill="var(--ink, #262A33)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="8.0" font-weight="400" text-anchor="start">#611 (review/rebase)</text>
   <rect x="176.0" y="177.5" width="374.2" height="11.5" rx="2" fill="var(--accent, #990F3D)"/>
   <text x="544.2" y="186.2" fill="var(--bg, #FFF1E5)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.3" font-weight="700" text-anchor="end">567m</text>
-  <text x="16.0" y="224.0" fill="var(--muted, #5F564F)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="7.4" font-weight="400" text-anchor="start">*GitHub mergedAt lags batch commit by ~44 min (Batch 36 committed 11:47:01Z, pushed 12:31:18Z).</text>
+  <text x="16.0" y="224.0" fill="var(--muted, #5F564F)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="7.2" font-weight="400" text-anchor="start">*Bars plot time to commit; GitHub mergedAt median (98.0m) lags commit by ~44m (B36: 11:47:01Z vs 12:31:18Z).</text>
   <line x1="14.0" y1="237.0" x2="666.0" y2="237.0" stroke="var(--border, #D8C3B0)" stroke-width="1.0"/>
   <text x="16.0" y="255.0" fill="var(--muted, #5F564F)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="8.8" font-weight="700" text-anchor="start" letter-spacing="0.05em">B. DUAL-METRIC FOLDBENCH SAVE &amp; ISSUE #54 CONVERGENCE (563 CMTS, 9.42 H)</text>
   <rect x="16.0" y="268.0" width="306.0" height="114.0" rx="6.0" fill="var(--surface, #F7E4D4)" stroke="var(--border, #D8C3B0)" stroke-width="1"/>

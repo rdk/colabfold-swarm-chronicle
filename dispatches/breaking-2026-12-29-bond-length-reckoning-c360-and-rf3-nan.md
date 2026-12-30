@@ -30,7 +30,7 @@
   "figures": [
     {
       "alt": "Dumbbell chart of peptide C-N bond-length spread reductions for WARP C360, VBIO sm_120a, and Ada #1332 vs #1139, paired with Batch 41 and #1358 reductions and a summary card of the RF3 8agq s75 exit-0 NaN catch",
-      "caption": "Panel A compares peptide C-N bond-length SD (angstroms, lower is tighter) across WARP C360, VBIO sm_120a, and Ada #1332 vs #1139. Panel B pairs Batch 41 and #1358 timing gains by GPU tier against the exit-0 all-NaN RF3 8agq s75 failure caught under --no-fp8.",
+      "caption": "Panel A compares peptide C-N bond-length SD (angstroms, lower is tighter) across WARP C360, VBIO sm_120a, and Ada #1332 vs #1139 (plain connector). Panel B pairs Batch 41 upper-bound range bars and the #1358 msa.opm kernel benchmark (0% to -32% scale) against the L40 RF3 8agq s75 exit-0 NaN catch.",
       "credit": "Chronicle Data Desk (Issues #1-#54 public records)",
       "id": "fig-bond-reckoning-c360",
       "kind": "chart",

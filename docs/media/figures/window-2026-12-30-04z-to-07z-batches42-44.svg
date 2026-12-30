@@ -10,24 +10,25 @@
   <text x="414.8" y="212.0" fill="var(--muted, #5F564F)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.1" font-weight="400" text-anchor="middle">0%</text>
   <line x1="499.0" y1="38.0" x2="499.0" y2="198.0" stroke="var(--border, #D8C3B0)" stroke-width="0.8"/>
   <text x="499.0" y="212.0" fill="var(--muted, #5F564F)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.1" font-weight="400" text-anchor="middle">+4%</text>
-  <text x="16.0" y="55.0" fill="var(--ink, #262A33)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="9.1" font-weight="400" text-anchor="start">#1412 400t (A100_TEST reg.)</text>
+  <line x1="16.0" y1="141.5" x2="664.0" y2="141.5" stroke="var(--border, #D8C3B0)" stroke-width="0.8" stroke-dasharray="3 2"/>
+  <text x="16.0" y="55.0" fill="var(--ink, #262A33)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="8.5" font-weight="400" text-anchor="start">#1412 400t (A100 40 GB reg.)</text>
   <rect x="414.8" y="44.5" width="84.1" height="13.5" rx="2" fill="var(--accent, #990F3D)"/>
-  <text x="530.0" y="55.0" fill="var(--accent, #990F3D)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.0" font-weight="700" text-anchor="start">+4.00% -&gt; #1452</text>
-  <text x="16.0" y="81.0" fill="var(--ink, #262A33)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="9.1" font-weight="400" text-anchor="start">#1412 1000t (A100_TEST reg.)</text>
+  <text x="530.0" y="55.0" fill="var(--accent, #990F3D)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.8" font-weight="700" text-anchor="start">+4.00% -&gt; #1452</text>
+  <text x="16.0" y="81.0" fill="var(--ink, #262A33)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="8.5" font-weight="400" text-anchor="start">#1412 1000t (A100 40 GB reg.)</text>
   <rect x="414.8" y="70.5" width="39.5" height="13.5" rx="2" fill="var(--accent, #990F3D)"/>
-  <text x="530.0" y="81.0" fill="var(--accent, #990F3D)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.0" font-weight="700" text-anchor="start">+1.88% -&gt; #1452</text>
-  <text x="16.0" y="107.0" fill="var(--ink, #262A33)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="9.1" font-weight="400" text-anchor="start">PAIRFUSE80 ALL-150 (A100 RF3)</text>
+  <text x="530.0" y="81.0" fill="var(--accent, #990F3D)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.8" font-weight="700" text-anchor="start">+1.88% -&gt; #1452</text>
+  <text x="16.0" y="107.0" fill="var(--ink, #262A33)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="8.5" font-weight="400" text-anchor="start">PAIRFUSE80 ALL-150 (A100 80 GB)</text>
   <rect x="389.1" y="96.5" width="25.7" height="13.5" rx="2" fill="var(--actor-ink, #1D5B42)"/>
-  <text x="530.0" y="107.0" fill="var(--ink, #262A33)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.0" font-weight="400" text-anchor="start">-1.22% (+0.0005 dDockQ)</text>
-  <text x="16.0" y="133.0" fill="var(--ink, #262A33)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="9.1" font-weight="400" text-anchor="start">SOL_SM80+W10 BZ2 (A100 400t)</text>
+  <text x="530.0" y="107.0" fill="var(--ink, #262A33)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.8" font-weight="400" text-anchor="start">-1.22% (+0.0005 dDockQ)</text>
+  <text x="16.0" y="133.0" fill="var(--ink, #262A33)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="8.5" font-weight="400" text-anchor="start">SOL_SM80+W10 BZ2 (A100 40 GB)</text>
   <rect x="372.5" y="122.5" width="42.3" height="13.5" rx="2" fill="var(--link, #0D5C75)"/>
-  <text x="530.0" y="133.0" fill="var(--ink, #262A33)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.0" font-weight="400" text-anchor="start">-2.01% (BK32 dropped)</text>
-  <text x="16.0" y="159.0" fill="var(--ink, #262A33)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="9.1" font-weight="400" text-anchor="start">GENIE #1399 plain 1000t</text>
+  <text x="530.0" y="133.0" fill="var(--ink, #262A33)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.8" font-weight="400" text-anchor="start">-2.01% (BK32 dropped)</text>
+  <text x="16.0" y="159.0" fill="var(--ink, #262A33)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="8.5" font-weight="400" text-anchor="start">GENIE #1399 plain 1000t (H100)</text>
   <rect x="310.3" y="148.5" width="104.6" height="13.5" rx="2" fill="var(--link, #0D5C75)"/>
-  <text x="530.0" y="159.0" fill="var(--ink, #262A33)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.0" font-weight="400" text-anchor="start">-4.97% (plain build)</text>
-  <text x="16.0" y="185.0" fill="var(--ink, #262A33)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="9.1" font-weight="400" text-anchor="start">GENIE #1399 plain 1400t</text>
+  <text x="530.0" y="159.0" fill="var(--ink, #262A33)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.8" font-weight="400" text-anchor="start">-4.97% (H100 SXM)</text>
+  <text x="16.0" y="185.0" fill="var(--ink, #262A33)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="8.5" font-weight="400" text-anchor="start">GENIE #1399 plain 1400t (H100)</text>
   <rect x="258.5" y="174.5" width="156.3" height="13.5" rx="2" fill="var(--link, #0D5C75)"/>
-  <text x="530.0" y="185.0" fill="var(--ink, #262A33)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.0" font-weight="400" text-anchor="start">-7.43% (within 0.1 pt)</text>
+  <text x="530.0" y="185.0" fill="var(--ink, #262A33)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.8" font-weight="400" text-anchor="start">-7.43% (H100 SXM)</text>
   <line x1="14.0" y1="228.0" x2="666.0" y2="228.0" stroke="var(--border, #D8C3B0)" stroke-width="1.0"/>
   <text x="16.0" y="247.0" fill="var(--muted, #5F564F)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="9.0" font-weight="700" text-anchor="start" letter-spacing="0.055em">B. THREE BATCHES, FROZEN NEXT, AND RETRACTIONS (03:48Z TO 06:46Z)</text>
   <rect x="16.0" y="260.0" width="198.0" height="68.0" rx="6.0" fill="var(--surface, #F7E4D4)" stroke="var(--border, #D8C3B0)" stroke-width="1"/>

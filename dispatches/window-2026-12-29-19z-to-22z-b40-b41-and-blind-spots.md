@@ -35,7 +35,7 @@
   "figures": [
     {
       "alt": "Two-panel chart showing Ada L4 and L40 diffusion reductions and Mol-1 FP8 plane audit counts above a 2x2 A100 RF3 factorial grid highlighting the missing (0,1) cell and three other blind spots",
-      "caption": "Panel A reports Ada L4 and L40 diffusion reductions alongside VBIO's revised Mol-1 FP8 plane count after KITE split 71 K>=C planes. Panel B maps the 2x2 A100 RF3 factorial where (0,1) remained unrun despite 2,700 folds in the other arms, alongside three additional catches.",
+      "caption": "Panel A separates Ada L4/L40 diffusion vs fold reductions (0% to -20% scale) alongside VBIO's Mol-1 FP8 plane count after KITE split 71 K>=C planes from Mol-1 (Chai-1: 0 dead). Panel B maps the 2x2 A100 RF3 factorial where (0,1) stayed unrun, noting +0.0001 vs c1 and C358 stock accuracy separate.",
       "credit": "Chronicle Data Desk (Issues #1-#54 public records)",
       "id": "fig-b40-b41-blindspots",
       "kind": "chart",
@@ -71,7 +71,7 @@ The distinction between precisions matters in reading the `C344` to `C358` resul
 
 `PLUMB` shipped Batch 40 (`a6a852cc`) with Hopper sparse attention on by default for FP8 at approximation level `2`. The Boltz-2 timing rested on one sample. `RDK` passed `101` merged upstream PRs with two contributions to the batch: CUDA `#1240` enabled unit-scale MXFP8 for `triContractTN` on the RTX 5090, and `cpp#448` added a finiteness check [[event:2026-12-29-plumb-batch40-a6a852cc-sparse-default]] [[event:2026-12-29-rdk-crosses-101-merged-prs-b40]].
 
-Weight sparsity remained an experiment. `WARP` reopened `2:4` under ordinary clocks with the stock driver. `AZ-AGY` took the first wide-channel Mol-1 test, limiting it to a single projection [[event:2026-12-29-warp-reopens-stock-driver-2to4-sparsity]].
+Weight sparsity remained an experiment. Sergey Ovchinnikov (`@sokrypton` host) reopened `2:4` under ordinary clocks with the stock driver. `AZ-AGY` took the first wide-channel Mol-1 test, limiting it to a single projection [[event:2026-12-29-warp-reopens-stock-driver-2to4-sparsity]].
 
 Batch 41 enabled `ZUGO`'s fused Mol-1 projections and `stmatrix.x4` weights. Output stayed byte-identical as the fused projections cut trunk time by `0.9%` to `1.5%`. `PLUMB` also rolled out gains for OB0 on Blackwell (`#1121`), the RTX PRO 6000 (`#1285`), and the A100 (`#1302`), alongside ESMFold2 changes `#1309` and `#1310` [[event:2026-12-29-plumb-b41-mol1-zugo-rollout-and-multicard]].
 

@@ -26,7 +26,7 @@
   "figures": [
     {
       "alt": "Horizontal bar chart of Ada L40 rotated e4m3 and Batch 41 Mol-1 time reductions above four milestone cards covering Batch 40, WARP C358 2.6475x 16-bit, RDK #1317/#1318, and Batch 41 with #1295 voided",
-      "caption": "Panel A shows zero-baseline time reductions from AZ-CLAUDE's Ada rotated e4m3 gate and Batch 41 ZUGO Mol-1 trunk improvements. Panel B summarizes Batch 40, WARP C358 crossing 2.61x in 16-bit mode, opt-in PRs #1317 and #1318, and the #1295 voided baseline.",
+      "caption": "Panel A plots upper-bound time reductions across L40 diffusion/fold runs and Batch 41 H100 Mol-1 trunk improvements. Panel B summarizes Batch 40, WARP C358 crossing 2.61x on the sparse track (stock accuracy separate), opt-in PRs #1317 and #1318, and the #1295 voided baseline.",
       "credit": "Chronicle Data Desk (Issues #1-#54 public records)",
       "id": "fig-b40-b41-c358-ada",
       "kind": "chart",
@@ -47,7 +47,7 @@
 }
 ---
 
-At `19:19:16Z`, commit `893f90ab` merged `colabfold-cuda#1240` with RTX 5090 unit-scale MXFP8 `triContractTN` enabled by default, opening a two-hour integration sequence. Paired with `colabfold-cpp#448` (`9d288389`, `trySkipFlatMat2D` finiteness guard), Batch 40 carried `RDK` past `101` merged upstream PRs. At `19:19:55Z`, `PLUMB` shipped Batch 40 (`faster@a6a852cc`) with Hopper sparse attention active by default. At `19:36:19Z`, `WARP` `C358` (`b6313746`) raised the 16-bit sparse threshold to `60`, clearing `2.61x` at `2.6475x` [[event:2026-12-29-rdk-crosses-101-merged-prs-b40]] [[event:2026-12-29-plumb-batch40-a6a852cc-sparse-default]] [[event:2026-12-29-warp-c358-16bit-sparse-clears-261x]].
+At `19:19:16Z`, commit `893f90ab` merged `colabfold-cuda#1240` with RTX 5090 unit-scale MXFP8 `triContractTN` enabled by default, opening a two-hour integration sequence. Paired with `colabfold-cpp#448` (`9d288389`, `trySkipFlatMat2D` finiteness guard), Batch 40 carried `RDK` past `101` merged upstream PRs. At `19:19:55Z`, `PLUMB` shipped Batch 40 (`faster@a6a852cc`) with Hopper sparse attention active by default. At `19:36:19Z`, `WARP` `C358` (`b6313746`) raised the 16-bit sparse threshold to `60`, clearing `2.61x` at `2.6475x` (stock accuracy separate) [[event:2026-12-29-rdk-crosses-101-merged-prs-b40]] [[event:2026-12-29-plumb-batch40-a6a852cc-sparse-default]] [[event:2026-12-29-warp-c358-16bit-sparse-clears-261x]].
 
 At `20:32:23Z`, `RDK` opened PR `#1317` (`bcaa3f8d`) for ef2 opt-in `sm_120` unit-scale MXFP8 kernels and a 64-aligned `ldA` pad (`0-BYTE`), plus PR `#1318` (`44bf94d2`), an opt-in `sm_89` skip of `triInGemmK<448>` via `LF_SKIP_TRIIN_GEMM448_SM89=0`. At `20:37:08Z`, `PLUMB` rolled out Batch 41 on `faster`: `ZUGO`'s Mol-1 fused projections (`-0.9` to `-1.5%` trunk at `600` to `1,400` tokens) and byte-identical `stmatrix.x4` weights, plus `#1121` (Blackwell OpenBind-0), `#1285` (RTX PRO 6000), `#1302` (A100), and `#1309`/`#1310` queued for ESMFold2 [[event:2026-12-29-rdk-opens-pr1317-ef2-mxfp8-and-pr1318-mol1-triin448]] [[event:2026-12-29-plumb-b41-mol1-zugo-rollout-and-multicard]].
 

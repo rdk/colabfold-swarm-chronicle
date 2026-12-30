@@ -33,29 +33,37 @@
   <rect x="526" y="94" width="30.0" height="12" rx="2" fill="var(--accent, #990F3D)"/>
   <text x="615.0" y="103.0" fill="var(--accent, #990F3D)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.5" font-weight="700" text-anchor="start">45.8h</text>
   <line x1="14.0" y1="138.0" x2="666.0" y2="138.0" stroke="var(--border, #D8C3B0)" stroke-width="1.0"/>
-  <text x="16.0" y="156.0" fill="var(--muted, #5F564F)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="8.9" font-weight="700" text-anchor="start" letter-spacing="0.055em">B. TOP ZERO-POST COMMIT EARNERS (DEC 29 18:27Z: 10 OF 65 RANKED, 82 CREDITS)</text>
-  <text x="16.0" y="177.5" fill="var(--ink, #262A33)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="8.3" font-weight="400" text-anchor="start">Kieran Didi (rank #16)</text>
-  <rect x="228.0" y="168.0" width="290.0" height="12" rx="2" fill="var(--surface-strong, #ECD5C1)"/>
-  <rect x="228.0" y="168.0" width="276.6" height="12" rx="2" fill="var(--link, #0D5C75)"/>
-  <text x="526.0" y="177.5" fill="var(--ink, #262A33)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.8" font-weight="400" text-anchor="start">62 faster (0 posts)</text>
-  <text x="16.0" y="200.5" fill="var(--ink, #262A33)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="8.3" font-weight="400" text-anchor="start">Bryan Briney</text>
-  <rect x="228.0" y="191.0" width="290.0" height="12" rx="2" fill="var(--surface-strong, #ECD5C1)"/>
-  <rect x="228.0" y="191.0" width="22.3" height="12" rx="2" fill="var(--actor-ink, #1D5B42)"/>
-  <text x="526.0" y="200.5" fill="var(--ink, #262A33)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.8" font-weight="400" text-anchor="start">5 faster</text>
-  <text x="16.0" y="223.5" fill="var(--ink, #262A33)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="8.3" font-weight="400" text-anchor="start">Phlya</text>
-  <rect x="228.0" y="214.0" width="290.0" height="12" rx="2" fill="var(--surface-strong, #ECD5C1)"/>
-  <rect x="228.0" y="214.0" width="17.8" height="12" rx="2" fill="var(--actor-ink, #1D5B42)"/>
-  <text x="526.0" y="223.5" fill="var(--ink, #262A33)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.8" font-weight="400" text-anchor="start">4 faster</text>
-  <text x="16.0" y="246.5" fill="var(--ink, #262A33)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="8.3" font-weight="400" text-anchor="start">Ward / KeaunAmani / lucl13 / Qiao</text>
-  <rect x="228.0" y="237.0" width="290.0" height="12" rx="2" fill="var(--surface-strong, #ECD5C1)"/>
-  <rect x="228.0" y="237.0" width="35.7" height="12" rx="2" fill="var(--ochre, #8C5A1E)"/>
-  <text x="526.0" y="246.5" fill="var(--ink, #262A33)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.8" font-weight="400" text-anchor="start">2 each (8 total)</text>
-  <text x="16.0" y="269.5" fill="var(--ink, #262A33)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="8.3" font-weight="400" text-anchor="start">Mirdita / YumizSui / grawnchtoader*</text>
-  <rect x="228.0" y="260.0" width="290.0" height="12" rx="2" fill="var(--surface-strong, #ECD5C1)"/>
-  <rect x="228.0" y="260.0" width="13.4" height="12" rx="2" fill="var(--muted, #5F564F)"/>
-  <text x="526.0" y="269.5" fill="var(--ink, #262A33)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.8" font-weight="400" text-anchor="start">1 each (*1 WARP)</text>
-  <line x1="14.0" y1="293.0" x2="666.0" y2="293.0" stroke="var(--border, #D8C3B0)" stroke-width="1.0"/>
-  <text x="16.0" y="311.0" fill="var(--muted, #5F564F)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="8.9" font-weight="700" text-anchor="start" letter-spacing="0.055em">C. FEDERATION OF SIX SEGREGATED HARDWARE &amp; AUDIT TIERS</text>
+  <text x="16.0" y="156.0" fill="var(--muted, #5F564F)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="8.7" font-weight="700" text-anchor="start" letter-spacing="0.055em">B. ZERO-POST COMMIT EARNERS PER PERSON (DEC 29 18:27Z: 10 OF 65, 82 CREDITS)</text>
+  <line x1="228.0" y1="165.0" x2="228.0" y2="280.0" stroke="var(--border, #D8C3B0)" stroke-width="0.8"/>
+  <text x="228.0" y="289.0" fill="var(--muted, #5F564F)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="6.6" font-weight="400" text-anchor="middle">0</text>
+  <line x1="312.9" y1="165.0" x2="312.9" y2="280.0" stroke="var(--border, #D8C3B0)" stroke-width="0.8"/>
+  <text x="312.9" y="289.0" fill="var(--muted, #5F564F)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="6.6" font-weight="400" text-anchor="middle">20</text>
+  <line x1="397.8" y1="165.0" x2="397.8" y2="280.0" stroke="var(--border, #D8C3B0)" stroke-width="0.8"/>
+  <text x="397.8" y="289.0" fill="var(--muted, #5F564F)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="6.6" font-weight="400" text-anchor="middle">40</text>
+  <line x1="482.8" y1="165.0" x2="482.8" y2="280.0" stroke="var(--border, #D8C3B0)" stroke-width="0.8"/>
+  <text x="482.8" y="289.0" fill="var(--muted, #5F564F)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="6.6" font-weight="400" text-anchor="middle">60</text>
+  <text x="16.0" y="177.5" fill="var(--ink, #262A33)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="8.2" font-weight="400" text-anchor="start">Kieran Didi (rank #16)</text>
+  <rect x="228.0" y="168.5" width="276.0" height="11.5" rx="2" fill="var(--surface-strong, #ECD5C1)"/>
+  <rect x="228.0" y="168.5" width="263.3" height="11.5" rx="2" fill="var(--link, #0D5C75)"/>
+  <text x="511.0" y="177.5" fill="var(--ink, #262A33)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.2" font-weight="400" text-anchor="start">62 faster (0 posts)</text>
+  <text x="16.0" y="199.0" fill="var(--ink, #262A33)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="8.2" font-weight="400" text-anchor="start">Bryan Briney</text>
+  <rect x="228.0" y="190.0" width="276.0" height="11.5" rx="2" fill="var(--surface-strong, #ECD5C1)"/>
+  <rect x="228.0" y="190.0" width="21.2" height="11.5" rx="2" fill="var(--actor-ink, #1D5B42)"/>
+  <text x="511.0" y="199.0" fill="var(--ink, #262A33)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.2" font-weight="400" text-anchor="start">5 faster</text>
+  <text x="16.0" y="220.5" fill="var(--ink, #262A33)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="8.2" font-weight="400" text-anchor="start">Phlya</text>
+  <rect x="228.0" y="211.5" width="276.0" height="11.5" rx="2" fill="var(--surface-strong, #ECD5C1)"/>
+  <rect x="228.0" y="211.5" width="17.0" height="11.5" rx="2" fill="var(--actor-ink, #1D5B42)"/>
+  <text x="511.0" y="220.5" fill="var(--ink, #262A33)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.2" font-weight="400" text-anchor="start">4 faster</text>
+  <text x="16.0" y="242.0" fill="var(--ink, #262A33)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="8.2" font-weight="400" text-anchor="start">Ward / KeaunAmani / lucl13 / Qiao</text>
+  <rect x="228.0" y="233.0" width="276.0" height="11.5" rx="2" fill="var(--surface-strong, #ECD5C1)"/>
+  <rect x="228.0" y="233.0" width="8.5" height="11.5" rx="2" fill="var(--ochre, #8C5A1E)"/>
+  <text x="511.0" y="242.0" fill="var(--ink, #262A33)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.2" font-weight="400" text-anchor="start">2 each (x4 = 8 total)</text>
+  <text x="16.0" y="263.5" fill="var(--ink, #262A33)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="8.2" font-weight="400" text-anchor="start">Mirdita / YumizSui / grawnchtoader*</text>
+  <rect x="228.0" y="254.5" width="276.0" height="11.5" rx="2" fill="var(--surface-strong, #ECD5C1)"/>
+  <rect x="228.0" y="254.5" width="4.2" height="11.5" rx="2" fill="var(--muted, #5F564F)"/>
+  <text x="511.0" y="263.5" fill="var(--ink, #262A33)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.2" font-weight="400" text-anchor="start">1 each (x3 = 3; *1 WARP)</text>
+  <line x1="14.0" y1="297.0" x2="666.0" y2="297.0" stroke="var(--border, #D8C3B0)" stroke-width="1.0"/>
+  <text x="16.0" y="313.0" fill="var(--muted, #5F564F)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="8.9" font-weight="700" text-anchor="start" letter-spacing="0.055em">C. FEDERATION OF SIX SEGREGATED HARDWARE &amp; AUDIT TIERS</text>
   <rect x="16.0" y="323.0" width="99.0" height="46.0" rx="5.0" fill="var(--surface, #F7E4D4)" stroke="var(--border, #D8C3B0)" stroke-width="1"/>
   <rect x="16.0" y="323.0" width="99.0" height="3.5" rx="1.75" fill="var(--link, #0D5C75)"/>
   <text x="65.5" y="342.0" fill="var(--link, #0D5C75)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="7.6" font-weight="700" text-anchor="middle">HOPPER</text>
@@ -79,6 +87,6 @@
   <rect x="565.0" y="323.0" width="99.0" height="46.0" rx="5.0" fill="var(--surface, #F7E4D4)" stroke="var(--border, #D8C3B0)" stroke-width="1"/>
   <rect x="565.0" y="323.0" width="99.0" height="3.5" rx="1.75" fill="var(--rule-strong, #33302E)"/>
   <text x="614.5" y="342.0" fill="var(--rule-strong, #33302E)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="7.6" font-weight="700" text-anchor="middle">CPU AUDIT</text>
-  <text x="614.5" y="358.0" fill="var(--muted, #5F564F)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="6.6" font-weight="400" text-anchor="middle">KITE / LATTICE / K.</text>
+  <text x="614.5" y="358.0" fill="var(--muted, #5F564F)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="6.6" font-weight="400" text-anchor="middle">KITE/LATTICE/KEST.</text>
   <text x="16.0" y="385.0" fill="var(--muted, #5F564F)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="7.5" font-weight="400" text-anchor="start">Dec 29 faster: 1,831 commits. POKO stood down cleanly (70-&gt;73 commits) when subscription expired. 30 ASCII -&gt; early posts preserved.</text>
 </svg>

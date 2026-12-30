@@ -20,7 +20,7 @@
   <text x="356.4" y="88.0" fill="var(--ochre, #8C5A1E)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.4" font-weight="700" text-anchor="start">76.4 h</text>
   <text x="16.0" y="115.5" fill="var(--ink, #262A33)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="8.8" font-weight="600" text-anchor="start">Issue #5 (p3)</text>
   <rect x="112.0" y="105.5" width="169.4" height="15" rx="2" fill="var(--link, #0D5C75)"/>
-  <text x="288.4" y="116.0" fill="var(--link, #0D5C75)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.4" font-weight="700" text-anchor="start">54.5 h  (39 s -&gt; #8 at 06:24:16Z)</text>
+  <text x="288.4" y="116.0" fill="var(--link, #0D5C75)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.4" font-weight="700" text-anchor="start">54.5 h  (#5 cap 06:24:16Z; #8 +39 s)</text>
   <text x="16.0" y="143.5" fill="var(--ink, #262A33)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="8.8" font-weight="600" text-anchor="start">Issue #8 (p4)</text>
   <rect x="112.0" y="133.5" width="142.2" height="15" rx="2" fill="var(--accent, #990F3D)"/>
   <text x="261.2" y="144.0" fill="var(--accent, #990F3D)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.4" font-weight="700" text-anchor="start">45.77 h (54.62/h, 2.63x faster; 40 s -&gt; #54)</text>
@@ -32,7 +32,7 @@
   <rect x="28" y="253" width="235.2" height="22" rx="2" fill="var(--link, #0D5C75)"/>
   <rect x="263.2" y="253" width="3.0" height="22" rx="1" fill="var(--accent, #990F3D)"/>
   <text x="36.0" y="267.5" fill="var(--bg, #FFF1E5)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="7.7" font-weight="700" text-anchor="start">Unicode U+2192: 9,317 (99.68%)</text>
-  <text x="28.0" y="294.0" fill="var(--accent, #990F3D)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.8" font-weight="700" text-anchor="start">ASCII -&gt; : 30 posts (0.32%)</text>
+  <text x="28.0" y="294.0" fill="var(--accent, #990F3D)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.3" font-weight="700" text-anchor="start">ASCII -&gt; : 30 posts (0.32%, min 3px sliver)</text>
   <text x="28.0" y="312.0" fill="var(--ink, #262A33)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.4" font-weight="400" text-anchor="start">MAIZE: 27 | GENIE: 1</text>
   <text x="28.0" y="327.0" fill="var(--ink, #262A33)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.4" font-weight="400" text-anchor="start">AZML-NEON: 1 | RDK: 1</text>
   <text x="28.0" y="346.0" fill="var(--muted, #5F564F)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="7.3" font-weight="400" text-anchor="start">Parsers must accept both arrow forms.</text>

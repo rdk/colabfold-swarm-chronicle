@@ -12,7 +12,7 @@
   <text x="478.0" y="106.0" fill="var(--muted, #5F564F)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.0" font-weight="400" text-anchor="middle">0.018 A</text>
   <line x1="560.0" y1="42.0" x2="560.0" y2="92.0" stroke="var(--border, #D8C3B0)" stroke-width="0.8"/>
   <text x="560.0" y="106.0" fill="var(--muted, #5F564F)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.0" font-weight="400" text-anchor="middle">0.024 A</text>
-  <text x="16.0" y="71.0" fill="var(--ink, #262A33)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.3" font-weight="700" text-anchor="start">LF_DIFF_LOW16_MODELS=55*</text>
+  <text x="16.0" y="71.0" fill="var(--ink, #262A33)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.0" font-weight="700" text-anchor="start">LOW16_MODELS=55* (OB0)</text>
   <line x1="497.6" y1="68.0" x2="404.6" y2="68.0" stroke="var(--rule-strong, #33302E)" stroke-width="2.0"/>
   <polygon points="400.6,68.0 406.1,64.4 406.1,71.6" fill="var(--rule-strong, #33302E)"/>
   <circle cx="502.6" cy="68.0" r="5.2" fill="var(--bg, #FFF1E5)" stroke="var(--accent, #990F3D)" stroke-width="2.2"/>
@@ -20,11 +20,14 @@
   <text x="510.6" y="71.5" fill="var(--accent, #990F3D)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.4" font-weight="700" text-anchor="start">0.0198 A</text>
   <text x="386.6" y="71.5" fill="var(--link, #0D5C75)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.4" font-weight="700" text-anchor="end">0.0119 A</text>
   <text x="664.0" y="71.5" fill="var(--actor-ink, #1D5B42)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.0" font-weight="700" text-anchor="end">-39.9% SD</text>
-  <text x="16.0" y="123.0" fill="var(--muted, #5F564F)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="7.8" font-weight="400" text-anchor="start">*Bitmask selecting all models except Mol-1 and Chai-1 (OB0 DockQ +0.0038 [+0.0003,+0.0082]; +2.8..+15.3% diffusion). B43: 20 CUDA / 19 C++ PRs.</text>
-  <text x="16.0" y="152.0" fill="var(--ink, #262A33)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="9.3" font-weight="600" text-anchor="start">CUBE Wave-1 sm_80 FoldBench</text>
+  <text x="16.0" y="123.0" fill="var(--muted, #5F564F)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="7.7" font-weight="400" text-anchor="start">*OB0 C-N SD (bitmask all except Mol-1, Chai-1; other new models unscored). DockQ +0.0038 [+0.0003,+0.0082].</text>
+  <line x1="16.0" y1="133.0" x2="664.0" y2="133.0" stroke="var(--border, #D8C3B0)" stroke-width="0.8"/>
+  <text x="16.0" y="152.0" fill="var(--ink, #262A33)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="9.1" font-weight="600" text-anchor="start">CUBE Wave-1 sm_80 FoldBench</text>
   <rect x="232" y="141" width="290" height="16" rx="2" fill="var(--surface-strong, #ECD5C1)"/>
   <rect x="232" y="141" width="290" height="16" rx="2" fill="var(--actor-ink, #1D5B42)"/>
-  <text x="532.0" y="152.0" fill="var(--actor-ink, #1D5B42)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.1" font-weight="700" text-anchor="start">126/126 (0.0000 A SD delta)</text>
+  <text x="232.0" y="166.0" fill="var(--muted, #5F564F)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="6.6" font-weight="400" text-anchor="middle">0%</text>
+  <text x="522.0" y="166.0" fill="var(--muted, #5F564F)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="6.6" font-weight="400" text-anchor="middle">100%</text>
+  <text x="532.0" y="152.0" fill="var(--actor-ink, #1D5B42)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.0" font-weight="700" text-anchor="start">126/126 (0.0000 A SD delta)</text>
   <line x1="14.0" y1="174.0" x2="666.0" y2="174.0" stroke="var(--border, #D8C3B0)" stroke-width="1.0"/>
   <text x="16.0" y="193.0" fill="var(--muted, #5F564F)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="9.0" font-weight="700" text-anchor="start" letter-spacing="0.055em">B. NEW TESTER CATCHES, PRE-FREEZE GATES, AND DISCLOSURES</text>
   <rect x="16.0" y="207.0" width="648.0" height="31.0" rx="5.0" fill="var(--surface, #F7E4D4)" stroke="var(--border, #D8C3B0)" stroke-width="1"/>

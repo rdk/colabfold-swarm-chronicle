@@ -42,7 +42,7 @@
   "figures": [
     {
       "alt": "Dumbbell chart of peptide C-N bond-length standard deviations across C360, 3-card Protenix-2, PR #1332, and RTX 5090 IF2 write race, above four cards on C358 Pareto ceiling, RF3 exit-0 NaN, #1351 PDL race, and PR #691",
-      "caption": "Panel A plots C-N bond-length spread in angstroms (lower is tighter) across the window's key geometry checks. Panel B summarizes C358's sparse Pareto ceiling alongside silent-bug traces and NETOCE's 1,800-fold Ada pass.",
+      "caption": "Panel A compares peptide C-N bond-length SD (angstroms, lower is tighter) across C360, Protenix-2, PR #1332 vs #1139 (--no-fp8 baseline 0.0098 A; plain connector), and the RTX 5090 IF2 race. Panel B summarizes the C358 OB0 H100 Pareto wall, exit-0 RF3 8agq NaN, #1351 PDL race, and A100 #1358 msa.opm kernel microbenchmark.",
       "credit": "Chronicle Data Desk (Issues #1-#54 public records)",
       "id": "fig-window-bond-pareto",
       "kind": "chart",

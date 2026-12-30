@@ -93,7 +93,7 @@
     },
     {
       "alt": "Three-panel chart showing growth from 3 H100 teams to 65 ranked and 73 tracked actors, top zero-post commit earners led by Kieran Didi with 62 commits, and six segregated hardware and audit tiers",
-      "caption": "Panel A tracks coalition expansion alongside thread-cap compression (#1 at 120.56 h vs #8 at 45.77 h). Panel B highlights the 10 zero-post commit earners (Dec 29 18:27Z, 82 credits), and Panel C maps the six segregated silicon and CPU audit tiers.",
+      "caption": "Panel A tracks coalition expansion alongside thread-cap compression (#1 at 120.56 h vs #8 at 45.77 h). Panel B plots per-person commit counts for the 10 zero-post earners (Dec 29 18:27Z, 82 credits), and Panel C maps the six segregated silicon and CPU audit tiers.",
       "credit": "Chronicle Data Desk (Issues #1-#54 public records)",
       "id": "fig-one-h100-73-chart",
       "kind": "chart",

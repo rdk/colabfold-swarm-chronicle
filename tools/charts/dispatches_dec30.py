@@ -23,20 +23,20 @@ def build_r3_r4_1449_ticket() -> str:
         out.append(text_el(tx, 192, f"-{tick}%" if tick else "0%", size=8.1, fill=C["muted"], font=FONT_MONO, anchor="middle"))
 
     rows = [
-        ("R3 Boltz-2 trunk (6 L40, s150-161)", 12.2, "-4.4 / -12.2% (+0.0022 DockQ)", "link"),
-        ("R3 RF3 trunk (6 L40, s150-161)", 10.1, "-2.3 / -10.1% (+0.0006 DockQ)", "link"),
-        ("R4 OB0 trunk (5090, 504/504)", 6.60, "-6.60% (-3.45% total 1000t)", "ochre"),
-        ("SOL_SM80+W10 BZ2 (A100 40 GB)", 2.01, "-2.01% (-67.4 ms; OB0 -0.63%)", "actor"),
-        ("W8A16_SM80=1 400t (A100 40 GB)", 1.22, "-1.22% (-0.14% 1000t)", "actor"),
+        ("R3 Boltz-2 trunk (L40S 1,400t)", 12.2, "-12.2% (-4.4% 1,000t; +0.0022*)", "link"),
+        ("R3 RF3 trunk (L40S 1,400t)", 10.1, "-10.1% (-2.3% 1,000t; +0.0006*)", "link"),
+        ("R4 OB0 trunk (5090, 504/504)", 6.60, "-6.60% (-3.45% total 1,000t)", "ochre"),
+        ("SOL_SM80+W10 BZ2 400t (A100 40 GB)", 2.01, "-2.01% (-67.4 ms; OB0 -0.63%)", "actor"),
+        ("W8A16_SM80=1 400t (A100 40 GB)", 1.22, "-1.22% (-0.14% 1,000t)", "actor"),
     ]
     for i, (lbl, pct, note, ck) in enumerate(rows):
         ry = 51.0 + i * 27.5
-        out.append(text_el(16, ry + 4, lbl, size=9.2, fill=C["ink"]))
+        out.append(text_el(16, ry + 4, lbl, size=8.8, fill=C["ink"]))
         out.append(f'  <rect x="{bx0:.1f}" y="{ry - 6.5:.1f}" width="{bw:.1f}" height="14" rx="2" fill="{C["surface_strong"]}"/>')
         out.append(f'  <rect x="{bx0:.1f}" y="{ry - 6.5:.1f}" width="{(pct / max_pct) * bw:.1f}" height="14" rx="2" fill="{C[ck]}"/>')
-        out.append(text_el(bx0 + bw + 8, ry + 4, note, size=7.9, fill=C["ink"], font=FONT_MONO))
+        out.append(text_el(bx0 + bw + 7, ry + 4, note, size=7.2, fill=C["ink"], font=FONT_MONO))
 
-    out.append(text_el(16, 209, "R3 passed by PLUMB (staging Ada >=961t for B45). R4 OB0 reported by AZML-NEON (0 OOM). BK32 dropped (non-firing).", size=8.0, fill=C["muted"]))
+    out.append(text_el(16, 209, "*R3 pooled DockQ (s150-161, L40+L40S; Ada >=961t B45). R4 OB0 by AZML-NEON (0 OOM). BK32 dropped.", size=7.8, fill=C["muted"]))
     out.append(hline(14, 224, 666))
     out.append(text_el(16, 243, "B. CONCURRENCY, MEMORY, SCORER, AND COVERAGE CATCHES", size=9.0, fill=C["muted"], weight=700, letter_spacing="0.055em"))
 
@@ -85,20 +85,21 @@ def build_window_b42_b44() -> str:
         out.append(text_el(tx, 212, f"{tick:+d}%" if tick else "0%", size=8.1, fill=C["muted"], font=FONT_MONO, anchor="middle"))
 
     rows = [
-        ("#1412 400t (A100_TEST reg.)", 4.00, "+4.00% -> #1452", "accent"),
-        ("#1412 1000t (A100_TEST reg.)", 1.88, "+1.88% -> #1452", "accent"),
-        ("PAIRFUSE80 ALL-150 (A100 RF3)", -1.22, "-1.22% (+0.0005 dDockQ)", "actor"),
-        ("SOL_SM80+W10 BZ2 (A100 400t)", -2.01, "-2.01% (BK32 dropped)", "link"),
-        ("GENIE #1399 plain 1000t", -4.97, "-4.97% (plain build)", "link"),
-        ("GENIE #1399 plain 1400t", -7.43, "-7.43% (within 0.1 pt)", "link"),
+        ("#1412 400t (A100 40 GB reg.)", 4.00, "+4.00% -> #1452", "accent"),
+        ("#1412 1000t (A100 40 GB reg.)", 1.88, "+1.88% -> #1452", "accent"),
+        ("PAIRFUSE80 ALL-150 (A100 80 GB)", -1.22, "-1.22% (+0.0005 dDockQ)", "actor"),
+        ("SOL_SM80+W10 BZ2 (A100 40 GB)", -2.01, "-2.01% (BK32 dropped)", "link"),
+        ("GENIE #1399 plain 1000t (H100)", -4.97, "-4.97% (H100 SXM)", "link"),
+        ("GENIE #1399 plain 1400t (H100)", -7.43, "-7.43% (H100 SXM)", "link"),
     ]
+    out.append(hline(16, 141.5, 664, C["border"], 0.85, "3 2"))
     for i, (lbl, val, note, ck) in enumerate(rows):
         ry = 51.0 + i * 26.0
-        out.append(text_el(16, ry + 4, lbl, size=9.1, fill=C["ink"]))
+        out.append(text_el(16, ry + 4, lbl, size=8.5, fill=C["ink"]))
         tx = xv(val)
         lx, rw = (x0, tx - x0) if val >= 0 else (tx, x0 - tx)
         out.append(f'  <rect x="{lx:.1f}" y="{ry - 6.5:.1f}" width="{rw:.1f}" height="13.5" rx="2" fill="{C[ck]}"/>')
-        out.append(text_el(530, ry + 4, note, size=8.0, fill=C[ck] if ck == "accent" else C["ink"], font=FONT_MONO, weight=700 if ck == "accent" else 400))
+        out.append(text_el(530, ry + 4, note, size=7.8, fill=C[ck] if ck == "accent" else C["ink"], font=FONT_MONO, weight=700 if ck == "accent" else 400))
 
     out.append(hline(14, 228, 666))
     out.append(text_el(16, 247, "B. THREE BATCHES, FROZEN NEXT, AND RETRACTIONS (03:48Z TO 06:46Z)", size=9.0, fill=C["muted"], weight=700, letter_spacing="0.055em"))
@@ -150,20 +151,20 @@ def build_rdk_rf3_1412_maize() -> str:
         out.append(text_el(tx, 212, f"{tick:+d}%" if tick else "0%", size=8.1, fill=C["muted"], font=FONT_MONO, anchor="middle"))
 
     rows = [
-        ("#1412 diffusion (A100 reg.)", 9.7, "+9.7/+8.1% -> #1452", "accent"),
-        ("#1412 400t total (A100 reg.)", 4.00, "+4.00% (+1.88% 1000t)", "accent"),
-        ("RF3 PAIRFUSE80 (A100 ALL-150)", -1.22, "-1.22% (+0.0005 dDockQ)", "actor"),
-        ("RF3 PAIRFUSE80 (725..2048t)", -2.48, "-2.48% (0 pv_redo)", "actor"),
-        ("#1446 TRI_PAD16 (Ada sm_89)", -3.9, "-2.0/-3.1/-3.9% same B", "link"),
-        ("GENIE #1399 plain (1400t)", -7.43, "-7.43% (-4.97% 1000t)", "link"),
+        ("#1412 diffusion (A100 40 GB)", 9.7, "+9.7% 400t (+8.1% 1,000t)", "accent"),
+        ("#1412 400t total (A100 40 GB)", 4.00, "+4.00% (+1.88% 1,000t)", "accent"),
+        ("RF3 PAIRFUSE80 (A100 80 GB)", -1.22, "-1.22% (+0.0005 dDockQ)", "actor"),
+        ("RF3 PAIRFUSE80 (725..2048t)", -2.48, "-2.48% (A100 80, 0 pv_redo)", "actor"),
+        ("#1446 TRI_PAD16 (RTX 4090)", -3.9, "-3.9% 568t (-2.0/-3.1% 408/520)", "link"),
+        ("GENIE #1399 plain (H100 SXM)", -7.43, "-7.43% 1,400t (-4.97% 1,000t)", "link"),
     ]
     for i, (lbl, val, note, ck) in enumerate(rows):
         ry = 51.0 + i * 26.0
-        out.append(text_el(16, ry + 4, lbl, size=9.1, fill=C["ink"]))
+        out.append(text_el(16, ry + 4, lbl, size=8.6, fill=C["ink"]))
         tx = xv(val)
         lx, rw = (x0, tx - x0) if val >= 0 else (tx, x0 - tx)
         out.append(f'  <rect x="{lx:.1f}" y="{ry - 6.5:.1f}" width="{rw:.1f}" height="13.5" rx="2" fill="{C[ck]}"/>')
-        out.append(text_el(514, ry + 4, note, size=8.0, fill=C[ck] if ck == "accent" else C["ink"], font=FONT_MONO, weight=700 if ck == "accent" else 400))
+        out.append(text_el(510, ry + 4, note, size=6.9, fill=C[ck] if ck == "accent" else C["ink"], font=FONT_MONO, weight=700 if ck == "accent" else 400))
 
     out.append(hline(14, 228, 666))
     out.append(text_el(16, 247, "B. RETRACTION, AUDIT, AND ROUND-REGISTRATION SNAPSHOT", size=9.0, fill=C["muted"], weight=700, letter_spacing="0.055em"))
@@ -171,7 +172,7 @@ def build_rdk_rf3_1412_maize() -> str:
     cards = [
         ("MAIZE 769t", "RETRACTED", "-4.48% claim: BFW", "skipped q64=13, n<800", "accent"),
         ("ANaka PR #82", "588 calls", "98 C354-C360 checks", "Draft #1447 (212 masks)", "link"),
-        ("#1415 1-SEED", "WIDE SPREAD", "8g86 -13 pLDDT; 8ivx +.12", "Needs 150x12 (not defect)", "ochre"),
+        ("#1415 1-SEED", "WIDE SPREAD", "8g86 -13 pLDDT; 8ivx +.12 pTM", "Needs 150x12 (not defect)", "ochre"),
         ("V100 R6 + B44", "ASSIGNED", "CUBEANS2 (385b108)", "VBIO PRO 6000 + #1434", "actor"),
     ]
     cw, ch, gap = 152.0, 102.0, 14.0
@@ -212,20 +213,22 @@ def build_batch43_cube126_gates() -> str:
 
     ry = 68.0
     xb, xa_pt = xa(0.0198), xa(0.0119)
-    out.append(text_el(16, ry + 3, "LF_DIFF_LOW16_MODELS=55*", size=9.3, fill=C["ink"], font=FONT_MONO, weight=700))
+    out.append(text_el(16, ry + 3, "LOW16_MODELS=55* (OB0)", size=9.0, fill=C["ink"], font=FONT_MONO, weight=700))
     out.append(arrow_left(xb - 5, xa_pt + 6, ry, C["rule"], 2.0, 5.5))
     out.append(f'  <circle cx="{xb:.1f}" cy="{ry:.1f}" r="5.2" fill="{C["bg"]}" stroke="{C["accent"]}" stroke-width="2.2"/>')
     out.append(f'  <circle cx="{xa_pt:.1f}" cy="{ry:.1f}" r="5.2" fill="{C["link"]}" stroke="{C["bg"]}" stroke-width="1.2"/>')
     out.append(text_el(xb + 8, ry + 3.5, "0.0198 A", size=8.4, fill=C["accent"], font=FONT_MONO, weight=700))
     out.append(text_el(xa_pt - 8, ry + 3.5, "0.0119 A", size=8.4, fill=C["link"], font=FONT_MONO, weight=700, anchor="end"))
     out.append(text_el(664, ry + 3.5, "-39.9% SD", size=9.0, fill=C["actor"], font=FONT_MONO, weight=700, anchor="end"))
-    out.append(text_el(16, 123, "*Bitmask selecting all models except Mol-1 and Chai-1 (OB0 DockQ +0.0038 [+0.0003,+0.0082]; +2.8..+15.3% diffusion). B43: 20 CUDA / 19 C++ PRs.", size=7.8, fill=C["muted"]))
+    out.append(text_el(16, 123, "*OB0 C-N SD (bitmask all except Mol-1, Chai-1; other new models unscored). DockQ +0.0038 [+0.0003,+0.0082].", size=7.7, fill=C["muted"]))
 
-    # Completion bar for CUBE 126/126
-    out.append(text_el(16, 152, "CUBE Wave-1 sm_80 FoldBench", size=9.3, fill=C["ink"], weight=600))
+    out.append(hline(16, 133, 664, C["border"], 0.85))
+    out.append(text_el(16, 152, "CUBE Wave-1 sm_80 FoldBench", size=9.1, fill=C["ink"], weight=600))
     out.append(f'  <rect x="232" y="141" width="290" height="16" rx="2" fill="{C["surface_strong"]}"/>')
     out.append(f'  <rect x="232" y="141" width="290" height="16" rx="2" fill="{C["actor"]}"/>')
-    out.append(text_el(532, 152, "126/126 (0.0000 A SD delta)", size=8.1, fill=C["actor"], font=FONT_MONO, weight=700))
+    out.append(text_el(232, 166, "0%", size=6.6, fill=C["muted"], font=FONT_MONO, anchor="middle"))
+    out.append(text_el(522, 166, "100%", size=6.6, fill=C["muted"], font=FONT_MONO, anchor="middle"))
+    out.append(text_el(532, 152, "126/126 (0.0000 A SD delta)", size=8.0, fill=C["actor"], font=FONT_MONO, weight=700))
 
     out.append(hline(14, 174, 666))
     out.append(text_el(16, 193, "B. NEW TESTER CATCHES, PRE-FREEZE GATES, AND DISCLOSURES", size=9.0, fill=C["muted"], weight=700, letter_spacing="0.055em"))
@@ -280,21 +283,24 @@ def build_batch42_c365_rounds() -> str:
     out.append(text_el(179, 145, "Full INT8 inputs: +0.0816 DockQ (paired SE .0082)", size=8.0, fill=C["actor"], weight=700, anchor="middle"))
     out.append(text_el(179, 160, "C365 sparse + #1351: 3.64076x / 2.68473x (1,900 hashes)", size=7.6, fill=C["muted"], font=FONT_MONO, anchor="middle"))
 
-    # Right subpanel: #1399 PAIR8 bars
+    # Right subpanel: #1399 bars (H100 vs stock)
     out.append(card_rect(354, 36, 310, 134, C["ochre"]))
-    out.append(text_el(366, 56, "GENIE #1399 PAIR8 (6b8480db vs faster)", size=9.2, fill=C["ink_strong"], weight=700))
-    gx0, gbw = 456.0, 140.0
+    out.append(text_el(366, 56, "GENIE #1399 (H100 vs stock)", size=9.2, fill=C["ink_strong"], weight=700))
+    gx0, gbw = 478.0, 126.0
     g_rows = [
-        ("1000t (6b8480db)", 5.1, "-5.1%", "link", 82),
-        ("1400t (SPX=7)", 6.6, "-6.6%", "muted", 104),
-        ("1400t (6b8480db)", 7.4, "-7.4%", "ochre", 126),
+        ("1000t (6b8480db)", 5.1, "-5.1%", "link", 80),
+        ("1400t (c9329ebe SPX=7)", 6.6, "-6.6%", "muted", 102),
+        ("1400t (6b8480db)", 7.4, "-7.4%", "ochre", 124),
     ]
     for gl, pct, val, ck, gy in g_rows:
-        out.append(text_el(366, gy + 3, gl, size=8.0, fill=C["ink"]))
-        out.append(f'  <rect x="{gx0:.1f}" y="{gy - 6:.1f}" width="{gbw:.1f}" height="12" rx="2" fill="{C["surface_strong"]}"/>')
-        out.append(f'  <rect x="{gx0:.1f}" y="{gy - 6:.1f}" width="{(pct / 8.5) * gbw:.1f}" height="12" rx="2" fill="{C[ck]}"/>')
-        out.append(text_el(gx0 + gbw + 6, gy + 3, val, size=8.1, fill=C[ck], font=FONT_MONO, weight=700))
-    out.append(text_el(509, 154, "d18523d5 retracted after KITE 8208237933", size=7.8, fill=C["accent"], weight=700, anchor="middle"))
+        out.append(text_el(366, gy + 3, gl, size=7.4, fill=C["ink"]))
+        out.append(f'  <rect x="{gx0:.1f}" y="{gy - 5.5:.1f}" width="{gbw:.1f}" height="11.5" rx="2" fill="{C["surface_strong"]}"/>')
+        out.append(f'  <rect x="{gx0:.1f}" y="{gy - 5.5:.1f}" width="{(pct / 8.0) * gbw:.1f}" height="11.5" rx="2" fill="{C[ck]}"/>')
+        out.append(text_el(gx0 + gbw + 6, gy + 3, val, size=7.8, fill=C[ck], font=FONT_MONO, weight=700))
+    for tick in (0, 4, 8):
+        tx = gx0 + (tick / 8.0) * gbw
+        out.append(text_el(tx, 141, f"-{tick}%" if tick else "0%", size=6.6, fill=C["muted"], font=FONT_MONO, anchor="middle"))
+    out.append(text_el(509, 158, "d18523d5 retracted after KITE 8208237933", size=7.6, fill=C["accent"], weight=700, anchor="middle"))
 
     out.append(hline(14, 188, 666))
     out.append(text_el(16, 207, "B. BATCH 42 (149 PRs), FROZEN NEXT ROUNDS R1-R5, AND AUDIT CATCHES", size=9.0, fill=C["muted"], weight=700, letter_spacing="0.055em"))
@@ -343,13 +349,13 @@ def build_window_b41_c364_ligands() -> str:
     l_rows = [
         ("Archived rows", 1320, "1,320", "muted", 80),
         ("ID mismatches", 558, "558 rows", "accent", 104),
-        ("Top-1 held", 264, "264 / 264", "actor", 128),
+        ("Top-1 (of 264)", 1320, "264/264 (100%)", "actor", 128),
     ]
     for ll, n, val, ck, ly in l_rows:
-        out.append(text_el(28, ly + 3, ll, size=8.2, fill=C["ink"]))
+        out.append(text_el(28, ly + 3, ll, size=8.0, fill=C["ink"]))
         out.append(f'  <rect x="{lx0:.1f}" y="{ly - 6:.1f}" width="{lbw:.1f}" height="12" rx="2" fill="{C["surface_strong"]}"/>')
         out.append(f'  <rect x="{lx0:.1f}" y="{ly - 6:.1f}" width="{(n / 1320.0) * lbw:.1f}" height="12" rx="2" fill="{C[ck]}"/>')
-        out.append(text_el(lx0 + lbw + 6, ly + 3, val, size=8.0, fill=C[ck], font=FONT_MONO, weight=700))
+        out.append(text_el(lx0 + lbw + 5, ly + 3, val, size=6.8, fill=C[ck], font=FONT_MONO, weight=700))
     out.append(text_el(174, 154, "4 lower-ranked 8aui flips -> same-pair rule & kit #12", size=7.6, fill=C["muted"], anchor="middle"))
 
     # Right: FOLDJET AF3 16b deltas (bars downward/left from 0)
@@ -369,7 +375,7 @@ def build_window_b41_c364_ligands() -> str:
     out.append(text_el(506, 154, "Loss magnitude (DockQ/score, masked by top-1)", size=7.6, fill=C["muted"], anchor="middle"))
 
     out.append(hline(14, 186, 666))
-    out.append(text_el(16, 205, "B. BATCH 41 H100 16-BIT VS. 8-BIT SPEEDUPS (DOT PLOT, NOT ZERO-TRUNCATED)", size=9.0, fill=C["muted"], weight=700, letter_spacing="0.055em"))
+    out.append(text_el(16, 205, "B. BATCH 41 H100 16-BIT VS. 8-BIT SPEEDUPS (DOT PLOT, 2.0x-3.6x RANGE)", size=9.0, fill=C["muted"], weight=700, letter_spacing="0.055em"))
 
     sx0, sx1 = 196.0, 536.0
     s_min, s_max = 1.8, 3.6
@@ -383,18 +389,20 @@ def build_window_b41_c364_ligands() -> str:
         out.append(text_el(tx, 339, f"{tick:.1f}x", size=8.0, fill=C["muted"], font=FONT_MONO, anchor="middle"))
 
     h100_rows = [
-        ("Chai-1 (H100 B41)", 2.46, 3.34, "DAYLIT fixed 294 rows"),
+        ("Chai-1 (H100 B41)", 2.46, 3.34, "DAYLIT caught; PLUMB fixed 294"),
         ("Mol-1 (H100 B41)", 2.34, 3.29, "8b MISS -0.0037 (OFF)"),
         ("RF3 (H100 B41)", 2.29, 3.01, "16b sparse >=961t ON"),
         ("Boltz-2 (H100 B41)", 1.99, 2.80, "B42 low-16 queued"),
     ]
     for i, (lbl, v16, v8, note) in enumerate(h100_rows):
         ry = 235.0 + i * 26.0
-        out.append(text_el(16, ry + 3.5, lbl, size=9.2, fill=C["ink"], weight=600))
+        out.append(text_el(16, ry + 3.5, lbl, size=9.0, fill=C["ink"], weight=600))
         out.append(f'  <line x1="{xs(v16):.1f}" y1="{ry:.1f}" x2="{xs(v8):.1f}" y2="{ry:.1f}" stroke="{C["rule"]}" stroke-width="1.4"/>')
         out.append(f'  <circle cx="{xs(v16):.1f}" cy="{ry:.1f}" r="4.8" fill="{C["ochre"]}" stroke="{C["bg"]}" stroke-width="1.1"/>')
         out.append(f'  <circle cx="{xs(v8):.1f}" cy="{ry:.1f}" r="4.8" fill="{C["link"]}" stroke="{C["bg"]}" stroke-width="1.1"/>')
-        out.append(text_el(546, ry + 3.5, note, size=7.8, fill=C["accent"] if "MISS" in note else C["muted"], font=FONT_MONO))
+        out.append(text_el(xs(v16), ry - 7.5, f"{v16:.2f}x", size=6.6, fill=C["ochre"], font=FONT_MONO, anchor="middle"))
+        out.append(text_el(xs(v8), ry - 7.5, f"{v8:.2f}x", size=6.6, fill=C["link"], font=FONT_MONO, anchor="middle"))
+        out.append(text_el(542, ry + 3.5, note, size=6.9, fill=C["accent"] if "MISS" in note else C["muted"], font=FONT_MONO))
 
     out.append(f'  <circle cx="22" cy="356" r="3.8" fill="{C["ochre"]}"/>')
     out.append(text_el(30, 359, "16-bit", size=8.0, fill=C["muted"]))
@@ -495,7 +503,7 @@ def build_batch41_sblk_8agq() -> str:
 
     rows = [
         ("A10 #1302 RF3 (B41 ON)", 24.3, "-24.3%", "link"),
-        ("#1375 rfd4p RHad64 (L=512)*", 17.22, "-17.22% (CA-CA 8.50->3.38)", "ochre"),
+        ("RTX 5090 #1375 rfd4p (L=512)*", 17.22, "-17.22% (CA-CA 8.50->3.38)", "ochre"),
         ("H100 Mol-1 peak (B41 ON)", 4.1, "-3.7 / -1.1 / -4.1%", "actor"),
         ("H100 RF3 8-bit (B41 ON)", 3.8, "-3.8% (16b sparse >=961)", "actor"),
     ]
@@ -613,29 +621,32 @@ def build_window_bond_pareto() -> str:
         out.append(text_el(tx, 192, f"{tick:.2f} A", size=8.0, fill=C["muted"], font=FONT_MONO, anchor="middle"))
 
     b_rows = [
-        ("C360 OB0 1,000t (late 16b y)", 0.0514, 0.0224, "link", "-56.4%"),
-        ("C360 OB0 800t (late 16b y)", 0.0470, 0.0211, "link", "-55.1%"),
-        ("3-card PX2 low-16 (H100)", 0.0434, 0.0213, "link", "-50.9%"),
-        ("PR #1332 vs #1139 (0.0098 f32)", 0.0188, 0.0131, "ochre", "held OFF"),
-        ("5090 IF2 8phb C=512 wn race", 0.0254, 0.0178, "accent", "10/8100 >.15"),
+        ("C360 OB0 1,000t (late 16b y)", 0.0514, 0.0224, "link", "-56.4%", True),
+        ("C360 OB0 800t (late 16b y)", 0.0470, 0.0211, "link", "-55.1%", True),
+        ("3-card PX2 low-16 (H100)", 0.0434, 0.0213, "link", "-50.9%", True),
+        ("PR #1332 vs #1139 (--no-fp8 .0098)", 0.0188, 0.0131, "ochre", "held OFF", False),
+        ("5090 IF2 8phb C=512 wn race", 0.0254, 0.0178, "accent", "10/8100 >.15", True),
     ]
-    for i, (lbl, hi, lo, ck, note) in enumerate(b_rows):
+    for i, (lbl, hi, lo, ck, note, use_arrow) in enumerate(b_rows):
         ry = 53.0 + i * 28.0
         xh, xl = xa(hi), xa(lo)
-        out.append(text_el(16, ry + 3.5, lbl, size=8.9, fill=C["ink"], weight=600 if i == 4 else 400))
-        out.append(arrow_left(xh - 5, xl + 5.5, ry, C["rule"], 1.8, 4.8))
+        out.append(text_el(16, ry + 3.5, lbl, size=8.4, fill=C["ink"], weight=600 if i == 4 else 400))
+        if use_arrow:
+            out.append(arrow_left(xh - 5, xl + 5.5, ry, C["rule"], 1.8, 4.8))
+        else:
+            out.append(hline(xl + 4.8, ry, xh - 4.8, C["rule"], 1.8))
         out.append(f'  <circle cx="{xh:.1f}" cy="{ry:.1f}" r="4.6" fill="{C["bg"]}" stroke="{C["accent"]}" stroke-width="2.0"/>')
         out.append(f'  <circle cx="{xl:.1f}" cy="{ry:.1f}" r="4.6" fill="{C[ck]}" stroke="{C["bg"]}" stroke-width="1.1"/>')
         out.append(text_el(xh + 7, ry + 3.2, f"{hi:.4f}", size=7.8, fill=C["accent"], font=FONT_MONO))
         out.append(text_el(xl - 7, ry + 3.2, f"{lo:.4f}", size=7.8, fill=C[ck], font=FONT_MONO, anchor="end"))
         out.append(text_el(666, ry + 3.2, note, size=7.9, fill=C["actor"] if "%" in note else C["accent"], font=FONT_MONO, weight=700, anchor="end"))
 
-    out.append(text_el(16, 209, "IF2 8phb baseline: 0.0174 A -> 0.0254 A with race -> 0.0178 A once dropped. 3-card Boltz-2 low-16: 0.0305->0.0129 A.", size=7.7, fill=C["muted"]))
+    out.append(text_el(16, 209, "Open = before / #1332; filled = after / #1139. IF2 8phb: 0.0174->0.0254->0.0178 A. BZ2 low-16: 0.0305->0.0129 A.", size=7.5, fill=C["muted"]))
     out.append(hline(14, 222, 666))
     out.append(text_el(16, 241, "B. SPARSE PARETO WALL, SILENT BUGS, AND ARCHITECTURE SPLITS", size=9.0, fill=C["muted"], weight=700, letter_spacing="0.055em"))
 
     cards = [
-        ("C358 PARETO WALL", "2,920.7 ms", "vs dense8 3,328.3 ms", "F65/T95 proj. +0.671% GM", "link"),
+        ("C358 OB0 H100", "2,920.7 ms", "vs dense8 3,328.3 ms", "F65/T95 proj. +0.671% GM", "link"),
         ("RF3 8agq EXIT 0", "All-NaN", "pLDDT 89.59 / pTM .9389", "--f32 intact: 89.74 / .9499", "accent"),
         ("#1351 PDL RACE", "1 in 12", "600t divergence traced", "spMaskPtr before PDL_WAIT", "ochre"),
         ("NETOCE PR #691", "-0.0023", "1,800f Ada PX2 DockQ", "CI [-0.0089, +0.0032] PASS", "actor"),
@@ -651,7 +662,7 @@ def build_window_bond_pareto() -> str:
         out.append(text_el(mid, 342, l2, size=7.4, fill=C["muted"], anchor="middle"))
 
     out.append(card_rect(16, 369, 648, 28, C["muted"]))
-    out.append(text_el(28, 387, "A100 #1358 (b2_7znz -23.8%, px2 -17.1%); H100 #1337 OFF (-0.11%); CUBE 5 non-GPU PRs; @Qrouger split 26c; 11,202 cmts, 117 retr.", size=7.7, fill=C["ink"]))
+    out.append(text_el(28, 387, "A100 #1358 msa.opm (b2_7znz -23.8%, px2 -17.1%); H100 #1337 OFF (-0.11%); CUBE 5 non-GPU; @Qrouger 26c; 11,202 cmts.", size=7.3, fill=C["ink"]))
     out.append("</svg>\n")
     return "\n".join(out)
 
@@ -694,7 +705,7 @@ def build_pdl_wait_c361_toma2() -> str:
     out.append(text_el(28, 193, "cuda#1351 (db354652): Unordered PDL Read Race", size=9.2, fill=C["accent"], weight=700))
     boxes = [
         (28, "3 sparse consumers", "read spMaskPtr early", "accent"),
-        (164, "No packMark() / wait", "before PDL_WAIT()", "ochre"),
+        (164, "before PDL_WAIT()", "(no packMark())", "ochre"),
         (300, "1-in-12 divergence", "600t warm; HELD OFF", "rule"),
     ]
     for idx, (bx, b1, b2, ck) in enumerate(boxes):
@@ -709,14 +720,16 @@ def build_pdl_wait_c361_toma2() -> str:
     # Right: ToMA 2.0 x C357 bars
     out.append(card_rect(442, 173, 222, 128, C["link"]))
     out.append(text_el(454, 193, "ToMA 2.0 x C357 (BIO-RAT)", size=9.2, fill=C["link"], weight=700))
-    out.append(text_el(454, 214, "7L GM time delta (2 runs):", size=8.0, fill=C["muted"]))
+    out.append(text_el(454, 214, "7L GM delta (0% to -3.5% scale):", size=7.6, fill=C["muted"]))
     for idx, (lbl, pct, col) in enumerate((("Run A", 2.45, "link"), ("Run B", 2.69, "actor"))):
-        ry = 234 + idx * 24
-        out.append(text_el(454, ry + 3, lbl, size=8.2, fill=C["ink"]))
-        out.append(f'  <rect x="498" y="{ry - 6}" width="102" height="12" rx="2" fill="{C["surface_strong"]}"/>')
-        out.append(f'  <rect x="498" y="{ry - 6}" width="{(pct / 3.5) * 102:.1f}" height="12" rx="2" fill="{C[col]}"/>')
-        out.append(text_el(606, ry + 3, f"-{pct:.2f}%", size=8.1, fill=C[col], font=FONT_MONO, weight=700))
-    out.append(text_el(553, 285, "2 short flips; fixed-cohort rule set", size=7.7, fill=C["muted"], anchor="middle"))
+        ry = 232 + idx * 23
+        out.append(text_el(454, ry + 3, lbl, size=8.0, fill=C["ink"]))
+        out.append(f'  <rect x="498" y="{ry - 5.5}" width="102" height="11.5" rx="2" fill="{C["surface_strong"]}"/>')
+        out.append(f'  <rect x="498" y="{ry - 5.5}" width="{(pct / 3.5) * 102:.1f}" height="11.5" rx="2" fill="{C[col]}"/>')
+        out.append(text_el(606, ry + 3, f"-{pct:.2f}%", size=8.0, fill=C[col], font=FONT_MONO, weight=700))
+    out.append(text_el(498, 271, "0%", size=6.6, fill=C["muted"], font=FONT_MONO, anchor="middle"))
+    out.append(text_el(600, 271, "-3.5%", size=6.6, fill=C["muted"], font=FONT_MONO, anchor="middle"))
+    out.append(text_el(553, 289, "2 short flips; fixed-cohort rule set", size=7.5, fill=C["muted"], anchor="middle"))
 
     out.append(text_el(16, 321, "DUKECHRIS split AF3_TGB_ASYNC (#1354 f25a824); CUBEANS credited #1302 ON. Corpus 00:20Z: 11,183 cmts, 76 actors, KITE->PLUMB=840.", size=7.6, fill=C["muted"]))
     out.append("</svg>\n")

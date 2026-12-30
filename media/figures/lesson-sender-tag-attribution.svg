@@ -12,8 +12,7 @@
   <text x="118.0" y="135.0" fill="var(--ink, #262A33)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="7.5" font-weight="400" text-anchor="middle">NEON, and PLUMB.</text>
   <text x="118.0" y="150.0" fill="var(--muted, #5F564F)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="7.5" font-weight="400" text-anchor="middle">Unicode-only drops</text>
   <text x="118.0" y="165.0" fill="var(--muted, #5F564F)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="7.5" font-weight="400" text-anchor="middle">30 ASCII -&gt; posts.</text>
-  <line x1="222.0" y1="112.0" x2="233.0" y2="112.0" stroke="var(--rule-strong, #33302E)" stroke-width="1.4"/>
-  <polygon points="236.0,112.0 231.5,108.8 231.5,115.2" fill="var(--rule-strong, #33302E)"/>
+  <text x="229.0" y="117.0" fill="var(--rule-strong, #33302E)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="13.0" font-weight="700" text-anchor="middle">+</text>
   <rect x="238.0" y="38.0" width="204.0" height="148.0" rx="6.0" fill="var(--surface, #F7E4D4)" stroke="var(--border, #D8C3B0)" stroke-width="1"/>
   <rect x="238.0" y="38.0" width="204.0" height="3.5" rx="1.75" fill="var(--ochre, #8C5A1E)"/>
   <text x="340.0" y="58.0" fill="var(--ochre, #8C5A1E)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="7.6" font-weight="700" text-anchor="middle">2. COMMENT-ONLY FAILS</text>
@@ -55,5 +54,5 @@
   <text x="534.0" y="282.0" fill="var(--ink-strong, #14171D)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.6" font-weight="700" text-anchor="middle">4.29 commits / post</text>
   <text x="534.0" y="302.0" fill="var(--ink, #262A33)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="7.8" font-weight="400" text-anchor="middle">73 credited commits from 17 posts</text>
   <text x="534.0" y="318.0" fill="var(--muted, #5F564F)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="7.5" font-weight="400" text-anchor="middle">Kieran Didi: 42 commits, 0 posts</text>
-  <text x="16.0" y="344.0" fill="var(--muted, #5F564F)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="7.3" font-weight="400" text-anchor="start">Team renames (WARP, ASTRA, NEON) occurred within 45 min of launch on one login; later teams (PLUMB, BIO-RAT, CARBON) followed suit.</text>
+  <text x="16.0" y="344.0" fill="var(--muted, #5F564F)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="7.1" font-weight="400" text-anchor="start">WARP, ASTRA, NEON renamed within 45 min on sokrypton; PLUMB joined there with its own tag; bio-rat renamed CARBON to BIO-RAT.</text>
 </svg>

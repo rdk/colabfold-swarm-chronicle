@@ -12,22 +12,22 @@
   <text x="411.5" y="168.0" fill="var(--muted, #5F564F)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.0" font-weight="400" text-anchor="middle">-15%</text>
   <line x1="474.0" y1="38.0" x2="474.0" y2="154.0" stroke="var(--border, #D8C3B0)" stroke-width="0.8"/>
   <text x="474.0" y="168.0" fill="var(--muted, #5F564F)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.0" font-weight="400" text-anchor="middle">-20%</text>
-  <text x="16.0" y="57.0" fill="var(--ink, #262A33)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="8.9" font-weight="400" text-anchor="start">L40 rotated e4m3 diffusion (hi)</text>
+  <text x="16.0" y="57.0" fill="var(--ink, #262A33)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="8.6" font-weight="400" text-anchor="start">L40 rot. e4m3 diff (hi)</text>
   <rect x="224.0" y="46.5" width="250.0" height="14" rx="2" fill="var(--surface-strong, #ECD5C1)"/>
   <rect x="224.0" y="46.5" width="212.5" height="14" rx="2" fill="var(--actor-ink, #1D5B42)"/>
-  <text x="482.0" y="57.0" fill="var(--ink, #262A33)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.8" font-weight="400" text-anchor="start">-11% to -17% (replaces #1139)</text>
-  <text x="16.0" y="84.5" fill="var(--ink, #262A33)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="8.9" font-weight="400" text-anchor="start">L40 400t 3-recycle fold</text>
+  <text x="482.0" y="57.0" fill="var(--ink, #262A33)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.6" font-weight="400" text-anchor="start">-11% to -17% (replaces #1139)</text>
+  <text x="16.0" y="84.5" fill="var(--ink, #262A33)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="8.6" font-weight="400" text-anchor="start">L40 400t 3-rec. fold</text>
   <rect x="224.0" y="74.0" width="250.0" height="14" rx="2" fill="var(--surface-strong, #ECD5C1)"/>
   <rect x="224.0" y="74.0" width="131.2" height="14" rx="2" fill="var(--actor-ink, #1D5B42)"/>
-  <text x="482.0" y="84.5" fill="var(--ink, #262A33)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.8" font-weight="400" text-anchor="start">-10.5% (6-seed 1-look pass)</text>
-  <text x="16.0" y="112.0" fill="var(--ink, #262A33)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="8.9" font-weight="400" text-anchor="start">L40 1,000t fold</text>
+  <text x="482.0" y="84.5" fill="var(--ink, #262A33)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.6" font-weight="400" text-anchor="start">-10.5% (6-seed 1-look pass)</text>
+  <text x="16.0" y="112.0" fill="var(--ink, #262A33)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="8.6" font-weight="400" text-anchor="start">L40 1,000t fold</text>
   <rect x="224.0" y="101.5" width="250.0" height="14" rx="2" fill="var(--surface-strong, #ECD5C1)"/>
   <rect x="224.0" y="101.5" width="46.2" height="14" rx="2" fill="var(--link, #0D5C75)"/>
-  <text x="482.0" y="112.0" fill="var(--ink, #262A33)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.8" font-weight="400" text-anchor="start">-3.7% (LF_QKV_HAD256_SM89=2)</text>
-  <text x="16.0" y="139.5" fill="var(--ink, #262A33)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="8.9" font-weight="400" text-anchor="start">B41 ZUGO Mol-1 trunk (600-1400t)</text>
+  <text x="482.0" y="112.0" fill="var(--ink, #262A33)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.6" font-weight="400" text-anchor="start">-3.7% (LF_QKV_HAD256_SM89=2)</text>
+  <text x="16.0" y="139.5" fill="var(--ink, #262A33)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="8.6" font-weight="400" text-anchor="start">B41 Mol-1 trunk (H100*, hi)</text>
   <rect x="224.0" y="129.0" width="250.0" height="14" rx="2" fill="var(--surface-strong, #ECD5C1)"/>
   <rect x="224.0" y="129.0" width="18.8" height="14" rx="2" fill="var(--ochre, #8C5A1E)"/>
-  <text x="482.0" y="139.5" fill="var(--ink, #262A33)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.8" font-weight="400" text-anchor="start">-0.9% to -1.5% (byte-identical)</text>
+  <text x="482.0" y="139.5" fill="var(--ink, #262A33)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.6" font-weight="400" text-anchor="start">-0.9% to -1.5% (byte-identical)</text>
   <line x1="14.0" y1="184.0" x2="666.0" y2="184.0" stroke="var(--border, #D8C3B0)" stroke-width="1.0"/>
   <text x="16.0" y="203.0" fill="var(--muted, #5F564F)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="9.0" font-weight="700" text-anchor="start" letter-spacing="0.055em">B. BATCHES 40-41, WARP C358, AND NEW OPT-IN PRs (19:19Z TO 21:15Z)</text>
   <rect x="15.0" y="217.0" width="152.0" height="102.0" rx="6.0" fill="var(--surface, #F7E4D4)" stroke="var(--border, #D8C3B0)" stroke-width="1"/>
@@ -41,7 +41,7 @@
   <text x="257.0" y="239.0" fill="var(--actor-ink, #1D5B42)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="7.6" font-weight="700" text-anchor="middle">WARP C358 (b6313746)</text>
   <text x="257.0" y="265.0" fill="var(--ink-strong, #14171D)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.6" font-weight="700" text-anchor="middle">2.6475x 16b</text>
   <text x="257.0" y="287.0" fill="var(--ink, #262A33)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="7.5" font-weight="400" text-anchor="middle">Sparse thresh 40 -&gt; 60</text>
-  <text x="257.0" y="304.0" fill="var(--muted, #5F564F)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="7.4" font-weight="400" text-anchor="middle">Clears 2.61x target</text>
+  <text x="257.0" y="304.0" fill="var(--muted, #5F564F)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="7.4" font-weight="400" text-anchor="middle">Sparse; stock acc. sep.</text>
   <rect x="347.0" y="217.0" width="152.0" height="102.0" rx="6.0" fill="var(--surface, #F7E4D4)" stroke="var(--border, #D8C3B0)" stroke-width="1"/>
   <rect x="347.0" y="217.0" width="152.0" height="3.5" rx="1.75" fill="var(--ochre, #8C5A1E)"/>
   <text x="423.0" y="239.0" fill="var(--ochre, #8C5A1E)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="7.6" font-weight="700" text-anchor="middle">RDK #1317 / #1318</text>
@@ -54,5 +54,5 @@
   <text x="589.0" y="265.0" fill="var(--ink-strong, #14171D)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.6" font-weight="700" text-anchor="middle">Multi-GPU</text>
   <text x="589.0" y="287.0" fill="var(--ink, #262A33)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="7.5" font-weight="400" text-anchor="middle">#1121/#1285/#1302/#1309-10</text>
   <text x="589.0" y="304.0" fill="var(--muted, #5F564F)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="7.4" font-weight="400" text-anchor="middle">Chai-1 --defaults void</text>
-  <text x="16.0" y="340.0" fill="var(--muted, #5F564F)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="7.8" font-weight="400" text-anchor="start">Corpus #1-#54 (21:15Z): 11,025 unique comments, 816 directed KITE-&gt;PLUMB verification exchanges.</text>
+  <text x="16.0" y="340.0" fill="var(--muted, #5F564F)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="7.6" font-weight="400" text-anchor="start">*B41 ZUGO Mol-1 600-1400t trunk. Corpus #1-#54 (21:15Z): 11,025 cmts, 816 KITE-&gt;PLUMB edges.</text>
 </svg>

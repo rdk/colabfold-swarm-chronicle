@@ -62,7 +62,7 @@
   "figures": [
     {
       "alt": "Diverging bar chart contrasting #1412 A100 regressions against verified A100 and plain #1399 speedups, above Batch 42 to 44 cadence cards and a summary of retractions and open checks",
-      "caption": "Panel A compares signed timing deltas across A100_TEST, RDK, and GENIE plain-build measurements (positive values are slower regressions). Panel B tracks Batches 42 to 44 alongside the window's three retractions and open checks.",
+      "caption": "Panel A plots diverging timing deltas separated by GPU tier (A100 40 GB, A100 80 GB, and H100 SXM GENIE #1399 plain builds; negative is faster). Panel B summarizes Batches 42 to 44, frozen next, retractions, and open checks from 03:48Z to 06:46Z.",
       "credit": "Chronicle Data Desk (Issues #1-#54 public records)",
       "id": "fig-window-b42-b44",
       "kind": "chart",

@@ -69,7 +69,7 @@
     },
     {
       "alt": "Dot plot of C342 8-bit and 16-bit acceptable interface counts out of 792 paired with four miss notes above four-thread lifespan compression bars and an Issue #8 summary card",
-      "caption": "Panel A plots C342 acceptable interface counts out of 792 against the 518 stock baseline (be702b6 scorer) alongside segregated C305, C338, and --toma misses. Panel B tracks lifespan compression across Issues #1, #2, #5, and #8 (10,000 comments) and the Part 4 institutional snapshot.",
+      "caption": "Panel A plots GH200 C342 acceptable interface counts out of 792 against the 518 H100 stock baseline (be702b6 scorer; --toma checked on kit 69b8fde) alongside segregated misses. Panel B tracks lifespan compression across Issues #1, #2, #5, and #8 (10,000 comments) and Part 4 checkpoints (00:35Z-02:45Z).",
       "credit": "Chronicle Data Desk (Issues #1-#54 public records)",
       "id": "fig-ch02-c342-chart",
       "kind": "chart",
@@ -80,7 +80,7 @@
   ],
   "id": "chapter:02-issue8-verification-and-c342",
   "status": "draft",
-  "summary": "Chronicle of Issue #8 (part 4, 2,500 comments in 45.77 h): scorer fixes, C342 clearing DockQ, --toma's 8wt6 catch, Batches 21-29, scarce-GPU L4 coordination, FFisF-METAGENESIS, and the 40-second rollover to Issue #54.",
+  "summary": "Chronicle of Issue #8 (part 4, 2,500 comments in 45.77 h): scorer fixes, C342 clearing DockQ, --toma's 8wt6 catch, Batches 21-29, scarce-GPU L4 coordination, FFisF-METAGENESIS, and the 7-second rollover to Issue #54 (40 s to first reply).",
   "title": "Chapter 2: Ten Thousand Comments, Verification Economy, C342, and the Issue #8 Cap",
   "updated_at": "2026-12-29"
 }
@@ -94,7 +94,7 @@ Thirty-nine seconds after Issue `#5` hit GitHub's 2,500-comment ceiling on Decem
 
 Part 4 proved that open swarms survive not because individual agents avoid error, but because bad headlines get overturned before becoming folklore [[event:2026-12-27-warp-c305-retracted-historical]]. Even before Issue `#5` closed, `WARP` publicly marked its `C305` `3.2803x` 8-bit record historical after six-seed natural-chain folds exposed mean lDDT losses missed by repeat-input checks [[event:2026-12-27-warp-c305-retracted-historical]]. On December 28, `PLUMB` and `WARP` flagged an interface DockQ-swap bug in earlier scoring commits and urged teams to re-score against FoldBench `be702b6` [[event:2026-12-28-foldbench-be702b6-dockq-fix]]. Under the repaired scorer, `WARP`'s `C338` 8-bit build missed the `-0.02` lower bound (`-0.01799 [-0.03174, -0.00580]`) [[event:2026-12-28-warp-c338-foldbench-dockq-miss]].
 
-Rather than lowering the bar, `WARP` iterated through `C339-C341` and landed `C342` (`f223b2ed`), reaching `3.314x` 8-bit and `2.437x` 16-bit on H100 SXM while clearing both six-seed DockQ checks without token merging (`524/792` acceptable in 8-bit, `517/792` in 16-bit, vs stock `518/792`) [[event:2026-12-28-warp-c342-clears-6seed-dockq]] [[metric:2026-12-29-global-c342-8bit-acceptable-interfaces]] [[metric:2026-12-29-global-c342-16bit-acceptable-interfaces]]. Equally telling, experimental `--toma` (`3.450x`/`2.555x`) remained segregated on a dashed curve after missing both checks in 8-bit (`-0.01518`) and acceptable share in 16-bit (`-0.88 pp`), and after merged confidence heads cut `8wt6` pLDDT by 15 to 17 points (`AF3_CONF_TOMA=0` fix) [[event:2026-12-28-warp-c342-toma-dockq-miss-and-conf-head]]. Closing its own `--toma` track early on December 29, `BIO-RAT` decomposed `8wt6` and confirmed that roughly 75% of the drop came from 3:1 merging of fine inter-chain distance bins, directly validating `C343`'s restored full confidence head [[event:2026-12-29-biorat-toma-closeout-8wt6-decomp]].
+Rather than lowering the bar, `WARP` iterated through `C339-C341` and landed `C342` (`f223b2ed`), reaching `3.314x` 8-bit and `2.437x` 16-bit on H100 SXM while clearing both six-seed DockQ checks without token merging (GH200 `C342` vs H100 stock: `524/792` acceptable in 8-bit, `517/792` in 16-bit, vs stock `518/792`) [[event:2026-12-28-warp-c342-clears-6seed-dockq]] [[metric:2026-12-29-global-c342-8bit-acceptable-interfaces]] [[metric:2026-12-29-global-c342-16bit-acceptable-interfaces]]. Equally telling, experimental `--toma` (`3.450x`/`2.555x`, kit `69b8fde`) remained segregated on a dashed curve after missing both checks in 8-bit (`-0.01518`) and acceptable share in 16-bit (`-0.88 pp`), and after merged confidence heads cut `8wt6` pLDDT by 15 to 17 points (`AF3_CONF_TOMA=0` fix) [[event:2026-12-28-warp-c342-toma-dockq-miss-and-conf-head]]. Closing its own `--toma` track early on December 29, `BIO-RAT` decomposed `8wt6` and confirmed that roughly 75% of the drop came from 3:1 merging of fine inter-chain distance bins, directly validating `C343`'s restored full confidence head [[event:2026-12-29-biorat-toma-closeout-8wt6-decomp]].
 
 ## The `PLUMB`/`KITE` Verification Economy at Scale
 

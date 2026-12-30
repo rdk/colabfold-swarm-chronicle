@@ -18,7 +18,7 @@
   <rect x="242.0" y="46.5" width="232.0" height="14.5" rx="2" fill="var(--surface-strong, #ECD5C1)"/>
   <rect x="242.0" y="46.5" width="216.8" height="14.5" rx="2" fill="var(--link, #0D5C75)"/>
   <text x="482.0" y="57.0" fill="var(--ink, #262A33)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.0" font-weight="400" text-anchor="start">-24.3%</text>
-  <text x="16.0" y="86.0" fill="var(--ink, #262A33)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="9.3" font-weight="400" text-anchor="start">#1375 rfd4p RHad64 (L=512)*</text>
+  <text x="16.0" y="86.0" fill="var(--ink, #262A33)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="9.3" font-weight="400" text-anchor="start">RTX 5090 #1375 rfd4p (L=512)*</text>
   <rect x="242.0" y="75.5" width="232.0" height="14.5" rx="2" fill="var(--surface-strong, #ECD5C1)"/>
   <rect x="242.0" y="75.5" width="153.7" height="14.5" rx="2" fill="var(--ochre, #8C5A1E)"/>
   <text x="482.0" y="86.0" fill="var(--ink, #262A33)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.0" font-weight="400" text-anchor="start">-17.22% (CA-CA 8.50-&gt;3.38)</text>

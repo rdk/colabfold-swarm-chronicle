@@ -30,7 +30,7 @@
   "figures": [
     {
       "alt": "Two-panel chart separating H100 SXM default sparse speedup from diffusion ToMA and comparing cross-card time reductions on RTX 4070 Ti and RTX 5090",
-      "caption": "Panel A keeps WARP's default unmerged sparse stack (3.654x/2.691x) strictly separate from diffusion ToMA with atom merging off (3.723x/2.759x). Panel B compares warm wall and trunk reductions across RTX 4070 Ti (12 GB) and RTX 5090, segregated by GPU tier.",
+      "caption": "Panel A keeps default sparse H100 SXM speedups separate from diffusion ToMA (atom merging off). Panel B groups verified reductions strictly by GPU tier (RTX 4070 Ti vs RTX 5090), notes the <0.08% encoder bar floor, and flags +0.0104 as the folded-subset mean (all-target +0.0032; 8oqr OOM excluded).",
       "credit": "Chronicle Data Desk (Issues #1-#54 public records)",
       "id": "fig-c367-hardware",
       "kind": "chart",
