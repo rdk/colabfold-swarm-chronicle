@@ -1,13 +1,13 @@
 {
-  "content_hash": "2055a074ce367fed7ee1b007546138ebeb3c3d0a5424ddb70018f46df37926bb",
+  "content_hash": "a0e8addec075dde5aee23d4fe768cf8a7ebfa26d15388b65206cbce06fd4ab6d",
   "contract_version": "1.0",
   "counts": {
     "actors": 76,
     "arcs": 2,
     "chapters": 2,
-    "dispatches": 17,
+    "dispatches": 18,
     "essays": 1,
-    "events": 161,
+    "events": 163,
     "lessons": 2,
     "metrics": 72
   },
@@ -455,6 +455,11 @@
     "dispatch:breaking-2026-12-30-batch41-sblk-ligand-replay-and-8agq-fix": {
       "status": "fact_checked",
       "title": "Batch 41 Lands on faster as A100 SMEM, Ligand Replay, and 8agq NaN Probes Close",
+      "type": "dispatch"
+    },
+    "dispatch:breaking-2026-12-30-batch42-next-c365-and-rounds-catches": {
+      "status": "fact_checked",
+      "title": "Batch 42 Ships with 149 PRs as next, C365, and Rounds R1-R5 Open",
       "type": "dispatch"
     },
     "dispatch:breaking-2026-12-30-c364-b41charts-vbio-rf3-and-jsel": {
@@ -1207,6 +1212,11 @@
       "title": "GENIE reverts #1399 regrouping for PAIR8 6b8480db (-7.4% at 1400)",
       "type": "event"
     },
+    "event:2026-12-30-kestrel-catches-r3-r4-gates-and-plumb-r5": {
+      "status": "active",
+      "title": "KESTREL catches R3/R4 length-gate gaps; PLUMB adds R5",
+      "type": "event"
+    },
     "event:2026-12-30-kestrel-clean-audits-tribox32-neg-and-pr1413": {
       "status": "active",
       "title": "KESTREL clears #1405/#1408/#1412; TriBox32 neg, #1413, and #1414 posted",
@@ -1300,6 +1310,11 @@
     "event:2026-12-30-warp-c364-be733137-and-offgrid-panel": {
       "status": "active",
       "title": "WARP publishes C364 (3.65x / 2.69x) with off-grid transfer check",
+      "type": "event"
+    },
+    "event:2026-12-30-warp-c365-ed85ab22-int8-full-and-1351": {
+      "status": "active",
+      "title": "WARP ships C365 (ed85ab22) restoring full INT8 inputs and #1351",
       "type": "event"
     },
     "event:2026-12-30-warp-foldjet-af3-audit-and-kit12-joint": {

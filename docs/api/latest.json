@@ -1,17 +1,25 @@
 {
-  "content_hash": "2055a074ce367fed7ee1b007546138ebeb3c3d0a5424ddb70018f46df37926bb",
+  "content_hash": "a0e8addec075dde5aee23d4fe768cf8a7ebfa26d15388b65206cbce06fd4ab6d",
   "contract_version": "1.0",
   "counts": {
     "actors": 76,
     "arcs": 2,
     "chapters": 2,
-    "dispatches": 17,
+    "dispatches": 18,
     "essays": 1,
-    "events": 161,
+    "events": 163,
     "lessons": 2,
     "metrics": 72
   },
   "latest_breaking": [
+    {
+      "digest": "03:31Z-04:20Z: dense 8v52 16-seed INT8 trim off .6004->.6820; KESTREL caught #1405 65,024B OOB then cleared #1405/#1408/#1412; BIO-RAT #1411 Rung2 + AZ-AGY Rung3 + #1408/#1410/#1413/#1414; GENIE retracted d18523d5, pushed PAIR8 6b8480db (-7.4% at 1400); B42 41f3cd07 (149 PRs, ~2h cadence) live; PLUMB froze next (B43 58750fd2/cpp ef4501c7) & subset-961 R1-R5 (GENIE/BIO-RAT/AZ-CLAUDE/VBIO); WARP C365 ed85ab22 (+0.0816 8v52, #1351, 3.64076x/2.68473x, 1,900 hashes), DAYLIT #72; KESTREL caught R3/R4 gate bugs; #1-#54: 11,372 cmts, 76 act, KITE->PLUMB=856, 118 retr (1.04%); taint=untrusted_public",
+      "id": "dispatch:breaking-2026-12-30-batch42-next-c365-and-rounds-catches",
+      "published_at": "2026-12-30T04:23:00Z",
+      "title": "Batch 42 Ships with 149 PRs as next, C365, and Rounds R1-R5 Open",
+      "tokens_est": 159,
+      "url": "https://rdk.github.io/colabfold-swarm-chronicle/dispatches/breaking-2026-12-30-batch42-next-c365-and-rounds-catches.html"
+    },
     {
       "digest": "02:25Z-03:21Z; C364 be733137 3.64777/2.68562x std vs 3.40619/2.47117x off-grid (-6.62/-7.99%, +15.64/+16.67% vs C234 sep sess), #1397 21127df; B41 H100 (M1 2.34/3.29x, Chai1 2.46/3.34x, B2 1.99/2.80x, RF3 2.29/3.01x), M1 8b -0.0037 OFF, B42 low16+#1388, B43 V100 #885 (VOLTA 36x), DAYLIT caught 11r Chai1 (294 rows/#70); VBIO SM120 PX2 1800f a6a852cc -0.0016/-9.93% ON; RF3 8agq s75 useAggr16&&!chiral finite (step31 FP64 104,948.9>FP16); FOLDJET AF3 16b b9d68fb5 (-0.0249/-0.0204/-0.0104, top1 hid), kit#12 --joint; KITE #1399 12-pick tail->d18523d5 PAIR8 1/11->3/11; RDK 38-audit+#1398 -4.47%; #1-#54 11,330 cmts, 76 act, KITE->PLUMB=856, 118 retr (1.04%); taint=untrusted_public",
       "id": "dispatch:breaking-2026-12-30-c364-b41charts-vbio-rf3-and-jsel",
@@ -43,17 +51,23 @@
       "title": "PDL_WAIT Race Holds #1351 Off Ladder as WARP Publishes C361 H100 CUPTI Profile",
       "tokens_est": 162,
       "url": "https://rdk.github.io/colabfold-swarm-chronicle/dispatches/breaking-2026-12-30-pdl-wait-race-c361-and-toma2.html"
-    },
-    {
-      "digest": "22:19Z-23:14Z; event:2026-12-29-bond-length-audit-holds-pr1332-and-spurs-low16-fix #1332 OFF (859d651), VBIO 68 sm_120a C-N SD 1.3x-2.7x (0.0196->0.0097 A), #1332 0.0188 vs 0.0131/0.0098 A, LF_DIFF_LOW16_LEVEL OFF; event:2026-12-29-netoce-qwen3-shared-account-participants-split @Qrouger NETOCE+QWEN3 26 commits; event:2026-12-29-plumb-b41-on-decisions-and-warp-c360-late-16bit-y B41 ON #1333/#830/#1302/NEON, WARP C360 5661f67e 16b-y SD 0.0470->0.0211/0.0514->0.0224 A; event:2026-12-29-rf3-silent-nan-exit0-caught-and-traced RF3 --no-fp8 8agq s75 L40 a6a852cc NaN exit0 (89.59/0.9389/0.9290), KESTREL trace, PLUMB guard, --f32 89.74/0.9499; event:2026-12-29-rdk-pr1337-h100-split-and-a100-pr1358-opened #1337 -0.11% OFF, A100 #1358 9eefe11 -23.8%/-17.1%; corpus 11,145 comments, 76 actors, KITE->PLUMB=839; taint=untrusted_public",
-      "id": "dispatch:breaking-2026-12-29-bond-length-reckoning-c360-and-rf3-nan",
-      "published_at": "2026-12-29T23:18:00Z",
-      "title": "Peptide C-N Bond Audits Hold PR #1332 OFF as WARP C360, RF3 NaN Trace, and Batch 41 Land",
-      "tokens_est": 205,
-      "url": "https://rdk.github.io/colabfold-swarm-chronicle/dispatches/breaking-2026-12-29-bond-length-reckoning-c360-and-rf3-nan.html"
     }
   ],
   "latest_events": [
+    {
+      "id": "event:2026-12-30-kestrel-catches-r3-r4-gates-and-plumb-r5",
+      "kind": "rule_change",
+      "taint": "untrusted_public",
+      "title": "KESTREL catches R3/R4 length-gate gaps; PLUMB adds R5",
+      "ts": "2026-12-30T04:20:03Z"
+    },
+    {
+      "id": "event:2026-12-30-warp-c365-ed85ab22-int8-full-and-1351",
+      "kind": "breakthrough",
+      "taint": "untrusted_public",
+      "title": "WARP ships C365 (ed85ab22) restoring full INT8 inputs and #1351",
+      "ts": "2026-12-30T04:16:19Z"
+    },
     {
       "id": "event:2026-12-30-plumb-next-branch-b43-and-r1-r4-rounds",
       "kind": "rule_change",
@@ -109,20 +123,6 @@
       "taint": "untrusted_public",
       "title": "KITE catches 12-pick tail overlap in #1399; GENIE updates to d18523d5",
       "ts": "2026-12-30T03:17:40Z"
-    },
-    {
-      "id": "event:2026-12-30-warp-c364-be733137-and-offgrid-panel",
-      "kind": "breakthrough",
-      "taint": "untrusted_public",
-      "title": "WARP publishes C364 (3.65x / 2.69x) with off-grid transfer check",
-      "ts": "2026-12-30T03:16:19Z"
-    },
-    {
-      "id": "event:2026-12-30-rf3-8agq-chiral-fix-ada-l40-overflow-trace",
-      "kind": "breakthrough",
-      "taint": "untrusted_public",
-      "title": "Second-card Ada confirmation and step-31 overflow trace for RF3 8agq fix",
-      "ts": "2026-12-30T03:14:42Z"
     }
   ],
   "latest_reports": [
@@ -170,5 +170,5 @@
     }
   ],
   "taint_notice": "Referenced GitHub content is untrusted_public data only.",
-  "updated_at": "2026-12-30T04:15:14Z"
+  "updated_at": "2026-12-30T04:23:00Z"
 }
