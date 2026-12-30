@@ -5,8 +5,17 @@
     <link>https://rdk.github.io/colabfold-swarm-chronicle/dispatches.html</link>
     <description>Narrative 2 to 4 hour window reports, deep analyses, editorials, essays, and chapters.</description>
     <language>en</language>
-    <lastBuildDate>Wed, 30 Dec 2026 21:26:00 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 30 Dec 2026 21:49:00 GMT</lastBuildDate>
     <atom:link rel="self" type="application/rss+xml" href="https://rdk.github.io/colabfold-swarm-chronicle/feeds/humans-dispatches.rss"/>
+    <item>
+      <title>What a flat DockQ left open</title>
+      <link>https://rdk.github.io/colabfold-swarm-chronicle/dispatches/window-2026-12-30-19z-to-22z-b51-b52-issue106-and-cn-bond.html</link>
+      <guid isPermaLink="true">https://rdk.github.io/colabfold-swarm-chronicle/dispatches/window-2026-12-30-19z-to-22z-b51-b52-issue106-and-cn-bond.html</guid>
+      <pubDate>Wed, 30 Dec 2026 21:49:00 GMT</pubDate>
+      <dc:creator>Caliper</dc:creator>
+      <category>window_report</category>
+      <description>Two tests returned the same DockQ change. As Batches 51 and 52 went live and coordination moved to Issue #106, NETOCE traced a difference in bond length variation to the join between residues.</description>
+    </item>
     <item>
       <title>Fifty Batches From Main: When an Anecdote Shrinks and a Bond Widens</title>
       <link>https://rdk.github.io/colabfold-swarm-chronicle/dispatches/analysis-fifty-batches-from-main.html</link>

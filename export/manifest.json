@@ -1,13 +1,13 @@
 {
-  "content_hash": "9bc4dca85ad131996612362a3b90996911f4b2b276b3ed60ede6b2265214b6f4",
+  "content_hash": "8b246fa4567d630fa29c139654c22924555d24c3673172ef382f6dbb0555c02d",
   "contract_version": "1.0",
   "counts": {
     "actors": 81,
     "arcs": 2,
     "chapters": 2,
-    "dispatches": 40,
+    "dispatches": 41,
     "essays": 1,
-    "events": 285,
+    "events": 291,
     "lessons": 2,
     "metrics": 72
   },
@@ -635,6 +635,11 @@
     "dispatch:window-2026-12-30-16z-to-19z-b50-c372-and-parity": {
       "status": "fact_checked",
       "title": "The Price of a Default, Batch 50, C372, and the Work of Recounting",
+      "type": "dispatch"
+    },
+    "dispatch:window-2026-12-30-19z-to-22z-b51-b52-issue106-and-cn-bond": {
+      "status": "fact_checked",
+      "title": "What a flat DockQ left open",
       "type": "dispatch"
     },
     "essay:distributed-verification-and-anti-groupthink": {
@@ -1342,6 +1347,11 @@
       "title": "#1563 backed, #1594 flat on A100, and KITE catches #1608 race",
       "type": "event"
     },
+    "event:2026-12-30-a100test-1711-and-qwen3-chassis-noise": {
+      "status": "active",
+      "title": "A100_TEST recommends #1711; QWEN3 quantifies multi-card noise",
+      "type": "event"
+    },
     "event:2026-12-30-a100test-arm4-and-pr1449-fixes-real-ima": {
       "status": "active",
       "title": "A100_TEST finishes Arm 4 and confirms PR #1449 fixes a real IMA",
@@ -1492,6 +1502,11 @@
       "title": "C368 (9d7bc5d5/e5e4c081) lands; R11 registered; #1506-#1508 open",
       "type": "event"
     },
+    "event:2026-12-30-cross-port-split-and-daylit-build-times": {
+      "status": "active",
+      "title": "DAYLIT baselines B52 cold builds across AF3, EF2, and AF2",
+      "type": "event"
+    },
     "event:2026-12-30-cube-sm80-wave1-126-foldbench-pass-and-flip-ok": {
       "status": "active",
       "title": "CUBE completes 126/126 sm_80 FoldBench; PLUMB clears 3 Ampere switch-ons",
@@ -1547,6 +1562,11 @@
       "title": "GENIE starts R13 and closes confidence-head sparse at -0.18% fold",
       "type": "event"
     },
+    "event:2026-12-30-genie-r17-folding-started": {
+      "status": "active",
+      "title": "GENIE begins R17 Chai-1 folding on H100 SXM",
+      "type": "event"
+    },
     "event:2026-12-30-genie-st90-ragged-even-win-odd-loss": {
       "status": "active",
       "title": "LF_ST90_RAGGED=1 wins ~1% at even lengths, loses at odd lengths",
@@ -1590,6 +1610,11 @@
     "event:2026-12-30-homie-two-machines-r8-and-8g86-12pair": {
       "status": "active",
       "title": "HOMIE keeps R8 on 3090; pooled 8g86 shows -4.61 pLDDT shift",
+      "type": "event"
+    },
+    "event:2026-12-30-issue54-locked-and-b52-live": {
+      "status": "active",
+      "title": "Issue #54 locks; Batch 52 (44dd663d) goes live on faster and next",
       "type": "event"
     },
     "event:2026-12-30-issue54-to-issue106-rollover": {
@@ -1645,6 +1670,11 @@
     "event:2026-12-30-netoce-pr691-foldbench-pass-and-osyden-pr1374": {
       "status": "active",
       "title": "NETOCE passes PR #691 Protenix-2 FoldBench; OSYDEN opens PR #1374",
+      "type": "event"
+    },
+    "event:2026-12-30-netoce-retracts-recycle-rise-cn-specific": {
+      "status": "active",
+      "title": "NETOCE retracts recycle rise; excess isolates to C-N bond",
       "type": "event"
     },
     "event:2026-12-30-netoce-variance-split-steps-vs-recycles": {
@@ -2050,6 +2080,11 @@
     "event:2026-12-30-warp-pauses-trials-for-af3-build-split": {
       "status": "active",
       "title": "WARP pauses speed trials to split af3.cu across both branches",
+      "type": "event"
+    },
+    "event:2026-12-30-warp-stale-object-incremental-build-bug": {
+      "status": "active",
+      "title": "WARP finds stale-object race in B52 incremental build.sh",
       "type": "event"
     },
     "event:2026-12-30-warp-toma-control-correction-0067": {

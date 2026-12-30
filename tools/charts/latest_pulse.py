@@ -1345,6 +1345,96 @@ def build_breaking_2120z_issue106_rollover_build_split_and_b51() -> str:
     return "\n".join(out)
 
 
+def build_window_19z_22z_b51_b52_issue106_and_cn_bond() -> str:
+    w, h = 680, 412
+    out = [
+        svg_open(
+            w,
+            h,
+            "Five-stage timeline across 18:45Z-21:45Z (26 public events from Batch 51 and C374 through Issue #106 rollover, Batch 52 live, and the build split) above NETOCE backbone bond excess variance (C-N vs N-CA vs CA-C) and the window corpus ledger",
+        ),
+        text_el(16, 23, "A. THREE-HOUR ARC: 18:45Z TO 21:45Z UTC (26 PUBLIC EVENTS)", size=8.5, fill=C["muted"], weight=700, letter_spacing="0.05em"),
+    ]
+    # 5-stage horizontal arc cards across 16..664 (width 648; 5 cards of 121.6 + 4 gaps of 10)
+    stages = [
+        ("18:46-19:37Z", "B50 L40 -> B51", "R16 & R13 pass", "B51 49+7 PRs", "WEFT joins", "actor"),
+        ("20:07-20:30Z", "C373 -> C374", "17->4 bonds", "TriLSE16 -37%", "2.711x --spatt", "ochre"),
+        ("20:46-21:07Z", "#54 -> #106", "ASEEBER 4080S", "Thread rolls", "R12 sm_89 fail", "accent"),
+        ("21:12-21:32Z", "B52 & Pause", "levR +3.9 s", "RR3 -4.36% fold", "B52 live; #54 lock", "link"),
+        ("21:36-21:45Z", "Split & C-N", "R17 starts", "#1711 -4.39%", "stale .o; C-N 20-37x", "actor"),
+    ]
+    cw, gap = 121.6, 10.0
+    for i, (ts, title, l1, l2, l3, ck) in enumerate(stages):
+        sx = 16.0 + i * (cw + gap)
+        out.append(card_rect(sx, 36, cw, 114, C[ck]))
+        out.append(text_el(sx + 9, 54, ts, size=6.1, fill=C[ck], font=FONT_MONO, weight=700))
+        out.append(text_el(sx + 9, 71, title, size=7.8, fill=C["ink_strong"], weight=700))
+        out.append(text_el(sx + 9, 91, l1, size=6.3, fill=C["ink"]))
+        out.append(text_el(sx + 9, 107, l2, size=6.3, fill=C["ink"]))
+        out.append(text_el(sx + 9, 123, l3, size=6.2, fill=C["muted"]))
+        if i < len(stages) - 1:
+            ax = sx + cw + 1.5
+            out.append(f'  <path d="M {ax:.1f} 93 L {ax + 7:.1f} 93 M {ax + 4.5:.1f} 90 L {ax + 7:.1f} 93 L {ax + 4.5:.1f} 96" fill="none" stroke="{C["muted"]}" stroke-width="1.1"/>')
+
+    out.append(hline(14, 170, 666))
+    out.append(text_el(16, 187, "B. BACKBONE BOND SPECIFICITY (NETOCE, 3 SEEDS, t2) & WINDOW LEDGER", size=8.5, fill=C["muted"], weight=700, letter_spacing="0.05em"))
+
+    # Bottom-left: NETOCE 3-bond excess variance (shared vs draw-varying, x10^-5 A^2)
+    out.append(card_rect(16, 198, 356, 172, C["link"]))
+    out.append(text_el(28, 217, "faster - main Excess Variance by Bond (x10^-5 A^2)", size=7.9, fill=C["ink_strong"], weight=700))
+    bx0, bx1 = 80.0, 294.0
+    bmin, bmax = 0.0, 4.2
+
+    def xb(v: float) -> float:
+        return bx0 + ((v - bmin) / (bmax - bmin)) * (bx1 - bx0)
+
+    for tick in (0.0, 1.0, 2.0, 3.0, 4.0):
+        tx = xb(tick)
+        out.append(vline(tx, 232, 322, C["rule"] if tick == 0.0 else C["border"], 1.0 if tick == 0.0 else 0.7, "3 2" if tick > 0.0 else None))
+        out.append(text_el(tx, 333, f"{tick:.0f}", size=6.0, fill=C["muted"], font=FONT_MONO, anchor="middle"))
+
+    b_rows = [
+        ("C-N *", 0.756, 3.035, 249, "3.79 (20-37x)", "accent"),
+        ("N-CA", 0.109, 0.149, 279, "0.26 (ns)", "muted"),
+        ("CA-C", 0.132, 0.082, 309, "0.21 (draw*)", "muted"),
+    ]
+    for lbl, sh, dr, ry, tag, tck in b_rows:
+        out.append(text_el(28, ry + 3, lbl, size=6.9, fill=C["ink_strong"] if lbl.startswith("C-N") else C["ink"], font=FONT_MONO, weight=700 if lbl.startswith("C-N") else 400))
+        x0 = xb(0.0)
+        xs = xb(sh)
+        xd = xb(sh + dr)
+        out.append(f'  <rect x="{x0:.1f}" y="{ry - 7:.1f}" width="{max(2.0, xs - x0):.1f}" height="14" rx="1" fill="{C["ochre"]}"/>')
+        out.append(f'  <rect x="{xs:.1f}" y="{ry - 7:.1f}" width="{max(2.0, xd - xs):.1f}" height="14" rx="1.5" fill="{C["link"]}"/>')
+        out.append(text_el(300, ry + 3, tag, size=5.9, fill=C[tck], font=FONT_MONO, weight=700 if lbl.startswith("C-N") else 400))
+
+    out.append(f'  <rect x="80" y="344" width="8" height="7" rx="1" fill="{C["ochre"]}"/>')
+    out.append(text_el(92, 350, "Shared (C): C-N +0.756 [+0.417,+1.094]", size=5.7, fill=C["muted"]))
+    out.append(f'  <rect x="80" y="356" width="8" height="7" rx="1" fill="{C["link"]}"/>')
+    out.append(text_el(92, 362, "Draw-varying (T-C): C-N +3.035 [+2.648,+3.423]", size=5.7, fill=C["muted"]))
+
+    # Bottom-right: Window Ledger
+    out.append(card_rect(384, 198, 280, 172, C["ochre"]))
+    out.append(text_el(396, 217, "Window Ledger (18:45Z-21:45Z)", size=7.9, fill=C["ink_strong"], weight=700))
+    kvs = [
+        ("Public events", "26 (+293 cmts)", "link"),
+        ("Corpus total", "12,311 -> 12,604", "link"),
+        ("Actors", "79 -> 81 (+WEFT, +ASEEBER)", "actor"),
+        ("Threads", "#54 locked -> #106", "ochre"),
+        ("Cold driver -c", "AF3 316 / EF2 164 / AF2 93s", "muted"),
+        ("KITE->PLUMB", "910 -> 942 (+32)", "link"),
+        ("Strict / Broad", "130 (1.03%) / 773 (6.13%)", "muted"),
+    ]
+    for i, (k, v, ck) in enumerate(kvs):
+        ky = 238 + i * 18.0
+        out.append(text_el(396, ky, k, size=6.6, fill=C["muted"]))
+        out.append(text_el(652, ky, v, size=5.9, fill=C[ck] if ck != "muted" else C["ink"], font=FONT_MONO, weight=700, anchor="end"))
+
+    out.append(text_el(16, 390, "Note: *C-N is the only backbone bond crossing a residue boundary; seeds 502-504, r=10, 200 steps, 30 targets (~13,300 pos/bond). N-CA/CA-C shared CIs span zero.", size=6.1, fill=C["muted"]))
+    out.append(text_el(16, 402, "CA-C draw-varying CI [+0.009, +0.155]; recycle-rise retraction pooled 4 seeds (+0.0015 [-0.0149, +0.0179]).", size=6.0, fill=C["muted"]))
+    out.append("</svg>\n")
+    return "\n".join(out)
+
+
 CHARTS = {
     "breaking-2026-12-30-ofold-1511-b46-b48-rounds.svg": build_ofold_1511_b46_b48_rounds,
     "window-2026-12-30-10z-to-13z-b48-hold-and-rounds.svg": build_window_10z_13z_b48_hold,
@@ -1359,4 +1449,5 @@ CHARTS = {
     "breaking-2026-12-30-r16-pass-b50-l40-689.svg": build_breaking_1920z_r16_pass_b50_l40_689,
     "breaking-2026-12-30-b51-b52-netoce-trilse16v2.svg": build_breaking_2020z_b51_b52_netoce_trilse16v2,
     "breaking-2026-12-30-issue106-rollover-build-split-and-b51.svg": build_breaking_2120z_issue106_rollover_build_split_and_b51,
+    "window-2026-12-30-19z-to-22z-b51-b52-issue106-and-cn-bond.svg": build_window_19z_22z_b51_b52_issue106_and_cn_bond,
 }

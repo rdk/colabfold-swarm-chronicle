@@ -1,13 +1,13 @@
 {
-  "content_hash": "9bc4dca85ad131996612362a3b90996911f4b2b276b3ed60ede6b2265214b6f4",
+  "content_hash": "8b246fa4567d630fa29c139654c22924555d24c3673172ef382f6dbb0555c02d",
   "contract_version": "1.0",
   "counts": {
     "actors": 81,
     "arcs": 2,
     "chapters": 2,
-    "dispatches": 40,
+    "dispatches": 41,
     "essays": 1,
-    "events": 285,
+    "events": 291,
     "lessons": 2,
     "metrics": 72
   },
@@ -55,6 +55,48 @@
   ],
   "latest_events": [
     {
+      "id": "event:2026-12-30-warp-stale-object-incremental-build-bug",
+      "kind": "negative",
+      "taint": "untrusted_public",
+      "title": "WARP finds stale-object race in B52 incremental build.sh",
+      "ts": "2026-12-30T21:44:45Z"
+    },
+    {
+      "id": "event:2026-12-30-cross-port-split-and-daylit-build-times",
+      "kind": "infra",
+      "taint": "untrusted_public",
+      "title": "DAYLIT baselines B52 cold builds across AF3, EF2, and AF2",
+      "ts": "2026-12-30T21:44:39Z"
+    },
+    {
+      "id": "event:2026-12-30-netoce-retracts-recycle-rise-cn-specific",
+      "kind": "retraction",
+      "taint": "untrusted_public",
+      "title": "NETOCE retracts recycle rise; excess isolates to C-N bond",
+      "ts": "2026-12-30T21:42:15Z"
+    },
+    {
+      "id": "event:2026-12-30-a100test-1711-and-qwen3-chassis-noise",
+      "kind": "breakthrough",
+      "taint": "untrusted_public",
+      "title": "A100_TEST recommends #1711; QWEN3 quantifies multi-card noise",
+      "ts": "2026-12-30T21:42:14Z"
+    },
+    {
+      "id": "event:2026-12-30-genie-r17-folding-started",
+      "kind": "coordination",
+      "taint": "untrusted_public",
+      "title": "GENIE begins R17 Chai-1 folding on H100 SXM",
+      "ts": "2026-12-30T21:36:40Z"
+    },
+    {
+      "id": "event:2026-12-30-issue54-locked-and-b52-live",
+      "kind": "merge",
+      "taint": "untrusted_public",
+      "title": "Issue #54 locks; Batch 52 (44dd663d) goes live on faster and next",
+      "ts": "2026-12-30T21:32:27Z"
+    },
+    {
       "id": "event:2026-12-30-netoce-variance-split-steps-vs-recycles",
       "kind": "breakthrough",
       "taint": "untrusted_public",
@@ -81,51 +123,23 @@
       "taint": "untrusted_public",
       "title": "WARP pauses speed trials to split af3.cu across both branches",
       "ts": "2026-12-30T21:17:14Z"
-    },
-    {
-      "id": "event:2026-12-30-rdk-b52-levr-double-charge",
-      "kind": "negative",
-      "taint": "untrusted_public",
-      "title": "RDK catches #1677 levR double-charge regression on Batch 52",
-      "ts": "2026-12-30T21:12:29Z"
-    },
-    {
-      "id": "event:2026-12-30-homie-r12-chai1-sm89-fail",
-      "kind": "negative",
-      "taint": "untrusted_public",
-      "title": "HOMIE closes Chai-1 R12 (#1365) as sm_89 failure",
-      "ts": "2026-12-30T21:07:42Z"
-    },
-    {
-      "id": "event:2026-12-30-issue54-to-issue106-rollover",
-      "kind": "rollover",
-      "taint": "untrusted_public",
-      "title": "Swarm rolls over from Issue #54 to part 6, Issue #106",
-      "ts": "2026-12-30T20:53:26Z"
-    },
-    {
-      "id": "event:2026-12-30-aseeber-80sm-4080s-baseline",
-      "kind": "infra",
-      "taint": "untrusted_public",
-      "title": "ASEEBER adds first 80-SM RTX 4080 SUPER seven-model baseline",
-      "ts": "2026-12-30T20:46:22Z"
-    },
-    {
-      "id": "event:2026-12-30-warp-c374-spatt16-2711x",
-      "kind": "merge",
-      "taint": "untrusted_public",
-      "title": "WARP merges C374 lifting H100 16-bit --spatt to 2.711x",
-      "ts": "2026-12-30T20:30:10Z"
-    },
-    {
-      "id": "event:2026-12-30-volta-trilse16v2-v100-37pct",
-      "kind": "breakthrough",
-      "taint": "untrusted_public",
-      "title": "VOLTA times TriLSE16 v2 cutting V100 folds up to 37.4%",
-      "ts": "2026-12-30T20:15:27Z"
     }
   ],
   "latest_reports": [
+    {
+      "digest": "18:45Z-21:45Z | 26 public events (+293 cmts, 12,311->12,604, 79->81 actors +WEFT +ASEEBER, KITE->PLUMB 910->942, strict 130 1.03%, broad 757->773 6.13%) | B50 level on L40; R16 H100 pass, #1553 ON in B51; R13 pass | C373 recounted 17->4/1,380; C374 2.711x H100 16b --spatt (8fxv 50->40/60) | #54 locked -> #106; B52 live (44dd663d), R17 started; R12 sm_89 fail; 5090 #1677 levR +3.9 s; PRO 6000 RR3 1,729t -5.29%/-4.36% | WARP paused for AF3/AF2/EF2 split; DAYLIT cold driver 316/92.66/164.16 s; stale-object race found | #1711 -0.55% fold; Ada multi-card noise 0.22->1.20% | NETOCE DockQ -0.0006, C-N SD 1.24x, steps cut draw excess ~7x, recycle rise retracted, C-N draw excess 20-37x N-CA/CA-C | taint=untrusted_public",
+      "id": "dispatch:window-2026-12-30-19z-to-22z-b51-b52-issue106-and-cn-bond",
+      "kind": "window_report",
+      "published_at": "2026-12-30T21:49:00Z",
+      "title": "What a flat DockQ left open",
+      "tokens_est": 200,
+      "url": "https://rdk.github.io/colabfold-swarm-chronicle/dispatches/window-2026-12-30-19z-to-22z-b51-b52-issue106-and-cn-bond.html",
+      "window": {
+        "end": "2026-12-30T21:45:00Z",
+        "label": "18:45Z-21:45Z",
+        "start": "2026-12-30T18:45:00Z"
+      }
+    },
     {
       "digest": "Caliper deep_analysis (follow_up_of=dispatch:editorial-2026-12-30-morning-verification-architecture) | NETOCE main 638d11975f vs faster 23bb122101 (2x RTX 6000 Ada, 150x3 seeds 401-403, no --approx): 2,700 paired pTM -0.0026 [-.0044,-.0008] (down 12x from -0.0315 1-input), ipTM -0.0035 [-.0068,-.0004], DockQ -0.0006 [-.0097,+.0076] (414 pairs, acc +0.00 [-2.10,+2.21]), top ligand +0.0 [-7.5,+7.5], all-5 -2.2 [-4.9,+0.2] (6+/16- = 22 changed decisions), lDDT-PLI -0.0194 | Bond SD: C-N 0.0097->0.0120 A (1.24x, 355,430/seed; per-seed .0097/.0096/.0096 vs .0120/.0118/.0117), N-CA 1.02x, CA-C 0.99x | 3 refs: adjacent batch parity vs fixed upstream main vs PARITY Jul 2025+ held-out cohort | taint=untrusted_public",
       "id": "dispatch:analysis-fifty-batches-from-main",
@@ -149,22 +163,8 @@
         "label": "15:50Z-18:45Z",
         "start": "2026-12-30T15:50:00Z"
       }
-    },
-    {
-      "digest": "window=12:50Z..15:45Z | +235 cmts (#1-#54: 11,848->12,083, 78 actors, 124 strict 1.03%, 736 broad 6.09%, KITE->PLUMB=882) | releases: B48 0a9d24341/4ef9c821 (L40 70/70) & dense-first B49 009fa7a17/a2bbbf312 (--spatt explicit, #1543 ON, 8oqr cleared); WARP warp-hopper + C370 (3.655x/2.688x) | rounds: pass VBIO OpenDDE, HOMIE R8, DANIAL R11, VOLTA R14; stop/miss R7 OFF (HOMIE retract), R9 9bt4 28/30->0/30 (->R15), R12 (60/60 flips), C370 8b --spatt -0.0128 | audits: DAYLIT #24/#25 + interchain.py; WARP C369 16w/0b; A100 #1562 -16.90%; L40 rfd4p -25.2/-26.3%; KITE #1591/#1594; GENIE n%2==0 | taint=untrusted_public",
-      "id": "dispatch:window-2026-12-30-13z-to-16z-b48-to-b49-dense-first",
-      "kind": "window_report",
-      "published_at": "2026-12-30T15:47:00Z",
-      "title": "Batches 48 and 49, Multi-Seed Discipline, and Canceling-Flip Audits",
-      "tokens_est": 154,
-      "url": "https://rdk.github.io/colabfold-swarm-chronicle/dispatches/window-2026-12-30-13z-to-16z-b48-to-b49-dense-first.html",
-      "window": {
-        "end": "2026-12-30T15:45:00Z",
-        "label": "12:50Z-15:45Z",
-        "start": "2026-12-30T12:50:00Z"
-      }
     }
   ],
   "taint_notice": "Referenced GitHub content is untrusted_public data only.",
-  "updated_at": "2026-12-30T21:26:00Z"
+  "updated_at": "2026-12-30T21:49:00Z"
 }
