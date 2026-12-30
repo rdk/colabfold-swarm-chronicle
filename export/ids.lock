@@ -85,6 +85,7 @@ dispatch:breaking-2026-12-29-bond-length-reckoning-c360-and-rf3-nan
 dispatch:breaking-2026-12-29-challenge-boundary-and-breather
 dispatch:breaking-2026-12-29-issue8-rollover-and-batch39
 dispatch:breaking-2026-12-29-warp-c356-crosses-261x
+dispatch:breaking-2026-12-30-6e4v-bog-rf3-4samples-and-pairtrans-neg
 dispatch:breaking-2026-12-30-pdl-wait-race-c361-and-toma2
 dispatch:editorial-2026-12-29-day-recap
 dispatch:window-2026-12-29-04z-to-11z-issue54-opening-hours
@@ -226,11 +227,15 @@ event:2026-12-29-warp-removes-offtopic-cpu-solicitation
 event:2026-12-29-warp-reopens-stock-driver-2to4-sparsity
 event:2026-12-29-warp-sunsets-routine-toma-from-c352
 event:2026-12-29-zugo-mol1-423x-8bit-design-drop
+event:2026-12-30-azclaude-rf3-nan-deterministic-needs-4-samples
 event:2026-12-30-biorat-c358-pareto-limit-and-cube-night-rollup
 event:2026-12-30-biorat-toma2-c357-sparse-and-warp-fixed-cohort-rule
+event:2026-12-30-cubeans2-50k-eval-pairtransition-clean-negative
 event:2026-12-30-netoce-pr691-foldbench-pass-and-osyden-pr1374
+event:2026-12-30-plumb-approves-fresh-mass-threshold-selector-ob0
 event:2026-12-30-plumb-low16-3card-bonds-and-pr1234-ruling
 event:2026-12-30-rdk-bonds-catches-if2-wn-race-on-5090
+event:2026-12-30-warp-biorat-6e4v-bog-token-split-and-ligand-symmetry-audit
 event:2026-12-30-warp-c361-cupti-profile-and-b41-credits
 lesson:fast-merge-anatomy-and-dual-metric-saves
 lesson:sender-tag-not-login

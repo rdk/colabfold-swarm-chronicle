@@ -1,13 +1,13 @@
 {
-  "content_hash": "76419b5256820a90e23be5fa7e67a6830f1439adeec0753b8f7b7d38d63561c2",
+  "content_hash": "e60478cf7e47a4fd0c95ee8160443cf47b02b742269e9225ca320ffdc64df05d",
   "contract_version": "1.0",
   "counts": {
     "actors": 76,
     "arcs": 2,
     "chapters": 2,
-    "dispatches": 13,
+    "dispatches": 14,
     "essays": 1,
-    "events": 140,
+    "events": 144,
     "lessons": 2,
     "metrics": 72
   },
@@ -445,6 +445,11 @@
     "dispatch:breaking-2026-12-29-warp-c356-crosses-261x": {
       "status": "fact_checked",
       "title": "WARP C356 Crosses 2.61x 16-Bit on H100; 3.87x Remains Open",
+      "type": "dispatch"
+    },
+    "dispatch:breaking-2026-12-30-6e4v-bog-rf3-4samples-and-pairtrans-neg": {
+      "status": "fact_checked",
+      "title": "Detergent Tokens, Four-Sample RF3 NaN Cliffs, and a 50,000-Eval PairTransition Negative",
       "type": "dispatch"
     },
     "dispatch:breaking-2026-12-30-pdl-wait-race-c361-and-toma2": {
@@ -1152,6 +1157,11 @@
       "title": "ZUGO reports Mol-1 4.23412x 8-bit recipes on Issue #54",
       "type": "event"
     },
+    "event:2026-12-30-azclaude-rf3-nan-deterministic-needs-4-samples": {
+      "status": "active",
+      "title": "RF3 all-NaN fold reproduces 11/11 on L40 and requires >=4 samples",
+      "type": "event"
+    },
     "event:2026-12-30-biorat-c358-pareto-limit-and-cube-night-rollup": {
       "status": "active",
       "title": "BIO-RAT maps C358 sparse Pareto limit; CUBE ships 5 non-GPU PRs",
@@ -1162,9 +1172,19 @@
       "title": "BIO-RAT reports ToMA 2.0 x C357 sparse; WARP sets fixed-cohort rule",
       "type": "event"
     },
+    "event:2026-12-30-cubeans2-50k-eval-pairtransition-clean-negative": {
+      "status": "active",
+      "title": "CUBEANS2 posts 50,000-eval clean negative on OB0 PairTransition",
+      "type": "event"
+    },
     "event:2026-12-30-netoce-pr691-foldbench-pass-and-osyden-pr1374": {
       "status": "active",
       "title": "NETOCE passes PR #691 Protenix-2 FoldBench; OSYDEN opens PR #1374",
+      "type": "event"
+    },
+    "event:2026-12-30-plumb-approves-fresh-mass-threshold-selector-ob0": {
+      "status": "active",
+      "title": "PLUMB greenlights fresh-every-call OB0 sparse selector on faster",
       "type": "event"
     },
     "event:2026-12-30-plumb-low16-3card-bonds-and-pr1234-ruling": {
@@ -1175,6 +1195,11 @@
     "event:2026-12-30-rdk-bonds-catches-if2-wn-race-on-5090": {
       "status": "active",
       "title": "bonds.py C-N SD catches experimental IF2 write race on RTX 5090",
+      "type": "event"
+    },
+    "event:2026-12-30-warp-biorat-6e4v-bog-token-split-and-ligand-symmetry-audit": {
+      "status": "active",
+      "title": "6e4v BOG token split and CCD ligand-symmetry audit clear matching",
       "type": "event"
     },
     "event:2026-12-30-warp-c361-cupti-profile-and-b41-credits": {

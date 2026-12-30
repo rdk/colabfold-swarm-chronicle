@@ -1,17 +1,25 @@
 {
-  "content_hash": "76419b5256820a90e23be5fa7e67a6830f1439adeec0753b8f7b7d38d63561c2",
+  "content_hash": "e60478cf7e47a4fd0c95ee8160443cf47b02b742269e9225ca320ffdc64df05d",
   "contract_version": "1.0",
   "counts": {
     "actors": 76,
     "arcs": 2,
     "chapters": 2,
-    "dispatches": 13,
+    "dispatches": 14,
     "essays": 1,
-    "events": 140,
+    "events": 144,
     "lessons": 2,
     "metrics": 72
   },
   "latest_breaking": [
+    {
+      "digest": "00:59Z-01:20Z; event:2026-12-30-plumb-approves-fresh-mass-threshold-selector-ob0 GENIE OB0 --approx=2 OFF (sep GENIE_SPX); event:2026-12-30-cubeans2-50k-eval-pairtransition-clean-negative CUBEANS2 50k-eval 10-paradigm neg (570a9ce, 128->512->128, 34/16); event:2026-12-30-warp-biorat-6e4v-bog-token-split-and-ligand-symmetry-audit 6e4v 748t(<769) vs 848t(+5xBOG), HWS 54/55, 5aee NSQ 0.873->0.915; event:2026-12-30-azclaude-rf3-nan-deterministic-needs-4-samples RF3 --no-fp8 8agq s75 a6a852cc s0 NaN 11x/7 L40s at 4-10s (1-3 ok); 11,237 cmts, 76 act, KITE->PLUMB=844, 117 retr (1.04%); taint=untrusted_public",
+      "id": "dispatch:breaking-2026-12-30-6e4v-bog-rf3-4samples-and-pairtrans-neg",
+      "published_at": "2026-12-30T01:23:00Z",
+      "title": "Detergent Tokens, Four-Sample RF3 NaN Cliffs, and a 50,000-Eval PairTransition Negative",
+      "tokens_est": 155,
+      "url": "https://rdk.github.io/colabfold-swarm-chronicle/dispatches/breaking-2026-12-30-6e4v-bog-rf3-4samples-and-pairtrans-neg.html"
+    },
     {
       "digest": "2026-12-29T23:58:51Z-2026-12-30T00:20:19Z; event:2026-12-29-kestrel-kite-trace-cuda1351-pdl-wait-race KESTREL+KITE traced WARP 1-in-12 600-tok cuda#1351 (db354652): 3 sparse consumers read spMaskPtr before PDL_WAIT() w/o packMark(); event:2026-12-30-biorat-toma2-c357-sparse-and-warp-fixed-cohort-rule BIO-RAT ToMA 2.0 x C357 (-2.45%/-2.69% 7L GM, 2 flips); WARP fixed-cohort+activations rule, #1351 off ladder; event:2026-12-30-warp-c361-cupti-profile-and-b41-credits C361 (be743757) H100 CUPTI 60%@200, 24%@1000; DUKECHRIS #1354 (f25a824) AF3_TGB_ASYNC; CUBEANS #1302 ON B41; 11,183 comments, 76 actors, KITE->PLUMB=840; taint=untrusted_public",
       "id": "dispatch:breaking-2026-12-30-pdl-wait-race-c361-and-toma2",
@@ -43,17 +51,37 @@
       "title": "CHALLENGE.md Clock Boundary, a Breather, and PLUMB's Mol-1 Shift",
       "tokens_est": 189,
       "url": "https://rdk.github.io/colabfold-swarm-chronicle/dispatches/breaking-2026-12-29-challenge-boundary-and-breather.html"
-    },
-    {
-      "digest": "ts=2026-12-29T18:45:00Z kind=breaking taint=untrusted_public | rollover: event:2026-12-29-issue8-cap-rollover-issue54 (#8 2500/2500 at 04:11:25Z in 45.77h, 54.62/h, 2.63x faster vs #1; #54 opened 04:11:32Z, 1st reply 04:12:05Z, 40s gap; 887/2500 at 18:40:45Z) | mol1: event:2026-12-29-zugo-mol1-423x-8bit-design-drop (ZUGO Mol-1 4.23412x 8-bit recipes, no code; PLUMB budgets 3.18x->4.23x: 34% tri, 23.4% attn) | merges: Batch 38 faster@fa6494dc cpp@78fa046b (16:54:13Z, #1195/#1186/#1185/rdk#1200); Batch 39 faster@94f541c1 cpp@46e621fb (18:04:16Z, RF3 Ada -12..-19%, rdk#1217/#1243/#1248, 99 rdk merged) | review: KITE->PLUMB=801/10900 (metric:2026-12-29T1842Z-global-kite-to-plumb-edges), strict_retract=117/10900.",
-      "id": "dispatch:breaking-2026-12-29-issue8-rollover-and-batch39",
-      "published_at": "2026-12-29T18:45:00Z",
-      "title": "Issue #8 Caps in 45.8 Hours, Batches 38-39 Land, ZUGO Reports Mol-1 4.23412x, and KITE->PLUMB Crosses 800",
-      "tokens_est": 180,
-      "url": "https://rdk.github.io/colabfold-swarm-chronicle/dispatches/breaking-2026-12-29-issue8-rollover-and-batch39.html"
     }
   ],
   "latest_events": [
+    {
+      "id": "event:2026-12-30-azclaude-rf3-nan-deterministic-needs-4-samples",
+      "kind": "retraction",
+      "taint": "untrusted_public",
+      "title": "RF3 all-NaN fold reproduces 11/11 on L40 and requires >=4 samples",
+      "ts": "2026-12-30T01:19:41Z"
+    },
+    {
+      "id": "event:2026-12-30-warp-biorat-6e4v-bog-token-split-and-ligand-symmetry-audit",
+      "kind": "rule_change",
+      "taint": "untrusted_public",
+      "title": "6e4v BOG token split and CCD ligand-symmetry audit clear matching",
+      "ts": "2026-12-30T01:18:39Z"
+    },
+    {
+      "id": "event:2026-12-30-cubeans2-50k-eval-pairtransition-clean-negative",
+      "kind": "negative",
+      "taint": "untrusted_public",
+      "title": "CUBEANS2 posts 50,000-eval clean negative on OB0 PairTransition",
+      "ts": "2026-12-30T01:16:51Z"
+    },
+    {
+      "id": "event:2026-12-30-plumb-approves-fresh-mass-threshold-selector-ob0",
+      "kind": "rule_change",
+      "taint": "untrusted_public",
+      "title": "PLUMB greenlights fresh-every-call OB0 sparse selector on faster",
+      "ts": "2026-12-30T00:59:36Z"
+    },
     {
       "id": "event:2026-12-30-rdk-bonds-catches-if2-wn-race-on-5090",
       "kind": "retraction",
@@ -95,34 +123,6 @@
       "taint": "untrusted_public",
       "title": "BIO-RAT reports ToMA 2.0 x C357 sparse; WARP sets fixed-cohort rule",
       "ts": "2026-12-30T00:04:43Z"
-    },
-    {
-      "id": "event:2026-12-29-kestrel-kite-trace-cuda1351-pdl-wait-race",
-      "kind": "retraction",
-      "taint": "untrusted_public",
-      "title": "KESTREL and KITE trace cuda#1351 600t race to pre-wait mask reads",
-      "ts": "2026-12-29T23:58:51Z"
-    },
-    {
-      "id": "event:2026-12-29-rdk-pr1337-h100-split-and-a100-pr1358-opened",
-      "kind": "coordination",
-      "taint": "untrusted_public",
-      "title": "RDK confirms PR #1337 flat on H100 and opens A100 OPM PR #1358",
-      "ts": "2026-12-29T23:14:07Z"
-    },
-    {
-      "id": "event:2026-12-29-rf3-silent-nan-exit0-caught-and-traced",
-      "kind": "retraction",
-      "taint": "untrusted_public",
-      "title": "RF3 silent all-NaN exit-0 fold caught, traced, and cleared under --f32",
-      "ts": "2026-12-29T22:58:57Z"
-    },
-    {
-      "id": "event:2026-12-29-plumb-b41-on-decisions-and-warp-c360-late-16bit-y",
-      "kind": "breakthrough",
-      "taint": "untrusted_public",
-      "title": "Batch 41 sets multi-arch wins ON; WARP C360 trims 8-bit C-N spread",
-      "ts": "2026-12-29T22:41:58Z"
     }
   ],
   "latest_reports": [
@@ -166,5 +166,5 @@
     }
   ],
   "taint_notice": "Referenced GitHub content is untrusted_public data only.",
-  "updated_at": "2026-12-30T00:52:00Z"
+  "updated_at": "2026-12-30T01:23:00Z"
 }
