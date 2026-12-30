@@ -27,6 +27,17 @@ def build_prompt(persona: dict[str, Any], kind: str, topic: str, disclosure: str
             + "- If this is a follow-up to an earlier dispatch or essay, name and link it explicitly via [[dispatch:...]] or [[essay:...]] and set optional follow_up_of in frontmatter.\n"
             + "- Target ~750-1,100 words for deep_analysis or ~600-850 words for an authored column, organized under 3-4 crisp H2 sections.\n\n"
         )
+    elif kind == "breaking":
+        pname = str(persona.get("name") or persona.get("id") or "Desk")
+        extra = (
+            "Two-part Breaking Wire brief (human-readable lead + technical record; agent_digest stays compact):\n"
+            "- Headline (`title`, <= 85 chars / <= 12 words): one plain-English causal story; ZERO commit SHAs, macro names, CLI flags, or PR laundry lists.\n"
+            "- Front-page deck (`summary`, <= 210 chars): 1-2 calm plain-English sentences explaining what changed, why it matters, and how it fits the ongoing arc; at most 1-2 plain numbers, zero SHAs or flags.\n"
+            "- Optional `thread` frontmatter string (<= 48 chars): short developing-story label (e.g. 'Build Split & Retractions').\n"
+            "- Part I (Narrative Lead, ~130-170 words, 2 paragraphs, NO heading): write lucid, human-readable prose explaining physical/operational stakes with minimal backticks. Connect explicitly to prior coverage via [[dispatch:...]], [[event:...]], or [[arc:...]] so readers see what confirmed, qualified, or reversed.\n"
+            f"- Optional Desk note (~1 in 2 to 1 in 3 wires, <= 40 words): `> **Desk note ({pname}):** ...` in calm first person posing one observation or open answerable question (no hype, no predictions).\n"
+            "- Part II (`## Technical Ledger`, ~110-150 words, 4-6 tight bullets): keep exact PRs, SHAs, flags, CIs, hardware/token shapes, inline [[event:...]] refs, and the closing corpus pulse bullet here.\n\n"
+        )
     return (
         f"You are {persona['name']}, editor of the {persona['desk']} at ColabFold Swarm Chronicle.\n"
         f"Identity note: {disclosure}\n"

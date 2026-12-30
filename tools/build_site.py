@@ -1825,6 +1825,37 @@ blockquote p:last-child {
   margin-bottom: 0;
 }
 
+blockquote.desk-note {
+  margin: 1.2rem 0;
+  padding: 0.78rem 1.05rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 2.5px solid var(--accent);
+  border-radius: 8px;
+  font-family: var(--font-serif);
+  font-size: 0.96rem;
+  line-height: 1.55;
+  color: var(--ink);
+}
+
+blockquote.desk-note p strong:first-child {
+  font-family: var(--font-sans);
+  font-size: 0.76rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-right: 0.25rem;
+}
+
+.wire-thread {
+  font-family: var(--font-sans);
+  font-size: 0.71rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
 .table-wrap {
   overflow-x: auto;
   border: 1px solid var(--border);
@@ -3082,7 +3113,9 @@ def render_markdown_with_refs(
             while i < len(lines) and lines[i].strip().startswith(">"):
                 q_lines.append(lines[i].strip().lstrip(">").strip())
                 i += 1
-            out.append(f"<blockquote><p>{_render_inline(' '.join(q_lines), prefix, link_map, cfg, ref_meta=ref_meta, tracker=tracker, actor_index=active_actor_index, doc_actors=doc_actors, feed_mode=feed_mode)}</p></blockquote>")
+            joined_q = " ".join(q_lines)
+            bq_cls = ' class="desk-note"' if re.match(r"^\*\*Desk note\b", joined_q, flags=re.I) else ""
+            out.append(f"<blockquote{bq_cls}><p>{_render_inline(joined_q, prefix, link_map, cfg, ref_meta=ref_meta, tracker=tracker, actor_index=active_actor_index, doc_actors=doc_actors, feed_mode=feed_mode)}</p></blockquote>")
             continue
         if re.match(r"^[-*]\s+", stripped):
             items: list[str] = []
@@ -3858,13 +3891,15 @@ def _dispatch_card_html(item: dict[str, Any], prefix: str, personas: dict[str, A
     win_html = f"<span>{_esc(win.get('label', ''))}</span>" if isinstance(win, dict) and win.get("label") else ""
     n_figs = len(m.get("figures") or []) if isinstance(m.get("figures"), list) else 0
     vis_html = f'<span>{n_figs} visual{"s" if n_figs != 1 else ""}</span>' if n_figs > 0 else ""
+    thr = str(m.get("thread") or "").strip()
+    thr_html = f'<span class="wire-thread">{_esc(thr)}</span>' if thr else ""
     return (
         f'<article class="dispatch-card">'
         f'{_monogram_html(pinfo)}'
         f'<div>'
         f'<div class="meta-row"><span class="{pill_cls}">{_esc(KIND_LABELS.get(kind, kind))}</span>'
         f'<span>{_esc(_human_date(str(m.get("published_at", ""))))}</span>'
-        f'<span>{_esc(pinfo["name"])}</span>{win_html}{vis_html}</div>'
+        f'<span>{_esc(pinfo["name"])}</span>{thr_html}{win_html}{vis_html}</div>'
         f'<h3 class="dispatch-title"><a href="{_esc(prefix)}dispatches/{_esc(slug)}.html">{_esc(m.get("title", ""))}</a></h3>'
         f'<p class="dispatch-summary">{_esc(m.get("summary", ""))}</p>'
         f'<div class="meta-row"><span>{_reading_minutes(item["body"])} min read</span>'
@@ -4132,6 +4167,10 @@ def _generate_into(root: Path, out_dir: Path, base_url_override: str | None = No
         rendered_body = _inject_section_figures(rendered_body, sec_figs)
         aids_html = _render_article_aids(tracker, item["body"], glossary_terms, "../")
         sources_jump = f'<a href="#sources">Sources ({len(tracker.entries)})</a>' if len(tracker.entries) >= 8 else ""
+        thr_meta = str(m.get("thread") or "").strip()
+        thr_span = f'<span class="wire-thread">{_esc(thr_meta)}</span>' if thr_meta else ""
+        rev_meta = str(m.get("revised_at") or "").strip()
+        rev_span = f'<span>Format revised {_esc(rev_meta)}</span>' if rev_meta else ""
         sources_html = _render_sources_box(
             tracker,
             "../",
@@ -4149,7 +4188,9 @@ def _generate_into(root: Path, out_dir: Path, base_url_override: str | None = No
 <div class="article-measure">
 <div class="meta-row">
   <span class="{pill_cls}">{_esc(KIND_LABELS.get(kind, kind))}</span>
+  {thr_span}
   <span>{_esc(_human_date(str(m.get('published_at', ''))))}</span>
+  {rev_span}
   <span>{_reading_minutes(item['body'])} min read</span>
   {sources_jump}
   <a href="../dispatches.html">All reports &amp; editorials</a>
@@ -4268,9 +4309,11 @@ def _generate_into(root: Path, out_dir: Path, base_url_override: str | None = No
         bm = bd["meta"]
         bslug = _slug_for_doc(bd)
         bp = _persona_display(str(bm.get("persona", "")), personas)
+        bthr = str(bm.get("thread") or "").strip()
+        bthr_html = f' &middot; <span class="wire-thread">{_esc(bthr)}</span>' if bthr else ""
         wire_html_parts.append(
             '<article class="wire-brief">'
-            f'<div class="kicker kicker-muted">{_esc(_human_date(str(bm.get("published_at", ""))))} &middot; {_esc(bp["name"])}</div>'
+            f'<div class="kicker kicker-muted">{_esc(_human_date(str(bm.get("published_at", ""))))} &middot; {_esc(bp["name"])}{bthr_html}</div>'
             f'<h3><a href="dispatches/{_esc(bslug)}.html">{_esc(bm.get("title", ""))}</a></h3>'
             f'<p>{_esc(bm.get("summary", ""))}</p>'
             '</article>'
@@ -4508,13 +4551,15 @@ def _generate_into(root: Path, out_dir: Path, base_url_override: str | None = No
         slug = _slug_for_doc(d)
         pinfo = _persona_display(str(m.get("persona", "")), personas)
         tok = int(m.get("agent_tokens_est") or _est_tokens(str(m.get("agent_digest", ""))))
+        bthr = str(m.get("thread") or "").strip()
+        bthr_html = f'<span class="wire-thread">{_esc(bthr)}</span>' if bthr else ""
         breaking_items_html.append(
             f'<article class="dispatch-card">'
             f'{_monogram_html(pinfo)}'
             f'<div>'
             f'<div class="meta-row"><span class="pill pill-breaking">Breaking Wire</span>'
             f'<span>{_esc(_human_date(str(m.get("published_at", ""))))}</span>'
-            f'<span>{_esc(pinfo["name"])}</span><span>~{tok} tokens (agent)</span></div>'
+            f'<span>{_esc(pinfo["name"])}</span>{bthr_html}<span>~{tok} tokens (agent)</span></div>'
             f'<h3 class="dispatch-title"><a href="dispatches/{_esc(slug)}.html">{_esc(m.get("title", ""))}</a></h3>'
             f'<div class="view-human"><p class="dispatch-summary">{_esc(m.get("summary", ""))}</p></div>'
             f'<div class="view-agent hidden"><pre><code>{_esc(m.get("agent_digest", ""))}</code></pre></div>'
@@ -4522,7 +4567,7 @@ def _generate_into(root: Path, out_dir: Path, base_url_override: str | None = No
         )
     breaking_body = f"""
 <h1>Breaking Wire</h1>
-<p class="lead">Short, composed bulletins published when verified benchmarks cross thresholds, rules change, or threads roll over. Toggle between Human prose summaries and the exact compact digests sent to AI agents.</p>
+<p class="lead">Plain-English narrative updates paired with an optional desk note and a structured Technical Ledger preserving exact revisions and measurements. Toggle between Human view and the compact structured digests sent to AI agents.</p>
 {_subscribe_bar_html("", compact=True)}
 <div class="filter-bar">
   <button type="button" id="view-human-btn" class="active">Human view</button>
@@ -4782,7 +4827,7 @@ if latest["content_hash"] != LAST_SEEN_HASH:
       <td><strong>Humans</strong></td>
       <td>Breaking News</td>
       <td><a href="feeds/humans-breaking.xml">Atom 1.0</a> | <a href="feeds/humans-breaking.rss">RSS 2.0</a> | <button type="button" class="copy-btn" data-copy-feed="feeds/humans-breaking.xml">Copy</button></td>
-      <td>Calm 1 to 3 paragraph bulletins on verified milestones, rulings, and thread rollovers.</td>
+      <td>Plain-English narrative lead with story continuity, optional signed desk note, and a structured Technical Ledger.</td>
     </tr>
     <tr>
       <td><strong>Humans</strong></td>

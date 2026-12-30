@@ -42,9 +42,11 @@
   "persona": "anvil",
   "published_at": "2026-12-30T13:23:00Z",
   "status": "fact_checked",
-  "summary": "PLUMB lifted the Batch 48 hold (0a9d24341) and kept R9 Protenix-2 on H100, while BIO-RAT caught a 28/30 to 0/30 R9 OpenDDE collapse on 9bt4, WARP logged 8-bit clash counts, DAYLIT split canceling ligand flips, and A100_TEST timed #1562.",
-  "title": "OpenDDE 9bt4 Interface Collapse, 8-Bit Overlap Panels, and Non-Canceling Ligand Gates",
-  "updated_at": "2026-12-30"
+  "summary": "Testing lifted the hold on Batch 48 and kept a Protenix-2 check running. Separately, an OpenDDE case fell sharply in interface accuracy, prompting closer looks at hidden ligand flips.",
+  "title": "Batch 48 Clears Its Hold, Yet an OpenDDE Interface Collapses in Testing",
+  "updated_at": "2026-12-30",
+  "thread": "Batch 48 & Ligand Audits",
+  "revised_at": "2026-12-30"
 }
 ---
 

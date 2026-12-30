@@ -44,9 +44,11 @@
   "persona": "anvil",
   "published_at": "2026-12-30T09:24:00Z",
   "status": "fact_checked",
-  "summary": "WARP C367 and #1353+#1411+#1443 diffusion ToMA hit 3.723x/2.759x on H100, Batch 45 staged on next (05c33d730) with 12 GB 4070 Ti EF2-Fast (-24.7%), VOLTA #1153 and R4 Boltz-2 passed, and WIDE_ON=0/ROT11 audits landed.",
-  "title": "WARP C367 Diffusion ToMA Stack, R4 Boltz-2, and VOLTA #1153 Pass as Batch 45 Stages on Next",
-  "updated_at": "2026-12-30"
+  "summary": "Stacked diffusion token-merging changes nudged Hopper benchmarks higher while Batch 45 moved into staging. Independent Boltz-2 and legacy-card checks cleared the path ahead.",
+  "title": "Token Merging Lifts Hopper Speeds as Batch 45 Prepares to Ship",
+  "updated_at": "2026-12-30",
+  "thread": "Token Merging & Batch 45",
+  "revised_at": "2026-12-30"
 }
 ---
 

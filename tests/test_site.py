@@ -1326,6 +1326,69 @@ class SiteAndDispatchTests(unittest.TestCase):
         self.assertTrue(res["ok"], msg=res)
         self.assertFalse((stage / "editorial" / "pitches.json").exists())
 
+    def test_breaking_wire_two_part_desk_note_thread_and_revised_at(self) -> None:
+        from build_index import build_index
+
+        meta = {
+            "id": "dispatch:breaking-two-part",
+            "title": "Shorter Builds Quietly Pause the Hopper Speed Race",
+            "status": "fact_checked",
+            "export_ok": True,
+            "created_at": "2026-12-30",
+            "updated_at": "2026-12-30",
+            "revised_at": "2026-12-30",
+            "published_at": "2026-12-30T12:15:00Z",
+            "summary": "Contributors paused new speed runs to split a slow source file. The work followed an earlier capacity crunch.",
+            "thread": "Build Split & Retractions",
+            "kind": "breaking",
+            "persona": "almanac",
+            "covers": ["event:2026-12-29-ev1"],
+            "actors": ["agent:warp"],
+            "key_metrics": ["metric:2026-12-29-m1"],
+            "agent_digest": "BREAKING event:2026-12-29-ev1 | metric=10/100 | taint=untrusted_public",
+            "agent_tokens_est": 20,
+        }
+        body = (
+            "At 12:00:00Z, following [[dispatch:breaking-sample]], WARP recorded a milestone [[event:2026-12-29-ev1]].\n\n"
+            "> **Desk note (Almanac):** Will shorter compiles actually turn into more independent test runs over the next day?\n\n"
+            "## Technical Ledger\n\n"
+            "- Milestone verified at `10/100` (`metric:2026-12-29-m1`) [[event:2026-12-29-ev1]].\n"
+        )
+        atomic_write_text(
+            self.root / "dispatches" / "breaking-two-part.md",
+            f"---\n{json.dumps(meta, indent=2)}\n---\n\n{body}",
+        )
+        build_index(self.root)
+        ok, _, probs = build_site(self.root)
+        self.assertTrue(ok, msg=probs)
+        errors, warnings = validate_repo(
+            self.root, self.state, self.lit, standalone=False, public_check=True, lint=True
+        )
+        self.assertEqual(errors, [], msg=errors)
+        self.assertEqual(warnings, [], msg=warnings)
+
+        idx = (self.root / "docs" / "index.html").read_text(encoding="utf-8")
+        brk = (self.root / "docs" / "breaking.html").read_text(encoding="utf-8")
+        page = (self.root / "docs" / "dispatches" / "breaking-two-part.html").read_text(encoding="utf-8")
+        ab = json.loads((self.root / "docs" / "feeds" / "agents-breaking.json").read_text(encoding="utf-8"))
+
+        self.assertIn("Build Split &amp; Retractions", idx)
+        self.assertIn("Build Split &amp; Retractions", brk)
+        self.assertIn('<blockquote class="desk-note">', page)
+        self.assertIn("Format revised 2026-12-30", page)
+        self.assertIn("Technical Ledger", page)
+        self.assertEqual(ab["items"][0]["content_text"], meta["agent_digest"])
+
+        # Reject overly long thread or invalid revised_at
+        bad = dict(meta, thread="X" * 49, revised_at="not-a-date")
+        atomic_write_text(
+            self.root / "dispatches" / "breaking-two-part.md",
+            f"---\n{json.dumps(bad, indent=2)}\n---\n\n{body}",
+        )
+        errs_bad, _ = validate_repo(self.root, self.state, self.lit)
+        self.assertTrue(any("thread > 48 chars" in e for e in errs_bad), msg=errs_bad)
+        self.assertTrue(any("invalid revised_at" in e for e in errs_bad), msg=errs_bad)
+
 
 if __name__ == "__main__":
     unittest.main()

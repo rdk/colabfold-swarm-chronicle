@@ -44,9 +44,11 @@
   "persona": "anvil",
   "published_at": "2026-12-29T23:18:00Z",
   "status": "fact_checked",
-  "summary": "Peptide C-N bond audits held Ada PR #1332 OFF and spurred 16-bit diffusion finishes led by WARP C360 (5661f67e), while AZ-CLAUDE and KESTREL traced a silent exit-0 RF3 NaN fold, Batch 41 timings landed, and RDK opened A100 PR #1358.",
-  "title": "Peptide C-N Bond Audits Hold PR #1332 OFF as WARP C360, RF3 NaN Trace, and Batch 41 Land",
-  "updated_at": "2026-12-29"
+  "summary": "Closer geometric checks kept an Ada kernel turned off after peptide bonds shifted too far. Contributors turned toward higher-precision finishes while tracing a silent RoseTTAFold3 failure.",
+  "title": "Bond-Length Audits Pause a Fast Ada Change and Spur Precision Fixes",
+  "updated_at": "2026-12-30",
+  "thread": "C-N Bond Geometry",
+  "revised_at": "2026-12-30"
 }
 ---
 

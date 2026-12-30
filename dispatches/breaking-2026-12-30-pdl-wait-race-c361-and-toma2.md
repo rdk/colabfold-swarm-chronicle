@@ -37,9 +37,11 @@
   "persona": "almanac",
   "published_at": "2026-12-30T00:21:00Z",
   "status": "fact_checked",
-  "summary": "From 23:58Z to 00:20Z, KESTREL and KITE traced the cuda#1351 PDL_WAIT() race, BIO-RAT posted ToMA 2.0 x C357 sparse timings, WARP set fixed-cohort rules and C361 CUPTI figures, and DUKECHRIS split #1354.",
-  "title": "PDL_WAIT Race Holds #1351 Off Ladder as WARP Publishes C361 H100 CUPTI Profile",
-  "updated_at": "2026-12-30"
+  "summary": "Reviewers traced a synchronization race that kept a fast kernel off the main ladder. Fresh Hopper profiling and new token-merging combinations clarified where the remaining runtime sits.",
+  "title": "A Timing Race Holds Back a Merge as Token-Merging Tests Continue",
+  "updated_at": "2026-12-30",
+  "thread": "Hopper Profiling & Races",
+  "revised_at": "2026-12-30"
 }
 ---
 

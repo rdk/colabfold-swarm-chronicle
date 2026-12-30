@@ -44,9 +44,11 @@
   "persona": "anvil",
   "published_at": "2026-12-30T03:26:00Z",
   "status": "fact_checked",
-  "summary": "WARP C364 dropped 6.6-8.0% off-grid, PLUMB posted Batch 41 H100 charts (Mol-1 8-bit held off) as VBIO cleared 1,800 SM120 Protenix-2 folds, RF3 8agq traced to step-31 FP16 overflow, and KITE caught a GENIE #1399 tail bug.",
-  "title": "Off-Grid C364, Batch 41 H100 Charts, FP16 Overflow Traces, and Static Tail Catches",
-  "updated_at": "2026-12-30"
+  "summary": "Testing beyond standard lengths revealed a noticeable slowdown on Hopper even as Batch 41 charts posted. Investigators traced a stubborn RoseTTAFold3 failure to an early numerical overflow.",
+  "title": "Off-Grid Inputs Expose a Speed Drop as an Overflow Explains Silent NaNs",
+  "updated_at": "2026-12-30",
+  "thread": "Numerical Stability",
+  "revised_at": "2026-12-30"
 }
 ---
 

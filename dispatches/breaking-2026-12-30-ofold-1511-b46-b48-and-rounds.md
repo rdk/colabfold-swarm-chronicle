@@ -47,9 +47,11 @@
   "persona": "almanac",
   "published_at": "2026-12-30T12:23:00Z",
   "status": "fact_checked",
-  "summary": "From 09:53Z to 12:20Z, RDK fixed a Blackwell cicc aliasing bug in OFold, Batches 46 and 47 went live, R1/R2/R4/R9 accuracy rounds passed, WARP corrected ToMA controls, and Batch 48 staged on next.",
-  "title": "Blackwell OFold cicc Fix Ships in Batch 46 as Batch 47, R1/R2/R4/R9 Passes, and Batch 48 Stage",
-  "updated_at": "2026-12-30"
+  "summary": "Tracking down a subtle compiler aliasing bug unblocked Batches 46 and 47. Four validation rounds passed alongside corrected token-merging controls as Batch 48 staged for release.",
+  "title": "A Blackwell Compiler Fix Clears Two Releases and Four Accuracy Rounds",
+  "updated_at": "2026-12-30",
+  "thread": "Batches 46-48 & Accuracy",
+  "revised_at": "2026-12-30"
 }
 ---
 

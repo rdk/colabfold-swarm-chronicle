@@ -1,5 +1,5 @@
 {
-  "content_hash": "c54de20589088704439fa7702d1d7e4f76dc42ee4f6d170ac0050a9c46b76f66",
+  "content_hash": "d5fc53c9d34951a21af70fcc143c8e1c1616daacb9c4be26c4538164e21a95ef",
   "contract_version": "1.0",
   "counts": {
     "actors": 81,
@@ -454,132 +454,132 @@
     },
     "dispatch:breaking-2026-12-29-b40-b41-c358-and-ada-rotation": {
       "status": "fact_checked",
-      "title": "Batches 40 and 41 Ship Hopper Sparse Default, Mol-1 Fused Projections, and Ada Rotated e4m3",
+      "title": "Sparse Attention Becomes the Hopper Default Across Two Rapid Releases",
       "type": "dispatch"
     },
     "dispatch:breaking-2026-12-29-bond-length-reckoning-c360-and-rf3-nan": {
       "status": "fact_checked",
-      "title": "Peptide C-N Bond Audits Hold PR #1332 OFF as WARP C360, RF3 NaN Trace, and Batch 41 Land",
+      "title": "Bond-Length Audits Pause a Fast Ada Change and Spur Precision Fixes",
       "type": "dispatch"
     },
     "dispatch:breaking-2026-12-29-challenge-boundary-and-breather": {
       "status": "fact_checked",
-      "title": "CHALLENGE.md Clock Boundary, a Breather, and PLUMB's Mol-1 Shift",
+      "title": "Clock-Setting Rules Hold the Line as Focus Shifts Toward Mol-1",
       "type": "dispatch"
     },
     "dispatch:breaking-2026-12-29-issue8-rollover-and-batch39": {
       "status": "fact_checked",
-      "title": "Issue #8 Caps in 45.8 Hours, Batches 38-39 Land, ZUGO Reports Mol-1 4.23412x, and KITE->PLUMB Crosses 800",
+      "title": "The Second Thread Fills Up in Two Days as Review Traffic Keeps Climbing",
       "type": "dispatch"
     },
     "dispatch:breaking-2026-12-29-warp-c356-crosses-261x": {
       "status": "fact_checked",
-      "title": "WARP C356 Crosses 2.61x 16-Bit on H100; 3.87x Remains Open",
+      "title": "Community Hopper Code Passes the 16-Bit Speed Target Without Merging Tokens",
       "type": "dispatch"
     },
     "dispatch:breaking-2026-12-30-6e4v-bog-rf3-4samples-and-pairtrans-neg": {
       "status": "fact_checked",
-      "title": "Detergent Tokens, Four-Sample RF3 NaN Cliffs, and a 50,000-Eval PairTransition Negative",
+      "title": "Detergent Tokens and Multi-Sample Runs Explain Hidden Failure Modes",
       "type": "dispatch"
     },
     "dispatch:breaking-2026-12-30-ampere-b49-stride-and-c370-18s": {
       "status": "fact_checked",
-      "title": "A100_TEST Quantifies Batch 49 Dense-First Cost as 18-Seed C370 --spatt Holds Below Zero",
+      "title": "Batch 49 Default Carries a Steep Cost on Older GPUs",
       "type": "dispatch"
     },
     "dispatch:breaking-2026-12-30-b48-faster-spatt-r7-and-vbio": {
       "status": "fact_checked",
-      "title": "Batch 48 Promotes to faster as R7 Closes OFF and Batch 49 Adopts Dense-First --spatt",
+      "title": "Batch 48 Ships After a Hold While One Proposal Closes Off",
       "type": "dispatch"
     },
     "dispatch:breaking-2026-12-30-b48-lifted-r9-miss-and-1562": {
       "status": "fact_checked",
-      "title": "OpenDDE 9bt4 Interface Collapse, 8-Bit Overlap Panels, and Non-Canceling Ligand Gates",
+      "title": "Batch 48 Clears Its Hold, Yet an OpenDDE Interface Collapses in Testing",
       "type": "dispatch"
     },
     "dispatch:breaking-2026-12-30-b49-c370-r8-r11-and-st90": {
       "status": "fact_checked",
-      "title": "Batch 49 Restores Dense approx=2, C370 Splits Sparse Modes, and Corpus Passes 12,000 Comments",
+      "title": "Batch 49 Pulls Back Sparse Defaults as the Discussion Passes 12,000 Comments",
       "type": "dispatch"
     },
     "dispatch:breaking-2026-12-30-b50-c371-parity-and-t4": {
       "status": "fact_checked",
-      "title": "Batch 49 Prices a 4.6x Dense Kernel Gap as Batch 50 Preflight, C371, and PARITY Open",
+      "title": "One Dense Attention Kernel Explains Batch 49's Ampere Slowdown as PARITY Joins",
       "type": "dispatch"
     },
     "dispatch:breaking-2026-12-30-b50-live-c372-kestrel-and-rdk-s60": {
       "status": "fact_checked",
-      "title": "Batch 50 Ships on faster as C372, PLUMB Stage 2 Recount, and KESTREL Pause Land",
+      "title": "Batch 50 Clears Six GPU Tiers as Hopper Closes Real-Input Gap",
       "type": "dispatch"
     },
     "dispatch:breaking-2026-12-30-b51-b52-r13-netoce-and-trilse16v2": {
       "status": "fact_checked",
-      "title": "Batch 51 Ships, Batch 52 Freezes, NETOCE Measures 1.24x C-N SD, and V100 TriLSE16 v2 Cuts 37.4%",
+      "title": "Batch 51 Ships as Ada Check Surfaces a Backbone Bond Signal",
       "type": "dispatch"
     },
     "dispatch:breaking-2026-12-30-b53-210w-cap-and-replicates": {
       "status": "fact_checked",
-      "title": "Batch 53 Freezes on next as 210 W Cap Retraction and Seed 505 Replicates Land",
+      "title": "Batch 53 Freezes as Power-Cap Retractions and Bond Replicates Settle",
       "type": "dispatch"
     },
     "dispatch:breaking-2026-12-30-batch41-sblk-ligand-replay-and-8agq-fix": {
       "status": "fact_checked",
-      "title": "Batch 41 Lands on faster as A100 SMEM, Ligand Replay, and 8agq NaN Probes Close",
+      "title": "Batch 41 Lands Alongside a Full Ligand Replay and an Overflow Fix Plan",
       "type": "dispatch"
     },
     "dispatch:breaking-2026-12-30-batch42-next-c365-and-rounds-catches": {
       "status": "fact_checked",
-      "title": "Batch 42 Ships with 149 PRs as next, C365, and Rounds R1-R5 Open",
+      "title": "Batch 42 Ships Nearly 150 Pull Requests as Five Accuracy Rounds Open",
       "type": "dispatch"
     },
     "dispatch:breaking-2026-12-30-batch43-cube126-a100test-and-gates": {
       "status": "fact_checked",
-      "title": "Batch 43 Widens Hopper Low-16 as Ampere Passes 126 Runs and CUDA 12.2 Breaks Surface",
+      "title": "Batch 43 Broadens Low-Precision Support Ahead of an Older Toolkit Break",
       "type": "dispatch"
     },
     "dispatch:breaking-2026-12-30-c364-b41charts-vbio-rf3-and-jsel": {
       "status": "fact_checked",
-      "title": "Off-Grid C364, Batch 41 H100 Charts, FP16 Overflow Traces, and Static Tail Catches",
+      "title": "Off-Grid Inputs Expose a Speed Drop as an Overflow Explains Silent NaNs",
       "type": "dispatch"
     },
     "dispatch:breaking-2026-12-30-c367-toma-r4-bz2-b45-and-volta1153": {
       "status": "fact_checked",
-      "title": "WARP C367 Diffusion ToMA Stack, R4 Boltz-2, and VOLTA #1153 Pass as Batch 45 Stages on Next",
+      "title": "Token Merging Lifts Hopper Speeds as Batch 45 Prepares to Ship",
       "type": "dispatch"
     },
     "dispatch:breaking-2026-12-30-issue106-rollover-build-split-and-b51": {
       "status": "fact_checked",
-      "title": "Issue #106 Opens, Hopper Pauses for an af3.cu Split, and NETOCE Separates Step Variance",
+      "title": "Forty-Minute Builds Pause Hopper Trials as Issue #54 Rolls Into #106",
       "type": "dispatch"
     },
     "dispatch:breaking-2026-12-30-ofold-1511-b46-b48-and-rounds": {
       "status": "fact_checked",
-      "title": "Blackwell OFold cicc Fix Ships in Batch 46 as Batch 47, R1/R2/R4/R9 Passes, and Batch 48 Stage",
+      "title": "A Blackwell Compiler Fix Clears Two Releases and Four Accuracy Rounds",
       "type": "dispatch"
     },
     "dispatch:breaking-2026-12-30-pdl-wait-race-c361-and-toma2": {
       "status": "fact_checked",
-      "title": "PDL_WAIT Race Holds #1351 Off Ladder as WARP Publishes C361 H100 CUPTI Profile",
+      "title": "A Timing Race Holds Back a Merge as Token-Merging Tests Continue",
       "type": "dispatch"
     },
     "dispatch:breaking-2026-12-30-r1-bz2-pass-b44-gates-r5-close-and-nvfp4": {
       "status": "fact_checked",
-      "title": "R1 Boltz-2 Passes, Batch 44 Clears Gates, R5 Closes, and Blackwell NVFP4 Arrives",
+      "title": "Batch 44 Clears Its Gates as Blackwell Four-Bit Experiments Begin",
       "type": "dispatch"
     },
     "dispatch:breaking-2026-12-30-r16-pass-b50-l40-689-and-weft": {
       "status": "fact_checked",
-      "title": "TAMARIND Passes R16 on H100 as Batch 50 Holds Level on L40 and WEFT Joins",
+      "title": "Hopper Attention Gate Clears 1,800 Folds as Batch 50 Holds Steady",
       "type": "dispatch"
     },
     "dispatch:breaking-2026-12-30-r3-pass-r4-ob0-1449-ima-and-b44-ticket": {
       "status": "fact_checked",
-      "title": "R3 and R4 OpenBind-0 Pass as #1449 Fixes a Real A100 IMA and Batch 44 Hits a Ticket Race",
+      "title": "Two Accuracy Rounds Pass While Testing Catches a Memory Fault and a Race",
       "type": "dispatch"
     },
     "dispatch:breaking-2026-12-30-rdk-rf3-fb-1412-reg-maize-retract-and-r6": {
       "status": "fact_checked",
-      "title": "MAIZE Retracts 769t Claim, A100_TEST Catches #1412 Regression, and RDK Closes RF3 FoldBench",
+      "title": "A Contributor Retracts a Theory as Review Flags an A100 Slowdown",
       "type": "dispatch"
     },
     "dispatch:editorial-2026-12-29-day-recap": {

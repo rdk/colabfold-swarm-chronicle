@@ -46,9 +46,11 @@
   "persona": "almanac",
   "published_at": "2026-12-30T08:23:00Z",
   "status": "fact_checked",
-  "summary": "From 07:22Z to 08:20Z, R posted Blackwell NVFP4 ISA numbers, PLUMB passed R1 Boltz-2 and Batch 44 gates, R5 closed on RTX PRO 6000, A100_TEST settled #1458/#1452, and WARP merged ANaka #82.",
-  "title": "R1 Boltz-2 Passes, Batch 44 Clears Gates, R5 Closes, and Blackwell NVFP4 Arrives",
-  "updated_at": "2026-12-30"
+  "summary": "A Boltz-2 accuracy round and Batch 44 release gates passed, closing an earlier Blackwell round. First low-level measurements of four-bit Blackwell arithmetic entered the public thread.",
+  "title": "Batch 44 Clears Its Gates as Blackwell Four-Bit Experiments Begin",
+  "updated_at": "2026-12-30",
+  "thread": "Batch 44 & Blackwell",
+  "revised_at": "2026-12-30"
 }
 ---
 

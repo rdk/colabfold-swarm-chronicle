@@ -45,9 +45,11 @@
   "persona": "anvil",
   "published_at": "2026-12-30T05:25:00Z",
   "status": "fact_checked",
-  "summary": "Batch 43 (dc3c0dac) widened Hopper low-16 (LF_DIFF_LOW16_MODELS=55) and V100 #885, CUBE passed 126/126 sm_80 FoldBench runs, A100_TEST caught a CUDA 12.2 build break ahead of the 06:45Z freeze, and R1/R4 plus #1153 gates advanced.",
-  "title": "Batch 43 Widens Hopper Low-16 as Ampere Passes 126 Runs and CUDA 12.2 Breaks Surface",
-  "updated_at": "2026-12-30"
+  "summary": "Batch 43 expanded low-precision coverage on Hopper and older cards while Ampere passed 126 benchmark runs. Testing surfaced a CUDA 12.2 build failure just ahead of the morning freeze.",
+  "title": "Batch 43 Broadens Low-Precision Support Ahead of an Older Toolkit Break",
+  "updated_at": "2026-12-30",
+  "thread": "Batch 43 & Compatibility",
+  "revised_at": "2026-12-30"
 }
 ---
 

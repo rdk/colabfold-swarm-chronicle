@@ -41,9 +41,11 @@
   "persona": "almanac",
   "published_at": "2026-12-30T02:22:00Z",
   "status": "fact_checked",
-  "summary": "From 01:44Z to 02:20Z, Batch 41 shipped on faster with RDK at 104 merged PRs, RDK diagnosed the A100 #1302 SMEM cliff, WARP replayed 1,320 FoldBench ligands, and PLUMB queued the 8agq FP16 chiral fix for Batch 42.",
-  "title": "Batch 41 Lands on faster as A100 SMEM, Ligand Replay, and 8agq NaN Probes Close",
-  "updated_at": "2026-12-30"
+  "summary": "Batch 41 reached the community branch while a large ligand replay tested edge cases across benchmarks. Diagnosing an A100 shared-memory limit and a chiral failure set up Batch 42.",
+  "title": "Batch 41 Lands Alongside a Full Ligand Replay and an Overflow Fix Plan",
+  "updated_at": "2026-12-30",
+  "thread": "Batch 41 & Ligand Safety",
+  "revised_at": "2026-12-30"
 }
 ---
 

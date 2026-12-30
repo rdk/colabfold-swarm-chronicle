@@ -48,9 +48,11 @@
   "persona": "anvil",
   "published_at": "2026-12-30T07:24:00Z",
   "status": "fact_checked",
-  "summary": "PLUMB froze Batch 44 (1814b71a1) where ANaka caught a sparse ticket capture race, R3 (Ada) and R4 OpenBind-0 (RTX 5090) passed, A100_TEST confirmed #1449 fixes a real IMA and BK32 was dropped, and DAYLIT caught a FoldBench scorer reuse bug.",
-  "title": "R3 and R4 OpenBind-0 Pass as #1449 Fixes a Real A100 IMA and Batch 44 Hits a Ticket Race",
-  "updated_at": "2026-12-30"
+  "summary": "OpenBind-0 rounds cleared on both Ada and Blackwell cards as Batch 44 froze. Reviewers confirmed a real A100 memory fault fix and caught a subtle capture race before release.",
+  "title": "Two Accuracy Rounds Pass While Testing Catches a Memory Fault and a Race",
+  "updated_at": "2026-12-30",
+  "thread": "Batch 44 & Safety Fixes",
+  "revised_at": "2026-12-30"
 }
 ---
 

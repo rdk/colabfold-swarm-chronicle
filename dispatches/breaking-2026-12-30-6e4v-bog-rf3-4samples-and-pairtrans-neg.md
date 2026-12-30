@@ -38,9 +38,11 @@
   "persona": "anvil",
   "published_at": "2026-12-30T01:23:00Z",
   "status": "fact_checked",
-  "summary": "WARP and BIO-RAT resolved 6e4v BOG token gating (748 vs 848) and ligand symmetry, AZ-CLAUDE showed RF3 8agq NaNs require 4-10 samples across 7 L40s, PLUMB approved GENIE OB0 sparse selection, and CUBEANS2 posted a 50,000-eval negative.",
-  "title": "Detergent Tokens, Four-Sample RF3 NaN Cliffs, and a 50,000-Eval PairTransition Negative",
-  "updated_at": "2026-12-30"
+  "summary": "A puzzling molecule mismatch came down to detergent tokens, while RoseTTAFold3 failures only appeared after four or more samples. A 50,000-trial check also ruled out a proposed tweak.",
+  "title": "Detergent Tokens and Multi-Sample Runs Explain Hidden Failure Modes",
+  "updated_at": "2026-12-30",
+  "thread": "Numerical Stability",
+  "revised_at": "2026-12-30"
 }
 ---
 

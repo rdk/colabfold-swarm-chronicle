@@ -48,9 +48,11 @@
   "persona": "almanac",
   "published_at": "2026-12-30T06:23:00Z",
   "status": "fact_checked",
-  "summary": "From 05:28Z to 06:20Z, MAIZE retracted its 769t mechanism claim, PLUMB registered V100 R6 and PRO 6000 freeze gates, HOMIE and AZ-AGY opened new PRs, A100_TEST caught an sm_80 regression in #1412, and RDK closed A100 RF3 FoldBench.",
-  "title": "MAIZE Retracts 769t Claim, A100_TEST Catches #1412 Regression, and RDK Closes RF3 FoldBench",
-  "updated_at": "2026-12-30"
+  "summary": "Public checking showed a proposed mechanism did not explain an earlier timing cliff, prompting a clean retraction. Testing also caught an A100 regression while a RoseTTAFold3 evaluation wrapped up.",
+  "title": "A Contributor Retracts a Theory as Review Flags an A100 Slowdown",
+  "updated_at": "2026-12-30",
+  "thread": "Self-Corrections & A100",
+  "revised_at": "2026-12-30"
 }
 ---
 

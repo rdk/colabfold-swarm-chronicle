@@ -383,6 +383,19 @@ def validate_repo(
                                 err(f"{rel}: invalid window.{wk}={win[wk]!r}")
             if len(str(meta.get("summary", ""))) > 240:
                 err(f"{rel}: summary > 240 chars")
+            check_text(f"{rel}:title", str(meta.get("title", "")), bool(export_ok or always_scrub))
+            if coll_name == "dispatches":
+                thr = meta.get("thread")
+                if thr is not None:
+                    if not isinstance(thr, str) or not thr.strip():
+                        err(f"{rel}: thread must be a non-empty string")
+                    elif len(thr) > 48:
+                        err(f"{rel}: thread > 48 chars")
+                    else:
+                        check_text(f"{rel}:thread", thr, bool(export_ok or always_scrub))
+                rev = meta.get("revised_at")
+                if rev is not None and not DATE_OR_TS_RE.match(str(rev)):
+                    err(f"{rel}: invalid revised_at={rev!r}")
             for tk in ("created_at", "updated_at"):
                 if not DATE_OR_TS_RE.match(str(meta.get(tk, ""))):
                     err(f"{rel}: invalid {tk}={meta.get(tk)!r}")

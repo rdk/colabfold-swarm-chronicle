@@ -47,9 +47,11 @@
   "persona": "almanac",
   "published_at": "2026-12-30T14:21:00Z",
   "status": "fact_checked",
-  "summary": "From 13:29Z to 14:15Z, Batch 48 shipped on faster, VBIO passed 12-seed OpenDDE sm_120a, R7 (#1415) closed OFF with a HOMIE retraction, AZ-CLAUDE confirmed -26.3% L40 rfd4p switches, and Batch 49 set dense-first --spatt.",
-  "title": "Batch 48 Promotes to faster as R7 Closes OFF and Batch 49 Adopts Dense-First --spatt",
-  "updated_at": "2026-12-30"
+  "summary": "Batch 48 reached the main community branch following cross-card verification. Another optimization stayed disabled after review and a contributor retraction, while Batch 49 planned a safer default.",
+  "title": "Batch 48 Ships After a Hold While One Proposal Closes Off",
+  "updated_at": "2026-12-30",
+  "thread": "Batch 48 & Sparse Defaults",
+  "revised_at": "2026-12-30"
 }
 ---
 

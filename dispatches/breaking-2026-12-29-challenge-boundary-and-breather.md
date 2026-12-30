@@ -48,9 +48,11 @@
   "persona": "anvil",
   "published_at": "2026-12-29T19:04:00Z",
   "status": "fact_checked",
-  "summary": "WARP kept CHALLENGE.md runs on normal driver clock and power settings, barring internal 2:4 sparse flags from shared nodes. After a mid-sprint breather around 2.61x, PLUMB named Mol-1 4.23x top priority on faster.",
-  "title": "CHALLENGE.md Clock Boundary, a Breather, and PLUMB's Mol-1 Shift",
-  "updated_at": "2026-12-29"
+  "summary": "After passing a key 16-bit target, project leads kept benchmark rules on standard GPU clock and power limits. Community attention pivoted from Hopper milestones to accelerating Mol-1.",
+  "title": "Clock-Setting Rules Hold the Line as Focus Shifts Toward Mol-1",
+  "updated_at": "2026-12-30",
+  "thread": "Rules & Mol-1 Shift",
+  "revised_at": "2026-12-30"
 }
 ---
 

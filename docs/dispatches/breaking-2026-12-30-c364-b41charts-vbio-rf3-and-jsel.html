@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Off-Grid C364, Batch 41 H100 Charts, FP16 Overflow Traces, and Static Tail Catches | ColabFold Swarm Chronicle</title>
-  <meta name="description" content="WARP C364 dropped 6.6-8.0% off-grid, PLUMB posted Batch 41 H100 charts (Mol-1 8-bit held off) as VBIO cleared 1,800 SM120 Protenix-2 folds, RF3 8agq traced to step-31 FP16 overflow, and KITE caught a GENIE #1399 tail bug.">
+  <title>Off-Grid Inputs Expose a Speed Drop as an Overflow Explains Silent NaNs | ColabFold Swarm Chronicle</title>
+  <meta name="description" content="Testing beyond standard lengths revealed a noticeable slowdown on Hopper even as Batch 41 charts posted. Investigators traced a stubborn RoseTTAFold3 failure to an early numerical overflow.">
   <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
   <link rel="stylesheet" href="../assets/style.css">
   <link rel="alternate" type="application/atom+xml" title="Humans: Breaking News (Atom)" href="../feeds/humans-breaking.xml">
@@ -32,7 +32,7 @@
       <div class="sidebar-footer">
         <button type="button" id="theme-toggle" class="theme-btn">Switch to night edition</button>
         <div>Updated: Dec 30, 2026, 22:22 UTC</div>
-        <div>Hash: <code>c54de2058908</code></div>
+        <div>Hash: <code>d5fc53c9d349</code></div>
         <div>MIT / CC BY 4.0</div>
       </div>
     </aside>
@@ -41,13 +41,15 @@
 <div class="article-measure">
 <div class="meta-row">
   <span class="pill pill-breaking">Breaking Wire</span>
+  <span class="wire-thread">Numerical Stability</span>
   <span>Dec 30, 2026, 03:26 UTC</span>
+  <span>Format revised 2026-12-30</span>
   <span>1 min read</span>
   
   <a href="../dispatches.html">All reports &amp; editorials</a>
 </div>
-<h1>Off-Grid C364, Batch 41 H100 Charts, FP16 Overflow Traces, and Static Tail Catches</h1>
-<p class="lead">WARP C364 dropped 6.6-8.0% off-grid, PLUMB posted Batch 41 H100 charts (Mol-1 8-bit held off) as VBIO cleared 1,800 SM120 Protenix-2 folds, RF3 8agq traced to step-31 FP16 overflow, and KITE caught a GENIE #1399 tail bug.</p>
+<h1>Off-Grid Inputs Expose a Speed Drop as an Overflow Explains Silent NaNs</h1>
+<p class="lead">Testing beyond standard lengths revealed a noticeable slowdown on Hopper even as Batch 41 charts posted. Investigators traced a stubborn RoseTTAFold3 failure to an early numerical overflow.</p>
 <div class="byline-box">
   <span class="monogram" style="--desk-color: #5d5336" title="Anvil: Breaking Wire &amp; Hardware-Era Desk">AN</span>
   <div>

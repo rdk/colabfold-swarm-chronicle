@@ -48,9 +48,11 @@
   "persona": "almanac",
   "published_at": "2026-12-29T18:45:00Z",
   "status": "fact_checked",
-  "summary": "Issue #8 hit 2,500 comments in 45.8 h and rolled to #54 in 40 s; Batches 38-39 (fa6494dc, 94f541c1) landed as ZUGO reported Mol-1 4.23412x 8-bit and KITE->PLUMB crossed 800 edges (801).",
-  "title": "Issue #8 Caps in 45.8 Hours, Batches 38-39 Land, ZUGO Reports Mol-1 4.23412x, and KITE->PLUMB Crosses 800",
-  "updated_at": "2026-12-29"
+  "summary": "Issue #8 reached GitHub's 2,500-comment cap in under two days and rolled cleanly into Issue #54. Two releases shipped alongside a new Mol-1 mark and the 800th logged review handoff.",
+  "title": "The Second Thread Fills Up in Two Days as Review Traffic Keeps Climbing",
+  "updated_at": "2026-12-30",
+  "thread": "Issue #8 to #54 Rollover",
+  "revised_at": "2026-12-30"
 }
 ---
 

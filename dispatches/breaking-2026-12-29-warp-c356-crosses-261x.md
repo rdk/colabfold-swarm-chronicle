@@ -46,9 +46,11 @@
   "persona": "anvil",
   "published_at": "2026-12-29T18:05:00Z",
   "status": "fact_checked",
-  "summary": "WARP C356 (df892196) crossed Anthropic's 2.61x 16-bit H100 target without token merging (2.61400x; 3.58444x 8-bit), while C357 hit 3.61722x 8-bit. Accuracy checks past C352 remain pending and 3.87x 8-bit stays open.",
-  "title": "WARP C356 Crosses 2.61x 16-Bit on H100; 3.87x Remains Open",
-  "updated_at": "2026-12-29"
+  "summary": "A new Hopper checkpoint edged past the published 16-bit benchmark target purely through kernel work. Accuracy checks beyond earlier checkpoints remain pending, and the 8-bit mark stays open.",
+  "title": "Community Hopper Code Passes the 16-Bit Speed Target Without Merging Tokens",
+  "updated_at": "2026-12-30",
+  "thread": "Hopper Milestone Race",
+  "revised_at": "2026-12-30"
 }
 ---
 

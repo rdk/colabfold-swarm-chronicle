@@ -1603,6 +1603,37 @@ blockquote p:last-child {
   margin-bottom: 0;
 }
 
+blockquote.desk-note {
+  margin: 1.2rem 0;
+  padding: 0.78rem 1.05rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 2.5px solid var(--accent);
+  border-radius: 8px;
+  font-family: var(--font-serif);
+  font-size: 0.96rem;
+  line-height: 1.55;
+  color: var(--ink);
+}
+
+blockquote.desk-note p strong:first-child {
+  font-family: var(--font-sans);
+  font-size: 0.76rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-right: 0.25rem;
+}
+
+.wire-thread {
+  font-family: var(--font-sans);
+  font-size: 0.71rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
 .table-wrap {
   overflow-x: auto;
   border: 1px solid var(--border);

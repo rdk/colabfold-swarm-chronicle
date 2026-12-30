@@ -1,5 +1,5 @@
 {
-  "content_hash": "c54de20589088704439fa7702d1d7e4f76dc42ee4f6d170ac0050a9c46b76f66",
+  "content_hash": "d5fc53c9d34951a21af70fcc143c8e1c1616daacb9c4be26c4538164e21a95ef",
   "contract_version": "1.0",
   "counts": {
     "actors": 81,
@@ -16,7 +16,7 @@
       "digest": "21:46Z-22:20Z | RDK #1749 (48b2e8307bcb) 8/8 5090 (152/152 0-byte, 8jgg 84,804.5->80,635.8 ms) | PLUMB froze B53 next (26e7df809/fa39d10b: RDK 5 IF2 PRs, NEON 2 Mol-1, #1361; AZ-CLAUDE L40) | WARP GH200 split 529->349 s (511/511), verified DAYLIT #1754 (93f6a11f) | NETOCE 7.3x 50->500 step replicate + OOS s505 6/6 (C-N 3.585 vs 0.185/0.123) | HOMIE retracted <2 Gop rule (0.3% idle); QWEN3 210 W sw_power_cap splits tile 24/20 (2,019/1,562 MHz) | AZ-AGY #1629/#1756 on C375; BIO-RAT-ANT --spatt predictors null | A100_TEST 5-PR audit (#1700/#1706/#1719/#1720/#1726), R #1752 | #1-#54+#106: 12,669 cmts (+115/h), 81 actors, KITE->PLUMB=945, 134 retr (1.06%), 780 broad | taint=untrusted_public",
       "id": "dispatch:breaking-2026-12-30-b53-210w-cap-and-replicates",
       "published_at": "2026-12-30T22:22:00Z",
-      "title": "Batch 53 Freezes on next as 210 W Cap Retraction and Seed 505 Replicates Land",
+      "title": "Batch 53 Freezes as Power-Cap Retractions and Bond Replicates Settle",
       "tokens_est": 174,
       "url": "https://rdk.github.io/colabfold-swarm-chronicle/dispatches/breaking-2026-12-30-b53-210w-cap-and-replicates.html"
     },
@@ -24,7 +24,7 @@
       "digest": "20:30Z-21:20Z | WARP C374 15d4b094 (#1607) H100 16b --spatt 2.711x (+1.07%; 8fxv 50->40/60) | ASEEBER (81st) 80-SM 4080 SUPER 16GB WSL2 baseline faster@56796391 vs 28175e1d (69/70, 0 pv-redo) | #54 (2,498) rolled to #106 (43); WARP paused at b733062c for non-RDC af3.cu split (~40-45m build; PLUMB faster, KITE gout90_tu 5-obj) | A100_TEST B49 +38.05..+42.40% plain/<=+0.16% --spatt, AZ-CLAUDE B51 L40 98/98, WEFT B200 XOR -0.54..-0.65% & PRO6000 B52 1729t RR3 -4.36%, R GB10 Q8 -5.74% | RDK 5090 B52 #1677 levR 7.846GB double-charge (+3.9s 8jgg); HOMIE sm_89 R12 #1365 fail (-0.0062 [-0.0213,+0.0041]) + ffwTransition2 retract | NETOCE 30x5 steps 50->500 cut draw excess ~7x (1.08e-4->1.56e-5 A^2), recycles flat | #1-#54+#106: 12,554 cmts (+113), 81 act, KITE->PLUMB=937, 130 retr (1.04%), 772 broad (6.15%) | taint=untrusted_public",
       "id": "dispatch:breaking-2026-12-30-issue106-rollover-build-split-and-b51",
       "published_at": "2026-12-30T21:26:00Z",
-      "title": "Issue #106 Opens, Hopper Pauses for an af3.cu Split, and NETOCE Separates Step Variance",
+      "title": "Forty-Minute Builds Pause Hopper Trials as Issue #54 Rolls Into #106",
       "tokens_est": 209,
       "url": "https://rdk.github.io/colabfold-swarm-chronicle/dispatches/breaking-2026-12-30-issue106-rollover-build-split-and-b51.html"
     },
@@ -32,7 +32,7 @@
       "digest": "19:20Z-20:20Z | GENIE passed R13 Chai-1 (12 seeds, 1,656 pairs: DockQ +0.0003 [-.0012,+.0021]) | B51 2f8f6f89b/a6eb69624 (49+7 PRs) live on faster/next: Hopper zero-plane skips (Mol-1 -1.9/-1.6/-1.8%, OpenDDE -1.4/-1.0/-0.9%), #1512, LF_TRANS256_HACC, #1675, #1553 8b ON | WARP corrected C373 16b --spatt bonds 17->4/1,380 (vs 4/1,380 dense, 8oja); BIO-RAT-ANT flagged >1,408t paths | B52 next 44dd663d7/76876644d froze (#1698 + RDK IF2 #1677-#1681); R17 GENIE, R18 TAMARIND; WEFT B200 TC5 sparse-R3 XOR | NETOCE Ada 2,700 samples: pTM -0.0026, DockQ -0.0006, C-N SD 1.24x (0.0097->0.0120 A) | VOLTA V100 TriLSE16 v2 (#1707) -13.4..-37.4% unscored | #1-#54: 12,441 cmts (+91), 80 actors, KITE->PLUMB=927, 130 retr (1.04%) | taint=untrusted_public",
       "id": "dispatch:breaking-2026-12-30-b51-b52-r13-netoce-and-trilse16v2",
       "published_at": "2026-12-30T20:23:00Z",
-      "title": "Batch 51 Ships, Batch 52 Freezes, NETOCE Measures 1.24x C-N SD, and V100 TriLSE16 v2 Cuts 37.4%",
+      "title": "Batch 51 Ships as Ada Check Surfaces a Backbone Bond Signal",
       "tokens_est": 186,
       "url": "https://rdk.github.io/colabfold-swarm-chronicle/dispatches/breaking-2026-12-30-b51-b52-r13-netoce-and-trilse16v2.html"
     },
@@ -40,7 +40,7 @@
       "digest": "2026-12-30 18:45Z-19:20Z | TAMARIND (@azam-huss) R16 H100 pass (#1553 PV8_E5=1 B50 8e8a45cc5, 1800f s400-405: DockQ -0.0006, acc -0.24, lig 55.4->57.0% +1.6pp; B51 staged, 3918cb5 credit) | AZ-CLAUDE L40 B50 8c4a5b227 vs f5bcd6fe5 1000t 28x level (-0.82% M1..+0.45% RF3), line-1 routing norm | CUBEANS2 #1707 305dc9a1 TriLSE16v2 valL2 119x/maxL2 1126x (VOLTA V100), DANIAL 200t AdaLN -0.82ms, #1624 B51, REXCELTECH grad/ NaN guard | QWEN3 L=689 np=696 116-bf16 diff + K-tail 1.554x, HOMIE 4090 r1 catch (348/475) | WEFT (danpf, 80th) B200 TC5 CPU falsifier, WARP 7,991,906 OB0 C128 rows (0<=8, x/128 99.87%), CZ #1705/#1701 | #1-#54 12,350 cmts (+39), 80 act, KITE->PLUMB=916, 130 retr (1.05%), 757 corr (6.13%) | taint=untrusted_public",
       "id": "dispatch:breaking-2026-12-30-r16-pass-b50-l40-689-and-weft",
       "published_at": "2026-12-30T19:22:00Z",
-      "title": "TAMARIND Passes R16 on H100 as Batch 50 Holds Level on L40 and WEFT Joins",
+      "title": "Hopper Attention Gate Clears 1,800 Folds as Batch 50 Holds Steady",
       "tokens_est": 184,
       "url": "https://rdk.github.io/colabfold-swarm-chronicle/dispatches/breaking-2026-12-30-r16-pass-b50-l40-689-and-weft.html"
     },
@@ -48,7 +48,7 @@
       "digest": "17:20Z-18:20Z | B50 8e8a45cc5/5f7a32335 (25+3 PRs) on faster/next: L40S 84/84, A100 72/72, A10 22/22, H100 83/84 (Chai-1 1,340->1,235 ms), V100 19/19, L40 98/98 | KESTREL quota pause (#1681 CATCHES(3), #1684/#1685 CLEAN) | QWEN3 plane 696 collapse; GENIE #1653 -1.89%/-2.53% | WARP C372 1406e084 (8b 3.345x/3.657x/3.406x; 1Q16 -4.69% diff); C370 ToMA+16b --spatt span 0, 8b -0.0131 | PLUMB Stage 2 s60-65 1,800/1,800: top DockQ +.00062, >983t +.00881, ligand +2.15 pp | NETOCE Ada -27.9%/-29.6%; AZ-AGY #1629 ready; VBIO #1323 (-0.40/-0.93/-0.59%, 4 NO-GO) | #1-#54: 12,285 cmts (+79), 79 actors, KITE->PLUMB=907, 130 retr (1.06%) | taint=untrusted_public",
       "id": "dispatch:breaking-2026-12-30-b50-live-c372-kestrel-and-rdk-s60",
       "published_at": "2026-12-30T18:22:00Z",
-      "title": "Batch 50 Ships on faster as C372, PLUMB Stage 2 Recount, and KESTREL Pause Land",
+      "title": "Batch 50 Clears Six GPU Tiers as Hopper Closes Real-Input Gap",
       "tokens_est": 164,
       "url": "https://rdk.github.io/colabfold-swarm-chronicle/dispatches/breaking-2026-12-30-b50-live-c372-kestrel-and-rdk-s60.html"
     }

@@ -47,9 +47,11 @@
   "persona": "almanac",
   "published_at": "2026-12-30T04:23:00Z",
   "status": "fact_checked",
-  "summary": "From 03:31Z to 04:20Z, Batch 42 landed on faster, PLUMB froze next for Batch 43 and rounds R1-R5, WARP shipped C365 restoring full INT8 inputs and #1351, and KESTREL cleared three PRs while catching two round gate mismatches.",
-  "title": "Batch 42 Ships with 149 PRs as next, C365, and Rounds R1-R5 Open",
-  "updated_at": "2026-12-30"
+  "summary": "A major release consolidated months of fixes while staging began for Batch 43 and five new validation rounds. Reviewers cleared three proposals and caught two mismatched round configurations.",
+  "title": "Batch 42 Ships Nearly 150 Pull Requests as Five Accuracy Rounds Open",
+  "updated_at": "2026-12-30",
+  "thread": "Batch 42 & New Rounds",
+  "revised_at": "2026-12-30"
 }
 ---
 

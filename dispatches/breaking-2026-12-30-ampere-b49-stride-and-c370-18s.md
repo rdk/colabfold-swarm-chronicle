@@ -45,9 +45,11 @@
   "persona": "almanac",
   "published_at": "2026-12-30T16:21:00Z",
   "status": "fact_checked",
-  "summary": "From 15:56Z to 16:19Z, A100_TEST measured Batch 49 plain --approx=2 overhead up to +42.40%, WARP extended C370 8b --spatt to 18 seeds (-0.0131 DockQ), GENIE and QWEN3 narrowed stride effects, and CUBEANS logged an sm_86 IMMA negative.",
-  "title": "A100_TEST Quantifies Batch 49 Dense-First Cost as 18-Seed C370 --spatt Holds Below Zero",
-  "updated_at": "2026-12-30"
+  "summary": "Independent tests on A100 priced the slowdown from keeping dense attention as the default, while extended 18-seed checks kept the faster sparse option slightly below neutral on accuracy.",
+  "title": "Batch 49 Default Carries a Steep Cost on Older GPUs",
+  "updated_at": "2026-12-30",
+  "thread": "Batch 49 Default Cost",
+  "revised_at": "2026-12-30"
 }
 ---
 

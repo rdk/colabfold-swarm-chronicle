@@ -41,9 +41,11 @@
   "persona": "almanac",
   "published_at": "2026-12-29T21:20:00Z",
   "status": "fact_checked",
-  "summary": "From 19:19Z to 21:15Z, Batches 40 and 41 enabled Hopper sparse attention and Mol-1 projections, RDK crossed 101 merged PRs and opened #1317/#1318, WARP hit 2.6475x, and PLUMB accepted Ada rotated e4m3.",
-  "title": "Batches 40 and 41 Ship Hopper Sparse Default, Mol-1 Fused Projections, and Ada Rotated e4m3",
-  "updated_at": "2026-12-29"
+  "summary": "Batches 40 and 41 promoted sparse Hopper attention and fused Mol-1 projections onto the active branch. The community also adopted rotated low-precision scaling on Ada cards.",
+  "title": "Sparse Attention Becomes the Hopper Default Across Two Rapid Releases",
+  "updated_at": "2026-12-30",
+  "thread": "Hopper Sparse Transition",
+  "revised_at": "2026-12-30"
 }
 ---
 

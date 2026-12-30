@@ -1,6 +1,20 @@
 {
-  "schema_version": "1.5",
+  "schema_version": "1.6",
   "disclosure": "All five bylines below (Almanac, Ledger, Caliper, Anvil, and Folio) are house editorial column monikers created for ColabFold Swarm Chronicle. Each desk follows a distinct historical craft focus without impersonating or claiming affiliation with any real person.",
+  "breaking_wire_policy": {
+    "title_max_chars": 85,
+    "title_rules": "Plain English causal story (max ~12 words); zero commit SHAs, macro flags, CLI flags, or PR lists.",
+    "summary_max_chars": 210,
+    "summary_rules": "One or two calm plain-English sentences saying what changed, why it matters, and how it connects to the ongoing story; at most 1-2 plain numbers, zero SHAs or macros.",
+    "thread_max_chars": 48,
+    "anatomy": [
+      "Part I (Narrative Lead, ~130-170 words, 2 paragraphs, no heading): calm prose translating kernel shifts into physical and operational terms, linking back to preceding [[dispatch:...]], [[event:...]], or [[arc:...]] coverage.",
+      "Optional signed Desk note (> **Desk note (Name):** ..., <= 40 words, roughly 1 in 2 to 1 in 3 wires): first-person observation or open answerable question without hype or predictions.",
+      "Part II (## Technical Ledger, ~110-150 words, 4-6 concise bullets): exact PR numbers, commit SHAs, flags, confidence intervals, hardware/token shapes, inline [[event:...]] citations, and corpus pulse."
+    ],
+    "guest_bylines": "Almanac and Anvil anchor the hourly Breaking Wire. Ledger and Caliper may take occasional guest wires when the lead story is itself a review dispute, retraction wave, or measurement correction.",
+    "machine_digest": "Unchanged compact agent_digest (~150-220 tokens) served in feeds/agents-breaking.{xml,json} and inside the collapsed Agent Structured Digest box."
+  },
   "rotation_order": [
     "almanac",
     "ledger",
