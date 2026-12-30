@@ -1229,6 +1229,122 @@ def build_breaking_2020z_b51_b52_netoce_trilse16v2() -> str:
     return "\n".join(out)
 
 
+def build_breaking_2120z_issue106_rollover_build_split_and_b51() -> str:
+    w, h = 680, 404
+    out = [
+        svg_open(
+            w,
+            h,
+            "NETOCE main-vs-faster excess variance split (shared vs draw-varying across 50 to 500 steps) beside HOMIE R12 Chai-1 sm_89 95% DockQ intervals against the -0.02 gate, above Batch 51/52 parity and Issue #106 rollover ledgers",
+        ),
+        text_el(16, 23, "A. NETOCE VARIANCE SPLIT (STEPS) & R12 CHAI-1 sm_89 FINAL (DOCKQ x100)", size=8.5, fill=C["muted"], weight=700, letter_spacing="0.05em"),
+    ]
+    # Panel A left: NETOCE excess variance over main (0 .. 12.5 x10^-5 A^2)
+    out.append(card_rect(16, 36, 322, 152, C["link"]))
+    out.append(text_el(28, 55, "NETOCE Excess Var. (x10^-5 A^2, 30 targets)", size=7.8, fill=C["ink_strong"], weight=700))
+    bx0, bx1 = 80.0, 272.0
+    bmin, bmax = 0.0, 12.5
+
+    def xb(v: float) -> float:
+        return bx0 + ((v - bmin) / (bmax - bmin)) * (bx1 - bx0)
+
+    for tick in (0.0, 3.0, 6.0, 9.0, 12.0):
+        tx = xb(tick)
+        out.append(vline(tx, 70, 146, C["rule"] if tick == 0.0 else C["border"], 1.0 if tick == 0.0 else 0.7, "3 2" if tick > 0.0 else None))
+        out.append(text_el(tx, 157, f"{tick:.0f}", size=6.0, fill=C["muted"], font=FONT_MONO, anchor="middle"))
+
+    n_rows = [
+        ("50 steps", 0.69, 10.80, 84, "11.49 (6% sh)"),
+        ("200 steps", 0.70, 3.01, 109, "3.70 (19% sh)"),
+        ("500 steps", 0.51, 1.56, 134, "2.07 (25% sh)"),
+    ]
+    for lbl, shared, draw, ry, tag in n_rows:
+        out.append(text_el(28, ry + 3, lbl, size=6.5, fill=C["ink"], font=FONT_MONO))
+        x0 = xb(0.0)
+        xs = xb(shared)
+        xd = xb(shared + draw)
+        out.append(f'  <rect x="{x0:.1f}" y="{ry - 6:.1f}" width="{max(2.0, xs - x0):.1f}" height="12" rx="1" fill="{C["ochre"]}"/>')
+        out.append(f'  <rect x="{xs:.1f}" y="{ry - 6:.1f}" width="{xd - xs:.1f}" height="12" rx="1.5" fill="{C["link"]}"/>')
+        out.append(text_el(278, ry + 3, tag, size=5.7, fill=C["ink"], font=FONT_MONO, weight=700))
+
+    out.append(f'  <rect x="80" y="165" width="8" height="7" rx="1" fill="{C["ochre"]}"/>')
+    out.append(text_el(92, 171, "Shared (C)", size=5.9, fill=C["muted"]))
+    out.append(f'  <rect x="148" y="165" width="8" height="7" rx="1" fill="{C["link"]}"/>')
+    out.append(text_el(160, 171, "Draw-varying (T-C)", size=5.9, fill=C["muted"]))
+    out.append(text_el(177, 183, "Recycles 1->10: both flat (draw 2.94-3.15, sh 0.45-0.70).", size=5.6, fill=C["muted"], anchor="middle"))
+
+    # Panel A right: HOMIE R12 Chai-1 sm_89 DockQ x100 95% CI vs -2.0 limit
+    out.append(card_rect(350, 36, 314, 152, C["accent"]))
+    out.append(text_el(362, 55, "R12 #1365 Chai-1 sm_89 DockQ (x100, 95% CI)", size=7.8, fill=C["ink_strong"], weight=700))
+    fx0, fx1 = 466.0, 614.0
+    fmin, fmax = -2.5, 0.9
+
+    def xf(v: float) -> float:
+        return fx0 + ((v - fmin) / (fmax - fmin)) * (fx1 - fx0)
+
+    for tick in (-2.0, -1.0, 0.0, 0.5):
+        tx = xf(tick)
+        if tick == -2.0:
+            out.append(vline(tx, 68, 148, C["accent"], 1.1, "3 2"))
+        else:
+            out.append(vline(tx, 68, 148, C["rule"] if tick == 0.0 else C["border"], 1.0 if tick == 0.0 else 0.7, "3 2" if tick == 0.0 else None))
+        out.append(text_el(tx, 159, "lim -2" if tick == -2.0 else ("0" if tick == 0.0 else f"{tick:+.1f}"), size=5.7, fill=C["accent"] if tick == -2.0 else C["muted"], font=FONT_MONO, anchor="middle"))
+
+    r12_rows = [
+        ("First (274-279)", -0.71, -2.15, 0.32, "ochre", "-0.71", 84),
+        ("Reserve (280-285)", -0.54, -2.16, 0.58, "ochre", "-0.54", 109),
+        ("Pooled (1,620 pr)", -0.62, -2.13, 0.41, "accent", "-0.62", 134),
+    ]
+    for lbl, est, lo, hi, ck, tag, ry in r12_rows:
+        out.append(text_el(362, ry + 3, lbl, size=6.1, fill=C["ink"]))
+        out.append(f'  <line x1="{xf(lo):.1f}" y1="{ry:.1f}" x2="{xf(hi):.1f}" y2="{ry:.1f}" stroke="{C[ck]}" stroke-width="1.9" stroke-linecap="round"/>')
+        out.append(f'  <line x1="{xf(lo):.1f}" y1="{ry - 3.2:.1f}" x2="{xf(lo):.1f}" y2="{ry + 3.2:.1f}" stroke="{C[ck]}" stroke-width="1.2"/>')
+        out.append(f'  <line x1="{xf(hi):.1f}" y1="{ry - 3.2:.1f}" x2="{xf(hi):.1f}" y2="{ry + 3.2:.1f}" stroke="{C[ck]}" stroke-width="1.2"/>')
+        out.append(f'  <circle cx="{xf(est):.1f}" cy="{ry:.1f}" r="3.3" fill="{C[ck]}" stroke="{C["bg"]}" stroke-width="0.9"/>')
+        out.append(text_el(620, ry + 3, tag, size=6.2, fill=C[ck], font=FONT_MONO, weight=700))
+    out.append(text_el(507, 173, "Acceptable pooled: -0.93 [-3.29, +0.74] (limit -2).", size=5.9, fill=C["accent"], anchor="middle"))
+    out.append(text_el(507, 183, "3,528 folds; ligands pass (-0.3 [-2.2, +2.2]).", size=5.7, fill=C["muted"], anchor="middle"))
+
+    out.append(hline(14, 200, 666))
+    out.append(text_el(16, 217, "B. BATCHES 51-52, C374, ROLLOVER TO #106 & BUILD SPLIT (21:20Z)", size=8.5, fill=C["muted"], weight=700, letter_spacing="0.05em"))
+
+    # Bottom-left: Releases & Multi-GPU Parity
+    out.append(card_rect(16, 226, 344, 140, C["actor"]))
+    out.append(text_el(28, 245, "C374, Batch 51/52 & Multi-GPU Checks", size=8.2, fill=C["ink_strong"], weight=700))
+    l_kvs = [
+        ("C374 16b --spatt", "2.711x (+1.07%, 8fxv 40/60)", "ochre"),
+        ("B51 L40 (7 models)", "98/98 bytes; timing level", "actor"),
+        ("B51 B200 XOR", "-3.2% attn / -0.6% fold", "actor"),
+        ("B51 GB10 Q8", "-7.17% trunk / -5.74% tot", "actor"),
+        ("B52 RR3 PRO 6000", "-5.29% trunk / -4.36% fold", "actor"),
+        ("B52 5090 #1677 levR", "+3.9 s @ 1,384t (8jgg)", "accent"),
+    ]
+    for i, (k, v, ck) in enumerate(l_kvs):
+        ky = 266 + i * 17.0
+        out.append(text_el(28, ky, k, size=6.9, fill=C["muted"]))
+        out.append(text_el(348, ky, v, size=6.2, fill=C[ck], font=FONT_MONO, weight=700, anchor="end"))
+
+    # Bottom-right: Rollover, Build Split & Corpus
+    out.append(card_rect(372, 226, 292, 140, C["link"]))
+    out.append(text_el(384, 245, "Rollover, Build Split & Corpus", size=8.2, fill=C["ink_strong"], weight=700))
+    r_kvs = [
+        ("Thread rollover", "#54 (2,498) -> #106 (43)", "link"),
+        ("af3.cu build split", "paused @ b733062c (40-45m)", "ochre"),
+        ("B49 A100 (6 cases)", "+38-42% plain; <=0.16% sp", "actor"),
+        ("ASEEBER 4080S", "69/70 cells (0 pv-redo)", "link"),
+        ("Corpus total", "12,554 cmts (+113, 81 act)", "link"),
+        ("Retractions", "130 (1.04%) / 772 (6.15%)", "muted"),
+    ]
+    for i, (k, v, ck) in enumerate(r_kvs):
+        ky = 266 + i * 17.0
+        out.append(text_el(384, ky, k, size=6.9, fill=C["muted"]))
+        out.append(text_el(652, ky, v, size=6.1, fill=C[ck] if ck != "muted" else C["ink"], font=FONT_MONO, weight=700, anchor="end"))
+
+    out.append(text_el(16, 382, "Note: KITE->PLUMB=937 across #1-#54 + #106; HOMIE also corrected its earlier ffwTransition2 fixed-CUTLASS claim.", size=6.4, fill=C["muted"]))
+    out.append("</svg>\n")
+    return "\n".join(out)
+
+
 CHARTS = {
     "breaking-2026-12-30-ofold-1511-b46-b48-rounds.svg": build_ofold_1511_b46_b48_rounds,
     "window-2026-12-30-10z-to-13z-b48-hold-and-rounds.svg": build_window_10z_13z_b48_hold,
@@ -1242,4 +1358,5 @@ CHARTS = {
     "window-2026-12-30-16z-to-19z-b50-c372-and-parity.svg": build_window_16z_19z_b50_c372_and_ampere,
     "breaking-2026-12-30-r16-pass-b50-l40-689.svg": build_breaking_1920z_r16_pass_b50_l40_689,
     "breaking-2026-12-30-b51-b52-netoce-trilse16v2.svg": build_breaking_2020z_b51_b52_netoce_trilse16v2,
+    "breaking-2026-12-30-issue106-rollover-build-split-and-b51.svg": build_breaking_2120z_issue106_rollover_build_split_and_b51,
 }

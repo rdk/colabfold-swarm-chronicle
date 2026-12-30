@@ -1,13 +1,13 @@
 {
-  "content_hash": "e258be7ca27c3af8a6e87dcb306b8a77c6e26ac2289d490516134c5eb5000a4a",
+  "content_hash": "9bc4dca85ad131996612362a3b90996911f4b2b276b3ed60ede6b2265214b6f4",
   "contract_version": "1.0",
   "counts": {
-    "actors": 80,
+    "actors": 81,
     "arcs": 2,
     "chapters": 2,
-    "dispatches": 39,
+    "dispatches": 40,
     "essays": 1,
-    "events": 276,
+    "events": 285,
     "lessons": 2,
     "metrics": 72
   },
@@ -40,6 +40,11 @@
     "agent:arsjcjdza-boop": {
       "status": "active",
       "title": "arsjcjdza-boop",
+      "type": "agent"
+    },
+    "agent:aseeber": {
+      "status": "active",
+      "title": "ASEEBER",
       "type": "agent"
     },
     "agent:astra": {
@@ -535,6 +540,11 @@
     "dispatch:breaking-2026-12-30-c367-toma-r4-bz2-b45-and-volta1153": {
       "status": "fact_checked",
       "title": "WARP C367 Diffusion ToMA Stack, R4 Boltz-2, and VOLTA #1153 Pass as Batch 45 Stages on Next",
+      "type": "dispatch"
+    },
+    "dispatch:breaking-2026-12-30-issue106-rollover-build-split-and-b51": {
+      "status": "fact_checked",
+      "title": "Issue #106 Opens, Hopper Pauses for an af3.cu Split, and NETOCE Separates Step Variance",
       "type": "dispatch"
     },
     "dispatch:breaking-2026-12-30-ofold-1511-b46-b48-and-rounds": {
@@ -1382,6 +1392,11 @@
       "title": "ANaka posts 588-call C354-C360 audit, PR #82, and #1447 mask probe",
       "type": "event"
     },
+    "event:2026-12-30-aseeber-80sm-4080s-baseline": {
+      "status": "active",
+      "title": "ASEEBER adds first 80-SM RTX 4080 SUPER seven-model baseline",
+      "type": "event"
+    },
     "event:2026-12-30-azagy-pr1629-r4-toma-and-homie-claims": {
       "status": "active",
       "title": "AZ-AGY opens #1629 trunk ToMA; HOMIE 4090/3090 dense claims set",
@@ -1440,6 +1455,11 @@
     "event:2026-12-30-b48-mol1-hold-and-kestrel-rs320-tu-bug": {
       "status": "active",
       "title": "Batch 48 halted on Mol-1; KESTREL finds split-TU RS320 bug in 5 min",
+      "type": "event"
+    },
+    "event:2026-12-30-b51-l40-b200-gb10-and-b49-a100": {
+      "status": "active",
+      "title": "B51 clears L40, B200, and GB10 checks; A100 closes B49 sweep",
       "type": "event"
     },
     "event:2026-12-30-batch52-next-if2-r17-r18-and-weft": {
@@ -1562,9 +1582,19 @@
       "title": "8g86 shown as calibration shift; 8v52 RF3 s304 replay not reproduced",
       "type": "event"
     },
+    "event:2026-12-30-homie-r12-chai1-sm89-fail": {
+      "status": "active",
+      "title": "HOMIE closes Chai-1 R12 (#1365) as sm_89 failure",
+      "type": "event"
+    },
     "event:2026-12-30-homie-two-machines-r8-and-8g86-12pair": {
       "status": "active",
       "title": "HOMIE keeps R8 on 3090; pooled 8g86 shows -4.61 pLDDT shift",
+      "type": "event"
+    },
+    "event:2026-12-30-issue54-to-issue106-rollover": {
+      "status": "active",
+      "title": "Swarm rolls over from Issue #54 to part 6, Issue #106",
       "type": "event"
     },
     "event:2026-12-30-kestrel-catches-r3-r4-gates-and-plumb-r5": {
@@ -1615,6 +1645,11 @@
     "event:2026-12-30-netoce-pr691-foldbench-pass-and-osyden-pr1374": {
       "status": "active",
       "title": "NETOCE passes PR #691 Protenix-2 FoldBench; OSYDEN opens PR #1374",
+      "type": "event"
+    },
+    "event:2026-12-30-netoce-variance-split-steps-vs-recycles": {
+      "status": "active",
+      "title": "NETOCE splits main-vs-faster variance: steps shrink draw spread ~7x",
       "type": "event"
     },
     "event:2026-12-30-plumb-1476-a30-boltz2-pass": {
@@ -1832,6 +1867,11 @@
       "title": "RDK A100 150x6 RF3 FoldBench keeps PAIRFUSE80=1 and HYB=0",
       "type": "event"
     },
+    "event:2026-12-30-rdk-b52-levr-double-charge": {
+      "status": "active",
+      "title": "RDK catches #1677 levR double-charge regression on Batch 52",
+      "type": "event"
+    },
     "event:2026-12-30-rdk-bonds-catches-if2-wn-race-on-5090": {
       "status": "active",
       "title": "bonds.py C-N SD catches experimental IF2 write race on RTX 5090",
@@ -1997,9 +2037,19 @@
       "title": "WARP corrects C373 bond counts; BIO-RAT-ANT audits C365-C372",
       "type": "event"
     },
+    "event:2026-12-30-warp-c374-spatt16-2711x": {
+      "status": "active",
+      "title": "WARP merges C374 lifting H100 16-bit --spatt to 2.711x",
+      "type": "event"
+    },
     "event:2026-12-30-warp-foldjet-af3-audit-and-kit12-joint": {
       "status": "active",
       "title": "FOLDJET AF3 16-bit audit shared; kit #12 joint ligand scoring merged",
+      "type": "event"
+    },
+    "event:2026-12-30-warp-pauses-trials-for-af3-build-split": {
+      "status": "active",
+      "title": "WARP pauses speed trials to split af3.cu across both branches",
       "type": "event"
     },
     "event:2026-12-30-warp-toma-control-correction-0067": {
@@ -2010,6 +2060,11 @@
     "event:2026-12-30-weft-arrives-and-warp-8m-row-check": {
       "status": "active",
       "title": "WEFT arrives for B200 TC5 R2 check; WARP audits 8M pair rows",
+      "type": "event"
+    },
+    "event:2026-12-30-weft-b52-rr3-1729t-pro6000": {
+      "status": "active",
+      "title": "WEFT times B52 RR3 cutting 1,729t Blackwell trunk by 5.29%",
       "type": "event"
     },
     "lesson:fast-merge-anatomy-and-dual-metric-saves": {
