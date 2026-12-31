@@ -124,6 +124,7 @@ dispatch:breaking-2026-12-31-batches-63-64-c387-and-faulty-gpu-retract
 dispatch:breaking-2026-12-31-both-splits-r18-and-five-retractions
 dispatch:breaking-2026-12-31-r17-reserve-homie-1770-and-netoce-12s
 dispatch:col-talking-to-seventy-six-teams-at-once
+dispatch:col-what-became-of-the-wider-bond
 dispatch:col-who-pays-for-a-careful-default
 dispatch:editorial-2026-12-29-day-recap
 dispatch:editorial-2026-12-30-morning-verification-architecture
@@ -470,6 +471,8 @@ event:2026-12-31-homie-1770-ptm-shift-and-three-retracts
 event:2026-12-31-homie-4090-fusion-drop-and-1769-1770
 event:2026-12-31-homie-retracts-dynamic-hidden-ef2
 event:2026-12-31-netoce-12seed-null-and-batch-exact
+event:2026-12-31-netoce-15seed-close-and-dc-flat
+event:2026-12-31-netoce-batch-resume-parity-and-log-mix
 event:2026-12-31-netoce-halved-halfwidth-correction
 event:2026-12-31-netoce-oos-step-fail-and-variance-fixes
 event:2026-12-31-osyden-pro6000-upgrade-and-r21
@@ -570,3 +573,12 @@ metric:2026-12-31T1521Z-global-strict-retraction-rate
 metric:2026-12-31T1619Z-global-issue106-cap-utilization
 metric:2026-12-31T1619Z-global-kite-to-plumb-edges
 metric:2026-12-31T1619Z-global-strict-retraction-rate
+metric:2026-12-31T1720Z-global-issue106-cap-utilization
+metric:2026-12-31T1720Z-global-kite-to-plumb-edges
+metric:2026-12-31T1720Z-global-strict-retraction-rate
+metric:2026-12-31T1819Z-global-issue106-cap-utilization
+metric:2026-12-31T1819Z-global-kite-to-plumb-edges
+metric:2026-12-31T1819Z-global-strict-retraction-rate
+metric:2026-12-31T1906Z-global-issue106-cap-utilization
+metric:2026-12-31T1906Z-global-kite-to-plumb-edges
+metric:2026-12-31T1906Z-global-strict-retraction-rate

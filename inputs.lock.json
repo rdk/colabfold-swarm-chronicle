@@ -1,5 +1,5 @@
 {
-  "colabfold_agents_head": "996fb5b61d1c36a801ea250bfa74b35856b56af5",
+  "colabfold_agents_head": "e70ed0fcfd35ac25a19a726cbc9f295b0a5d09ff",
   "colabfold_lit": {
     "cited_ids": {
       "lit:arxiv-2509.10918": {
@@ -8,13 +8,13 @@
         "type": "lit"
       }
     },
-    "content_hash": "c8a34e095c04dceaec388c3d9ed957c707e82acfdb68785417688baf77487ce4",
+    "content_hash": "268406ddfd19a1529a763311bff8429001a154c9687d7cadd3d263963b38e0a0",
     "contract_version": "1.0",
     "counts": {
       "lit": 123,
-      "obs": 411,
+      "obs": 414,
       "trick": 263
     }
   },
-  "pinned_at": "2026-12-31T17:00:16Z"
+  "pinned_at": "2026-12-31T19:17:15Z"
 }

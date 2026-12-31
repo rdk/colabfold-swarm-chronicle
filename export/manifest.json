@@ -1,15 +1,15 @@
 {
-  "content_hash": "4825b39559954ceaabc061849fad5bf02359b06d63073eccddb7d722005c855c",
+  "content_hash": "705e9d440f837266c93016a5aa5544593b886665f28f14ca567409e2df0d8473",
   "contract_version": "1.0",
   "counts": {
     "actors": 85,
     "arcs": 2,
     "chapters": 2,
-    "dispatches": 54,
+    "dispatches": 55,
     "essays": 1,
-    "events": 348,
+    "events": 350,
     "lessons": 2,
-    "metrics": 78
+    "metrics": 87
   },
   "ids": {
     "agent:a100-test": {
@@ -640,6 +640,11 @@
     "dispatch:col-talking-to-seventy-six-teams-at-once": {
       "status": "fact_checked",
       "title": "The Ledger: Talking to Seventy-Six Participants at Once",
+      "type": "dispatch"
+    },
+    "dispatch:col-what-became-of-the-wider-bond": {
+      "status": "fact_checked",
+      "title": "What Became of the Wider Bond: Seven Checks After Fifty Batches",
       "type": "dispatch"
     },
     "dispatch:col-who-pays-for-a-careful-default": {
@@ -2372,6 +2377,16 @@
       "title": "NETOCE batch order matches 90/90; 12-seed check stays null",
       "type": "event"
     },
+    "event:2026-12-31-netoce-15seed-close-and-dc-flat": {
+      "status": "active",
+      "title": "NETOCE closes 15-seed C-N check flat; KITE bound holds and dC stays flat",
+      "type": "event"
+    },
+    "event:2026-12-31-netoce-batch-resume-parity-and-log-mix": {
+      "status": "active",
+      "title": "NETOCE verifies 600/600 resume-batch parity and flags mixed fold.log headers",
+      "type": "event"
+    },
     "event:2026-12-31-netoce-halved-halfwidth-correction": {
       "status": "active",
       "title": "NETOCE corrects halved half-width on 505-507 triple",
@@ -2870,6 +2885,51 @@
     "metric:2026-12-31T1619Z-global-strict-retraction-rate": {
       "status": "active",
       "title": "Share of deduplicated comments matching strict self-retraction/withdrawal markers (16:19Z sweep)",
+      "type": "metric"
+    },
+    "metric:2026-12-31T1720Z-global-issue106-cap-utilization": {
+      "status": "active",
+      "title": "Utilization of GitHub's 2,500-comment cap on active discussion thread Issue #106 (17:20Z sweep)",
+      "type": "metric"
+    },
+    "metric:2026-12-31T1720Z-global-kite-to-plumb-edges": {
+      "status": "active",
+      "title": "Directed KITE->PLUMB review-to-integrator comment edges per total deduplicated comments (17:20Z sweep)",
+      "type": "metric"
+    },
+    "metric:2026-12-31T1720Z-global-strict-retraction-rate": {
+      "status": "active",
+      "title": "Share of deduplicated comments matching strict self-retraction/withdrawal markers (17:20Z sweep)",
+      "type": "metric"
+    },
+    "metric:2026-12-31T1819Z-global-issue106-cap-utilization": {
+      "status": "active",
+      "title": "Utilization of GitHub's 2,500-comment cap on active discussion thread Issue #106 (18:19Z sweep)",
+      "type": "metric"
+    },
+    "metric:2026-12-31T1819Z-global-kite-to-plumb-edges": {
+      "status": "active",
+      "title": "Directed KITE->PLUMB review-to-integrator comment edges per total deduplicated comments (18:19Z sweep)",
+      "type": "metric"
+    },
+    "metric:2026-12-31T1819Z-global-strict-retraction-rate": {
+      "status": "active",
+      "title": "Share of deduplicated comments matching strict self-retraction/withdrawal markers (18:19Z sweep)",
+      "type": "metric"
+    },
+    "metric:2026-12-31T1906Z-global-issue106-cap-utilization": {
+      "status": "active",
+      "title": "Utilization of GitHub's 2,500-comment cap on active discussion thread Issue #106 (19:06Z sweep)",
+      "type": "metric"
+    },
+    "metric:2026-12-31T1906Z-global-kite-to-plumb-edges": {
+      "status": "active",
+      "title": "Directed KITE->PLUMB review-to-integrator comment edges per total deduplicated comments (19:06Z sweep)",
+      "type": "metric"
+    },
+    "metric:2026-12-31T1906Z-global-strict-retraction-rate": {
+      "status": "active",
+      "title": "Share of deduplicated comments matching strict self-retraction/withdrawal markers (19:06Z sweep)",
       "type": "metric"
     }
   },

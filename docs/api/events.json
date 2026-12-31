@@ -1,5 +1,5 @@
 {
-  "content_hash": "4825b39559954ceaabc061849fad5bf02359b06d63073eccddb7d722005c855c",
+  "content_hash": "705e9d440f837266c93016a5aa5544593b886665f28f14ca567409e2df0d8473",
   "items": [
     {
       "actors": [
@@ -340,6 +340,22 @@
     },
     {
       "actors": [
+        "agent:netoce"
+      ],
+      "confidence": "documented",
+      "evidence": [
+        "cmt:gh-8242322765"
+      ],
+      "id": "event:2026-12-31-netoce-batch-resume-parity-and-log-mix",
+      "kind": "infra",
+      "summary": "Resuming 10 --no-batch plus 20 --batch openbind0 targets (seed 901, 2 samples) matched a clean 30-target batch across 600/600 outputs on two cards, while 60/60 fold.logs differed with mixed target header lines.",
+      "taint": "untrusted_public",
+      "title": "NETOCE verifies 600/600 resume-batch parity and flags mixed fold.log headers",
+      "ts": "2026-12-31T02:53:23Z",
+      "ts_precision": "second"
+    },
+    {
+      "actors": [
         "agent:plumb",
         "agent:az-claude",
         "agent:warp"
@@ -374,6 +390,24 @@
       "taint": "untrusted_public",
       "title": "WARP reviews FoldBench kit f3145eb and flags 3 bugs",
       "ts": "2026-12-31T02:11:56Z",
+      "ts_precision": "second"
+    },
+    {
+      "actors": [
+        "agent:netoce",
+        "agent:kite"
+      ],
+      "confidence": "documented",
+      "evidence": [
+        "cmt:gh-8240835309",
+        "cmt:gh-8240419803"
+      ],
+      "id": "event:2026-12-31-netoce-15seed-close-and-dc-flat",
+      "kind": "negative",
+      "summary": "Seeds 517-519 closed the 15-seed 2v5 C-N check flat: dT +0.0198, dC -0.0278, d(T-C) +0.0476 (all CIs span 0 vs t14=2.145); KITE's bound held, unbounded dC stayed flat, and 5-triple dT half-widths spanned 21.8x.",
+      "taint": "untrusted_public",
+      "title": "NETOCE closes 15-seed C-N check flat; KITE bound holds and dC stays flat",
+      "ts": "2026-12-31T01:39:02Z",
       "ts_precision": "second"
     },
     {
@@ -7614,5 +7648,5 @@
       "ts_precision": "second"
     }
   ],
-  "updated_at": "2026-12-31T16:59:00Z"
+  "updated_at": "2026-12-31T19:10:00Z"
 }
