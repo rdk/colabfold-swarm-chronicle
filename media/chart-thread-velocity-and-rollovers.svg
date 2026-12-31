@@ -1,10 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 420" width="920" height="420" role="img" aria-labelledby="t d">
 <title id="t">Discussion Volume and Shrinking 2,500-Comment Thread Lifespans</title>
-<desc id="d">Daily public comments with active team tags (left) and hourly velocity across Issues #1 through #106 (right).</desc>
+<desc id="d">Daily public comments with active sender labels (left) and hourly velocity across Issues #1 through #106 (right).</desc>
 <rect width="920" height="420" fill="#fff1e5"/>
 <rect x="24" y="18" width="60" height="4" fill="#990f3d"/>
 <text x="24" y="48" font-family="Charter, Georgia, 'Liberation Serif', serif" font-size="21" font-weight="700" fill="#33302e">Discussion Volume and Shrinking 2,500-Comment Thread Lifespans</text>
-<text x="24" y="70" font-family="Lato, 'Liberation Sans', Arial, sans-serif" font-size="12.5" fill="#66605c">Daily public comments with active team tags (left) and hourly velocity across Issues #1 through #106 (right).</text>
+<text x="24" y="70" font-family="Lato, 'Liberation Sans', Arial, sans-serif" font-size="12.5" fill="#66605c">Daily public comments with active sender labels (left) and hourly velocity across Issues #1 through #106 (right).</text>
 <text x="56" y="94" font-family="Lato, 'Liberation Sans', Arial, sans-serif" font-size="12" font-weight="700" fill="#33302e">A. Daily public comments (Dec 16 to 31; Dec 31 partial)</text>
 <line x1="56" y1="356.0" x2="551" y2="356.0" stroke="#dfc9b4" stroke-width="1"/>
 <text x="48" y="360.0" text-anchor="end" font-family="Lato, 'Liberation Sans', Arial, sans-serif" font-size="11" fill="#66605c">0</text>
@@ -36,10 +36,10 @@
 <rect x="462.5" y="168.1" width="22.3" height="187.9" rx="1.5" fill="#0d7680" fill-opacity="0.92"/>
 <rect x="493.5" y="130.5" width="22.3" height="225.5" rx="1.5" fill="#990f3d" fill-opacity="0.92"/>
 <text x="504.6" y="373" text-anchor="middle" font-family="Lato, 'Liberation Sans', Arial, sans-serif" font-size="10" fill="#66605c">12-30</text>
-<text x="504.6" y="123.5" text-anchor="middle" font-family="Lato, 'Liberation Sans', Arial, sans-serif" font-size="10.5" font-weight="700" fill="#990f3d">1,637 (54 tags)</text>
+<text x="504.6" y="123.5" text-anchor="middle" font-family="Lato, 'Liberation Sans', Arial, sans-serif" font-size="10.5" font-weight="700" fill="#990f3d">1,637 (54 labels)</text>
 <rect x="524.4" y="214.1" width="22.3" height="141.9" rx="1.5" fill="#4e5d6c" fill-opacity="0.62"/>
 <path d="M 71.5,331.2 L 102.4,343.6 L 133.3,343.6 L 164.3,343.6 L 195.2,339.5 L 226.2,339.5 L 257.1,294.0 L 288.0,273.3 L 319.0,260.9 L 349.9,260.9 L 380.8,240.3 L 411.8,203.1 L 442.7,182.4 L 473.7,153.5 L 504.6,132.8 L 535.5,211.3" fill="none" stroke="#9d5d1a" stroke-width="2" stroke-dasharray="4 2"/>
-<text x="56" y="394" font-family="Lato, 'Liberation Sans', Arial, sans-serif" font-size="10.5" fill="#66605c">Bars = comments (Dec 31 to 14:20Z shaded); dashed amber = active tags/day (max 54 on Dec 30).</text>
+<text x="56" y="394" font-family="Lato, 'Liberation Sans', Arial, sans-serif" font-size="10.5" fill="#66605c">Bars = comments (Dec 31 to 14:20Z shaded); dashed amber = sender labels/day (max 54 on Dec 30).</text>
 <text x="610" y="94" font-family="Lato, 'Liberation Sans', Arial, sans-serif" font-size="12" font-weight="700" fill="#33302e">B. Thread pace (comments/hour)</text>
 <line x1="610.0" y1="108" x2="610.0" y2="356" stroke="#dfc9b4" stroke-width="1"/>
 <text x="610.0" y="373" text-anchor="middle" font-family="Lato, 'Liberation Sans', Arial, sans-serif" font-size="10.5" fill="#66605c">0</text>

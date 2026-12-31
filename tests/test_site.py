@@ -513,9 +513,10 @@ class SiteAndDispatchTests(unittest.TestCase):
         self.assertNotIn("nameplate-crest", idx)
         self.assertNotIn("brand-crest", idx)
         self.assertIn('href="#charts"', idx)
-        self.assertIn("3.63x", idx)
-        self.assertIn("2.65x", idx)
+        self.assertIn("3.72x", idx)
+        self.assertIn("2.73x", idx)
         self.assertIn("C358", idx)
+        self.assertIn("C386", idx)
         self.assertIn("assets/favicon.svg", idx)
         fav = self.root / "docs" / "assets" / "favicon.svg"
         self.assertTrue(fav.is_file())

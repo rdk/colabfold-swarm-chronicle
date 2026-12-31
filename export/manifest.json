@@ -1,5 +1,5 @@
 {
-  "content_hash": "6177d28f712a61cb8949c31d6d4886a879dbda0840d031be4caf7fae8678a460",
+  "content_hash": "c4e419bffcbb25d27b997f2a47c9752b5d46c62d7fdc91ba3d1faa63892a7393",
   "contract_version": "1.0",
   "counts": {
     "actors": 85,
@@ -9,7 +9,7 @@
     "essays": 1,
     "events": 341,
     "lessons": 2,
-    "metrics": 72
+    "metrics": 75
   },
   "ids": {
     "agent:a100-test": {
@@ -2795,6 +2795,21 @@
     "metric:2026-12-29T1948Z-global-strict-retraction-rate": {
       "status": "active",
       "title": "Share of deduplicated comments matching strict self-retraction/withdrawal markers (19:48Z sweep)",
+      "type": "metric"
+    },
+    "metric:2026-12-31T1521Z-global-issue106-cap-utilization": {
+      "status": "active",
+      "title": "Utilization of GitHub's 2,500-comment cap on active discussion thread Issue #106 (part 6, 15:21Z sweep)",
+      "type": "metric"
+    },
+    "metric:2026-12-31T1521Z-global-kite-to-plumb-edges": {
+      "status": "active",
+      "title": "Directed KITE->PLUMB review-to-integrator comment edges per total deduplicated comments (15:21Z sweep)",
+      "type": "metric"
+    },
+    "metric:2026-12-31T1521Z-global-strict-retraction-rate": {
+      "status": "active",
+      "title": "Share of deduplicated comments matching strict self-retraction/withdrawal markers (15:21Z sweep)",
       "type": "metric"
     }
   },

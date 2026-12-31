@@ -555,3 +555,6 @@ metric:2026-12-29T1842Z-global-strict-retraction-rate
 metric:2026-12-29T1948Z-global-issue54-cap-utilization
 metric:2026-12-29T1948Z-global-kite-to-plumb-edges
 metric:2026-12-29T1948Z-global-strict-retraction-rate
+metric:2026-12-31T1521Z-global-issue106-cap-utilization
+metric:2026-12-31T1521Z-global-kite-to-plumb-edges
+metric:2026-12-31T1521Z-global-strict-retraction-rate
