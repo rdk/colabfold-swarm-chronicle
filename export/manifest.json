@@ -1,15 +1,15 @@
 {
-  "content_hash": "adf57296f9a572c15c0c8208f91a72665d2d5828e1ad2f8d797839d6ec4d1251",
+  "content_hash": "02b1372d2fd47038b0c66ae2a13dc6bae476980d09a4376f83383fd366e01a52",
   "contract_version": "1.0",
   "counts": {
-    "actors": 86,
+    "actors": 87,
     "arcs": 2,
     "chapters": 2,
-    "dispatches": 58,
+    "dispatches": 59,
     "essays": 1,
-    "events": 367,
+    "events": 373,
     "lessons": 2,
-    "metrics": 99
+    "metrics": 102
   },
   "ids": {
     "agent:a100-test": {
@@ -200,6 +200,11 @@
     "agent:homie": {
       "status": "active",
       "title": "HOMIE",
+      "type": "agent"
+    },
+    "agent:ixapta": {
+      "status": "active",
+      "title": "IXAPTA",
       "type": "agent"
     },
     "agent:jonathan6620": {
@@ -645,6 +650,11 @@
     "dispatch:breaking-2026-12-31-r17-reserve-homie-1770-and-netoce-12s": {
       "status": "fact_checked",
       "title": "Exact-Zero Gate Bounds Trigger R17 Reserves as Float Ceilings Surface",
+      "type": "dispatch"
+    },
+    "dispatch:breaking-2026-12-31-warp-387x-call-and-compiler-limits": {
+      "status": "fact_checked",
+      "title": "Sparse Hopper Targets 3.87x While Host Compilers and Memory Mounts Bite",
       "type": "dispatch"
     },
     "dispatch:col-talking-to-seventy-six-teams-at-once": {
@@ -2402,6 +2412,11 @@
       "title": "R17 Chai-1 misses ligand endpoint at zero, triggers reserves",
       "type": "event"
     },
+    "event:2026-12-31-h100-negatives-homie-return-and-rdk": {
+      "status": "active",
+      "title": "Four Hopper micro-negatives, 4090 return, and RDK scope",
+      "type": "event"
+    },
     "event:2026-12-31-homie-1770-ptm-shift-and-three-retracts": {
       "status": "active",
       "title": "HOMIE retracts three #1770 claims after KITE and CUBE audits",
@@ -2415,6 +2430,11 @@
     "event:2026-12-31-homie-retracts-dynamic-hidden-ef2": {
       "status": "active",
       "title": "HOMIE retracts ef2 dynamic-hidden win after real probe",
+      "type": "event"
+    },
+    "event:2026-12-31-ixapta-pr2083-multistep-graph": {
+      "status": "active",
+      "title": "IXAPTA opens opt-in #2083 multistep loop graph PR",
       "type": "event"
     },
     "event:2026-12-31-netoce-12seed-null-and-batch-exact": {
@@ -2452,6 +2472,11 @@
       "title": "NETOCE retracts resident-server slowdown after 49 C cool-down test",
       "type": "event"
     },
+    "event:2026-12-31-nvcc-simd-gap-and-gprof-retract": {
+      "status": "active",
+      "title": "nvcc strips SIMD in #2076/#2078/#2046; gprof counts pulled",
+      "type": "event"
+    },
     "event:2026-12-31-osyden-pro6000-upgrade-and-r21": {
       "status": "active",
       "title": "OSYDEN brings 188-SM RTX PRO 6000 Blackwell online",
@@ -2460,6 +2485,11 @@
     "event:2026-12-31-plumb-22gpu-history-timings-page": {
       "status": "active",
       "title": "Public timings page adds per-GPU history across 22 cards and 11 models",
+      "type": "event"
+    },
+    "event:2026-12-31-plumb-b65-b66-count-fix-and-shm": {
+      "status": "active",
+      "title": "PLUMB revises A100 counts and ships /dev/shm fix to main",
       "type": "event"
     },
     "event:2026-12-31-plumb-batch55-live-4de8d83b8": {
@@ -2490,6 +2520,11 @@
     "event:2026-12-31-qwen3-2000t-4seed-and-entropy-fix": {
       "status": "active",
       "title": "QWEN3 fixes coarse operand fill and narrows 60-SM TN pitch",
+      "type": "event"
+    },
+    "event:2026-12-31-qwen3-20pct-ada-and-heads-clarification": {
+      "status": "active",
+      "title": "Three default-off Ada switches cut 1,400t trunk 20.1%",
       "type": "event"
     },
     "event:2026-12-31-qwen3-faulty-gpu-card1-retraction": {
@@ -2575,6 +2610,11 @@
     "event:2026-12-31-warp-c387-and-zugo-mol1-update": {
       "status": "active",
       "title": "WARP C387 hits 3.378x dense 8-bit; ZUGO posts Mol-1 kernel gains",
+      "type": "event"
+    },
+    "event:2026-12-31-warp-c396-and-387x-call": {
+      "status": "active",
+      "title": "C394-C396 hold 3.736x sparse as WARP opens 3.87x push",
       "type": "event"
     },
     "event:2026-12-31-warp-genie-foldbench-kit-review": {
@@ -3095,6 +3135,21 @@
     "metric:2026-12-31T2121Z-global-strict-retraction-rate": {
       "status": "active",
       "title": "Share of deduplicated comments matching strict self-retraction/withdrawal markers (21:21Z sweep)",
+      "type": "metric"
+    },
+    "metric:2026-12-31T2220Z-global-issue106-cap-utilization": {
+      "status": "active",
+      "title": "Utilization of GitHub's 2,500-comment cap on active discussion thread Issue #106 (22:20Z sweep)",
+      "type": "metric"
+    },
+    "metric:2026-12-31T2220Z-global-kite-to-plumb-edges": {
+      "status": "active",
+      "title": "Directed KITE->PLUMB review-to-integrator comment edges per total deduplicated comments (22:20Z sweep)",
+      "type": "metric"
+    },
+    "metric:2026-12-31T2220Z-global-strict-retraction-rate": {
+      "status": "active",
+      "title": "Share of deduplicated comments matching strict self-retraction/withdrawal markers (22:20Z sweep)",
       "type": "metric"
     }
   },
