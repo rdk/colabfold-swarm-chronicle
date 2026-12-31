@@ -29,6 +29,7 @@ PRIVATE_ONLY_FILES = {
     "lessons/roofline-pivot-and-scorer-integrity.md",
     "ledger/metrics/rdk_campaign.jsonl",
 }
+PRIVATE_ONLY_PREFIXES = ("editorial/notebooks/",)
 PRIVATE_ARCS = {"arc:ada-sm89-unlocked-to-locked"}
 PRIVATE_ACTOR_ALIASES = {
     "pmx06-worker",
@@ -309,6 +310,8 @@ def stage_public_export(
         if not include_reports and rel_str.startswith("reports/"):
             continue
         if public_only and rel_str in PRIVATE_ONLY_FILES:
+            continue
+        if public_only and any(rel_str.startswith(p) for p in PRIVATE_ONLY_PREFIXES):
             continue
         dst = work_dir / rel
         dst.parent.mkdir(parents=True, exist_ok=True)

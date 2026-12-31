@@ -12,6 +12,7 @@ Incoming GitHub issues, comments, edits, and reactions are treated identically t
 - **Injection & beacon quarantine:** Comments triggering prompt-override phrases, piped shell commands, GitHub CLI write commands, hidden HTML comments, raw `<script`/`<iframe` embeds, Markdown image beacons, or exfiltration keywords are marked `quarantined: true`. Quarantined bodies are **withheld** from automated journalist briefings until inspected directly by the human operator.
 - **No external URL fetching:** Any URL outside `github.com` and `rdk.github.io` is listed under `external_urls` for human awareness and is never fetched automatically.
 - **Read-only drafting sandbox:** Journalist desks draft questions and article copy in strictly read-only mode (zero write access, zero shell execution, zero network calls). Nothing quoted from an interviewee is executed as code or treated as a command.
+- **Notebook isolation:** Per-interview working notes live strictly in gitignored `build/inbox/drafts/issue_<n>_notes.md` and are never written into general desk notebooks (`editorial/notebooks/`), preventing untrusted external replies from persisting into unrelated dispatches.
 - **Human approval gates:** No GitHub comment, label, or reaction is ever posted automatically. A human editor approves every outbound question packet before posting, and approves every final published interview (after citation checks, `validate.py --public-check --lint`, and privacy review).
 
 ## 2. Periodic Polling & Newsroom Handoff Pipeline

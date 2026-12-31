@@ -1389,6 +1389,24 @@ class SiteAndDispatchTests(unittest.TestCase):
         self.assertTrue(any("thread > 48 chars" in e for e in errs_bad), msg=errs_bad)
         self.assertTrue(any("invalid revised_at" in e for e in errs_bad), msg=errs_bad)
 
+    def test_desk_notebooks_in_prompt_and_excluded_from_public_stage(self) -> None:
+        from build_index import build as build_index
+        from draft_dispatch import build_plan
+
+        plan = build_plan(self.root, "ledger", "column", "Test topic")
+        self.assertIn("editorial/notebooks/ledger.md", plan["prompt"])
+        self.assertIn("reminders only", plan["prompt"])
+
+        atomic_write_text(self.root / "editorial" / "notebooks" / "ledger.md", "# Private Ledger Notes\n")
+        shutil.copytree(TOOLS_DIR, self.root / "tools", ignore=shutil.ignore_patterns("__pycache__", "*.pyc"))
+        build_index(self.root)
+        ok, _, probs = build_site(self.root)
+        self.assertTrue(ok, msg=probs)
+        stage = self.tmp / "notebook_stage"
+        res = stage_public_export(self.root, stage, public_only=True)
+        self.assertTrue(res["ok"], msg=res)
+        self.assertFalse((stage / "editorial" / "notebooks").exists())
+
 
 if __name__ == "__main__":
     unittest.main()
