@@ -4650,6 +4650,13 @@ def _generate_into(root: Path, out_dir: Path, base_url_override: str | None = No
         sources_jump = f'<a href="#sources">Sources ({len(tracker.entries)})</a>' if len(tracker.entries) >= 8 else ""
         thr_meta = str(m.get("thread") or "").strip()
         thr_span = f'<span class="wire-thread">{_esc(thr_meta)}</span>' if thr_meta else ""
+        pub_meta = str(m.get("published_at") or "").strip()
+        upd_meta = str(m.get("updated_at") or "").strip()
+        upd_span = (
+            f'<span>Updated {_esc(_human_date(upd_meta))}</span>'
+            if (upd_meta and pub_meta and upd_meta != pub_meta and "T" in upd_meta)
+            else ""
+        )
         rev_meta = str(m.get("revised_at") or "").strip()
         rev_span = f'<span>Format revised {_esc(rev_meta)}</span>' if rev_meta else ""
         sources_html = _render_sources_box(
@@ -4673,6 +4680,7 @@ def _generate_into(root: Path, out_dir: Path, base_url_override: str | None = No
   <span class="{pill_cls}">{_esc(KIND_LABELS.get(kind, kind))}</span>
   {thr_span}
   <span>{_esc(_human_date(str(m.get('published_at', ''))))}</span>
+  {upd_span}
   {rev_span}
   <span>{_reading_minutes(item['body'])} min read</span>
   {sources_jump}
@@ -4775,14 +4783,21 @@ def _generate_into(root: Path, out_dir: Path, base_url_override: str | None = No
         lkind = str(lm.get("kind", "editorial"))
         lp = _persona_display(str(lm.get("persona", "")), personas)
         lead_fig_html = _render_lead_figure_html(lead_item, root)
+        lead_pub = str(lm.get("published_at") or "").strip()
+        lead_upd = str(lm.get("updated_at") or "").strip()
+        lead_upd_suffix = (
+            f' &middot; Updated {_esc(_human_date(lead_upd))}'
+            if (lead_upd and lead_pub and lead_upd != lead_pub and "T" in lead_upd)
+            else ""
+        )
         lead_html = (
             '<article class="lead-story">'
-            f'<div class="kicker">{_esc(KIND_LABELS.get(lkind, lkind))} &middot; {_esc(_human_date(str(lm.get("published_at", "")), with_time=False))}</div>'
+            f'<div class="kicker">{_esc(KIND_LABELS.get(lkind, lkind))} &middot; {_esc(_human_date(lead_pub, with_time=False))}</div>'
             f'<h2 class="lead-headline" style="border:none;padding:0;margin:0.32rem 0 0.58rem"><a href="dispatches/{_esc(lslug)}.html">{_esc(lm.get("title", ""))}</a></h2>'
             f'{lead_fig_html}'
             f'<p class="lead-deck">{_esc(lm.get("summary", ""))}</p>'
             f'<div class="lead-byline">{_monogram_html(lp, small=True)}'
-            f'<span>By <strong>{_esc(lp["name"])}</strong>, {_esc(lp["desk"])} &middot; {_reading_minutes(lead_item["body"])} min read</span></div>'
+            f'<span>By <strong>{_esc(lp["name"])}</strong>, {_esc(lp["desk"])} &middot; {_reading_minutes(lead_item["body"])} min read{lead_upd_suffix}</span></div>'
             f'<a class="read-more" href="dispatches/{_esc(lslug)}.html">Read the full {_esc(KIND_LABELS.get(lkind, "story").lower())}</a>'
             '</article>'
         )

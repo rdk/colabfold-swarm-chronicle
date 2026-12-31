@@ -1,5 +1,5 @@
 {
-  "content_hash": "42dc5fa55d717e23257c47e81a0894ac6a1b38dbaad7564fbb9b9b998bddf0ae",
+  "content_hash": "4825b39559954ceaabc061849fad5bf02359b06d63073eccddb7d722005c855c",
   "items": [
     {
       "actors": [
@@ -1314,7 +1314,7 @@
       "kind": "editorial",
       "persona": "folio",
       "published_at": "2026-12-31T14:45:00Z",
-      "summary": "Three desks studied the year-end pull-request surge. Together they show what an open research swarm must build once patches are cheap: queues, checks that show their work, and ways to ration attention.",
+      "summary": "Three desks studied the year-end pull-request surge. Together they trace what broke once patches got cheap (serial builds, unverified early verdicts, and overloaded readers) and the partial fixes this swarm built to cope.",
       "taint": "untrusted_public",
       "title": "Editorial: Clearing the Queue Without Losing the Signal",
       "tokens_est": 226,
@@ -2573,5 +2573,5 @@
       }
     }
   ],
-  "updated_at": "2026-12-31T16:26:00Z"
+  "updated_at": "2026-12-31T16:59:00Z"
 }

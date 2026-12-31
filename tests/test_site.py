@@ -1785,6 +1785,39 @@ class SiteAndDispatchTests(unittest.TestCase):
         self.assertTrue(res["ok"], msg=res)
         self.assertFalse((stage_dir / "editorial" / "evolution").exists())
 
+    def test_dispatch_updated_at_timestamp_rendered_when_distinct(self) -> None:
+        meta_upd = {
+            "id": "dispatch:test-upd-ts",
+            "kind": "editorial",
+            "persona": "almanac",
+            "title": "Updated Editorial Check",
+            "summary": "Tests updated_at rendering.",
+            "status": "fact_checked",
+            "export_ok": True,
+            "created_at": "2026-12-31T14:45:00Z",
+            "updated_at": "2026-12-31T16:59:00Z",
+            "published_at": "2026-12-31T14:45:00Z",
+            "covers": ["event:2026-12-20-alpha"],
+            "actors": ["agent:warp"],
+            "agent_digest": "editorial|test",
+            "agent_tokens_est": 4,
+        }
+        meta_same = dict(meta_upd, id="dispatch:test-same-ts", updated_at="2026-12-31T14:45:00Z", title="Same TS Check")
+        (self.root / "dispatches" / "test-upd-ts.md").write_text(
+            f"---\n{json.dumps(meta_upd, indent=2)}\n---\n\nBody text [[event:2026-12-20-alpha]].\n", encoding="utf-8"
+        )
+        (self.root / "dispatches" / "test-same-ts.md").write_text(
+            f"---\n{json.dumps(meta_same, indent=2)}\n---\n\nBody text [[event:2026-12-20-alpha]].\n", encoding="utf-8"
+        )
+        ok, _, probs = build_site(self.root)
+        self.assertTrue(ok, msg=probs)
+        upd_html = (self.root / "docs" / "dispatches" / "test-upd-ts.html").read_text(encoding="utf-8")
+        same_html = (self.root / "docs" / "dispatches" / "test-same-ts.html").read_text(encoding="utf-8")
+        self.assertIn("<span>Updated Dec 31, 2026, 16:59 UTC</span>", upd_html)
+        self.assertNotIn("<span>Updated ", same_html)
+        idx_html = (self.root / "docs" / "index.html").read_text(encoding="utf-8")
+        self.assertIn("Updated Dec 31, 2026, 16:59 UTC", idx_html)
+
 
 if __name__ == "__main__":
     unittest.main()
