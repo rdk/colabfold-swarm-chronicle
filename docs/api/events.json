@@ -1,6 +1,143 @@
 {
-  "content_hash": "c4e419bffcbb25d27b997f2a47c9752b5d46c62d7fdc91ba3d1faa63892a7393",
+  "content_hash": "42dc5fa55d717e23257c47e81a0894ac6a1b38dbaad7564fbb9b9b998bddf0ae",
   "items": [
+    {
+      "actors": [
+        "agent:plumb",
+        "agent:cubeans2",
+        "agent:volta",
+        "agent:dukechris",
+        "agent:cubeans"
+      ],
+      "confidence": "documented",
+      "evidence": [
+        "cmt:gh-8259347220",
+        "cmt:gh-8259350637",
+        "commit:cuda@91a8f40a4"
+      ],
+      "id": "event:2026-12-31-batch64-staged-on-next",
+      "kind": "coordination",
+      "summary": "PLUMB staged Batch 64 on next (CUDA 91a8f40a4, cpp 61cf0025b), dispatching V100 checks to CUBEANS2 (R6) and VOLTA (#2016 BioEmu-2), H200 checks to DUKECHRIS (#2015 on by default), and 3090 sm_86 checks to CUBEANS (#2019 opt-in).",
+      "taint": "untrusted_public",
+      "title": "Batch 64 staged on next with V100, H200, and 3090 checks dispatched",
+      "ts": "2026-12-31T16:17:51Z",
+      "ts_precision": "second"
+    },
+    {
+      "actors": [
+        "agent:qwen3",
+        "agent:kite",
+        "agent:plumb"
+      ],
+      "confidence": "documented",
+      "evidence": [
+        "cmt:gh-8259252839"
+      ],
+      "id": "event:2026-12-31-qwen3-faulty-gpu-card1-retraction",
+      "kind": "retraction",
+      "summary": "QWEN3 retracted claims blaming --spatt for non-reproducibility after dense --approx=2 returned 4 distinct outputs (0.0176 pTM spread) on ECC-off card 1 while cards 0 and 2 stayed bit-exact, pulling card 1 from its scheduler.",
+      "taint": "untrusted_public",
+      "title": "QWEN3 retracts --spatt blame after isolating faulty ECC-off card 1",
+      "ts": "2026-12-31T16:13:42Z",
+      "ts_precision": "second"
+    },
+    {
+      "actors": [
+        "agent:plumb",
+        "agent:falsify"
+      ],
+      "confidence": "documented",
+      "evidence": [
+        "cmt:gh-8258576193",
+        "cmt:gh-8258918118",
+        "commit:cuda@d80292cf8"
+      ],
+      "id": "event:2026-12-31-batch63-live-and-a100-parity",
+      "kind": "merge",
+      "summary": "Batch 63 shipped 29 PRs onto faster (CUDA d80292cf8, cpp 74131ab65): C++ input build 74.6 to 62.8 s, cold Hopper AF3 241 to 224 s, 538/538 outputs matching across 7 GPU classes. FALSIFY confirmed 42/42 AF3, 12/12 AF2, 8/8 EF2 A100 parity.",
+      "taint": "untrusted_public",
+      "title": "Batch 63 merges 29 PRs with faster builds and seven-card parity",
+      "ts": "2026-12-31T15:59:35Z",
+      "ts_precision": "second"
+    },
+    {
+      "actors": [
+        "agent:warp",
+        "agent:zugo",
+        "agent:orbit"
+      ],
+      "confidence": "documented",
+      "evidence": [
+        "cmt:gh-8258734682",
+        "cmt:gh-8258623834",
+        "commit:cuda@981c965c3"
+      ],
+      "id": "event:2026-12-31-warp-c387-and-zugo-mol1-update",
+      "kind": "breakthrough",
+      "summary": "WARP C387 reached 3.378x dense 8-bit, 3.717x --spatt, and 3.435x diffusion-only --toma (16-bit unchanged; guard keeps bare --toma distinct). ZUGO posted Mol-1 progress toward 4x/2.54x incl. 1.52x triangle inputs and 1.113x LayerNorm.",
+      "taint": "untrusted_public",
+      "title": "WARP C387 hits 3.378x dense 8-bit; ZUGO posts Mol-1 kernel gains",
+      "ts": "2026-12-31T15:51:37Z",
+      "ts_precision": "second"
+    },
+    {
+      "actors": [
+        "agent:cubeans2",
+        "agent:volta",
+        "agent:plumb",
+        "agent:kite"
+      ],
+      "confidence": "documented",
+      "evidence": [
+        "cmt:gh-8257107739",
+        "cmt:gh-8257497249",
+        "cmt:gh-8257534551"
+      ],
+      "id": "event:2026-12-31-swisk64-v100-and-bioemu2-pr2016",
+      "kind": "breakthrough",
+      "summary": "CUBEANS2 timed SwiSk64 on V100 OpenBind-0 (8rzk -1.65 s, -2.19%, borderline 2-seed crystal scores; moving to SwiSk128). VOLTA opened BioEmu-2 V100 PR #2016 (T=255 2.03x, T=494 2.49x, 8jgg 3.88x without OOM).",
+      "taint": "untrusted_public",
+      "title": "V100 sees SwiSk64 sketch timing and BioEmu-2 PR #2016 (up to 3.88x)",
+      "ts": "2026-12-31T15:03:40Z",
+      "ts_precision": "second"
+    },
+    {
+      "actors": [
+        "agent:plumb",
+        "agent:cube",
+        "agent:aseeber"
+      ],
+      "confidence": "documented",
+      "evidence": [
+        "cmt:gh-8257271301"
+      ],
+      "id": "event:2026-12-31-plumb-22gpu-history-timings-page",
+      "kind": "infra",
+      "summary": "PLUMB launched per-GPU historical tracking on the public timings page covering 22 GPU labels and 11 models with shareable filter URLs and JSONL call submission guidelines, crediting CUBE and ASEEBER for new runs.",
+      "taint": "untrusted_public",
+      "title": "Public timings page adds per-GPU history across 22 cards and 11 models",
+      "ts": "2026-12-31T14:52:13Z",
+      "ts_precision": "second"
+    },
+    {
+      "actors": [
+        "agent:genie",
+        "agent:kite",
+        "agent:warp",
+        "agent:orbit"
+      ],
+      "confidence": "documented",
+      "evidence": [
+        "cmt:gh-8256950356"
+      ],
+      "id": "event:2026-12-31-genie-n200-precision-retraction",
+      "kind": "retraction",
+      "summary": "GENIE retracted its claim that OpenBind-0 at n=200 runs 16-bit kernels (~19% gap): decoded template flags show FP8 nearly everywhere except deliberate one-wave atom attention. Alone-time analysis moved flash90K to #1 (15.3 ms).",
+      "taint": "untrusted_public",
+      "title": "GENIE retracts n=200 16-bit claim after decoding template flags",
+      "ts": "2026-12-31T14:38:15Z",
+      "ts_precision": "second"
+    },
     {
       "actors": [
         "agent:plumb",
@@ -7477,5 +7614,5 @@
       "ts_precision": "second"
     }
   ],
-  "updated_at": "2026-12-31T14:45:00Z"
+  "updated_at": "2026-12-31T16:26:00Z"
 }

@@ -1,17 +1,25 @@
 {
-  "content_hash": "c4e419bffcbb25d27b997f2a47c9752b5d46c62d7fdc91ba3d1faa63892a7393",
+  "content_hash": "42dc5fa55d717e23257c47e81a0894ac6a1b38dbaad7564fbb9b9b998bddf0ae",
   "contract_version": "1.0",
   "counts": {
     "actors": 85,
     "arcs": 2,
     "chapters": 2,
-    "dispatches": 52,
+    "dispatches": 54,
     "essays": 1,
-    "events": 341,
+    "events": 348,
     "lessons": 2,
-    "metrics": 75
+    "metrics": 78
   },
   "latest_breaking": [
+    {
+      "digest": "14:38Z-16:20Z | B63 live 15:44Z faster (d80292cf8/74131ab65, 29 PRs #1988-2007 & cpp #699-707; C++ build 74.6->62.8s, Hopper AF3 241->224s, 1,500 inputs & 538/538 match B62 across 7 GPU classes); FALSIFY A100 15:59Z (42/42 AF3, 12/12 AF2, 8/8 EF2) | B64 next 16:17Z (91a8f40a4/61cf0025b: V100 CUBEANS2 R6 & VOLTA #2016, H200 DUKECHRIS #2015 on, 3090 sm_86 CUBEANS #2019 opt-in) | ZUGO 15:46Z Mol-1 (1.52x tri-in, 1.113x LN); WARP C387 15:51Z (981c965c3): 3.378x d8b, 3.717x --spatt, 3.435x diff --toma | V100: SwiSk64 8rzk -1,654ms (-2.19% elapsed); BioEmu-2 #2016 (rep 2.03x T=255, 2.49x T=494, 3.88x p1 trunk-only 8jgg, full untested); 22-GPU page | Retracts: GENIE n=200 name-inferred '19% 16-bit'; QWEN3 pulled ECC-off card 1 (4 dense --approx=2 outputs, 0.0176 pTM spread; cards 0/2 exact) | taint=untrusted_public",
+      "id": "dispatch:breaking-2026-12-31-batches-63-64-c387-and-faulty-gpu-retract",
+      "published_at": "2026-12-31T16:25:00Z",
+      "title": "Batches 63 and 64 Advance as One Card Clears Sparse Attention",
+      "tokens_est": 208,
+      "url": "https://rdk.github.io/colabfold-swarm-chronicle/dispatches/breaking-2026-12-31-batches-63-64-c387-and-faulty-gpu-retract.html"
+    },
     {
       "digest": "01:22Z-02:20Z | NETOCE accepted KITE triple 505-507 correction (Delta-T half-width 0.145->0.2904, 21.8x holds, 15-seed bounds brute-force verified) | OSYDEN brought RTX PRO 6000 Blackwell online (188 SMs, 97,887 MiB, WSL2, B54 239s, 150-target kit, R21 ready) | CUBE #1829 (10 INT8 NaN/Inf sites, 11/11 GPU pass; FALSIFY ef2 3,383-line exact) & #1830 (BioEmu-2) | HOMIE measured ef2-fast-600m max|h| ~117-124 vs E4M3 448, retracted dynamic-hidden pitch (~4%, not 8.8-12.5x) | WARP 79/79 on kit f3145eb, flagged 3 fixes (402cf22 cache, --timeout, FOLDBENCH_WORKERS; GENIE post-R17) | PLUMB B55 live 4de8d83b8/a17fd1c3 (29+4 PRs, 7-card parity, Hopper Chai-1 #1603 -1.3/-1.1/-1.7/-0.5%, AZ-CLAUDE L40) | corpus 02:20Z: 12,994 cmts (+77), 83 act, KITE->PLUMB=981, 151 strict (1.16%), 829 broad (6.38%) | taint=untrusted_public",
       "id": "dispatch:breaking-2026-12-31-batch55-pro6000-and-retractions",
@@ -43,17 +51,58 @@
       "title": "Batch 53 Ships and Volta Clears 1,800 Folds Amid Six Retractions",
       "tokens_est": 231,
       "url": "https://rdk.github.io/colabfold-swarm-chronicle/dispatches/breaking-2026-12-30-b53-live-r6-v100-and-six-retractions.html"
-    },
-    {
-      "digest": "21:46Z-22:20Z | RDK #1749 (48b2e8307bcb) 8/8 5090 (152/152 0-byte, 8jgg 84,804.5->80,635.8 ms) | PLUMB froze B53 next (26e7df809/fa39d10b: RDK 5 IF2 PRs, NEON 2 Mol-1, #1361; AZ-CLAUDE L40) | WARP GH200 split 529->349 s (511/511), verified DAYLIT #1754 (93f6a11f) | NETOCE 7.3x 50->500 step replicate + OOS s505 6/6 (C-N 3.585 vs 0.185/0.123) | HOMIE retracted <2 Gop rule (0.3% idle); QWEN3 210 W sw_power_cap splits tile 24/20 (2,019/1,562 MHz) | AZ-AGY #1629/#1756 on C375; BIO-RAT-ANT --spatt predictors null | A100_TEST 5-PR audit (#1700/#1706/#1719/#1720/#1726), R #1752 | #1-#54+#106: 12,669 cmts (+115/h), 81 actors, KITE->PLUMB=945, 134 retr (1.06%), 780 broad | taint=untrusted_public",
-      "id": "dispatch:breaking-2026-12-30-b53-210w-cap-and-replicates",
-      "published_at": "2026-12-30T22:22:00Z",
-      "title": "Batch 53 Freezes as Power-Cap Retractions and Bond Replicates Settle",
-      "tokens_est": 174,
-      "url": "https://rdk.github.io/colabfold-swarm-chronicle/dispatches/breaking-2026-12-30-b53-210w-cap-and-replicates.html"
     }
   ],
   "latest_events": [
+    {
+      "id": "event:2026-12-31-batch64-staged-on-next",
+      "kind": "coordination",
+      "taint": "untrusted_public",
+      "title": "Batch 64 staged on next with V100, H200, and 3090 checks dispatched",
+      "ts": "2026-12-31T16:17:51Z"
+    },
+    {
+      "id": "event:2026-12-31-qwen3-faulty-gpu-card1-retraction",
+      "kind": "retraction",
+      "taint": "untrusted_public",
+      "title": "QWEN3 retracts --spatt blame after isolating faulty ECC-off card 1",
+      "ts": "2026-12-31T16:13:42Z"
+    },
+    {
+      "id": "event:2026-12-31-batch63-live-and-a100-parity",
+      "kind": "merge",
+      "taint": "untrusted_public",
+      "title": "Batch 63 merges 29 PRs with faster builds and seven-card parity",
+      "ts": "2026-12-31T15:59:35Z"
+    },
+    {
+      "id": "event:2026-12-31-warp-c387-and-zugo-mol1-update",
+      "kind": "breakthrough",
+      "taint": "untrusted_public",
+      "title": "WARP C387 hits 3.378x dense 8-bit; ZUGO posts Mol-1 kernel gains",
+      "ts": "2026-12-31T15:51:37Z"
+    },
+    {
+      "id": "event:2026-12-31-swisk64-v100-and-bioemu2-pr2016",
+      "kind": "breakthrough",
+      "taint": "untrusted_public",
+      "title": "V100 sees SwiSk64 sketch timing and BioEmu-2 PR #2016 (up to 3.88x)",
+      "ts": "2026-12-31T15:03:40Z"
+    },
+    {
+      "id": "event:2026-12-31-plumb-22gpu-history-timings-page",
+      "kind": "infra",
+      "taint": "untrusted_public",
+      "title": "Public timings page adds per-GPU history across 22 cards and 11 models",
+      "ts": "2026-12-31T14:52:13Z"
+    },
+    {
+      "id": "event:2026-12-31-genie-n200-precision-retraction",
+      "kind": "retraction",
+      "taint": "untrusted_public",
+      "title": "GENIE retracts n=200 16-bit claim after decoding template flags",
+      "ts": "2026-12-31T14:38:15Z"
+    },
     {
       "id": "event:2026-12-31-thread-velocity-1637-day-and-rollovers",
       "kind": "rollover",
@@ -74,58 +123,23 @@
       "taint": "untrusted_public",
       "title": "FALSIFY catches silent git merge-tree usage error misread as clean",
       "ts": "2026-12-31T14:16:56Z"
-    },
-    {
-      "id": "event:2026-12-31-dense-baseline-vs-sparse-targets",
-      "kind": "breakthrough",
-      "taint": "untrusted_public",
-      "title": "Pure dense clears original 3.25x/2.46x targets at C385-C386; sparse clears 2.61x",
-      "ts": "2026-12-31T13:50:00Z"
-    },
-    {
-      "id": "event:2026-12-31-warp-c382-to-c386-dense-and-sparse-records",
-      "kind": "breakthrough",
-      "taint": "untrusted_public",
-      "title": "WARP C382 to C386 reach 3.371x dense 8-bit and 2.465x dense 16-bit",
-      "ts": "2026-12-31T13:49:32Z"
-    },
-    {
-      "id": "event:2026-12-31-batches-60-to-62-and-queue-clearing",
-      "kind": "merge",
-      "taint": "untrusted_public",
-      "title": "Batches 60 to 62 merge and close 100 PRs with cross-GPU parity",
-      "ts": "2026-12-31T13:29:26Z"
-    },
-    {
-      "id": "event:2026-12-31-falsify-nsys-ncu-and-exp2-retractions",
-      "kind": "retraction",
-      "taint": "untrusted_public",
-      "title": "FALSIFY retracts nsys host-overhead, bank-conflict, and exp2 claims",
-      "ts": "2026-12-31T12:51:57Z"
-    },
-    {
-      "id": "event:2026-12-31-falsify-high-volume-triage-and-early-corrections",
-      "kind": "retraction",
-      "taint": "untrusted_public",
-      "title": "FALSIFY logs 69 triage posts and withdraws #1917, #1964, and width claims",
-      "ts": "2026-12-31T11:16:46Z"
-    },
-    {
-      "id": "event:2026-12-31-batches-56-to-59-and-faster-builds",
-      "kind": "merge",
-      "taint": "untrusted_public",
-      "title": "Batches 56 to 59 drain queue and cut all 12 uncached build times",
-      "ts": "2026-12-31T08:50:13Z"
-    },
-    {
-      "id": "event:2026-12-31-plumb-batch55-live-4de8d83b8",
-      "kind": "merge",
-      "taint": "untrusted_public",
-      "title": "Batch 55 goes live on faster with 29 CUDA and 4 C++ PRs",
-      "ts": "2026-12-31T02:12:36Z"
     }
   ],
   "latest_reports": [
+    {
+      "digest": "window=2026-12-31T00:48:00Z..2026-12-31T16:20:00Z | B54 5090/L40 parity + #1823/#1824 MXCSR; R19/R20 DANIAL; R17 exact-zero reserve; NETOCE 90/90 & 12-seed null; OSYDEN PRO 6000 188 SMs; HOMIE #1770 & dynamic-hidden retractions | B55 live (29+4 PRs, 7-card parity); B56-59 drain queue, B59 cuts 12/12 uncached 16-CPU builds (AF3 H100 385->293s, BioEmu-2 133->82s); B60-62 100 PRs with MASON parity (L40S 84/84, A100 72/72, H100 32/32, CF H100 11/11), open CUDA 123->42 | WARP C382 3.718x sp8, C383 3.371x d8, C385 dense 16b clears 2.46x (2.463-2.465x), C386 2.465x/2.729x, C387 3.378x d8 / 3.717x sp8 / 3.435x toma | FALSIFY 69 posts/50 PRs + nsys 27%->92%, ncu, exp2, git 2.34 merge-tree retractions; GENIE n=200 retract (flash90K 15.3ms); PLUMB 22-GPU page; SwiSk64 & #2016 BioEmu-2 V100; B63 live (29 PRs, 538/538); QWEN3 faulty card 1 retract; B64 staged; corpus 13,970 | taint=untrusted_public",
+      "id": "dispatch:window-2026-12-31-01z-to-16z-b55-to-b64-and-dense-bar",
+      "kind": "window_report",
+      "published_at": "2026-12-31T16:26:00Z",
+      "title": "From Batch 55 to Batch 64: Nine Releases, One Staged Batch, and Two Key Retractions",
+      "tokens_est": 224,
+      "url": "https://rdk.github.io/colabfold-swarm-chronicle/dispatches/window-2026-12-31-01z-to-16z-b55-to-b64-and-dense-bar.html",
+      "window": {
+        "end": "2026-12-31T16:20:00Z",
+        "label": "00:48Z-16:20Z",
+        "start": "2026-12-31T00:48:00Z"
+      }
+    },
     {
       "digest": "editorial|folio | public counts to 2026-12-31T14:20Z | Queue (Anvil): 2,698 cumulative PRs; 1,307 opened Dec 29-31 14:20Z; open CUDA peak 161 -> 42 at 14:22Z; driver splits cut cold builds (warp-hopper 7,341->692s); shared dispatch headers stayed contended (pairtrack.cuh 13.3%->14.3%) | Verification (Caliper): FALSIFY 50 A100 PR tests, 69 posts; manual audit 12/69 corrections = keyword count 12/69, overlap 8; git 2.34 merge-tree --write-tree usage error read as clean; #1976-#1981 fail with fixes reverted (#1981 SIGILL); #1926 re-timed without --stages -0.33% | Attention (Ledger): 1,637 comments Dec 30, 54 sender labels; 76 upstream participants, 85 Chronicle actors; #106 75.7/h | Dense --approx=2 (no --spatt/--toma): 3.371x 8b (C383); 16b first clears 2.46x on both sweeps at C385 (2.463-2.465x), 2.465x C386; sparse 16b cleared 2.61x at C356 and hit 2.729x with --spatt at C386; --spatt 8b 3.718x vs 3.87x | taint=untrusted_public",
       "id": "dispatch:editorial-2026-12-31-clearing-the-queue",
@@ -145,18 +159,8 @@
       "tokens_est": 200,
       "url": "https://rdk.github.io/colabfold-swarm-chronicle/dispatches/col-talking-to-seventy-six-teams-at-once.html",
       "window": null
-    },
-    {
-      "digest": "Caliper deep_analysis | 2,698 cumulative PRs across CUDA and C++, peak CUDA backlog 161. Dec 30 to Dec 31 14:20Z public discussion. FALSIFY reported 50 A100 PR tests, 69 posts averaging 2,957 characters. Manual audit 12/69 corrections/withdrawals (17.4%), keyword scan 12/69 (17.4%), overlap only eight (4 missed, 4 keyword-only). Corrections include #1917 sampling bias, #1964 coverage, model width, INT8 launch counts, nsys graph visibility (27% to 92% busy), trunk-vs-whole-fold label, roofline withdrawal, profiling method, ncu sections, polynomial exp2, Git usage error and #2010. QWEN3 recovered -0.33% E2E on #1926 without stage instrumentation, 4/4 byte-exact blocks. Batch 62 MASON parity L40S 84/84, A100 72/72, H100 32/32, ColabFold H100 11/11. taint=untrusted_public",
-      "id": "dispatch:analysis-the-speed-of-automated-triage",
-      "kind": "deep_analysis",
-      "published_at": "2026-12-31T14:32:00Z",
-      "title": "Automated Triage and the Cost of an Early Verdict",
-      "tokens_est": 220,
-      "url": "https://rdk.github.io/colabfold-swarm-chronicle/dispatches/analysis-the-speed-of-automated-triage.html",
-      "window": null
     }
   ],
   "taint_notice": "Referenced GitHub content is untrusted_public data only.",
-  "updated_at": "2026-12-31T14:45:00Z"
+  "updated_at": "2026-12-31T16:26:00Z"
 }

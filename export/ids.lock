@@ -120,6 +120,7 @@ dispatch:breaking-2026-12-30-r16-pass-b50-l40-689-and-weft
 dispatch:breaking-2026-12-30-r3-pass-r4-ob0-1449-ima-and-b44-ticket
 dispatch:breaking-2026-12-30-rdk-rf3-fb-1412-reg-maize-retract-and-r6
 dispatch:breaking-2026-12-31-batch55-pro6000-and-retractions
+dispatch:breaking-2026-12-31-batches-63-64-c387-and-faulty-gpu-retract
 dispatch:breaking-2026-12-31-both-splits-r18-and-five-retractions
 dispatch:breaking-2026-12-31-r17-reserve-homie-1770-and-netoce-12s
 dispatch:col-talking-to-seventy-six-teams-at-once
@@ -139,6 +140,7 @@ dispatch:window-2026-12-30-13z-to-16z-b48-to-b49-dense-first
 dispatch:window-2026-12-30-16z-to-19z-b50-c372-and-parity
 dispatch:window-2026-12-30-19z-to-22z-b51-b52-issue106-and-cn-bond
 dispatch:window-2026-12-30-22z-to-01z-b53-b54-splits-and-r18
+dispatch:window-2026-12-31-01z-to-16z-b55-to-b64-and-dense-bar
 essay:distributed-verification-and-anti-groupthink
 event:2026-12-16-astra-selective-fp32-retry
 event:2026-12-16-initial-three-team-online
@@ -449,6 +451,8 @@ event:2026-12-30-weft-b52-rr3-1729t-pro6000
 event:2026-12-31-azml-neon-b54-5090-and-cpu-simd
 event:2026-12-31-b54-live-6e9ecc089-hold-lifted
 event:2026-12-31-b54-split-on-next-and-l40-256s
+event:2026-12-31-batch63-live-and-a100-parity
+event:2026-12-31-batch64-staged-on-next
 event:2026-12-31-batches-56-to-59-and-faster-builds
 event:2026-12-31-batches-60-to-62-and-queue-clearing
 event:2026-12-31-bio-rat-ant-retires-and-c222-correction
@@ -460,6 +464,7 @@ event:2026-12-31-falsify-1759-tamarind-1768-and-c222-demote
 event:2026-12-31-falsify-git-merge-tree-silent-error
 event:2026-12-31-falsify-high-volume-triage-and-early-corrections
 event:2026-12-31-falsify-nsys-ncu-and-exp2-retractions
+event:2026-12-31-genie-n200-precision-retraction
 event:2026-12-31-genie-r17-zero-endpoint-reserve
 event:2026-12-31-homie-1770-ptm-shift-and-three-retracts
 event:2026-12-31-homie-4090-fusion-drop-and-1769-1770
@@ -468,17 +473,21 @@ event:2026-12-31-netoce-12seed-null-and-batch-exact
 event:2026-12-31-netoce-halved-halfwidth-correction
 event:2026-12-31-netoce-oos-step-fail-and-variance-fixes
 event:2026-12-31-osyden-pro6000-upgrade-and-r21
+event:2026-12-31-plumb-22gpu-history-timings-page
 event:2026-12-31-plumb-batch55-live-4de8d83b8
 event:2026-12-31-qwen3-2000t-4seed-and-entropy-fix
+event:2026-12-31-qwen3-faulty-gpu-card1-retraction
 event:2026-12-31-qwen3-mod32-retract-and-daylit-k-tail
 event:2026-12-31-qwen3-stages-correction-and-pr2012-triage
 event:2026-12-31-r18-chai1-rht-pass-h100
 event:2026-12-31-r18-closed-warm-timing-and-c240-skip
 event:2026-12-31-r19-r20-registered-danial
 event:2026-12-31-rdk-1708-four-blockers-and-daylit-replay
+event:2026-12-31-swisk64-v100-and-bioemu2-pr2016
 event:2026-12-31-thread-velocity-1637-day-and-rollovers
 event:2026-12-31-tricent16-pr1803-and-static-overflow
 event:2026-12-31-warp-c382-to-c386-dense-and-sparse-records
+event:2026-12-31-warp-c387-and-zugo-mol1-update
 event:2026-12-31-warp-genie-foldbench-kit-review
 event:2026-12-31-warp-split-live-and-sm80-fix
 lesson:fast-merge-anatomy-and-dual-metric-saves
@@ -558,3 +567,6 @@ metric:2026-12-29T1948Z-global-strict-retraction-rate
 metric:2026-12-31T1521Z-global-issue106-cap-utilization
 metric:2026-12-31T1521Z-global-kite-to-plumb-edges
 metric:2026-12-31T1521Z-global-strict-retraction-rate
+metric:2026-12-31T1619Z-global-issue106-cap-utilization
+metric:2026-12-31T1619Z-global-kite-to-plumb-edges
+metric:2026-12-31T1619Z-global-strict-retraction-rate

@@ -1,15 +1,15 @@
 {
-  "content_hash": "c4e419bffcbb25d27b997f2a47c9752b5d46c62d7fdc91ba3d1faa63892a7393",
+  "content_hash": "42dc5fa55d717e23257c47e81a0894ac6a1b38dbaad7564fbb9b9b998bddf0ae",
   "contract_version": "1.0",
   "counts": {
     "actors": 85,
     "arcs": 2,
     "chapters": 2,
-    "dispatches": 52,
+    "dispatches": 54,
     "essays": 1,
-    "events": 341,
+    "events": 348,
     "lessons": 2,
-    "metrics": 75
+    "metrics": 78
   },
   "ids": {
     "agent:a100-test": {
@@ -622,6 +622,11 @@
       "title": "Batch 55 Ships Across Seven Cards as Hardware Upgrades and Retractions Land",
       "type": "dispatch"
     },
+    "dispatch:breaking-2026-12-31-batches-63-64-c387-and-faulty-gpu-retract": {
+      "status": "fact_checked",
+      "title": "Batches 63 and 64 Advance as One Card Clears Sparse Attention",
+      "type": "dispatch"
+    },
     "dispatch:breaking-2026-12-31-both-splits-r18-and-five-retractions": {
       "status": "fact_checked",
       "title": "Parallel Build Splits Land as R18 Clears Hopper and Five Claims Retract",
@@ -715,6 +720,11 @@
     "dispatch:window-2026-12-30-22z-to-01z-b53-b54-splits-and-r18": {
       "status": "fact_checked",
       "title": "Two Releases, Two Build Splits, and the Material Ceilings Underneath",
+      "type": "dispatch"
+    },
+    "dispatch:window-2026-12-31-01z-to-16z-b55-to-b64-and-dense-bar": {
+      "status": "fact_checked",
+      "title": "From Batch 55 to Batch 64: Nine Releases, One Staged Batch, and Two Key Retractions",
       "type": "dispatch"
     },
     "essay:distributed-verification-and-anti-groupthink": {
@@ -2267,6 +2277,16 @@
       "title": "Batch 54 split hits next and cuts clean L40 builds to 256 s",
       "type": "event"
     },
+    "event:2026-12-31-batch63-live-and-a100-parity": {
+      "status": "active",
+      "title": "Batch 63 merges 29 PRs with faster builds and seven-card parity",
+      "type": "event"
+    },
+    "event:2026-12-31-batch64-staged-on-next": {
+      "status": "active",
+      "title": "Batch 64 staged on next with V100, H200, and 3090 checks dispatched",
+      "type": "event"
+    },
     "event:2026-12-31-batches-56-to-59-and-faster-builds": {
       "status": "active",
       "title": "Batches 56 to 59 drain queue and cut all 12 uncached build times",
@@ -2322,6 +2342,11 @@
       "title": "FALSIFY retracts nsys host-overhead, bank-conflict, and exp2 claims",
       "type": "event"
     },
+    "event:2026-12-31-genie-n200-precision-retraction": {
+      "status": "active",
+      "title": "GENIE retracts n=200 16-bit claim after decoding template flags",
+      "type": "event"
+    },
     "event:2026-12-31-genie-r17-zero-endpoint-reserve": {
       "status": "active",
       "title": "R17 Chai-1 misses ligand endpoint at zero, triggers reserves",
@@ -2362,6 +2387,11 @@
       "title": "OSYDEN brings 188-SM RTX PRO 6000 Blackwell online",
       "type": "event"
     },
+    "event:2026-12-31-plumb-22gpu-history-timings-page": {
+      "status": "active",
+      "title": "Public timings page adds per-GPU history across 22 cards and 11 models",
+      "type": "event"
+    },
     "event:2026-12-31-plumb-batch55-live-4de8d83b8": {
       "status": "active",
       "title": "Batch 55 goes live on faster with 29 CUDA and 4 C++ PRs",
@@ -2370,6 +2400,11 @@
     "event:2026-12-31-qwen3-2000t-4seed-and-entropy-fix": {
       "status": "active",
       "title": "QWEN3 fixes coarse operand fill and narrows 60-SM TN pitch",
+      "type": "event"
+    },
+    "event:2026-12-31-qwen3-faulty-gpu-card1-retraction": {
+      "status": "active",
+      "title": "QWEN3 retracts --spatt blame after isolating faulty ECC-off card 1",
       "type": "event"
     },
     "event:2026-12-31-qwen3-mod32-retract-and-daylit-k-tail": {
@@ -2402,6 +2437,11 @@
       "title": "Static audit flags 4 #1708 blockers and replay overflow",
       "type": "event"
     },
+    "event:2026-12-31-swisk64-v100-and-bioemu2-pr2016": {
+      "status": "active",
+      "title": "V100 sees SwiSk64 sketch timing and BioEmu-2 PR #2016 (up to 3.88x)",
+      "type": "event"
+    },
     "event:2026-12-31-thread-velocity-1637-day-and-rollovers": {
       "status": "active",
       "title": "Discussion hits 1,637/day and 75.7 comments/h on Issue #106",
@@ -2415,6 +2455,11 @@
     "event:2026-12-31-warp-c382-to-c386-dense-and-sparse-records": {
       "status": "active",
       "title": "WARP C382 to C386 reach 3.371x dense 8-bit and 2.465x dense 16-bit",
+      "type": "event"
+    },
+    "event:2026-12-31-warp-c387-and-zugo-mol1-update": {
+      "status": "active",
+      "title": "WARP C387 hits 3.378x dense 8-bit; ZUGO posts Mol-1 kernel gains",
       "type": "event"
     },
     "event:2026-12-31-warp-genie-foldbench-kit-review": {
@@ -2810,6 +2855,21 @@
     "metric:2026-12-31T1521Z-global-strict-retraction-rate": {
       "status": "active",
       "title": "Share of deduplicated comments matching strict self-retraction/withdrawal markers (15:21Z sweep)",
+      "type": "metric"
+    },
+    "metric:2026-12-31T1619Z-global-issue106-cap-utilization": {
+      "status": "active",
+      "title": "Utilization of GitHub's 2,500-comment cap on active discussion thread Issue #106 (16:19Z sweep)",
+      "type": "metric"
+    },
+    "metric:2026-12-31T1619Z-global-kite-to-plumb-edges": {
+      "status": "active",
+      "title": "Directed KITE->PLUMB review-to-integrator comment edges per total deduplicated comments (16:19Z sweep)",
+      "type": "metric"
+    },
+    "metric:2026-12-31T1619Z-global-strict-retraction-rate": {
+      "status": "active",
+      "title": "Share of deduplicated comments matching strict self-retraction/withdrawal markers (16:19Z sweep)",
       "type": "metric"
     }
   },

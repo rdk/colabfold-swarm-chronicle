@@ -539,6 +539,75 @@ class SiteAndDispatchTests(unittest.TestCase):
         self.assertIn("factual-correction.yml", about)
         self.assertIn("interview-or-guest-essay.yml", about)
 
+    def test_warp_trajectory_json_and_sync_global_swarm_metrics(self) -> None:
+        from unittest.mock import patch
+        import publish_cycle  # type: ignore
+
+        # 1. Data-driven warp_trajectory.json overrides masthead dense summary, falls back when absent
+        traj_path = self.root / "ledger" / "metrics" / "warp_trajectory.json"
+        traj_path.write_text(
+            json.dumps(
+                {
+                    "labels": ["C305", "C342", "C358", "C386"],
+                    "series_8b": [
+                        {"label": "C305", "value": 3.280, "state": "retracted"},
+                        {"label": "C342", "value": 3.314, "state": "cleared"},
+                        {"label": "C358", "value": 3.627, "state": "pending"},
+                        {"label": "C386", "value": 3.718, "state": "pending", "note": "C382 sparse"},
+                    ],
+                    "series_16b": [
+                        {"label": "C342", "value": 2.437, "state": "cleared"},
+                        {"label": "C358", "value": 2.648, "state": "pending"},
+                        {"label": "C386", "value": 2.729, "state": "pending"},
+                    ],
+                    "targets": {"8b": 3.87, "16b": 2.61},
+                    "dense_latest": {"8b": {"label": "C387", "value": 3.378}, "16b": {"label": "C386", "value": 2.465152}},
+                    "masthead_ticks": ["C305", "C358", "C386"],
+                }
+            ),
+            encoding="utf-8",
+        )
+        ok, _, probs = build_site(self.root)
+        self.assertTrue(ok, msg=probs)
+        idx = (self.root / "docs" / "index.html").read_text(encoding="utf-8")
+        self.assertIn("dense 3.38x/2.47x", idx)
+        traj_path.unlink()
+        ok2, _, probs2 = build_site(self.root)
+        self.assertTrue(ok2, msg=probs2)
+        idx2 = (self.root / "docs" / "index.html").read_text(encoding="utf-8")
+        self.assertIn("dense 3.37x/2.46x", idx2)
+
+        # 2. sync_global_swarm_metrics appends 3 rows on new comments, is idempotent, and leaves daily.jsonl untouched
+        daily_path = self.root / "ledger" / "metrics" / "daily.jsonl"
+        daily_path.parent.mkdir(parents=True, exist_ok=True)
+        daily_before = '{"id":"metric:2026-12-20-sentinel","numerator":1,"denominator":2}\n'
+        daily_path.write_text(daily_before, encoding="utf-8")
+        fake_res = {
+            "ok": True,
+            "totals": {"total_comments": 14050, "strict_retractions": 180},
+            "kite_to_plumb_edges": 1115,
+            "kite_in_top15_pairs": 7,
+            "plumb_in_top15_pairs": 4,
+            "per_issue": [
+                {"issue": 1, "comment_count": 2500, "first_at": "2026-12-16T18:55:39Z", "last_at": "2026-12-21T19:29:00Z", "duration_hours": 120.56, "strict_retractions": 2},
+                {"issue": 106, "comment_count": 1533, "first_at": "2026-12-30T20:53:48Z", "last_at": "2026-12-31T17:00:00Z", "duration_hours": 20.1, "strict_retractions": 50},
+            ],
+        }
+        with patch("analyze_corpus.analyze_corpus", return_value=fake_res):
+            r1 = publish_cycle.sync_global_swarm_metrics(self.root)
+            r2 = publish_cycle.sync_global_swarm_metrics(self.root)
+        self.assertTrue(r1["ok"])
+        self.assertEqual(r1["appended"], 3)
+        self.assertEqual(r1["active_issue"], 106)
+        self.assertEqual(r2["appended"], 0)
+        self.assertEqual(r2["reason"], "up_to_date")
+        self.assertEqual(daily_path.read_text(encoding="utf-8"), daily_before)
+        gs_rows = [json.loads(ln) for ln in (self.root / "ledger" / "metrics" / "global_swarm.jsonl").read_text(encoding="utf-8").splitlines() if ln.strip()]
+        ids = {row["id"] for row in gs_rows}
+        self.assertIn("metric:2026-12-31T1700Z-global-issue106-cap-utilization", ids)
+        self.assertIn("metric:2026-12-31T1700Z-global-strict-retraction-rate", ids)
+        self.assertIn("metric:2026-12-31T1700Z-global-kite-to-plumb-edges", ids)
+
     def test_linear_sync_git_and_fail_closed_push_guard(self) -> None:
         from build_index import build as build_index
 

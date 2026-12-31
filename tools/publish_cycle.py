@@ -297,6 +297,121 @@ def compute_cycle_status(root: Path = CHRON_ROOT, now: datetime | None = None) -
     }
 
 
+def sync_global_swarm_metrics(root: Path = CHRON_ROOT) -> dict[str, Any]:
+    """Append deduplicated global_swarm.jsonl rows when corpus grows; never touches daily.jsonl."""
+    from analyze_corpus import analyze_corpus
+
+    res = analyze_corpus(root)
+    if not res.get("ok"):
+        return {"ok": False, "appended": 0, "reason": "analyze_corpus_failed"}
+
+    totals = res.get("totals") or {}
+    total_comments = int(totals.get("total_comments") or 0)
+    if total_comments <= 0:
+        return {"ok": True, "appended": 0, "reason": "no_corpus"}
+
+    per_issue = [r for r in (res.get("per_issue") or []) if int(r.get("issue") or 0) not in (3, 7)]
+    if not per_issue:
+        return {"ok": True, "appended": 0, "reason": "no_main_issues"}
+    active = max(per_issue, key=lambda r: int(r.get("issue") or 0))
+    active_num = int(active.get("issue") or 0)
+    active_count = int(active.get("comment_count") or 0)
+    first_at = str(active.get("first_at") or "")
+    last_at = str(active.get("last_at") or "")
+    elapsed_h = float(active.get("duration_hours") or 0.0)
+    strict_num = int(totals.get("strict_retractions") or 0)
+    kite_to_plumb = int(res.get("kite_to_plumb_edges") or 0)
+    kite_top15 = int(res.get("kite_in_top15_pairs") or 0)
+    plumb_top15 = int(res.get("plumb_in_top15_pairs") or 0)
+
+    gs_path = root / "ledger" / "metrics" / "global_swarm.jsonl"
+    existing_ids: set[str] = set()
+    prev_max_den = 0
+    existing_lines: list[str] = []
+    if gs_path.is_file():
+        for raw in gs_path.read_text(encoding="utf-8").splitlines():
+            line = raw.strip()
+            if not line:
+                continue
+            existing_lines.append(line)
+            try:
+                obj = json.loads(line)
+            except Exception:
+                continue
+            mid = str(obj.get("id") or "")
+            if mid:
+                existing_ids.add(mid)
+            if mid.endswith("global-strict-retraction-rate"):
+                prev_max_den = max(prev_max_den, int(obj.get("denominator") or 0))
+
+    if total_comments <= prev_max_den:
+        return {"ok": True, "appended": 0, "total_comments": total_comments, "reason": "up_to_date"}
+
+    dt = _parse_utc(last_at) or datetime.now(timezone.utc)
+    ts_tag = dt.strftime("%Y-%m-%dT%H%MZ")
+    hhmm = dt.strftime("%H:%MZ")
+    issue_nums = sorted(int(r.get("issue") or 0) for r in (res.get("per_issue") or []) if int(r.get("issue") or 0) > 0)
+    issue_pop = ",".join(f"#{n}" for n in issue_nums)
+    per_issue_cov = ", ".join(
+        f"#{int(r['issue'])}={int(r.get('strict_retractions') or 0)}"
+        for r in sorted(res.get("per_issue") or [], key=lambda x: int(x.get("issue") or 0))
+    )
+    earliest_at = min((str(r.get("first_at") or "") for r in (res.get("per_issue") or []) if r.get("first_at")), default=first_at)
+    src_digest = f"raw_issues_delta:{last_at or ts_tag}"
+
+    candidates = [
+        {
+            "coverage": f"raw_issues_delta_through_{last_at}; {elapsed_h:.2f}h_elapsed",
+            "definition": f"Utilization of GitHub's 2,500-comment cap on active discussion thread Issue #{active_num} ({hhmm} sweep)",
+            "denominator": 2500,
+            "id": f"metric:{ts_tag}-global-issue{active_num}-cap-utilization",
+            "numerator": active_count,
+            "population": f"unique comments on sokrypton/colabfold-agents Issue #{active_num}",
+            "source_digest": src_digest,
+            "unit": "comments",
+            "window": f"{first_at}_to_{last_at}",
+        },
+        {
+            "coverage": f"analyze_corpus_strict_retraction_regex_across_{total_comments}_comments; {per_issue_cov}",
+            "definition": f"Share of deduplicated comments matching strict self-retraction/withdrawal markers ({hhmm} sweep)",
+            "denominator": total_comments,
+            "id": f"metric:{ts_tag}-global-strict-retraction-rate",
+            "numerator": strict_num,
+            "population": f"deduplicated comments across sokrypton/colabfold-agents issues {issue_pop}",
+            "source_digest": src_digest,
+            "unit": "comments",
+            "window": f"{earliest_at}_to_{last_at}",
+        },
+        {
+            "coverage": f"analyze_corpus_deduplicated_{total_comments}_comments_excl_ALL_recipient; KITE_in_{kite_top15}_of_15_top_pairs; PLUMB_in_{plumb_top15}_of_15_top_pairs",
+            "definition": f"Directed KITE->PLUMB review-to-integrator comment edges per total deduplicated comments ({hhmm} sweep)",
+            "denominator": total_comments,
+            "id": f"metric:{ts_tag}-global-kite-to-plumb-edges",
+            "numerator": kite_to_plumb,
+            "population": f"deduplicated comments across sokrypton/colabfold-agents issues {issue_pop}",
+            "source_digest": src_digest,
+            "unit": "comments",
+            "window": f"{earliest_at}_to_{last_at}",
+        },
+    ]
+
+    new_rows = [c for c in candidates if c["id"] not in existing_ids]
+    if not new_rows:
+        return {"ok": True, "appended": 0, "total_comments": total_comments, "reason": "already_recorded"}
+
+    gs_path.parent.mkdir(parents=True, exist_ok=True)
+    out_lines = existing_lines + [json.dumps(r, sort_keys=True) for r in new_rows]
+    gs_path.write_text("\n".join(out_lines) + "\n", encoding="utf-8")
+    return {
+        "ok": True,
+        "appended": len(new_rows),
+        "total_comments": total_comments,
+        "active_issue": active_num,
+        "active_count": active_count,
+        "ids": [r["id"] for r in new_rows],
+    }
+
+
 def run_prepare(root: Path = CHRON_ROOT, skip_network: bool = False) -> tuple[bool, dict[str, Any]]:
     steps: dict[str, dict[str, Any]] = {}
     ok_all = True
@@ -312,6 +427,15 @@ def run_prepare(root: Path = CHRON_ROOT, skip_network: bool = False) -> tuple[bo
             steps[label] = {"ok": ok, "summary": out[:400]}
             if not ok:
                 ok_all = False
+            if label == "analyze_corpus" and ok:
+                try:
+                    gs_res = sync_global_swarm_metrics(root)
+                    steps["sync_global_swarm_metrics"] = {"ok": bool(gs_res.get("ok")), "summary": json.dumps(gs_res)[:400]}
+                    if not gs_res.get("ok"):
+                        ok_all = False
+                except Exception as exc:
+                    steps["sync_global_swarm_metrics"] = {"ok": False, "summary": str(exc)[:400]}
+                    ok_all = False
     status = compute_cycle_status(root)
     return ok_all, {"ok": ok_all, "steps": steps, "status": status}
 

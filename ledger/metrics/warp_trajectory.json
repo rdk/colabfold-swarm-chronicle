@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "updated_at": "2026-12-31T16:21:00Z",
+  "benchmark": "OpenBind-0 7-length H100 SXM",
+  "targets": {
+    "8b": 3.87,
+    "16b": 2.61,
+    "original_8b": 3.25,
+    "original_16b": 2.46
+  },
+  "dense_latest": {
+    "8b": {
+      "label": "C387",
+      "value": 3.378
+    },
+    "16b": {
+      "label": "C386",
+      "value": 2.465152
+    }
+  },
+  "labels": [
+    "C305",
+    "C342",
+    "C346",
+    "C349",
+    "C353",
+    "C356",
+    "C357",
+    "C358",
+    "C367",
+    "C386"
+  ],
+  "series_8b": [
+    {"label": "C305", "value": 3.280, "state": "retracted"},
+    {"label": "C342", "value": 3.314, "state": "cleared"},
+    {"label": "C346", "value": 3.437, "state": "pending"},
+    {"label": "C349", "value": 3.469, "state": "pending"},
+    {"label": "C353", "value": 3.500, "state": "pending"},
+    {"label": "C356", "value": 3.584, "state": "pending"},
+    {"label": "C357", "value": 3.617, "state": "pending"},
+    {"label": "C358", "value": 3.627, "state": "pending"},
+    {"label": "C367", "value": 3.659, "state": "pending"},
+    {"label": "C386", "value": 3.718, "state": "pending", "note": "C382 sparse 8-bit peak (C387 3.717x)"}
+  ],
+  "series_16b": [
+    {"label": "C342", "value": 2.437, "state": "cleared"},
+    {"label": "C346", "value": 2.501, "state": "pending"},
+    {"label": "C349", "value": 2.552, "state": "pending"},
+    {"label": "C353", "value": 2.601, "state": "pending"},
+    {"label": "C356", "value": 2.614, "state": "pending"},
+    {"label": "C357", "value": 2.612, "state": "pending"},
+    {"label": "C358", "value": 2.648, "state": "pending"},
+    {"label": "C367", "value": 2.689, "state": "pending"},
+    {"label": "C386", "value": 2.729, "state": "pending", "note": "C386 sparse 16-bit"}
+  ],
+  "masthead_ticks": ["C305", "C349", "C358", "C386"]
+}
