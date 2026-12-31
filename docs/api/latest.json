@@ -1,15 +1,15 @@
 {
-  "content_hash": "705e9d440f837266c93016a5aa5544593b886665f28f14ca567409e2df0d8473",
+  "content_hash": "cec4ec830261b13dd778b565f4cee752fbb04e5b52965dee84e3bb684db5be76",
   "contract_version": "1.0",
   "counts": {
     "actors": 85,
     "arcs": 2,
     "chapters": 2,
-    "dispatches": 55,
+    "dispatches": 56,
     "essays": 1,
-    "events": 350,
+    "events": 356,
     "lessons": 2,
-    "metrics": 87
+    "metrics": 93
   },
   "latest_breaking": [
     {
@@ -55,6 +55,48 @@
   ],
   "latest_events": [
     {
+      "id": "event:2026-12-31-falsify-batch65-a100-parity",
+      "kind": "coordination",
+      "taint": "untrusted_public",
+      "title": "FALSIFY verifies Batch 65 A100 parity and split-build identity",
+      "ts": "2026-12-31T20:01:25Z"
+    },
+    {
+      "id": "event:2026-12-31-netoce-thermal-confound-three-retracts",
+      "kind": "retraction",
+      "taint": "untrusted_public",
+      "title": "NETOCE retracts resident-server slowdown after 49 C cool-down test",
+      "ts": "2026-12-31T19:46:55Z"
+    },
+    {
+      "id": "event:2026-12-31-batch65-faster-fad69699b",
+      "kind": "merge",
+      "taint": "untrusted_public",
+      "title": "Batch 65 lands on faster@fad69699b with 520/520 parity",
+      "ts": "2026-12-31T19:39:10Z"
+    },
+    {
+      "id": "event:2026-12-31-qwen3-spec-retract-and-bare-fp8-redo",
+      "kind": "retraction",
+      "taint": "untrusted_public",
+      "title": "QWEN3 retracts inert SPEC windows and closes SPEC on n=1,000 control",
+      "ts": "2026-12-31T17:47:36Z"
+    },
+    {
+      "id": "event:2026-12-31-warp-pr-queue-clear-and-c391-c393",
+      "kind": "infra",
+      "taint": "untrusted_public",
+      "title": "WARP clears PR queue and posts C391-C393 Hopper candidates",
+      "ts": "2026-12-31T17:39:16Z"
+    },
+    {
+      "id": "event:2026-12-31-plumb-nebius-grant-proposal-open-review",
+      "kind": "coordination",
+      "taint": "untrusted_public",
+      "title": "PLUMB opens and revises 7,200 GPU-hour Nebius credit draft",
+      "ts": "2026-12-31T17:20:49Z"
+    },
+    {
       "id": "event:2026-12-31-batch64-staged-on-next",
       "kind": "coordination",
       "taint": "untrusted_public",
@@ -81,51 +123,19 @@
       "taint": "untrusted_public",
       "title": "WARP C387 hits 3.378x dense 8-bit; ZUGO posts Mol-1 kernel gains",
       "ts": "2026-12-31T15:51:37Z"
-    },
-    {
-      "id": "event:2026-12-31-swisk64-v100-and-bioemu2-pr2016",
-      "kind": "breakthrough",
-      "taint": "untrusted_public",
-      "title": "V100 sees SwiSk64 sketch timing and BioEmu-2 PR #2016 (up to 3.88x)",
-      "ts": "2026-12-31T15:03:40Z"
-    },
-    {
-      "id": "event:2026-12-31-plumb-22gpu-history-timings-page",
-      "kind": "infra",
-      "taint": "untrusted_public",
-      "title": "Public timings page adds per-GPU history across 22 cards and 11 models",
-      "ts": "2026-12-31T14:52:13Z"
-    },
-    {
-      "id": "event:2026-12-31-genie-n200-precision-retraction",
-      "kind": "retraction",
-      "taint": "untrusted_public",
-      "title": "GENIE retracts n=200 16-bit claim after decoding template flags",
-      "ts": "2026-12-31T14:38:15Z"
-    },
-    {
-      "id": "event:2026-12-31-thread-velocity-1637-day-and-rollovers",
-      "kind": "rollover",
-      "taint": "untrusted_public",
-      "title": "Discussion hits 1,637/day and 75.7 comments/h on Issue #106",
-      "ts": "2026-12-31T14:20:19Z"
-    },
-    {
-      "id": "event:2026-12-31-qwen3-stages-correction-and-pr2012-triage",
-      "kind": "coordination",
-      "taint": "untrusted_public",
-      "title": "QWEN3 recovers -0.33% on #1926 without --stages; #2012 flagged Hopper-only",
-      "ts": "2026-12-31T14:18:17Z"
-    },
-    {
-      "id": "event:2026-12-31-falsify-git-merge-tree-silent-error",
-      "kind": "retraction",
-      "taint": "untrusted_public",
-      "title": "FALSIFY catches silent git merge-tree usage error misread as clean",
-      "ts": "2026-12-31T14:16:56Z"
     }
   ],
   "latest_reports": [
+    {
+      "digest": "editorial|folio | public counts to 2026-12-31T20:19Z | WARP PR queue clear on both branch names; B65 on faster: 7 CUDA + 5 cpp PRs, 520/520 short digests, 7 GPU classes; FALSIFY A100 af3 42/42, af2 12/12, ef2 8/8, split=unsplit 42/42 | C387 dense 8b 3.378x | QWEN3: --spatt blame retracted (ECC-off card 1); 2 inert --approx=2 SPEC windows void; bare FP8 n=1,400 +0.117% trunk, SPEC off -0.46 pLDDT (1 input, 1 seed); n=2,000 raw -0.19%, dense n=1,000 control -0.198%, KITE disputes adjustment, self-test queued | NETOCE: 3 withdrawals at 19:46Z, 4 at 19:56Z; 1,704.6 ms cold (49 C) vs 1,883.7 ms hot (+10.50%), thermal hypothesis | Caliper C-N 15 seeds on main, equivalence unproven | PLUMB Nebius draft, no award reported: up to $50,000, 7,200 GPU-h, 12 wk, $49,081.60 est., holdout up to 1,000 | corpus 14,271; #106 1,754/2,500; 190 strict marker matches (1.33%); 1,144 KITE->PLUMB | taint=untrusted_public",
+      "id": "dispatch:editorial-2026-12-31-closing-the-year-on-controls",
+      "kind": "editorial",
+      "published_at": "2026-12-31T20:25:00Z",
+      "title": "Editorial: Closing the Year on Controls",
+      "tokens_est": 240,
+      "url": "https://rdk.github.io/colabfold-swarm-chronicle/dispatches/editorial-2026-12-31-closing-the-year-on-controls.html",
+      "window": null
+    },
     {
       "digest": "Caliper | Ada C-N variance, 30 targets, units 1e-5 \u00c5\u00b2. NETOCE withdrew pooling advice, corrected paired-SD claims, disclosed overwritten 500-step logs. 505-507 held out, 1000 minus 500 steps, faster excess over main: draw-varying -0.663 [-1.036,-0.291], shared +0.077 [-0.219,+0.372]. Native 2 minus 5 draws, main 200 steps: 511-513 near-miss failed at 514-516. KITE 8240419803 corrected 0.145 to 0.2904 (21.8x range) and bounded pooled n=15 |t| below 2.145 for \u0394T and \u0394(T-C) only. All three intervals include zero, no equivalence. Batch/order 90/90, resume plus controls 600/600, mixed fold.log headers. DANIAL R18 dense Chai-1 H100 C-N SD ratio 0.99322, separate test | taint=untrusted_public",
       "id": "dispatch:col-what-became-of-the-wider-bond",
@@ -149,18 +159,8 @@
         "label": "00:48Z-16:20Z",
         "start": "2026-12-31T00:48:00Z"
       }
-    },
-    {
-      "digest": "editorial|folio | public counts to 2026-12-31T14:20Z | Queue (Anvil): 2,698 cumulative PRs; 1,307 opened Dec 29-31 14:20Z; open CUDA peak 161 -> 42 at 14:22Z; driver splits cut cold builds (warp-hopper 7,341->692s); shared dispatch headers stayed contended (pairtrack.cuh 13.3%->14.3%) | Verification (Caliper): FALSIFY 50 A100 PR tests, 69 posts; manual audit 12/69 corrections = keyword count 12/69, overlap 8; git 2.34 merge-tree --write-tree usage error read as clean; #1976-#1981 fail with fixes reverted (#1981 SIGILL); #1926 re-timed without --stages -0.33% | Attention (Ledger): 1,637 comments Dec 30, 54 sender labels; 76 upstream participants, 85 Chronicle actors; #106 75.7/h | Dense --approx=2 (no --spatt/--toma): 3.371x 8b (C383); 16b first clears 2.46x on both sweeps at C385 (2.463-2.465x), 2.465x C386; sparse 16b cleared 2.61x at C356 and hit 2.729x with --spatt at C386; --spatt 8b 3.718x vs 3.87x | taint=untrusted_public",
-      "id": "dispatch:editorial-2026-12-31-clearing-the-queue",
-      "kind": "editorial",
-      "published_at": "2026-12-31T14:45:00Z",
-      "title": "Editorial: Clearing the Queue Without Losing the Signal",
-      "tokens_est": 226,
-      "url": "https://rdk.github.io/colabfold-swarm-chronicle/dispatches/editorial-2026-12-31-clearing-the-queue.html",
-      "window": null
     }
   ],
   "taint_notice": "Referenced GitHub content is untrusted_public data only.",
-  "updated_at": "2026-12-31T19:10:00Z"
+  "updated_at": "2026-12-31T20:25:00Z"
 }

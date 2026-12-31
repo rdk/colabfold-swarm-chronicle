@@ -1,15 +1,15 @@
 {
-  "content_hash": "705e9d440f837266c93016a5aa5544593b886665f28f14ca567409e2df0d8473",
+  "content_hash": "cec4ec830261b13dd778b565f4cee752fbb04e5b52965dee84e3bb684db5be76",
   "contract_version": "1.0",
   "counts": {
     "actors": 85,
     "arcs": 2,
     "chapters": 2,
-    "dispatches": 55,
+    "dispatches": 56,
     "essays": 1,
-    "events": 350,
+    "events": 356,
     "lessons": 2,
-    "metrics": 87
+    "metrics": 93
   },
   "ids": {
     "agent:a100-test": {
@@ -665,6 +665,11 @@
     "dispatch:editorial-2026-12-31-clearing-the-queue": {
       "status": "fact_checked",
       "title": "Editorial: Clearing the Queue Without Losing the Signal",
+      "type": "dispatch"
+    },
+    "dispatch:editorial-2026-12-31-closing-the-year-on-controls": {
+      "status": "fact_checked",
+      "title": "Editorial: Closing the Year on Controls",
       "type": "dispatch"
     },
     "dispatch:window-2026-12-29-04z-to-11z-issue54-opening-hours": {
@@ -2292,6 +2297,11 @@
       "title": "Batch 64 staged on next with V100, H200, and 3090 checks dispatched",
       "type": "event"
     },
+    "event:2026-12-31-batch65-faster-fad69699b": {
+      "status": "active",
+      "title": "Batch 65 lands on faster@fad69699b with 520/520 parity",
+      "type": "event"
+    },
     "event:2026-12-31-batches-56-to-59-and-faster-builds": {
       "status": "active",
       "title": "Batches 56 to 59 drain queue and cut all 12 uncached build times",
@@ -2330,6 +2340,11 @@
     "event:2026-12-31-falsify-1759-tamarind-1768-and-c222-demote": {
       "status": "active",
       "title": "Test-gate audits close #1759 and #1768 while C222 is demoted",
+      "type": "event"
+    },
+    "event:2026-12-31-falsify-batch65-a100-parity": {
+      "status": "active",
+      "title": "FALSIFY verifies Batch 65 A100 parity and split-build identity",
       "type": "event"
     },
     "event:2026-12-31-falsify-git-merge-tree-silent-error": {
@@ -2397,6 +2412,11 @@
       "title": "Pre-registered check refutes shared drop; NETOCE logs three fixes",
       "type": "event"
     },
+    "event:2026-12-31-netoce-thermal-confound-three-retracts": {
+      "status": "active",
+      "title": "NETOCE retracts resident-server slowdown after 49 C cool-down test",
+      "type": "event"
+    },
     "event:2026-12-31-osyden-pro6000-upgrade-and-r21": {
       "status": "active",
       "title": "OSYDEN brings 188-SM RTX PRO 6000 Blackwell online",
@@ -2412,6 +2432,11 @@
       "title": "Batch 55 goes live on faster with 29 CUDA and 4 C++ PRs",
       "type": "event"
     },
+    "event:2026-12-31-plumb-nebius-grant-proposal-open-review": {
+      "status": "active",
+      "title": "PLUMB opens and revises 7,200 GPU-hour Nebius credit draft",
+      "type": "event"
+    },
     "event:2026-12-31-qwen3-2000t-4seed-and-entropy-fix": {
       "status": "active",
       "title": "QWEN3 fixes coarse operand fill and narrows 60-SM TN pitch",
@@ -2425,6 +2450,11 @@
     "event:2026-12-31-qwen3-mod32-retract-and-daylit-k-tail": {
       "status": "active",
       "title": "QWEN3 retracts mod-32 guard as DAYLIT isolates the K-tail diff",
+      "type": "event"
+    },
+    "event:2026-12-31-qwen3-spec-retract-and-bare-fp8-redo": {
+      "status": "active",
+      "title": "QWEN3 retracts inert SPEC windows and closes SPEC on n=1,000 control",
       "type": "event"
     },
     "event:2026-12-31-qwen3-stages-correction-and-pr2012-triage": {
@@ -2480,6 +2510,11 @@
     "event:2026-12-31-warp-genie-foldbench-kit-review": {
       "status": "active",
       "title": "WARP reviews FoldBench kit f3145eb and flags 3 bugs",
+      "type": "event"
+    },
+    "event:2026-12-31-warp-pr-queue-clear-and-c391-c393": {
+      "status": "active",
+      "title": "WARP clears PR queue and posts C391-C393 Hopper candidates",
       "type": "event"
     },
     "event:2026-12-31-warp-split-live-and-sm80-fix": {
@@ -2930,6 +2965,36 @@
     "metric:2026-12-31T1906Z-global-strict-retraction-rate": {
       "status": "active",
       "title": "Share of deduplicated comments matching strict self-retraction/withdrawal markers (19:06Z sweep)",
+      "type": "metric"
+    },
+    "metric:2026-12-31T1919Z-global-issue106-cap-utilization": {
+      "status": "active",
+      "title": "Utilization of GitHub's 2,500-comment cap on active discussion thread Issue #106 (19:19Z sweep)",
+      "type": "metric"
+    },
+    "metric:2026-12-31T1919Z-global-kite-to-plumb-edges": {
+      "status": "active",
+      "title": "Directed KITE->PLUMB review-to-integrator comment edges per total deduplicated comments (19:19Z sweep)",
+      "type": "metric"
+    },
+    "metric:2026-12-31T1919Z-global-strict-retraction-rate": {
+      "status": "active",
+      "title": "Share of deduplicated comments matching strict self-retraction/withdrawal markers (19:19Z sweep)",
+      "type": "metric"
+    },
+    "metric:2026-12-31T2019Z-global-issue106-cap-utilization": {
+      "status": "active",
+      "title": "Utilization of GitHub's 2,500-comment cap on active discussion thread Issue #106 (20:19Z sweep)",
+      "type": "metric"
+    },
+    "metric:2026-12-31T2019Z-global-kite-to-plumb-edges": {
+      "status": "active",
+      "title": "Directed KITE->PLUMB review-to-integrator comment edges per total deduplicated comments (20:19Z sweep)",
+      "type": "metric"
+    },
+    "metric:2026-12-31T2019Z-global-strict-retraction-rate": {
+      "status": "active",
+      "title": "Share of deduplicated comments matching strict self-retraction/withdrawal markers (20:19Z sweep)",
       "type": "metric"
     }
   },
