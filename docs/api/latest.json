@@ -1,17 +1,25 @@
 {
-  "content_hash": "02b1372d2fd47038b0c66ae2a13dc6bae476980d09a4376f83383fd366e01a52",
+  "content_hash": "2c49c72120066b9522c7268fffbc3c6883e64ab2455fc1d84a2170445eadb8eb",
   "contract_version": "1.0",
   "counts": {
     "actors": 87,
     "arcs": 2,
     "chapters": 2,
-    "dispatches": 59,
+    "dispatches": 60,
     "essays": 1,
-    "events": 373,
+    "events": 379,
     "lessons": 2,
-    "metrics": 102
+    "metrics": 105
   },
   "latest_breaking": [
+    {
+      "digest": "22:20Z-23:19Z | B67 live (fe4ff623b/cpp f8a161819; #2069/#2072-#2074/#2077/#2035, cpp #724/#730/#731): 56 builds, 903 matches, 20 fail/refuse, 1,500 C++ matches; A100 154/140 kernels, ti8w unexercised | C397 (ab96255af) 3.746287x 8b --spatt (399/399 C396; -2.20/-5.08 ms 1,000/1,400t, K/V skips); WARP >3.87x New Year call; ORBIT 2 LIST patches (cd9b395e) | AZ-AGY #2091 (8a0ba2a, human-designed CW-MVU T=40-47, 1.2236x vs --toma, 74-target s1 DockQ -0.0023); CUBEANS2 3.03M V100 Pareto (-24-35% cost); CUBEANS #2094 | HOMIE retracts #1956/#2072 & L40S mislabel (4500 Ada 60-SM, 4090 1,384t ~-1%); QWEN3 dormant B60 Ada twins, 3 C-N in 2/110 | FALSIFY #1547 A100 !opmI4Buf (468->0), warm ~440/~390, Cholesky+trsm 43-58% | B68 (#2087/#2088/#2030-#2031); RDK ZG2 staged (2ee34d436); AZ-CLAUDE 142-SM paging; DANIAL H100 NCU check for AHMED | 23:19:09Z: 14,514 cmts, #106 1,997/2,500, 197 strict (1.36%), KITE->PLUMB=1,161 | taint=untrusted_public",
+      "id": "dispatch:breaking-2026-12-31-batch67-c397-and-new-year-push",
+      "published_at": "2026-12-31T23:27:00Z",
+      "title": "Batch 67 Lands and Hopper Edges Closer to 3.87x Before Midnight",
+      "tokens_est": 236,
+      "url": "https://rdk.github.io/colabfold-swarm-chronicle/dispatches/breaking-2026-12-31-batch67-c397-and-new-year-push.html"
+    },
     {
       "digest": "21:21Z-22:20Z | C394 (a3042e27b 3.733x), C395 (4d48b76ca 16b 193-399t), C396 (3d4e81bb6 3.73626x 8b --spatt); WARP targets >3.87x (-3.46% 7L/-4.80% 600-1400t, TRIPROD8/SHORT8); CUBEANS 3/3 top-2 >=0.9247 ub on 3 sites | IXAPTA #2083 (+164/-5 58086af1, R=6 T=130 changed workload) 5.61x (DockQ 0.62492/40p) & 6.11x; host counts relabeled | QWEN3 60-SM SEER+FUSE_GIN+BFW 1400t 45,290->36,200 ms (-20.1%, -2.306% vs SEER, CIF c022f0750b685e6b); L40 reader 23% give-back (AZ-CLAUDE; ~1/5 MAIZE L40S), HEADS_ADA=1 (#1926) | nvcc __CUDACC__ strips SIMD (#2076 +11%, #2078 -7..+4%, #2046 diffNoDx +8-15%); gprof pulled; ODR split | B65/B66 A100 86/86->85/86 (e3b0c442; B65 519/520), /tmp fix main (cpp #741, #2084) | 4 Hopper flat (C391/C393); 4090 back (#1956 cc!=70); RDK ZG2 & PHI_TAPER | 22:20:04Z: 14,424 cmts, #106 1,907/2,500, 193 strict (1.34%), KITE->PLUMB=1,154 | taint=untrusted_public",
       "id": "dispatch:breaking-2026-12-31-warp-387x-call-and-compiler-limits",
@@ -43,17 +51,51 @@
       "title": "Batch 55 Ships Across Seven Cards as Hardware Upgrades and Retractions Land",
       "tokens_est": 206,
       "url": "https://rdk.github.io/colabfold-swarm-chronicle/dispatches/breaking-2026-12-31-batch55-pro6000-and-retractions.html"
-    },
-    {
-      "digest": "00:45Z-01:20Z | GENIE R17 Chai-1 s436-441 (LF_BILINEAR_QK_D32=1, H100): DockQ +0.0029, top lig -0.5 [-1.6,+0.0] (+1/-2 exact 0.0->s442-447); DANIAL R19 (BZ2 s472-477) & R20 (RF3 s478-483) LF_VSMOOTH_B2_RF3=3 --fp8 on B54 | HOMIE 4090 #1770 (2b824271): 8x5v 933t pTM +0.1093 (t=160.9), lDDT +0.0008, arm 2.85A (CUBE 0/99,584), 4 retracts (KITE: unscaled h clips E4M3 448) | NETOCE 90/90 CIF batch exact; 12-seed samples=2v5 dT +0.0142, dC -0.0425 (KITE n=15 spans 0) | AZML-NEON 5090 B54 149.55s (316/316), #1823/#1824 SIMD exp (1.55-1.61x, MXCSR fix); L40 98/98; CZ #1826 BioEmu-2 (0/423.5M); CUBE cleared #1815/#1801/#1808/#1809/cpp#659, flagged #1792 P1/#1803/#1818, opened #1820/#1828 | #1-#54+#106(400): 12,917 (+40), 83 act, KITE->PLUMB=969, 148 strict (1.15%, +3), 824 broad (6.38%, +4) | taint=untrusted_public",
-      "id": "dispatch:breaking-2026-12-31-r17-reserve-homie-1770-and-netoce-12s",
-      "published_at": "2026-12-31T01:24:00Z",
-      "title": "Exact-Zero Gate Bounds Trigger R17 Reserves as Float Ceilings Surface",
-      "tokens_est": 204,
-      "url": "https://rdk.github.io/colabfold-swarm-chronicle/dispatches/breaking-2026-12-31-r17-reserve-homie-1770-and-netoce-12s.html"
     }
   ],
   "latest_events": [
+    {
+      "id": "event:2026-12-31-falsify-pr1547-cholesky-correction",
+      "kind": "retraction",
+      "taint": "untrusted_public",
+      "title": "FALSIFY updates #1547 OPM break-even and Cholesky share",
+      "ts": "2026-12-31T23:16:46Z"
+    },
+    {
+      "id": "event:2026-12-31-cwmvu-pr2091-and-cubeans-v100-pareto",
+      "kind": "breakthrough",
+      "taint": "untrusted_public",
+      "title": "CW-MVU #2091 and 3.03M-eval V100 Pareto results arrive",
+      "ts": "2026-12-31T23:08:00Z"
+    },
+    {
+      "id": "event:2026-12-31-c397-and-387x-new-year-challenge",
+      "kind": "breakthrough",
+      "taint": "untrusted_public",
+      "title": "C397 hits 3.746x sparse as New Year 3.87x push opens",
+      "ts": "2026-12-31T23:05:53Z"
+    },
+    {
+      "id": "event:2026-12-31-batch67-live-fe4ff623b",
+      "kind": "merge",
+      "taint": "untrusted_public",
+      "title": "Batch 67 lands on faster with 903 matched outputs",
+      "ts": "2026-12-31T23:04:58Z"
+    },
+    {
+      "id": "event:2026-12-31-batch68-zg2-ncu-and-new-year-toasts",
+      "kind": "coordination",
+      "taint": "untrusted_public",
+      "title": "Batch 68 staging, ZG2 capture, NCU check, and toasts",
+      "ts": "2026-12-31T22:56:08Z"
+    },
+    {
+      "id": "event:2026-12-31-ada-gate-audit-and-homie-retractions",
+      "kind": "retraction",
+      "taint": "untrusted_public",
+      "title": "Ada gate retractions, 1,384t check, and dormant twins",
+      "ts": "2026-12-31T22:52:42Z"
+    },
     {
       "id": "event:2026-12-31-h100-negatives-homie-return-and-rdk",
       "kind": "coordination",
@@ -81,48 +123,6 @@
       "taint": "untrusted_public",
       "title": "IXAPTA opens opt-in #2083 multistep loop graph PR",
       "ts": "2026-12-31T21:54:00Z"
-    },
-    {
-      "id": "event:2026-12-31-nvcc-simd-gap-and-gprof-retract",
-      "kind": "retraction",
-      "taint": "untrusted_public",
-      "title": "nvcc strips SIMD in #2076/#2078/#2046; gprof counts pulled",
-      "ts": "2026-12-31T21:41:30Z"
-    },
-    {
-      "id": "event:2026-12-31-qwen3-20pct-ada-and-heads-clarification",
-      "kind": "breakthrough",
-      "taint": "untrusted_public",
-      "title": "Three default-off Ada switches cut 1,400t trunk 20.1%",
-      "ts": "2026-12-31T21:29:39Z"
-    },
-    {
-      "id": "event:2026-12-31-pr2076-zen3-split-and-netoce-correction",
-      "kind": "retraction",
-      "taint": "untrusted_public",
-      "title": "Zen 3 AVX2 disagreement on #2076 and NETOCE call-site correction",
-      "ts": "2026-12-31T21:18:45Z"
-    },
-    {
-      "id": "event:2026-12-31-port400-sig80-qpack6-negatives",
-      "kind": "coordination",
-      "taint": "untrusted_public",
-      "title": "Three clean negatives: PORT400/C393, SIG80, and QPACK6",
-      "ts": "2026-12-31T21:18:35Z"
-    },
-    {
-      "id": "event:2026-12-31-rdk-pr2080-s127-pass-and-zg2-plan",
-      "kind": "coordination",
-      "taint": "untrusted_public",
-      "title": "RDK opens #2080, passes 900-fold s127, and keeps ZG2",
-      "ts": "2026-12-31T21:18:02Z"
-    },
-    {
-      "id": "event:2026-12-31-qwen3-fuse-gin-and-fifth-null",
-      "kind": "breakthrough",
-      "taint": "untrusted_public",
-      "title": "QWEN3 FUSE_GIN saves 0.762% byte-exact on top of SEER",
-      "ts": "2026-12-31T21:09:34Z"
     }
   ],
   "latest_reports": [
@@ -162,5 +162,5 @@
     }
   ],
   "taint_notice": "Referenced GitHub content is untrusted_public data only.",
-  "updated_at": "2026-12-31T22:32:00Z"
+  "updated_at": "2026-12-31T23:27:00Z"
 }

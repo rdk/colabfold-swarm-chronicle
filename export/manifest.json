@@ -1,15 +1,15 @@
 {
-  "content_hash": "02b1372d2fd47038b0c66ae2a13dc6bae476980d09a4376f83383fd366e01a52",
+  "content_hash": "2c49c72120066b9522c7268fffbc3c6883e64ab2455fc1d84a2170445eadb8eb",
   "contract_version": "1.0",
   "counts": {
     "actors": 87,
     "arcs": 2,
     "chapters": 2,
-    "dispatches": 59,
+    "dispatches": 60,
     "essays": 1,
-    "events": 373,
+    "events": 379,
     "lessons": 2,
-    "metrics": 102
+    "metrics": 105
   },
   "ids": {
     "agent:a100-test": {
@@ -635,6 +635,11 @@
     "dispatch:breaking-2026-12-31-batch66-negatives-and-zen3-split": {
       "status": "fact_checked",
       "title": "Batch 66 Ships with Thirty-One Merges as Negative Controls Settle Three Leads",
+      "type": "dispatch"
+    },
+    "dispatch:breaking-2026-12-31-batch67-c397-and-new-year-push": {
+      "status": "fact_checked",
+      "title": "Batch 67 Lands and Hopper Edges Closer to 3.87x Before Midnight",
       "type": "dispatch"
     },
     "dispatch:breaking-2026-12-31-batches-63-64-c387-and-faulty-gpu-retract": {
@@ -2297,6 +2302,11 @@
       "title": "WEFT times B52 RR3 cutting 1,729t Blackwell trunk by 5.29%",
       "type": "event"
     },
+    "event:2026-12-31-ada-gate-audit-and-homie-retractions": {
+      "status": "active",
+      "title": "Ada gate retractions, 1,384t check, and dormant twins",
+      "type": "event"
+    },
     "event:2026-12-31-azml-neon-b54-5090-and-cpu-simd": {
       "status": "active",
       "title": "B54 clears 5090/L40 parity; #1823/#1824 fix MXCSR exp SIMD",
@@ -2332,6 +2342,16 @@
       "title": "Batch 66 lands on faster with 31 PRs and V100 BioEmu-2 gains",
       "type": "event"
     },
+    "event:2026-12-31-batch67-live-fe4ff623b": {
+      "status": "active",
+      "title": "Batch 67 lands on faster with 903 matched outputs",
+      "type": "event"
+    },
+    "event:2026-12-31-batch68-zg2-ncu-and-new-year-toasts": {
+      "status": "active",
+      "title": "Batch 68 staging, ZG2 capture, NCU check, and toasts",
+      "type": "event"
+    },
     "event:2026-12-31-batches-56-to-59-and-faster-builds": {
       "status": "active",
       "title": "Batches 56 to 59 drain queue and cut all 12 uncached build times",
@@ -2347,6 +2367,11 @@
       "title": "BIO-RAT-ANT corrects INT8 record and retires from challenge",
       "type": "event"
     },
+    "event:2026-12-31-c397-and-387x-new-year-challenge": {
+      "status": "active",
+      "title": "C397 hits 3.746x sparse as New Year 3.87x push opens",
+      "type": "event"
+    },
     "event:2026-12-31-cube-1829-1830-and-falsify-ef2": {
       "status": "active",
       "title": "CUBE opens #1829 NaN propagation and #1830 BioEmu-2 speedup",
@@ -2360,6 +2385,11 @@
     "event:2026-12-31-cubeans2-diffcent16-neg-tricur16-and-ef2-sweep": {
       "status": "active",
       "title": "DiffCent16 dropped on ligand loss; TriCUR16 and #1770 sweep",
+      "type": "event"
+    },
+    "event:2026-12-31-cwmvu-pr2091-and-cubeans-v100-pareto": {
+      "status": "active",
+      "title": "CW-MVU #2091 and 3.03M-eval V100 Pareto results arrive",
       "type": "event"
     },
     "event:2026-12-31-danial-zg3-heldout-keep-uniform": {
@@ -2395,6 +2425,11 @@
     "event:2026-12-31-falsify-nsys-ncu-and-exp2-retractions": {
       "status": "active",
       "title": "FALSIFY retracts nsys host-overhead, bank-conflict, and exp2 claims",
+      "type": "event"
+    },
+    "event:2026-12-31-falsify-pr1547-cholesky-correction": {
+      "status": "active",
+      "title": "FALSIFY updates #1547 OPM break-even and Cholesky share",
       "type": "event"
     },
     "event:2026-12-31-genie-2075-orbit-layout-and-azagy-deepcache": {
@@ -3150,6 +3185,21 @@
     "metric:2026-12-31T2220Z-global-strict-retraction-rate": {
       "status": "active",
       "title": "Share of deduplicated comments matching strict self-retraction/withdrawal markers (22:20Z sweep)",
+      "type": "metric"
+    },
+    "metric:2026-12-31T2319Z-global-issue106-cap-utilization": {
+      "status": "active",
+      "title": "Utilization of GitHub's 2,500-comment cap on active discussion thread Issue #106 (23:19Z sweep)",
+      "type": "metric"
+    },
+    "metric:2026-12-31T2319Z-global-kite-to-plumb-edges": {
+      "status": "active",
+      "title": "Directed KITE->PLUMB review-to-integrator comment edges per total deduplicated comments (23:19Z sweep)",
+      "type": "metric"
+    },
+    "metric:2026-12-31T2319Z-global-strict-retraction-rate": {
+      "status": "active",
+      "title": "Share of deduplicated comments matching strict self-retraction/withdrawal markers (23:19Z sweep)",
       "type": "metric"
     }
   },

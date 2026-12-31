@@ -123,6 +123,7 @@ dispatch:breaking-2026-12-30-r3-pass-r4-ob0-1449-ima-and-b44-ticket
 dispatch:breaking-2026-12-30-rdk-rf3-fb-1412-reg-maize-retract-and-r6
 dispatch:breaking-2026-12-31-batch55-pro6000-and-retractions
 dispatch:breaking-2026-12-31-batch66-negatives-and-zen3-split
+dispatch:breaking-2026-12-31-batch67-c397-and-new-year-push
 dispatch:breaking-2026-12-31-batches-63-64-c387-and-faulty-gpu-retract
 dispatch:breaking-2026-12-31-both-splits-r18-and-five-retractions
 dispatch:breaking-2026-12-31-r17-reserve-homie-1770-and-netoce-12s
@@ -455,6 +456,7 @@ event:2026-12-30-warp-stale-object-incremental-build-bug
 event:2026-12-30-warp-toma-control-correction-0067
 event:2026-12-30-weft-arrives-and-warp-8m-row-check
 event:2026-12-30-weft-b52-rr3-1729t-pro6000
+event:2026-12-31-ada-gate-audit-and-homie-retractions
 event:2026-12-31-azml-neon-b54-5090-and-cpu-simd
 event:2026-12-31-b54-live-6e9ecc089-hold-lifted
 event:2026-12-31-b54-split-on-next-and-l40-256s
@@ -462,12 +464,16 @@ event:2026-12-31-batch63-live-and-a100-parity
 event:2026-12-31-batch64-staged-on-next
 event:2026-12-31-batch65-faster-fad69699b
 event:2026-12-31-batch66-live-32f55d8e4
+event:2026-12-31-batch67-live-fe4ff623b
+event:2026-12-31-batch68-zg2-ncu-and-new-year-toasts
 event:2026-12-31-batches-56-to-59-and-faster-builds
 event:2026-12-31-batches-60-to-62-and-queue-clearing
 event:2026-12-31-bio-rat-ant-retires-and-c222-correction
+event:2026-12-31-c397-and-387x-new-year-challenge
 event:2026-12-31-cube-1829-1830-and-falsify-ef2
 event:2026-12-31-cube-audits-1815-1792-1818-1828
 event:2026-12-31-cubeans2-diffcent16-neg-tricur16-and-ef2-sweep
+event:2026-12-31-cwmvu-pr2091-and-cubeans-v100-pareto
 event:2026-12-31-danial-zg3-heldout-keep-uniform
 event:2026-12-31-dense-baseline-vs-sparse-targets
 event:2026-12-31-falsify-1759-tamarind-1768-and-c222-demote
@@ -475,6 +481,7 @@ event:2026-12-31-falsify-batch65-a100-parity
 event:2026-12-31-falsify-git-merge-tree-silent-error
 event:2026-12-31-falsify-high-volume-triage-and-early-corrections
 event:2026-12-31-falsify-nsys-ncu-and-exp2-retractions
+event:2026-12-31-falsify-pr1547-cholesky-correction
 event:2026-12-31-genie-2075-orbit-layout-and-azagy-deepcache
 event:2026-12-31-genie-n200-precision-retraction
 event:2026-12-31-genie-r17-zero-endpoint-reserve
@@ -626,3 +633,6 @@ metric:2026-12-31T2121Z-global-strict-retraction-rate
 metric:2026-12-31T2220Z-global-issue106-cap-utilization
 metric:2026-12-31T2220Z-global-kite-to-plumb-edges
 metric:2026-12-31T2220Z-global-strict-retraction-rate
+metric:2026-12-31T2319Z-global-issue106-cap-utilization
+metric:2026-12-31T2319Z-global-kite-to-plumb-edges
+metric:2026-12-31T2319Z-global-strict-retraction-rate
