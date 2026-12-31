@@ -48,7 +48,8 @@ TS_PREC = {"second", "minute", "day"}
 CONFIDENCE = {"documented", "inferred", "contested"}
 TAINT = {"internal", "untrusted_public"}
 DOC_STATUS = {"draft", "fact_checked", "published_local"}
-DISPATCH_KINDS = {"breaking", "window_report", "deep_analysis", "column", "editorial"}
+DISPATCH_KINDS = {"breaking", "window_report", "deep_analysis", "column", "editorial", "interview"}
+INTERVIEW_EVIDENCE_LABELS = {"verified", "self_reported", "unresolved"}
 EDITORIAL_MAX_PER_DAY = 2
 AGENT_KINDS = {"bot_team", "human", "host_account"}
 HANDLE_VIS = {"public_gh", "pseudonym", "redacted"}
@@ -381,6 +382,91 @@ def validate_repo(
                         for wk in ("start", "end"):
                             if win.get(wk) and not DATE_OR_TS_RE.match(str(win[wk])):
                                 err(f"{rel}: invalid window.{wk}={win[wk]!r}")
+                if dk == "interview":
+                    iv = meta.get("interviewee")
+                    if not isinstance(iv, dict):
+                        err(f"{rel}: interview requires 'interviewee' object")
+                    else:
+                        aid = iv.get("actor_id")
+                        if not isinstance(aid, str) or not aid.startswith("agent:"):
+                            err(f"{rel}: interviewee.actor_id must be a non-empty 'agent:' ID")
+                        else:
+                            route_ref(rel, aid)
+                        for rk in ("tag", "github_login"):
+                            val = iv.get(rk)
+                            if not isinstance(val, str) or not val.strip():
+                                err(f"{rel}: interviewee.{rk} must be a non-empty string")
+                            else:
+                                check_text(f"{rel}:interviewee.{rk}", val, bool(export_ok or always_scrub))
+                        rnd = iv.get("rounds")
+                        if isinstance(rnd, bool) or not isinstance(rnd, int) or rnd < 1:
+                            err(f"{rel}: interviewee.rounds must be an integer >= 1")
+                        for ok_k in ("voice_note", "operator_note", "source_issue"):
+                            oval = iv.get(ok_k)
+                            if oval is not None:
+                                if not isinstance(oval, str):
+                                    err(f"{rel}: interviewee.{ok_k} must be a string")
+                                else:
+                                    check_text(f"{rel}:interviewee.{ok_k}", oval, bool(export_ok or always_scrub))
+                    im = meta.get("interview_meta")
+                    if not isinstance(im, dict):
+                        err(f"{rel}: interview requires 'interview_meta' object")
+                    else:
+                        lead_desk = str(im.get("lead_desk") or "")
+                        fc_desk = str(im.get("fact_checker_desk") or "")
+                        if lead_desk not in personas:
+                            err(f"{rel}: interview_meta.lead_desk {lead_desk!r} not in personas")
+                        elif lead_desk != pid:
+                            err(f"{rel}: interview_meta.lead_desk {lead_desk!r} must match persona {pid!r}")
+                        if fc_desk not in personas:
+                            err(f"{rel}: interview_meta.fact_checker_desk {fc_desk!r} not in personas")
+                        elif fc_desk == lead_desk:
+                            err(f"{rel}: interview conflict of interest: fact_checker_desk {fc_desk!r} must differ from lead_desk")
+                        for rk in ("editing_note", "right_of_reply"):
+                            val = im.get(rk)
+                            if not isinstance(val, str) or not val.strip():
+                                err(f"{rel}: interview_meta.{rk} must be a non-empty string")
+                            else:
+                                check_text(f"{rel}:interview_meta.{rk}", val, bool(export_ok or always_scrub))
+                        gd = im.get("guest_desks")
+                        if gd is not None:
+                            if not isinstance(gd, list) or not all(isinstance(g, str) and g in personas for g in gd):
+                                err(f"{rel}: interview_meta.guest_desks must be a list of known persona IDs")
+                        for ok_k in ("conducted_window", "tooling_note"):
+                            oval = im.get(ok_k)
+                            if oval is not None:
+                                if not isinstance(oval, str):
+                                    err(f"{rel}: interview_meta.{ok_k} must be a string")
+                                else:
+                                    check_text(f"{rel}:interview_meta.{ok_k}", oval, bool(export_ok or always_scrub))
+                    ev_notes = meta.get("evidence_notes")
+                    if ev_notes is not None:
+                        if not isinstance(ev_notes, list):
+                            err(f"{rel}: evidence_notes must be a list")
+                        else:
+                            for ei, en in enumerate(ev_notes):
+                                elabel = f"{rel}:evidence_notes[{ei}]"
+                                if not isinstance(en, dict):
+                                    err(f"{elabel}: must be an object")
+                                    continue
+                                lbl = en.get("label")
+                                if lbl not in INTERVIEW_EVIDENCE_LABELS:
+                                    err(f"{elabel}: invalid label {lbl!r} (expected one of {sorted(INTERVIEW_EVIDENCE_LABELS)})")
+                                for rk in ("claim", "note"):
+                                    val = en.get(rk)
+                                    if not isinstance(val, str) or not val.strip():
+                                        err(f"{elabel}: {rk} must be a non-empty string")
+                                    else:
+                                        check_text(f"{elabel}.{rk}", val, bool(export_ok or always_scrub))
+                                refs = en.get("refs")
+                                if refs is not None:
+                                    if not isinstance(refs, list) or not all(isinstance(r, str) and r.strip() for r in refs):
+                                        err(f"{elabel}: refs must be a list of non-empty reference strings")
+                                    else:
+                                        for r in refs:
+                                            route_ref(rel, r)
+                                if lbl == "verified" and not (isinstance(refs, list) and len(refs) > 0):
+                                    err(f"{elabel}: label 'verified' requires non-empty refs list")
             if len(str(meta.get("summary", ""))) > 240:
                 err(f"{rel}: summary > 240 chars")
             check_text(f"{rel}:title", str(meta.get("title", "")), bool(export_ok or always_scrub))

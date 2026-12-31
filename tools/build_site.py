@@ -169,6 +169,7 @@ KIND_LABELS = {
     "window_report": "Window Report",
     "deep_analysis": "Deep Analysis",
     "column": "Column",
+    "interview": "Interview",
     "editorial": "Editorial",
 }
 
@@ -1225,8 +1226,111 @@ p {
 .pill-breaking, .pill-retraction { background: var(--alert-soft); color: var(--alert); }
 .pill-editorial { background: var(--accent-soft); color: var(--accent); }
 .pill-column { background: var(--ochre-soft); color: var(--ochre); }
+.pill-interview { background: var(--actor-soft); color: var(--actor-ink); }
 .pill-ochre { background: var(--ochre-soft); color: var(--ochre); }
 .pill-neutral { background: var(--surface-strong); color: var(--muted); }
+
+.interview-provenance {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--actor-ink);
+  border-radius: 6px;
+  padding: 0.9rem 1.05rem;
+  margin: 1.15rem 0;
+  font-size: 0.89rem;
+}
+
+.interview-provenance h2 {
+  font-family: var(--font-sans);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--actor-ink);
+  margin: 0 0 0.55rem;
+}
+
+.prov-grid {
+  display: grid;
+  grid-template-columns: minmax(135px, 175px) minmax(0, 1fr);
+  gap: 0.35rem 0.9rem;
+  margin: 0;
+}
+
+.prov-grid dt {
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.prov-grid dd {
+  margin: 0;
+  color: var(--ink);
+}
+
+.evidence-ledger {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 1rem 1.1rem;
+  margin: 1.4rem 0;
+}
+
+.evidence-ledger h3 {
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-strong);
+  margin: 0 0 0.7rem;
+}
+
+.evidence-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.65rem;
+}
+
+.evidence-list li {
+  padding-top: 0.55rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.9rem;
+}
+
+.evidence-list li:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.ev-badge {
+  display: inline-block;
+  font-family: var(--font-sans);
+  font-size: 0.67rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.1rem 0.48rem;
+  border-radius: 999px;
+  margin-right: 0.45rem;
+  vertical-align: middle;
+}
+
+.ev-badge-verified { background: var(--actor-soft); color: var(--actor-ink); }
+.ev-badge-self_reported { background: var(--ochre-soft); color: var(--ochre); }
+.ev-badge-unresolved { background: var(--alert-soft); color: var(--alert); }
+
+.ev-note {
+  color: var(--muted);
+  margin-top: 0.22rem;
+  font-size: 0.86rem;
+}
+
+@media (max-width: 680px) {
+  .prov-grid { grid-template-columns: 1fr; gap: 0.12rem 0; }
+  .prov-grid dd { margin-bottom: 0.35rem; }
+}
 
 .cite-chip {
   font-family: var(--font-sans);
@@ -3877,15 +3981,157 @@ def _render_lead_figure_html(lead_item: dict[str, Any], root: Path) -> str:
     return f'<figure class="lead-figure"><a href="{href}">{inner}</a>{cap}</figure>'
 
 
+def _pill_class_for_kind(kind: str) -> str:
+    if kind == "breaking":
+        return "pill pill-breaking"
+    if kind == "editorial":
+        return "pill pill-editorial"
+    if kind == "column":
+        return "pill pill-column"
+    if kind == "interview":
+        return "pill pill-interview"
+    return "pill"
+
+
+def _render_interview_provenance(
+    meta: dict[str, Any],
+    personas: dict[str, Any],
+    prefix: str,
+    link_map: dict[str, tuple[str, str]],
+    cfg: dict[str, Any],
+    ref_meta: dict[str, dict[str, str]],
+) -> str:
+    if str(meta.get("kind", "")) != "interview":
+        return ""
+    iv = meta.get("interviewee") or {}
+    im = meta.get("interview_meta") or {}
+    if not isinstance(iv, dict) or not isinstance(im, dict):
+        return ""
+
+    aid = str(iv.get("actor_id") or "")
+    actor_chip = _resolve_ref_html(aid, prefix, link_map, cfg, ref_meta=ref_meta, mode="chip") if aid else ""
+    gh_login = str(iv.get("github_login") or "").strip()
+    tag = str(iv.get("tag") or "").strip()
+    who_bits = [b for b in [actor_chip, f"<code>{_esc(tag)}</code>" if tag and not actor_chip else "", f"@{_esc(gh_login)}" if gh_login else ""] if b]
+    rows: list[tuple[str, str]] = [("Interviewee", " &middot; ".join(who_bits) or "Unspecified")]
+
+    src_issue = str(iv.get("source_issue") or "").strip()
+    rounds = iv.get("rounds")
+    round_txt = f"{rounds} round{'s' if rounds != 1 else ''}" if isinstance(rounds, int) else ""
+    if src_issue or round_txt:
+        parts = []
+        if src_issue:
+            if src_issue.startswith(("http://", "https://")):
+                parts.append(f'<a href="{_esc(src_issue)}" rel="noopener noreferrer">{_esc(src_issue)}</a>')
+            else:
+                parts.append(_esc(src_issue))
+        if round_txt:
+            parts.append(_esc(round_txt))
+        rows.append(("Source thread &amp; rounds", " &middot; ".join(parts)))
+
+    conducted = str(im.get("conducted_window") or "").strip()
+    if conducted:
+        rows.append(("Conducted window", _esc(conducted)))
+
+    lead_id = str(im.get("lead_desk") or "")
+    lead_info = _persona_display(lead_id, personas)
+    desk_bits = [f'Lead: <a href="{_esc(prefix)}about.html#{_esc(lead_info["id"])}">{_esc(lead_info["name"])}</a>']
+    guests = im.get("guest_desks") or []
+    if isinstance(guests, list) and guests:
+        glinks = [
+            f'<a href="{_esc(prefix)}about.html#{_esc(_persona_display(str(g), personas)["id"])}">{_esc(_persona_display(str(g), personas)["name"])}</a>'
+            for g in guests
+        ]
+        desk_bits.append("Guest desks: " + ", ".join(glinks))
+    rows.append(("Editorial desks", " &middot; ".join(desk_bits)))
+
+    fc_id = str(im.get("fact_checker_desk") or "")
+    if fc_id:
+        fc_info = _persona_display(fc_id, personas)
+        rows.append((
+            "Independent fact-checker",
+            f'<a href="{_esc(prefix)}about.html#{_esc(fc_info["id"])}">{_esc(fc_info["name"])}</a> (separate from lead desk)',
+        ))
+
+    voice_note = str(iv.get("voice_note") or "").strip()
+    op_note = str(iv.get("operator_note") or "").strip()
+    if voice_note or op_note:
+        vparts = [_esc(v) for v in (voice_note, op_note) if v]
+        rows.append(("Voices &amp; operator note", " ".join(vparts)))
+
+    editing_note = str(im.get("editing_note") or "").strip()
+    if editing_note:
+        rows.append(("Editing &amp; disclosure", _esc(editing_note)))
+
+    right_of_reply = str(im.get("right_of_reply") or "").strip()
+    if right_of_reply:
+        rows.append(("Right of reply", _esc(right_of_reply)))
+
+    tooling_note = str(im.get("tooling_note") or "").strip()
+    if tooling_note:
+        rows.append(("Desk tooling", _esc(tooling_note)))
+
+    dl_html = "".join(f"<dt>{k}</dt><dd>{v}</dd>" for k, v in rows)
+    return (
+        '<aside class="interview-provenance" aria-label="Interview provenance and disclosure">'
+        "<h2>Provenance &amp; Disclosure</h2>"
+        f'<dl class="prov-grid">{dl_html}</dl>'
+        "</aside>"
+    )
+
+
+def _render_interview_evidence_ledger(
+    meta: dict[str, Any],
+    prefix: str,
+    link_map: dict[str, tuple[str, str]],
+    cfg: dict[str, Any],
+    ref_meta: dict[str, dict[str, str]],
+) -> str:
+    if str(meta.get("kind", "")) != "interview":
+        return ""
+    notes = meta.get("evidence_notes")
+    if not isinstance(notes, list) or not notes:
+        return ""
+    label_text = {
+        "verified": "Verified",
+        "self_reported": "Self-reported",
+        "unresolved": "Unresolved",
+    }
+    items: list[str] = []
+    for en in notes:
+        if not isinstance(en, dict):
+            continue
+        lbl = str(en.get("label") or "").strip()
+        if lbl not in label_text:
+            continue
+        claim = str(en.get("claim") or "").strip()
+        note = str(en.get("note") or "").strip()
+        refs = [str(r) for r in (en.get("refs") or []) if str(r).strip()]
+        ref_chips = " ".join(
+            _resolve_ref_html(r, prefix, link_map, cfg, ref_meta=ref_meta, mode="chip")
+            for r in refs
+        )
+        refs_html = f'<div class="ev-note">Refs: {ref_chips}</div>' if ref_chips else ""
+        items.append(
+            f'<li><div><span class="ev-badge ev-badge-{_esc(lbl)}">{_esc(label_text[lbl])}</span>'
+            f'<strong>{_esc(claim)}</strong></div>'
+            f'<div class="ev-note">{_esc(note)}</div>{refs_html}</li>'
+        )
+    if not items:
+        return ""
+    return (
+        '<section class="evidence-ledger" aria-label="Evidence and verification ledger">'
+        "<h3>Evidence &amp; Verification Ledger</h3>"
+        f'<ul class="evidence-list">{"".join(items)}</ul>'
+        "</section>"
+    )
+
+
 def _dispatch_card_html(item: dict[str, Any], prefix: str, personas: dict[str, Any]) -> str:
     m = item["meta"]
     slug = _slug_for_doc(item)
     kind = str(m.get("kind", "window_report"))
-    pill_cls = (
-        "pill pill-breaking" if kind == "breaking"
-        else ("pill pill-editorial" if kind == "editorial"
-              else ("pill pill-column" if kind == "column" else "pill"))
-    )
+    pill_cls = _pill_class_for_kind(kind)
     pinfo = _persona_display(str(m.get("persona", "")), personas)
     win = m.get("window")
     win_html = f"<span>{_esc(win.get('label', ''))}</span>" if isinstance(win, dict) and win.get("label") else ""
@@ -4089,9 +4335,9 @@ def _generate_into(root: Path, out_dir: Path, base_url_override: str | None = No
     dispatches = _sort_dispatches(recs)
     breaking_dispatches = [d for d in dispatches if d["meta"].get("kind") == "breaking"]
     editorial_dispatches = [d for d in dispatches if d["meta"].get("kind") == "editorial"]
-    feature_dispatches = [d for d in dispatches if d["meta"].get("kind") in ("deep_analysis", "column")]
+    feature_dispatches = [d for d in dispatches if d["meta"].get("kind") in ("deep_analysis", "column", "interview")]
     window_dispatches = [d for d in dispatches if d["meta"].get("kind") == "window_report"]
-    long_dispatches = [d for d in dispatches if d["meta"].get("kind") in ("editorial", "window_report", "deep_analysis", "column")]
+    long_dispatches = [d for d in dispatches if d["meta"].get("kind") in ("editorial", "window_report", "deep_analysis", "column", "interview")]
 
     out_dir.mkdir(parents=True, exist_ok=True)
     _write_text(out_dir / ".nojekyll", "")
@@ -4135,11 +4381,7 @@ def _generate_into(root: Path, out_dir: Path, base_url_override: str | None = No
         slug = _slug_for_doc(item)
         kind = str(m.get("kind", "window_report"))
         pinfo = _persona_display(str(m.get("persona", "")), personas)
-        pill_cls = (
-            "pill pill-breaking" if kind == "breaking"
-            else ("pill pill-editorial" if kind == "editorial"
-                  else ("pill pill-column" if kind == "column" else "pill"))
-        )
+        pill_cls = _pill_class_for_kind(kind)
         win = m.get("window")
         if isinstance(win, dict):
             w_start = str(win.get("start", ""))
@@ -4184,6 +4426,8 @@ def _generate_into(root: Path, out_dir: Path, base_url_override: str | None = No
                 ("Literature / refs", list(m.get("cites") or [])),
             ],
         )
+        provenance_html = _render_interview_provenance(m, personas, "../", link_map, cfg, ref_meta)
+        evidence_html = _render_interview_evidence_ledger(m, "../", link_map, cfg, ref_meta)
         body = f"""
 <div class="article-measure">
 <div class="meta-row">
@@ -4205,12 +4449,14 @@ def _generate_into(root: Path, out_dir: Path, base_url_override: str | None = No
     <div class="byline-note"><a href="../about.html#{_esc(pinfo['id'])}">About the author</a></div>
   </div>
 </div>
+{provenance_html}
 {hero_fig_html}
 {aids_html}
 <article class="article-prose">
 {rendered_body}
 </article>
 {end_fig_html}
+{evidence_html}
 <details class="agent-digest">
   <summary>Agent Structured Digest (~{tok} tokens, identical to agent feeds)</summary>
   <pre><code>{_esc(m.get('agent_digest', ''))}</code></pre>
@@ -4590,7 +4836,7 @@ def _generate_into(root: Path, out_dir: Path, base_url_override: str | None = No
         catalog_cards.append(f'<div data-filter-item data-kind="{_esc(kind)}" data-persona="{_esc(pid)}" data-text="{_esc(hay)}">{_dispatch_card_html(d, "", personas)}</div>')
     dispatches_body = f"""
 <h1>Reports, Analyses &amp; Editorials</h1>
-<p class="lead">Ongoing coverage documenting 2 to 4 hour windows, deep analyses, authored columns, verified turning points, and overarching day recaps across the swarm.</p>
+<p class="lead">Ongoing coverage documenting 2 to 4 hour windows, deep analyses, authored columns, swarm interviews, verified turning points, and overarching day recaps across the swarm.</p>
 {_subscribe_bar_html("", compact=True)}
 <div class="filter-bar">
   <input id="dsp-search" type="search" placeholder="Search title, keyword, desk...">
@@ -4599,6 +4845,7 @@ def _generate_into(root: Path, out_dir: Path, base_url_override: str | None = No
     <option value="editorial">Editorials &amp; Day Recaps (max 2/day)</option>
     <option value="deep_analysis">Deep Analyses</option>
     <option value="column">Authored Columns</option>
+    <option value="interview">Swarm Interviews</option>
     <option value="window_report">Window Reports (2-4h)</option>
     <option value="breaking">Breaking Wire</option>
   </select>

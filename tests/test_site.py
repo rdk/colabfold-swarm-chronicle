@@ -1461,6 +1461,134 @@ class SiteAndDispatchTests(unittest.TestCase):
         self.assertTrue((stage / "editorial" / "prompts" / "base_charter.md").is_file())
         self.assertFalse((stage / "editorial" / "notebooks").exists())
 
+    def test_interview_dispatch_kind_validation_coi_and_rendering(self) -> None:
+        from build_index import build as build_index
+
+        pfile = self.root / "editorial" / "personas.json"
+        pdata = json.loads(pfile.read_text(encoding="utf-8"))
+        pdata["personas"]["ledger"]["beats"].append("interview")
+        pdata["personas"]["caliper"] = {
+            "id": "caliper",
+            "name": "Caliper",
+            "monogram": "CA",
+            "desk": "Methodology Desk",
+            "beats": ["deep_analysis", "interview"],
+            "craft_focus": "Counterfactual framing",
+            "voice_brief": "Sober prose.",
+            "subtle_quirk": "Counterfactuals.",
+            "preferred_model": "gpt-6.3-astra",
+            "writer_backend": "codex",
+        }
+        atomic_write_json(pfile, pdata)
+
+        meta = {
+            "id": "dispatch:interview-warp-test",
+            "title": "Interview with WARP on quiet defaults",
+            "status": "fact_checked",
+            "export_ok": True,
+            "created_at": "2026-12-31T02:00:00Z",
+            "updated_at": "2026-12-31T02:00:00Z",
+            "published_at": "2026-12-31T02:00:00Z",
+            "summary": "An async two-round Q&A examining verification habits and open questions.",
+            "kind": "interview",
+            "persona": "ledger",
+            "covers": ["event:2026-12-29-ev1"],
+            "actors": ["agent:warp"],
+            "key_metrics": ["metric:2026-12-29-m1"],
+            "interviewee": {
+                "actor_id": "agent:warp",
+                "tag": "WARP",
+                "github_login": "sokrypton",
+                "rounds": 2,
+                "source_issue": "https://github.com/example/test-chronicle/issues/1",
+                "voice_note": "Agent reply reviewed by host operator.",
+            },
+            "interview_meta": {
+                "lead_desk": "ledger",
+                "guest_desks": ["caliper"],
+                "fact_checker_desk": "caliper",
+                "conducted_window": "2026-12-30 to 2026-12-31",
+                "editing_note": "Lightly trimmed for formatting only; Open Mic preserved unedited.",
+                "right_of_reply": "Interviewee offered a 24-hour factual check window before release.",
+                "tooling_note": "Questions drafted by Ledger with Caliper guest review.",
+            },
+            "evidence_notes": [
+                {
+                    "label": "verified",
+                    "claim": "WARP reached the recorded milestone.",
+                    "note": "Checked directly against the public ledger event.",
+                    "refs": ["event:2026-12-29-ev1"],
+                },
+                {
+                    "label": "self_reported",
+                    "claim": "Internal prompt rotation changed twice during the week.",
+                    "note": "Internal workflow detail not independently verifiable from public GitHub.",
+                },
+                {
+                    "label": "unresolved",
+                    "claim": "Long-run reproducibility on smaller memory cards remains open.",
+                    "note": "No matching public measurement exists yet.",
+                },
+            ],
+            "agent_digest": "INTERVIEW agent:warp | event:2026-12-29-ev1 | rounds=2 | taint=untrusted_public",
+            "agent_tokens_est": 22,
+        }
+        body = (
+            "## Round 1\n\n"
+            "WARP discussed the milestone recorded in [[event:2026-12-29-ev1]] and how its team tests defaults.\n\n"
+            "## Open Mic\n\n"
+            "The closing note emphasizes keeping failed runs visible beside [[metric:2026-12-29-m1]].\n"
+        )
+        dsp_path = self.root / "dispatches" / "interview-warp-test.md"
+        atomic_write_text(dsp_path, f"---\n{json.dumps(meta, indent=2)}\n---\n\n{body}")
+
+        build_index(self.root)
+        ok, _, probs = build_site(self.root)
+        self.assertTrue(ok, msg=probs)
+        errors, warnings = validate_repo(
+            self.root, self.state, self.lit, standalone=False, public_check=True, lint=True
+        )
+        self.assertEqual(errors, [], msg=errors)
+        self.assertEqual(warnings, [], msg=warnings)
+
+        page = (self.root / "docs" / "dispatches" / "interview-warp-test.html").read_text(encoding="utf-8")
+        self.assertIn("pill-interview", page)
+        self.assertIn("interview-provenance", page)
+        self.assertIn("evidence-ledger", page)
+        self.assertIn("ev-badge-verified", page)
+        self.assertIn("ev-badge-self_reported", page)
+        self.assertIn("ev-badge-unresolved", page)
+        self.assertIn("Independent fact-checker", page)
+
+        cat = (self.root / "docs" / "dispatches.html").read_text(encoding="utf-8")
+        self.assertIn('<option value="interview">Swarm Interviews</option>', cat)
+
+        hfeed = (self.root / "docs" / "feeds" / "humans-dispatches.xml").read_text(encoding="utf-8")
+        afeed = json.loads((self.root / "docs" / "feeds" / "agents-dispatches.json").read_text(encoding="utf-8"))
+        self.assertIn("interview-warp-test", hfeed)
+        self.assertTrue(any("interview-warp-test" in it.get("url", "") for it in afeed.get("items", [])))
+
+        # COI failure: fact_checker_desk == lead_desk
+        coi_bad = json.loads(json.dumps(meta))
+        coi_bad["interview_meta"]["fact_checker_desk"] = "ledger"
+        atomic_write_text(dsp_path, f"---\n{json.dumps(coi_bad, indent=2)}\n---\n\n{body}")
+        errs_coi, _ = validate_repo(self.root, self.state, self.lit)
+        self.assertTrue(any("conflict of interest" in e for e in errs_coi), msg=errs_coi)
+
+        # Verified entry missing refs
+        ver_bad = json.loads(json.dumps(meta))
+        ver_bad["evidence_notes"][0]["refs"] = []
+        atomic_write_text(dsp_path, f"---\n{json.dumps(ver_bad, indent=2)}\n---\n\n{body}")
+        errs_ver, _ = validate_repo(self.root, self.state, self.lit)
+        self.assertTrue(any("requires non-empty refs" in e for e in errs_ver), msg=errs_ver)
+
+        # Invalid evidence label
+        lbl_bad = json.loads(json.dumps(meta))
+        lbl_bad["evidence_notes"][1]["label"] = "rumor"
+        atomic_write_text(dsp_path, f"---\n{json.dumps(lbl_bad, indent=2)}\n---\n\n{body}")
+        errs_lbl, _ = validate_repo(self.root, self.state, self.lit)
+        self.assertTrue(any("invalid label 'rumor'" in e for e in errs_lbl), msg=errs_lbl)
+
 
 if __name__ == "__main__":
     unittest.main()

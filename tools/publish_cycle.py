@@ -171,6 +171,7 @@ def compute_cycle_status(root: Path = CHRON_ROOT, now: datetime | None = None) -
     breaking.sort(key=lambda d: str(d["meta"].get("published_at", "")), reverse=True)
     deep_analyses = [d for d in dispatches if d["meta"].get("kind") == "deep_analysis"]
     columns = [d for d in dispatches if d["meta"].get("kind") == "column"]
+    interviews = [d for d in dispatches if d["meta"].get("kind") == "interview"]
     features = deep_analyses + columns
     features.sort(key=lambda d: str(d["meta"].get("published_at", "")), reverse=True)
 
@@ -263,6 +264,7 @@ def compute_cycle_status(root: Path = CHRON_ROOT, now: datetime | None = None) -
             "breaking": len(breaking),
             "deep_analyses": len(deep_analyses),
             "columns": len(columns),
+            "interviews": len(interviews),
             "editorials_today_utc": editorials_today,
             "features_today_utc": features_today,
         },
