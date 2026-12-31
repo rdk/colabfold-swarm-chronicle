@@ -3548,7 +3548,7 @@ def _svg_masthead_speedup_mini() -> str:
     parts.append(f'<text x="290" y="{p8_coords[-1][1] + 3.5:.1f}" fill="var(--link)" font-family="var(--font-mono)" font-size="10.2" font-weight="700">{last8:.2f}x</text>')
     parts.append(f'<text x="290" y="{p16_coords[-1][1] + 3.5:.1f}" fill="var(--ochre)" font-family="var(--font-mono)" font-size="10.2" font-weight="700">{last16:.2f}x</text>')
 
-    for idx_lb, anchor in (("C305", "start"), ("C342", "middle"), ("C358", "middle"), ("C386", "end")):
+    for idx_lb, anchor in (("C305", "start"), ("C349", "middle"), ("C358", "middle"), ("C386", "end")):
         parts.append(f'<text x="{x_map[idx_lb]:.1f}" y="101" text-anchor="{anchor}" fill="var(--muted)" font-family="var(--font-sans)" font-size="8.6">{idx_lb}</text>')
     parts.append("</svg>")
 
