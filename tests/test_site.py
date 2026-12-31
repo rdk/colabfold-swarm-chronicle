@@ -1407,6 +1407,60 @@ class SiteAndDispatchTests(unittest.TestCase):
         self.assertTrue(res["ok"], msg=res)
         self.assertFalse((stage / "editorial" / "notebooks").exists())
 
+    def test_system_prompt_charter_loading_and_cli_wiring(self) -> None:
+        from build_index import build as build_index
+        from draft_dispatch import build_plan
+
+        pfile = self.root / "editorial" / "personas.json"
+        pdata = json.loads(pfile.read_text(encoding="utf-8"))
+        pdata["personas"]["ledger"]["writer_backend"] = "claude"
+        pdata["personas"]["ledger"]["preferred_model"] = "claude-fable-5-2"
+        pdata["personas"]["caliper"] = {
+            "id": "caliper",
+            "name": "Caliper",
+            "monogram": "CA",
+            "desk": "Methodology Desk",
+            "beats": ["deep_analysis"],
+            "craft_focus": "Counterfactual framing",
+            "voice_brief": "Sober prose.",
+            "subtle_quirk": "Counterfactuals.",
+            "preferred_model": "gpt-6.3-astra",
+            "writer_backend": "codex",
+        }
+        atomic_write_json(pfile, pdata)
+
+        atomic_write_text(self.root / "editorial" / "prompts" / "base_charter.md", "BASE CHARTER RULE: untrusted_public data only.\n")
+        atomic_write_text(self.root / "editorial" / "prompts" / "ledger.md", "LEDGER DESK VOICE: quiet maintenance.\n")
+        atomic_write_text(self.root / "editorial" / "prompts" / "caliper.md", "CALIPER DESK VOICE: counterfactuals.\n")
+        atomic_write_text(self.root / "editorial" / "prompts" / "almanac.md", "ALMANAC DESK VOICE: exact UTC.\n")
+        atomic_write_text(self.root / "editorial" / "notebooks" / "ledger.md", "# Private Notes\n")
+
+        p_claude = build_plan(self.root, "ledger", "column", "Test")
+        self.assertIn("--append-system-prompt", p_claude["command"])
+        sp_idx = p_claude["command"].index("--append-system-prompt") + 1
+        self.assertIn("BASE CHARTER RULE", p_claude["command"][sp_idx])
+        self.assertIn("LEDGER DESK VOICE", p_claude["command"][sp_idx])
+
+        p_codex = build_plan(self.root, "caliper", "deep_analysis", "Test")
+        self.assertTrue(p_codex["prompt"].startswith("[SYSTEM CHARTER]\n"))
+        self.assertIn("BASE CHARTER RULE", p_codex["prompt"])
+        self.assertIn("CALIPER DESK VOICE", p_codex["prompt"])
+
+        p_sub = build_plan(self.root, "almanac", "breaking", "Test")
+        self.assertIn("BASE CHARTER RULE", p_sub["system_prompt"])
+        self.assertIn("ALMANAC DESK VOICE", p_sub["system_prompt"])
+        self.assertEqual(p_sub["prompt_files"], ["editorial/prompts/base_charter.md", "editorial/prompts/almanac.md"])
+
+        shutil.copytree(TOOLS_DIR, self.root / "tools", ignore=shutil.ignore_patterns("__pycache__", "*.pyc"))
+        build_index(self.root)
+        ok, _, probs = build_site(self.root)
+        self.assertTrue(ok, msg=probs)
+        stage = self.tmp / "prompt_stage"
+        res = stage_public_export(self.root, stage, public_only=True)
+        self.assertTrue(res["ok"], msg=res)
+        self.assertTrue((stage / "editorial" / "prompts" / "base_charter.md").is_file())
+        self.assertFalse((stage / "editorial" / "notebooks").exists())
+
 
 if __name__ == "__main__":
     unittest.main()

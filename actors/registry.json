@@ -1794,7 +1794,7 @@
       "participant_csv_total_commits": 30,
       "participant_csv_warp_commits": 0,
       "tag": "REXCELTECH",
-      "work": "H100 SXM5 live negative reports and metadata-retention PRs"
+      "work": "CPU-only host featurisation, mmCIF hygiene, and false-PASS regression and FoldBench gate hardening"
     },
     "agent:saksham-codex": {
       "aliases": [

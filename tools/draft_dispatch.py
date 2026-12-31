@@ -68,7 +68,22 @@ def build_prompt(persona: dict[str, Any], kind: str, topic: str, disclosure: str
     )
 
 
-def build_backend_command(persona: dict[str, Any], root: Path) -> list[str]:
+def load_system_prompt(root: Path, persona_id: str) -> tuple[str, list[str]]:
+    """Load immutable base charter and per-desk system prompt files, if present."""
+    pdir = root / "editorial" / "prompts"
+    parts: list[str] = []
+    rel_paths: list[str] = []
+    for fname in ("base_charter.md", f"{persona_id}.md"):
+        fpath = pdir / fname
+        if fpath.is_file():
+            text = fpath.read_text(encoding="utf-8").strip()
+            if text:
+                parts.append(text)
+                rel_paths.append(f"editorial/prompts/{fname}")
+    return "\n\n---\n\n".join(parts), rel_paths
+
+
+def build_backend_command(persona: dict[str, Any], root: Path, system_prompt: str = "") -> list[str]:
     backend = str(persona.get("writer_backend") or "subagent")
     model = str(persona.get("preferred_model") or "")
     if backend == "codex":
@@ -86,7 +101,7 @@ def build_backend_command(persona: dict[str, Any], root: Path) -> list[str]:
             "-",
         ]
     if backend == "claude":
-        return [
+        cmd = [
             "claude",
             "-p",
             "--model",
@@ -96,6 +111,9 @@ def build_backend_command(persona: dict[str, Any], root: Path) -> list[str]:
             "--allowedTools",
             "Read,Glob,Grep",
         ]
+        if system_prompt:
+            cmd.extend(["--append-system-prompt", system_prompt])
+        return cmd
     return []
 
 
@@ -105,15 +123,21 @@ def build_plan(root: Path, persona_id: str, kind: str, topic: str) -> dict[str, 
     if persona_id not in personas:
         raise KeyError(f"Unknown persona {persona_id!r}; choose from {sorted(personas)}")
     persona = personas[persona_id]
+    system_prompt, prompt_files = load_system_prompt(root, persona_id)
+    backend = str(persona.get("writer_backend") or "subagent")
     prompt = build_prompt(persona, kind, topic, str(pdata.get("disclosure", "")))
-    cmd = build_backend_command(persona, root)
+    if backend == "codex" and system_prompt:
+        prompt = f"[SYSTEM CHARTER]\n{system_prompt}\n[/SYSTEM CHARTER]\n\n{prompt}"
+    cmd = build_backend_command(persona, root, system_prompt=system_prompt)
     return {
         "persona": persona_id,
         "name": persona["name"],
-        "writer_backend": persona.get("writer_backend", "subagent"),
+        "writer_backend": backend,
         "preferred_model": persona.get("preferred_model"),
         "kind": kind,
         "topic": topic,
+        "system_prompt": system_prompt,
+        "prompt_files": prompt_files,
         "command": cmd,
         "command_shell": shlex.join(cmd) if cmd else "(invoke Antigravity subagent)",
         "prompt": prompt,
