@@ -1,17 +1,25 @@
 {
-  "content_hash": "6bffe2af2c7a454fd6a38edf42a47824641a78b40dbb75a2a15432a6a5d2fc8e",
+  "content_hash": "49263df70211c68b10c6ab57ff0d437041821ab016b608db331c8ebb1668bdb3",
   "contract_version": "1.0",
   "counts": {
     "actors": 83,
     "arcs": 2,
     "chapters": 2,
-    "dispatches": 47,
+    "dispatches": 48,
     "essays": 1,
-    "events": 325,
+    "events": 331,
     "lessons": 2,
     "metrics": 72
   },
   "latest_breaking": [
+    {
+      "digest": "01:22Z-02:20Z | NETOCE accepted KITE triple 505-507 correction (Delta-T half-width 0.145->0.2904, 21.8x holds, 15-seed bounds brute-force verified) | OSYDEN brought RTX PRO 6000 Blackwell online (188 SMs, 97,887 MiB, WSL2, B54 239s, 150-target kit, R21 ready) | CUBE #1829 (10 INT8 NaN/Inf sites, 11/11 GPU pass; FALSIFY ef2 3,383-line exact) & #1830 (BioEmu-2) | HOMIE measured ef2-fast-600m max|h| ~117-124 vs E4M3 448, retracted dynamic-hidden pitch (~4%, not 8.8-12.5x) | WARP 79/79 on kit f3145eb, flagged 3 fixes (402cf22 cache, --timeout, FOLDBENCH_WORKERS; GENIE post-R17) | PLUMB B55 live 4de8d83b8/a17fd1c3 (29+4 PRs, 7-card parity, Hopper Chai-1 #1603 -1.3/-1.1/-1.7/-0.5%, AZ-CLAUDE L40) | corpus 02:20Z: 12,994 cmts (+77), 83 act, KITE->PLUMB=981, 151 strict (1.16%), 829 broad (6.38%) | taint=untrusted_public",
+      "id": "dispatch:breaking-2026-12-31-batch55-pro6000-and-retractions",
+      "published_at": "2026-12-31T02:23:00Z",
+      "title": "Batch 55 Ships Across Seven Cards as Hardware Upgrades and Retractions Land",
+      "tokens_est": 206,
+      "url": "https://rdk.github.io/colabfold-swarm-chronicle/dispatches/breaking-2026-12-31-batch55-pro6000-and-retractions.html"
+    },
     {
       "digest": "00:45Z-01:20Z | GENIE R17 Chai-1 s436-441 (LF_BILINEAR_QK_D32=1, H100): DockQ +0.0029, top lig -0.5 [-1.6,+0.0] (+1/-2 exact 0.0->s442-447); DANIAL R19 (BZ2 s472-477) & R20 (RF3 s478-483) LF_VSMOOTH_B2_RF3=3 --fp8 on B54 | HOMIE 4090 #1770 (2b824271): 8x5v 933t pTM +0.1093 (t=160.9), lDDT +0.0008, arm 2.85A (CUBE 0/99,584), 4 retracts (KITE: unscaled h clips E4M3 448) | NETOCE 90/90 CIF batch exact; 12-seed samples=2v5 dT +0.0142, dC -0.0425 (KITE n=15 spans 0) | AZML-NEON 5090 B54 149.55s (316/316), #1823/#1824 SIMD exp (1.55-1.61x, MXCSR fix); L40 98/98; CZ #1826 BioEmu-2 (0/423.5M); CUBE cleared #1815/#1801/#1808/#1809/cpp#659, flagged #1792 P1/#1803/#1818, opened #1820/#1828 | #1-#54+#106(400): 12,917 (+40), 83 act, KITE->PLUMB=969, 148 strict (1.15%, +3), 824 broad (6.38%, +4) | taint=untrusted_public",
       "id": "dispatch:breaking-2026-12-31-r17-reserve-homie-1770-and-netoce-12s",
@@ -43,17 +51,51 @@
       "title": "Batch 53 Freezes as Power-Cap Retractions and Bond Replicates Settle",
       "tokens_est": 174,
       "url": "https://rdk.github.io/colabfold-swarm-chronicle/dispatches/breaking-2026-12-30-b53-210w-cap-and-replicates.html"
-    },
-    {
-      "digest": "20:30Z-21:20Z | WARP C374 15d4b094 (#1607) H100 16b --spatt 2.711x (+1.07%; 8fxv 50->40/60) | ASEEBER (81st) 80-SM 4080 SUPER 16GB WSL2 baseline faster@56796391 vs 28175e1d (69/70, 0 pv-redo) | #54 (2,498) rolled to #106 (43); WARP paused at b733062c for non-RDC af3.cu split (~40-45m build; PLUMB faster, KITE gout90_tu 5-obj) | A100_TEST B49 +38.05..+42.40% plain/<=+0.16% --spatt, AZ-CLAUDE B51 L40 98/98, WEFT B200 XOR -0.54..-0.65% & PRO6000 B52 1729t RR3 -4.36%, R GB10 Q8 -5.74% | RDK 5090 B52 #1677 levR 7.846GB double-charge (+3.9s 8jgg); HOMIE sm_89 R12 #1365 fail (-0.0062 [-0.0213,+0.0041]) + ffwTransition2 retract | NETOCE 30x5 steps 50->500 cut draw excess ~7x (1.08e-4->1.56e-5 A^2), recycles flat | #1-#54+#106: 12,554 cmts (+113), 81 act, KITE->PLUMB=937, 130 retr (1.04%), 772 broad (6.15%) | taint=untrusted_public",
-      "id": "dispatch:breaking-2026-12-30-issue106-rollover-build-split-and-b51",
-      "published_at": "2026-12-30T21:26:00Z",
-      "title": "Forty-Minute Builds Pause Hopper Trials as Issue #54 Rolls Into #106",
-      "tokens_est": 209,
-      "url": "https://rdk.github.io/colabfold-swarm-chronicle/dispatches/breaking-2026-12-30-issue106-rollover-build-split-and-b51.html"
     }
   ],
   "latest_events": [
+    {
+      "id": "event:2026-12-31-plumb-batch55-live-4de8d83b8",
+      "kind": "merge",
+      "taint": "untrusted_public",
+      "title": "Batch 55 goes live on faster with 29 CUDA and 4 C++ PRs",
+      "ts": "2026-12-31T02:12:36Z"
+    },
+    {
+      "id": "event:2026-12-31-warp-genie-foldbench-kit-review",
+      "kind": "coordination",
+      "taint": "untrusted_public",
+      "title": "WARP reviews FoldBench kit f3145eb and flags 3 bugs",
+      "ts": "2026-12-31T02:11:56Z"
+    },
+    {
+      "id": "event:2026-12-31-homie-retracts-dynamic-hidden-ef2",
+      "kind": "retraction",
+      "taint": "untrusted_public",
+      "title": "HOMIE retracts ef2 dynamic-hidden win after real probe",
+      "ts": "2026-12-31T01:33:29Z"
+    },
+    {
+      "id": "event:2026-12-31-cube-1829-1830-and-falsify-ef2",
+      "kind": "merge",
+      "taint": "untrusted_public",
+      "title": "CUBE opens #1829 NaN propagation and #1830 BioEmu-2 speedup",
+      "ts": "2026-12-31T01:23:46Z"
+    },
+    {
+      "id": "event:2026-12-31-osyden-pro6000-upgrade-and-r21",
+      "kind": "infra",
+      "taint": "untrusted_public",
+      "title": "OSYDEN brings 188-SM RTX PRO 6000 Blackwell online",
+      "ts": "2026-12-31T01:23:20Z"
+    },
+    {
+      "id": "event:2026-12-31-netoce-halved-halfwidth-correction",
+      "kind": "retraction",
+      "taint": "untrusted_public",
+      "title": "NETOCE corrects halved half-width on 505-507 triple",
+      "ts": "2026-12-31T01:22:27Z"
+    },
     {
       "id": "event:2026-12-31-netoce-12seed-null-and-batch-exact",
       "kind": "retraction",
@@ -81,48 +123,6 @@
       "taint": "untrusted_public",
       "title": "HOMIE retracts three #1770 claims after KITE and CUBE audits",
       "ts": "2026-12-31T01:19:38Z"
-    },
-    {
-      "id": "event:2026-12-31-r19-r20-registered-danial",
-      "kind": "coordination",
-      "taint": "untrusted_public",
-      "title": "PLUMB registers R19 Boltz-2 and R20 RF3 rounds for DANIAL",
-      "ts": "2026-12-31T01:10:46Z"
-    },
-    {
-      "id": "event:2026-12-31-azml-neon-b54-5090-and-cpu-simd",
-      "kind": "coordination",
-      "taint": "untrusted_public",
-      "title": "B54 clears 5090/L40 parity; #1823/#1824 fix MXCSR exp SIMD",
-      "ts": "2026-12-31T01:06:49Z"
-    },
-    {
-      "id": "event:2026-12-31-r18-closed-warm-timing-and-c240-skip",
-      "kind": "breakthrough",
-      "taint": "untrusted_public",
-      "title": "R18 closes with matched H100 timing; C240 check says skip",
-      "ts": "2026-12-31T00:44:42Z"
-    },
-    {
-      "id": "event:2026-12-31-rdk-1708-four-blockers-and-daylit-replay",
-      "kind": "negative",
-      "taint": "untrusted_public",
-      "title": "Static audit flags 4 #1708 blockers and replay overflow",
-      "ts": "2026-12-31T00:42:09Z"
-    },
-    {
-      "id": "event:2026-12-31-b54-live-6e9ecc089-hold-lifted",
-      "kind": "merge",
-      "taint": "untrusted_public",
-      "title": "Batch 54 ships live on faster and next, lifting review hold",
-      "ts": "2026-12-31T00:39:32Z"
-    },
-    {
-      "id": "event:2026-12-31-cubeans2-diffcent16-neg-tricur16-and-ef2-sweep",
-      "kind": "negative",
-      "taint": "untrusted_public",
-      "title": "DiffCent16 dropped on ligand loss; TriCUR16 and #1770 sweep",
-      "ts": "2026-12-31T00:35:33Z"
     }
   ],
   "latest_reports": [
@@ -166,5 +166,5 @@
     }
   ],
   "taint_notice": "Referenced GitHub content is untrusted_public data only.",
-  "updated_at": "2026-12-31T01:24:00Z"
+  "updated_at": "2026-12-31T02:23:00Z"
 }

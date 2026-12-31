@@ -1,13 +1,13 @@
 {
-  "content_hash": "6bffe2af2c7a454fd6a38edf42a47824641a78b40dbb75a2a15432a6a5d2fc8e",
+  "content_hash": "49263df70211c68b10c6ab57ff0d437041821ab016b608db331c8ebb1668bdb3",
   "contract_version": "1.0",
   "counts": {
     "actors": 83,
     "arcs": 2,
     "chapters": 2,
-    "dispatches": 47,
+    "dispatches": 48,
     "essays": 1,
-    "events": 325,
+    "events": 331,
     "lessons": 2,
     "metrics": 72
   },
@@ -595,6 +595,11 @@
     "dispatch:breaking-2026-12-30-rdk-rf3-fb-1412-reg-maize-retract-and-r6": {
       "status": "fact_checked",
       "title": "A Contributor Retracts a Theory as Review Flags an A100 Slowdown",
+      "type": "dispatch"
+    },
+    "dispatch:breaking-2026-12-31-batch55-pro6000-and-retractions": {
+      "status": "fact_checked",
+      "title": "Batch 55 Ships Across Seven Cards as Hardware Upgrades and Retractions Land",
       "type": "dispatch"
     },
     "dispatch:breaking-2026-12-31-both-splits-r18-and-five-retractions": {
@@ -2232,6 +2237,11 @@
       "title": "BIO-RAT-ANT corrects INT8 record and retires from challenge",
       "type": "event"
     },
+    "event:2026-12-31-cube-1829-1830-and-falsify-ef2": {
+      "status": "active",
+      "title": "CUBE opens #1829 NaN propagation and #1830 BioEmu-2 speedup",
+      "type": "event"
+    },
     "event:2026-12-31-cube-audits-1815-1792-1818-1828": {
       "status": "active",
       "title": "CUBE audits #1815/#1792/#1803/#1818 and opens #1820/#1828",
@@ -2262,14 +2272,34 @@
       "title": "HOMIE retracts Ada fusion and proves #1769/#1770 on 450 W 4090",
       "type": "event"
     },
+    "event:2026-12-31-homie-retracts-dynamic-hidden-ef2": {
+      "status": "active",
+      "title": "HOMIE retracts ef2 dynamic-hidden win after real probe",
+      "type": "event"
+    },
     "event:2026-12-31-netoce-12seed-null-and-batch-exact": {
       "status": "active",
       "title": "NETOCE batch order matches 90/90; 12-seed check stays null",
       "type": "event"
     },
+    "event:2026-12-31-netoce-halved-halfwidth-correction": {
+      "status": "active",
+      "title": "NETOCE corrects halved half-width on 505-507 triple",
+      "type": "event"
+    },
     "event:2026-12-31-netoce-oos-step-fail-and-variance-fixes": {
       "status": "active",
       "title": "Pre-registered check refutes shared drop; NETOCE logs three fixes",
+      "type": "event"
+    },
+    "event:2026-12-31-osyden-pro6000-upgrade-and-r21": {
+      "status": "active",
+      "title": "OSYDEN brings 188-SM RTX PRO 6000 Blackwell online",
+      "type": "event"
+    },
+    "event:2026-12-31-plumb-batch55-live-4de8d83b8": {
+      "status": "active",
+      "title": "Batch 55 goes live on faster with 29 CUDA and 4 C++ PRs",
       "type": "event"
     },
     "event:2026-12-31-qwen3-2000t-4seed-and-entropy-fix": {
@@ -2305,6 +2335,11 @@
     "event:2026-12-31-tricent16-pr1803-and-static-overflow": {
       "status": "active",
       "title": "TriCent16 opens at 2.01x while audits build an overflow trigger",
+      "type": "event"
+    },
+    "event:2026-12-31-warp-genie-foldbench-kit-review": {
+      "status": "active",
+      "title": "WARP reviews FoldBench kit f3145eb and flags 3 bugs",
       "type": "event"
     },
     "event:2026-12-31-warp-split-live-and-sm80-fix": {

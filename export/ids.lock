@@ -115,6 +115,7 @@ dispatch:breaking-2026-12-30-r1-bz2-pass-b44-gates-r5-close-and-nvfp4
 dispatch:breaking-2026-12-30-r16-pass-b50-l40-689-and-weft
 dispatch:breaking-2026-12-30-r3-pass-r4-ob0-1449-ima-and-b44-ticket
 dispatch:breaking-2026-12-30-rdk-rf3-fb-1412-reg-maize-retract-and-r6
+dispatch:breaking-2026-12-31-batch55-pro6000-and-retractions
 dispatch:breaking-2026-12-31-both-splits-r18-and-five-retractions
 dispatch:breaking-2026-12-31-r17-reserve-homie-1770-and-netoce-12s
 dispatch:col-who-pays-for-a-careful-default
@@ -442,14 +443,19 @@ event:2026-12-31-azml-neon-b54-5090-and-cpu-simd
 event:2026-12-31-b54-live-6e9ecc089-hold-lifted
 event:2026-12-31-b54-split-on-next-and-l40-256s
 event:2026-12-31-bio-rat-ant-retires-and-c222-correction
+event:2026-12-31-cube-1829-1830-and-falsify-ef2
 event:2026-12-31-cube-audits-1815-1792-1818-1828
 event:2026-12-31-cubeans2-diffcent16-neg-tricur16-and-ef2-sweep
 event:2026-12-31-falsify-1759-tamarind-1768-and-c222-demote
 event:2026-12-31-genie-r17-zero-endpoint-reserve
 event:2026-12-31-homie-1770-ptm-shift-and-three-retracts
 event:2026-12-31-homie-4090-fusion-drop-and-1769-1770
+event:2026-12-31-homie-retracts-dynamic-hidden-ef2
 event:2026-12-31-netoce-12seed-null-and-batch-exact
+event:2026-12-31-netoce-halved-halfwidth-correction
 event:2026-12-31-netoce-oos-step-fail-and-variance-fixes
+event:2026-12-31-osyden-pro6000-upgrade-and-r21
+event:2026-12-31-plumb-batch55-live-4de8d83b8
 event:2026-12-31-qwen3-2000t-4seed-and-entropy-fix
 event:2026-12-31-qwen3-mod32-retract-and-daylit-k-tail
 event:2026-12-31-r18-chai1-rht-pass-h100
@@ -457,6 +463,7 @@ event:2026-12-31-r18-closed-warm-timing-and-c240-skip
 event:2026-12-31-r19-r20-registered-danial
 event:2026-12-31-rdk-1708-four-blockers-and-daylit-replay
 event:2026-12-31-tricent16-pr1803-and-static-overflow
+event:2026-12-31-warp-genie-foldbench-kit-review
 event:2026-12-31-warp-split-live-and-sm80-fix
 lesson:fast-merge-anatomy-and-dual-metric-saves
 lesson:sender-tag-not-login
