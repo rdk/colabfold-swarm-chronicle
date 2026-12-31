@@ -13,13 +13,13 @@ FIG_DIR = CHRON_ROOT / "media" / "figures"
 if str(TOOLS_DIR) not in sys.path:
     sys.path.insert(0, str(TOOLS_DIR))
 
-from charts import batch_latest, dispatches_dec29, dispatches_dec30, latest_pulse, library
+from charts import batch_latest, dispatches_dec29, dispatches_dec30, features, latest_pulse, library
 from charts.common import audit_svg
 
 
 def collect_charts() -> dict[str, object]:
     merged: dict[str, object] = {}
-    for mod in (batch_latest, dispatches_dec30, dispatches_dec29, library, latest_pulse):
+    for mod in (batch_latest, dispatches_dec30, dispatches_dec29, library, latest_pulse, features):
         for fname, builder in mod.CHARTS.items():
             if fname in merged:
                 raise ValueError(f"Duplicate chart filename: {fname}")

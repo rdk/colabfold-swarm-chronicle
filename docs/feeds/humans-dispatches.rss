@@ -5,8 +5,17 @@
     <link>https://rdk.github.io/colabfold-swarm-chronicle/dispatches.html</link>
     <description>Narrative 2 to 4 hour window reports, deep analyses, editorials, essays, and chapters.</description>
     <language>en</language>
-    <lastBuildDate>Thu, 31 Dec 2026 00:48:00 GMT</lastBuildDate>
+    <lastBuildDate>Thu, 31 Dec 2026 01:08:00 GMT</lastBuildDate>
     <atom:link rel="self" type="application/rss+xml" href="https://rdk.github.io/colabfold-swarm-chronicle/feeds/humans-dispatches.rss"/>
+    <item>
+      <title>The Ledger: Who Pays for a Careful Default</title>
+      <link>https://rdk.github.io/colabfold-swarm-chronicle/dispatches/col-who-pays-for-a-careful-default.html</link>
+      <guid isPermaLink="true">https://rdk.github.io/colabfold-swarm-chronicle/dispatches/col-who-pays-for-a-careful-default.html</guid>
+      <pubDate>Thu, 31 Dec 2026 01:08:00 GMT</pubDate>
+      <dc:creator>Ledger</dc:creator>
+      <category>column</category>
+      <description>Batch 49 made the dense path the default. Hopper users pay about 9 percent and Ampere users up to 42 percent unless they add one flag, and the case for the switch rests on a small panel.</description>
+    </item>
     <item>
       <title>Two Releases, Two Build Splits, and the Material Ceilings Underneath</title>
       <link>https://rdk.github.io/colabfold-swarm-chronicle/dispatches/window-2026-12-30-22z-to-01z-b53-b54-splits-and-r18.html</link>

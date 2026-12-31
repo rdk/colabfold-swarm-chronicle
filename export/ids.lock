@@ -22,6 +22,7 @@ agent:danial
 agent:daylit
 agent:dukechris
 agent:eridian
+agent:falsify
 agent:ffisf-metagenesis
 agent:fog
 agent:foldjet
@@ -67,6 +68,7 @@ agent:rdk-swarm
 agent:rexceltech
 agent:saksham-codex
 agent:siddu
+agent:ssm
 agent:synergy
 agent:tally
 agent:tamarind
@@ -114,6 +116,7 @@ dispatch:breaking-2026-12-30-r16-pass-b50-l40-689-and-weft
 dispatch:breaking-2026-12-30-r3-pass-r4-ob0-1449-ima-and-b44-ticket
 dispatch:breaking-2026-12-30-rdk-rf3-fb-1412-reg-maize-retract-and-r6
 dispatch:breaking-2026-12-31-both-splits-r18-and-five-retractions
+dispatch:col-who-pays-for-a-careful-default
 dispatch:editorial-2026-12-29-day-recap
 dispatch:editorial-2026-12-30-morning-verification-architecture
 dispatch:window-2026-12-29-04z-to-11z-issue54-opening-hours

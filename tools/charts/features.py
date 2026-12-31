@@ -111,6 +111,107 @@ def build_fifty_batches_from_main_drift() -> str:
     return "\n".join(out)
 
 
+def build_col_who_pays_for_a_careful_default() -> str:
+    w, h = 680, 412
+    out = [
+        svg_open(
+            w,
+            h,
+            "Batch 49 dense-first default cost comparison across A100 and H100 (plain --approx=2 vs explicit --spatt), beside WARP 18-seed C370 8-bit sparse DockQ deficit relative to the -0.02 gate, above three distributional ledger cards",
+        ),
+        text_el(16, 23, "A. THE TIERED BILL OF BATCH 49'S DENSE-FIRST DEFAULT (PLAIN VS --SPATT)", size=8.5, fill=C["muted"], weight=700, letter_spacing="0.05em"),
+        # Panel A left: Time penalty of plain --approx=2 vs --spatt (0..50%)
+        card_rect(16, 36, 326, 182, C["accent"]),
+        text_el(28, 55, "Extra Wall Time Without --spatt (% slower)", size=7.6, fill=C["ink_strong"], weight=700),
+    ]
+    px0, pbw = 148.0, 134.0
+    pmax = 48.0
+    for tick in (0, 15, 30, 45):
+        tx = px0 + (tick / pmax) * pbw
+        out.append(vline(tx, 66, 178, C["rule"] if tick == 0 else C["border"], 1.0 if tick == 0 else 0.7, "3 2" if tick > 0 else None))
+        out.append(text_el(tx, 188, f"+{tick}%" if tick else "0%", size=5.8, fill=C["muted"], font=FONT_MONO, anchor="middle"))
+
+    p_rows = [
+        ("H100 C372 8b (implied)", 9.33, "link", 79, "+9.3% (3.657->3.345x)"),
+        ("A100 OB0 600t", 9.36, "ochre", 101, "+9.36%"),
+        ("A100 OB0 1,000t", 25.60, "accent", 123, "+25.60%"),
+        ("A100 OB0 1,400t", 38.92, "accent", 145, "+38.92%"),
+        ("A100 Boltz-2 1,400t", 42.40, "accent", 167, "+42.40%"),
+    ]
+    for lbl, val, ck, ry, tag in p_rows:
+        out.append(text_el(28, ry + 2.5, lbl, size=6.1, fill=C["ink"], weight=600 if "1,400" in lbl else 400))
+        bw = (val / pmax) * pbw
+        out.append(f'  <rect x="{px0:.1f}" y="{ry - 5.2:.1f}" width="{bw:.1f}" height="10.4" rx="1.5" fill="{C[ck]}"/>')
+        if "H100" in lbl:
+            out.append(text_el(px0 + bw + 4, ry + 2.5, tag, size=5.1, fill=C[ck], font=FONT_MONO, weight=700))
+        else:
+            out.append(text_el(px0 + bw + 4, ry + 2.5, tag, size=5.7, fill=C[ck], font=FONT_MONO, weight=700))
+
+    out.append(text_el(179, 206, "OB0 1,400t: sparseFlash80K 2,915 ms vs flashGrid2R 13,488 ms (4.6x).", size=5.6, fill=C["muted"], anchor="middle"))
+
+    # Panel A right: C370 18-seed 8b --spatt vs dense DockQ delta
+    out.append(card_rect(354, 36, 310, 182, C["link"]))
+    out.append(text_el(366, 55, "What the Default Avoids: C370 8b --spatt", size=7.6, fill=C["ink_strong"], weight=700))
+    dx0, dx1 = 428.0, 566.0
+    dmin, dmax = -0.028, 0.004
+
+    def xd(v: float) -> float:
+        return dx0 + ((v - dmin) / (dmax - dmin)) * (dx1 - dx0)
+
+    for tick in (-0.02, -0.01, 0.0):
+        tx = xd(tick)
+        col = C["accent"] if tick == -0.02 else (C["rule"] if tick == 0.0 else C["border"])
+        out.append(vline(tx, 68, 128, col, 1.0 if tick in (-0.02, 0.0) else 0.7, "3 2" if tick != -0.01 else None))
+        out.append(text_el(tx, 138, f"{tick:+.2f}" if tick else "0", size=5.6, fill=col if tick == -0.02 else C["muted"], font=FONT_MONO, anchor="middle"))
+
+    c_rows = [
+        ("All-5 DockQ", -0.0131, -0.0252, -0.0025, 86, "-0.0131"),
+        ("Top-1 DockQ", -0.0122, -0.0245, -0.0012, 112, "-0.0122"),
+    ]
+    for lbl, est, lo, hi, ry, tag in c_rows:
+        out.append(text_el(366, ry + 2.5, lbl, size=6.2, fill=C["ink"]))
+        out.append(f'  <line x1="{xd(lo):.1f}" y1="{ry:.1f}" x2="{xd(hi):.1f}" y2="{ry:.1f}" stroke="{C["accent"]}" stroke-width="2.0" stroke-linecap="round"/>')
+        out.append(f'  <line x1="{xd(lo):.1f}" y1="{ry - 3.2:.1f}" x2="{xd(lo):.1f}" y2="{ry + 3.2:.1f}" stroke="{C["accent"]}" stroke-width="1.2"/>')
+        out.append(f'  <line x1="{xd(hi):.1f}" y1="{ry - 3.2:.1f}" x2="{xd(hi):.1f}" y2="{ry + 3.2:.1f}" stroke="{C["accent"]}" stroke-width="1.2"/>')
+        out.append(f'  <circle cx="{xd(est):.1f}" cy="{ry:.1f}" r="3.4" fill="{C["accent"]}" stroke="{C["bg"]}" stroke-width="0.9"/>')
+        out.append(text_el(574, ry + 2.5, tag, size=5.9, fill=C["accent"], font=FONT_MONO, weight=700))
+
+    out.append(hline(366, 148, 652))
+    c_notes = [
+        ("18 seeds x 23 complexes", "lower 14/18 seeds", "ink"),
+        ("Overlaps (--spatt)", "153 -> 139 / 2,070", "accent"),
+        ("8bvf (18-seed)", "0.133 -> 0.044", "ochre"),
+        ("BIO-RAT-ANT 23x3 power", "32% pass at true 0", "link"),
+    ]
+    for i, (k, v, ck) in enumerate(c_notes):
+        ny = 163 + i * 13.5
+        out.append(text_el(366, ny, k, size=5.8, fill=C["muted"]))
+        out.append(text_el(652, ny, v, size=5.7, fill=C[ck], font=FONT_MONO, weight=700 if ck != "ink" else 400, anchor="end"))
+
+    out.append(hline(14, 230, 666))
+    out.append(text_el(16, 248, "B. WHO BEARS THE COST: THREE GROUPS UNDER ONE DEFAULT", size=8.5, fill=C["muted"], weight=700, letter_spacing="0.05em"))
+
+    cards = [
+        ("1. FLAG-READERS (H100)", "Opt into --spatt", "Keep 3.657x (8b) and 2.711x (16b).", "Pay attention cost + accuracy note", "(C374 8fxv: 50/60 -> 40/60).", "link"),
+        ("2. DEFAULT-TAKERS (AMPERE)", "Plain --approx=2", "Pay +9.36% to +42.40% on A100", "unless adding --spatt (<=0.07%).", "L40 B49: 96/98 matched, level.", "accent"),
+        ("3. GATE-CLEARED DENSE", "1,800-fold sequel", "R6 V100: -7.4% (-0.0002 DockQ).", "R18 H100: -4.61% 1,000t (-0.0050).", "Dense still moves under B54.", "actor"),
+    ]
+    cw, cgap = 208.0, 12.0
+    for i, (tag, head, b1, b2, b3, ck) in enumerate(cards):
+        cx = 16.0 + i * (cw + cgap)
+        out.append(card_rect(cx, 260, cw, 114, C[ck]))
+        out.append(text_el(cx + 12, 280, tag, size=6.6, fill=C[ck], font=FONT_MONO, weight=700))
+        out.append(text_el(cx + 12, 297, head, size=7.8, fill=C["ink_strong"], weight=700))
+        out.append(text_el(cx + 12, 318, b1, size=6.2, fill=C["ink"]))
+        out.append(text_el(cx + 12, 331, b2, size=6.2, fill=C["ink"]))
+        out.append(text_el(cx + 12, 344, b3, size=6.1, fill=C["muted"]))
+
+    out.append(text_el(16, 392, "Note: Red dashed line marks -0.02 mean-DockQ gate threshold. A100 bytes match AZ-CLAUDE sm_86 A4000; 23x3 power from BIO-RAT-ANT variance model.", size=5.9, fill=C["muted"]))
+    out.append("</svg>\n")
+    return "\n".join(out)
+
+
 CHARTS = {
     "analysis-fifty-batches-from-main-drift.svg": build_fifty_batches_from_main_drift,
+    "col-who-pays-for-a-careful-default.svg": build_col_who_pays_for_a_careful_default,
 }

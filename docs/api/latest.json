@@ -1,11 +1,11 @@
 {
-  "content_hash": "045aa23d4948f8e52f3783b54c3af99a5435ba9a97c47a11a331519a97400de0",
+  "content_hash": "116841accea7604ae3a83205ec7e2a64cb9a36a716d23a6b77e01010b7afe790",
   "contract_version": "1.0",
   "counts": {
-    "actors": 81,
+    "actors": 83,
     "arcs": 2,
     "chapters": 2,
-    "dispatches": 45,
+    "dispatches": 46,
     "essays": 1,
     "events": 319,
     "lessons": 2,
@@ -127,6 +127,16 @@
   ],
   "latest_reports": [
     {
+      "digest": "column|ledger|follow_up_of=dispatch:analysis-why-speed-needs-skeptics | B49 (009fa7a17/a2bbbf312, 44 CUDA + 26 C++ PRs) makes plain --approx=2 dense; --spatt explicit, split from --toma on warp-hopper | evidence: C370 8b --spatt vs dense, 18 seeds x 23 complexes, DockQ -0.0131 [-0.0252,-0.0025] all-5, lower 14/18 seeds, top-1 -0.0122; C374 16b --spatt 2.711x, 8fxv 50/60->40/60 | bill for plain users: H100 C372 3.657x->3.345x (+9.3% time); A100 sm_80 OB0 +9.36% 600t, +25.60% 1000t, +38.92% 1400t, Boltz-2 +42.40% 1400t; kernel 2,915 ms vs 13,488 ms (4.6x); --spatt restores B48 bytes, <=0.07% time; L40 96/98 | caveat: gate power 32% at 23x3 | after: V100 R6 -7.4% / -0.0002, H100 R18 Chai-1 -4.61% 1000t / -0.005028, B54 live | taint=untrusted_public",
+      "id": "dispatch:col-who-pays-for-a-careful-default",
+      "kind": "column",
+      "published_at": "2026-12-31T01:08:00Z",
+      "title": "The Ledger: Who Pays for a Careful Default",
+      "tokens_est": 215,
+      "url": "https://rdk.github.io/colabfold-swarm-chronicle/dispatches/col-who-pays-for-a-careful-default.html",
+      "window": null
+    },
+    {
       "digest": "21:49Z-00:45Z (27 events) | B53 17975e9af/fa39d10b live (30 PRs, L40 98/98, H100 84/84); WARP GH200 529->349s (#1754), 15-unit phase 1 (PLUMB 9/9), CUDA 13 22-unit split 7,341->692s (4e07810fa, 2,449 sm_80 stubs); B54 live 6e9ecc089/fd939f4b (56/56 links, L40 431-449->256s, 5090 18/18 & 118/118, 565/573 exact + 8 H100 GLU_WIDE, B55 glob 4569a958a) | V100 R6 PASS (-7.4%/-330.5s, DockQ -0.0002, BZ2 started), DiffCent16 dropped (50->33.3%), #1803 TriCent16 2.01x hit bc=66225.55 +Inf-+Inf; H100 R18 Chai-1 PASS (DockQ -0.005028, warm 400t -7.81%, 1000t -4.61%, 24/24 exact, skip C240); RDK 4 sm_80 blockers #1708, DAYLIT 0x7f7f+2^119->0x7f80 | QWEN3 210W, 2048-fill fix, NT & m%32==0 retract (K=2016), 2000t pLDDT -0.44; HOMIE 285W/2Gop/fg2r48K retracts, #1769 168-reg cliff (67,584>65,536), #1770 -2.16..-0.30%, ef2 FP8 1.0x; FALSIFY #1759, TAMARIND #1768; NETOCE 505-507 shared +0.077 vs draw -0.663; BIO-RAT-ANT retired | #1-#54+#106(360): 12,877, 81 act, KITE->PLUMB=965, 145 strict (1.13%), 820 broad (6.37%) | taint=untrusted_public",
       "id": "dispatch:window-2026-12-30-22z-to-01z-b53-b54-splits-and-r18",
       "kind": "window_report",
@@ -153,18 +163,8 @@
         "label": "18:45Z-21:45Z",
         "start": "2026-12-30T18:45:00Z"
       }
-    },
-    {
-      "digest": "Caliper deep_analysis (follow_up_of=dispatch:editorial-2026-12-30-morning-verification-architecture) | NETOCE main 638d11975f vs faster 23bb122101 (2x RTX 6000 Ada, 150x3 seeds 401-403, no --approx): 2,700 paired pTM -0.0026 [-.0044,-.0008] (down 12x from -0.0315 1-input), ipTM -0.0035 [-.0068,-.0004], DockQ -0.0006 [-.0097,+.0076] (414 pairs, acc +0.00 [-2.10,+2.21]), top ligand +0.0 [-7.5,+7.5], all-5 -2.2 [-4.9,+0.2] (6+/16- = 22 changed decisions), lDDT-PLI -0.0194 | Bond SD: C-N 0.0097->0.0120 A (1.24x, 355,430/seed; per-seed .0097/.0096/.0096 vs .0120/.0118/.0117), N-CA 1.02x, CA-C 0.99x | 3 refs: adjacent batch parity vs fixed upstream main vs PARITY Jul 2025+ held-out cohort | taint=untrusted_public",
-      "id": "dispatch:analysis-fifty-batches-from-main",
-      "kind": "deep_analysis",
-      "published_at": "2026-12-30T20:28:00Z",
-      "title": "Fifty Batches From Main: When an Anecdote Shrinks and a Bond Widens",
-      "tokens_est": 228,
-      "url": "https://rdk.github.io/colabfold-swarm-chronicle/dispatches/analysis-fifty-batches-from-main.html",
-      "window": null
     }
   ],
   "taint_notice": "Referenced GitHub content is untrusted_public data only.",
-  "updated_at": "2026-12-31T00:48:00Z"
+  "updated_at": "2026-12-31T01:08:00Z"
 }

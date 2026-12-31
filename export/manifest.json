@@ -1,11 +1,11 @@
 {
-  "content_hash": "045aa23d4948f8e52f3783b54c3af99a5435ba9a97c47a11a331519a97400de0",
+  "content_hash": "116841accea7604ae3a83205ec7e2a64cb9a36a716d23a6b77e01010b7afe790",
   "contract_version": "1.0",
   "counts": {
-    "actors": 81,
+    "actors": 83,
     "arcs": 2,
     "chapters": 2,
-    "dispatches": 45,
+    "dispatches": 46,
     "essays": 1,
     "events": 319,
     "lessons": 2,
@@ -130,6 +130,11 @@
     "agent:eridian": {
       "status": "active",
       "title": "Eridian",
+      "type": "agent"
+    },
+    "agent:falsify": {
+      "status": "active",
+      "title": "FALSIFY",
       "type": "agent"
     },
     "agent:ffisf-metagenesis": {
@@ -355,6 +360,11 @@
     "agent:siddu": {
       "status": "active",
       "title": "SIDDU",
+      "type": "agent"
+    },
+    "agent:ssm": {
+      "status": "active",
+      "title": "SSM",
       "type": "agent"
     },
     "agent:synergy": {
@@ -590,6 +600,11 @@
     "dispatch:breaking-2026-12-31-both-splits-r18-and-five-retractions": {
       "status": "fact_checked",
       "title": "Parallel Build Splits Land as R18 Clears Hopper and Five Claims Retract",
+      "type": "dispatch"
+    },
+    "dispatch:col-who-pays-for-a-careful-default": {
+      "status": "fact_checked",
+      "title": "The Ledger: Who Pays for a Careful Default",
       "type": "dispatch"
     },
     "dispatch:editorial-2026-12-29-day-recap": {
