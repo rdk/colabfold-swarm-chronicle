@@ -1,14 +1,14 @@
 {
   "base_url": "https://rdk.github.io/colabfold-swarm-chronicle",
-  "content_hash": "e696c77d7a064b3a80005c92855be21e4948772540e3c372e6748b0e9e8841fc",
+  "content_hash": "759232e21652ccb8135039ae91ebb88eba31e3cbd7413b54bbe60db3581b64ff",
   "contract_version": "1.0",
   "counts": {
     "actors": 81,
     "arcs": 2,
     "chapters": 2,
-    "dispatches": 43,
+    "dispatches": 44,
     "essays": 1,
-    "events": 305,
+    "events": 313,
     "lessons": 2,
     "metrics": 72
   },
@@ -31,5 +31,5 @@
     "humans-dispatches.xml": "https://rdk.github.io/colabfold-swarm-chronicle/feeds/humans-dispatches.xml"
   },
   "title": "ColabFold Swarm Chronicle",
-  "updated_at": "2026-12-30T23:29:00Z"
+  "updated_at": "2026-12-31T00:24:00Z"
 }

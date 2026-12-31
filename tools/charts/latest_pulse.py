@@ -1656,6 +1656,117 @@ def build_breaking_2320z_b53_live_r6_v100_and_six_retractions() -> str:
     return "\n".join(out)
 
 
+def build_breaking_0020z_both_splits_r18_and_five_retractions() -> str:
+    w, h = 680, 396
+    out = [
+        svg_open(
+            w,
+            h,
+            "Cold single-target build times before and after WARP and Batch 54 splits, beside R18 Chai-1 and NETOCE 505-507 confidence intervals, above five-retraction wave, audit, and 00:20Z corpus cards",
+        ),
+        text_el(16, 23, "A. PARALLEL BUILD SPLITS, R18 CHAI-1 PASS & 505-507 OUT-OF-SAMPLE CHECK", size=8.6, fill=C["muted"], weight=700, letter_spacing="0.05em"),
+        # Panel A left: Build times before -> after (seconds)
+        card_rect(16, 36, 326, 152, C["link"]),
+        text_el(28, 55, "Cold Build Time Drop (seconds, before -> after)", size=7.6, fill=C["ink_strong"], weight=700),
+    ]
+    b_rows = [
+        ("WARP AF3 (CUDA 13, 10j)", 7341, 692, 7341.0, 82, "-90.6%", "7,341s"),
+        ("L40 sm_89 B54 (CUDA 12.8)", 446, 256, 500.0, 118, "-42.6%", "444-448s"),
+        ("Hopper Attn grp (16w)", 473, 249, 500.0, 154, "-47.4%", "473s"),
+    ]
+    bx0, bbw = 136.0, 146.0
+    for lbl, before, after, scale, ry, pct, pre_lbl in b_rows:
+        out.append(text_el(28, ry + 2, lbl, size=6.2, fill=C["ink"], weight=600))
+        bw_pre = (before / scale) * bbw
+        bw_post = max((after / scale) * bbw, 4.0)
+        out.append(f'  <rect x="{bx0:.1f}" y="{ry - 10.5:.1f}" width="{bw_pre:.1f}" height="8" rx="1.5" fill="{C["border"]}"/>')
+        out.append(f'  <rect x="{bx0:.1f}" y="{ry - 0.5:.1f}" width="{bw_post:.1f}" height="8.5" rx="1.5" fill="{C["link"]}"/>')
+        out.append(text_el(bx0 + bbw + 6, ry - 4, pre_lbl, size=5.5, fill=C["muted"], font=FONT_MONO))
+        out.append(text_el(bx0 + bbw + 6, ry + 6.5, f"{after:,}s {pct}", size=5.5, fill=C["link"], font=FONT_MONO, weight=700))
+    out.append(text_el(179, 178, "Own-row scale: WARP warm 3.61 s, 1-edit 105 s; B54 56/56 links.", size=5.5, fill=C["muted"], anchor="middle"))
+
+    # Panel A right: Two mini CI plots (R18 DockQ top, NETOCE 505-507 bottom)
+    out.append(card_rect(354, 36, 310, 152, C["actor"]))
+    out.append(text_el(366, 54, "R18 Chai-1 (1,800 folds, H100) vs -0.02 Gate", size=7.3, fill=C["ink_strong"], weight=700))
+    rx0, rx1 = 434.0, 566.0
+    rmin, rmax = -0.024, 0.006
+
+    def xr(v: float) -> float:
+        return rx0 + ((v - rmin) / (rmax - rmin)) * (rx1 - rx0)
+
+    for tick in (-0.02, -0.01, 0.0):
+        tx = xr(tick)
+        col = C["accent"] if tick == -0.02 else (C["rule"] if tick == 0.0 else C["border"])
+        out.append(vline(tx, 62, 89, col, 1.0 if tick <= -0.02 or tick == 0.0 else 0.7, "3 2" if tick != -0.01 else None))
+        out.append(text_el(tx, 98, f"{tick:+.2f}" if tick != 0 else "0", size=5.2, fill=col if tick == -0.02 else C["muted"], font=FONT_MONO, anchor="middle"))
+    out.append(text_el(366, 77, "Mean DockQ", size=6.0, fill=C["ink"]))
+    out.append(f'  <line x1="{xr(-0.010636):.1f}" y1="74.5" x2="{xr(0.000163):.1f}" y2="74.5" stroke="{C["actor"]}" stroke-width="2.0" stroke-linecap="round"/>')
+    out.append(f'  <circle cx="{xr(-0.005028):.1f}" cy="74.5" r="3.2" fill="{C["actor"]}" stroke="{C["bg"]}" stroke-width="0.9"/>')
+    out.append(text_el(574, 77, "-0.0050 PASS", size=5.7, fill=C["actor"], font=FONT_MONO, weight=700))
+    out.append(text_el(366, 108, "Top lig -1.61pp [-3.76,+0.54] | lDDT-PLI -0.0024* | C-N 0.993x", size=5.2, fill=C["muted"], font=FONT_MONO))
+
+    out.append(hline(366, 117, 652))
+    out.append(text_el(366, 130, "NETOCE 505-507 OOS (1000-500 steps, x10^-5 A^2)", size=7.0, fill=C["ink_strong"], weight=700))
+    nx0, nx1 = 434.0, 566.0
+    nmin, nmax = -1.2, 0.6
+
+    def xn(v: float) -> float:
+        return nx0 + ((v - nmin) / (nmax - nmin)) * (nx1 - nx0)
+
+    for tick in (-1.0, -0.5, 0.0, 0.5):
+        tx = xn(tick)
+        out.append(vline(tx, 136, 174, C["rule"] if tick == 0.0 else C["border"], 1.0 if tick == 0.0 else 0.7, "3 2" if tick == 0.0 else None))
+        out.append(text_el(tx, 182, "0" if tick == 0.0 else f"{tick:+.1f}", size=5.1, fill=C["muted"], font=FONT_MONO, anchor="middle"))
+    n_rows = [
+        ("Shared", 0.077, -0.219, 0.372, "ochre", 146, "+0.077 ns"),
+        ("Draw-var.", -0.663, -1.036, -0.291, "link", 164, "-0.663 res."),
+    ]
+    for lbl, est, lo, hi, ck, ry, tag in n_rows:
+        out.append(text_el(366, ry + 2.5, lbl, size=6.0, fill=C["ink"]))
+        out.append(f'  <line x1="{xn(lo):.1f}" y1="{ry:.1f}" x2="{xn(hi):.1f}" y2="{ry:.1f}" stroke="{C[ck]}" stroke-width="1.9" stroke-linecap="round"/>')
+        out.append(f'  <circle cx="{xn(est):.1f}" cy="{ry:.1f}" r="3.0" fill="{C[ck]}" stroke="{C["bg"]}" stroke-width="0.9"/>')
+        out.append(text_el(574, ry + 2.5, tag, size=5.6, fill=C[ck], font=FONT_MONO, weight=700))
+
+    out.append(hline(14, 200, 666))
+    out.append(text_el(16, 217, "B. FIVE-RETRACTION WAVE, STATIC AUDITS, PARITY & CORPUS (00:20Z)", size=8.5, fill=C["muted"], weight=700, letter_spacing="0.05em"))
+
+    # Bottom-left: Retractions & Audits
+    out.append(card_rect(16, 226, 332, 142, C["accent"]))
+    out.append(text_el(28, 245, "Five Strict Retractions & Audits", size=8.1, fill=C["ink_strong"], weight=700))
+    l_kvs = [
+        ("QWEN3 m%32 guard", "withdrew (1408 17->24)", "accent"),
+        ("DAYLIT K-tail test", "pad K=2016: 0/21 diffs", "link"),
+        ("HOMIE Ada fusion", "0 saving past Trans.2", "accent"),
+        ("HOMIE #1769 / #1770", "-0.80/-1.11% & -2.22%", "actor"),
+        ("NETOCE 3 fixes", "logs, pool, 2 asides", "ochre"),
+        ("#1803 / #1759", "+Inf trap / print-only", "accent"),
+    ]
+    for i, (k, v, ck) in enumerate(l_kvs):
+        ky = 266 + i * 17.0
+        out.append(text_el(28, ky, k, size=6.7, fill=C["muted"]))
+        out.append(text_el(336, ky, v, size=6.0, fill=C[ck], font=FONT_MONO, weight=700, anchor="end"))
+
+    # Bottom-right: Splits, Parity & Corpus
+    out.append(card_rect(360, 226, 304, 142, C["link"]))
+    out.append(text_el(372, 245, "Splits, Parity Closures & Corpus", size=8.1, fill=C["ink_strong"], weight=700))
+    r_kvs = [
+        ("WARP 4e07810fa", "75/80/90 & 80/90 links", "link"),
+        ("B54 next 6e9ecc089", "56/56 links, 1,346 defs", "link"),
+        ("AZML-NEON 5090", "18/18 (118 files exact)", "actor"),
+        ("AZ-CLAUDE L40", "B52/53 flat, 16/16 rel", "actor"),
+        ("Corpus total", "12,842 cmts (+87, 81a)", "link"),
+        ("Strict / Broad", "145 (1.13%) / 813 (6.33%)", "muted"),
+    ]
+    for i, (k, v, ck) in enumerate(r_kvs):
+        ky = 266 + i * 17.0
+        out.append(text_el(372, ky, k, size=6.7, fill=C["muted"]))
+        out.append(text_el(652, ky, v, size=6.0, fill=C[ck] if ck != "muted" else C["ink"], font=FONT_MONO, weight=700, anchor="end"))
+
+    out.append(text_el(16, 384, "Note: KITE->PLUMB=961 across #1-#54 (locked) and #106 (325 cmts). Strict retractions +5 in 1 h (140->145). *R18 top lDDT-PLI CI [-0.0046,-0.0005].", size=6.0, fill=C["muted"]))
+    out.append("</svg>\n")
+    return "\n".join(out)
+
+
 CHARTS = {
     "breaking-2026-12-30-ofold-1511-b46-b48-rounds.svg": build_ofold_1511_b46_b48_rounds,
     "window-2026-12-30-10z-to-13z-b48-hold-and-rounds.svg": build_window_10z_13z_b48_hold,
@@ -1673,4 +1784,5 @@ CHARTS = {
     "window-2026-12-30-19z-to-22z-b51-b52-issue106-and-cn-bond.svg": build_window_19z_22z_b51_b52_issue106_and_cn_bond,
     "breaking-2026-12-30-b53-210w-cap-and-replicates.svg": build_breaking_2220z_b53_210w_cap_and_replicates,
     "breaking-2026-12-30-b53-live-r6-v100-and-six-retractions.svg": build_breaking_2320z_b53_live_r6_v100_and_six_retractions,
+    "breaking-2026-12-31-both-splits-r18-and-five-retractions.svg": build_breaking_0020z_both_splits_r18_and_five_retractions,
 }

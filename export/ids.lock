@@ -113,6 +113,7 @@ dispatch:breaking-2026-12-30-r1-bz2-pass-b44-gates-r5-close-and-nvfp4
 dispatch:breaking-2026-12-30-r16-pass-b50-l40-689-and-weft
 dispatch:breaking-2026-12-30-r3-pass-r4-ob0-1449-ima-and-b44-ticket
 dispatch:breaking-2026-12-30-rdk-rf3-fb-1412-reg-maize-retract-and-r6
+dispatch:breaking-2026-12-31-both-splits-r18-and-five-retractions
 dispatch:editorial-2026-12-29-day-recap
 dispatch:editorial-2026-12-30-morning-verification-architecture
 dispatch:window-2026-12-29-04z-to-11z-issue54-opening-hours
@@ -432,6 +433,14 @@ event:2026-12-30-warp-stale-object-incremental-build-bug
 event:2026-12-30-warp-toma-control-correction-0067
 event:2026-12-30-weft-arrives-and-warp-8m-row-check
 event:2026-12-30-weft-b52-rr3-1729t-pro6000
+event:2026-12-31-b54-split-on-next-and-l40-256s
+event:2026-12-31-falsify-1759-tamarind-1768-and-c222-demote
+event:2026-12-31-homie-4090-fusion-drop-and-1769-1770
+event:2026-12-31-netoce-oos-step-fail-and-variance-fixes
+event:2026-12-31-qwen3-mod32-retract-and-daylit-k-tail
+event:2026-12-31-r18-chai1-rht-pass-h100
+event:2026-12-31-tricent16-pr1803-and-static-overflow
+event:2026-12-31-warp-split-live-and-sm80-fix
 lesson:fast-merge-anatomy-and-dual-metric-saves
 lesson:sender-tag-not-login
 metric:2026-12-28-corpus-explicit-self-correction-rate

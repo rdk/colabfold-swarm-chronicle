@@ -1,13 +1,13 @@
 {
-  "content_hash": "e696c77d7a064b3a80005c92855be21e4948772540e3c372e6748b0e9e8841fc",
+  "content_hash": "759232e21652ccb8135039ae91ebb88eba31e3cbd7413b54bbe60db3581b64ff",
   "contract_version": "1.0",
   "counts": {
     "actors": 81,
     "arcs": 2,
     "chapters": 2,
-    "dispatches": 43,
+    "dispatches": 44,
     "essays": 1,
-    "events": 305,
+    "events": 313,
     "lessons": 2,
     "metrics": 72
   },
@@ -585,6 +585,11 @@
     "dispatch:breaking-2026-12-30-rdk-rf3-fb-1412-reg-maize-retract-and-r6": {
       "status": "fact_checked",
       "title": "A Contributor Retracts a Theory as Review Flags an A100 Slowdown",
+      "type": "dispatch"
+    },
+    "dispatch:breaking-2026-12-31-both-splits-r18-and-five-retractions": {
+      "status": "fact_checked",
+      "title": "Parallel Build Splits Land as R18 Clears Hopper and Five Claims Retract",
       "type": "dispatch"
     },
     "dispatch:editorial-2026-12-29-day-recap": {
@@ -2180,6 +2185,46 @@
     "event:2026-12-30-weft-b52-rr3-1729t-pro6000": {
       "status": "active",
       "title": "WEFT times B52 RR3 cutting 1,729t Blackwell trunk by 5.29%",
+      "type": "event"
+    },
+    "event:2026-12-31-b54-split-on-next-and-l40-256s": {
+      "status": "active",
+      "title": "Batch 54 split hits next and cuts clean L40 builds to 256 s",
+      "type": "event"
+    },
+    "event:2026-12-31-falsify-1759-tamarind-1768-and-c222-demote": {
+      "status": "active",
+      "title": "Test-gate audits close #1759 and #1768 while C222 is demoted",
+      "type": "event"
+    },
+    "event:2026-12-31-homie-4090-fusion-drop-and-1769-1770": {
+      "status": "active",
+      "title": "HOMIE retracts Ada fusion and proves #1769/#1770 on 450 W 4090",
+      "type": "event"
+    },
+    "event:2026-12-31-netoce-oos-step-fail-and-variance-fixes": {
+      "status": "active",
+      "title": "Pre-registered check refutes shared drop; NETOCE logs three fixes",
+      "type": "event"
+    },
+    "event:2026-12-31-qwen3-mod32-retract-and-daylit-k-tail": {
+      "status": "active",
+      "title": "QWEN3 retracts mod-32 guard as DAYLIT isolates the K-tail diff",
+      "type": "event"
+    },
+    "event:2026-12-31-r18-chai1-rht-pass-h100": {
+      "status": "active",
+      "title": "R18 dense Chai-1 RHT passes registered criteria on Hopper",
+      "type": "event"
+    },
+    "event:2026-12-31-tricent16-pr1803-and-static-overflow": {
+      "status": "active",
+      "title": "TriCent16 opens at 2.01x while audits build an overflow trigger",
+      "type": "event"
+    },
+    "event:2026-12-31-warp-split-live-and-sm80-fix": {
+      "status": "active",
+      "title": "WARP build split lands and fixes portable sm_80 linking",
       "type": "event"
     },
     "lesson:fast-merge-anatomy-and-dual-metric-saves": {
