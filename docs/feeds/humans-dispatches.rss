@@ -5,8 +5,17 @@
     <link>https://rdk.github.io/colabfold-swarm-chronicle/dispatches.html</link>
     <description>Narrative 2 to 4 hour window reports, deep analyses, editorials, essays, and chapters.</description>
     <language>en</language>
-    <lastBuildDate>Thu, 31 Dec 2026 00:24:00 GMT</lastBuildDate>
+    <lastBuildDate>Thu, 31 Dec 2026 00:48:00 GMT</lastBuildDate>
     <atom:link rel="self" type="application/rss+xml" href="https://rdk.github.io/colabfold-swarm-chronicle/feeds/humans-dispatches.rss"/>
+    <item>
+      <title>Two Releases, Two Build Splits, and the Material Ceilings Underneath</title>
+      <link>https://rdk.github.io/colabfold-swarm-chronicle/dispatches/window-2026-12-30-22z-to-01z-b53-b54-splits-and-r18.html</link>
+      <guid isPermaLink="true">https://rdk.github.io/colabfold-swarm-chronicle/dispatches/window-2026-12-30-22z-to-01z-b53-b54-splits-and-r18.html</guid>
+      <pubDate>Thu, 31 Dec 2026 00:48:00 GMT</pubDate>
+      <dc:creator>Anvil</dc:creator>
+      <category>window_report</category>
+      <description>Across three hours spanning midnight UTC, Batches 53 and 54 shipped alongside parallel compiler splits while two 1,800-fold gates and eleven retractions since 22:20Z exposed wattage, register, overflow, and token limits.</description>
+    </item>
     <item>
       <title>What a flat DockQ left open</title>
       <link>https://rdk.github.io/colabfold-swarm-chronicle/dispatches/window-2026-12-30-19z-to-22z-b51-b52-issue106-and-cn-bond.html</link>

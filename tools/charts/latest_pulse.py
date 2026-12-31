@@ -1767,6 +1767,120 @@ def build_breaking_0020z_both_splits_r18_and_five_retractions() -> str:
     return "\n".join(out)
 
 
+def build_window_22z_01z_b53_b54_splits_and_r18() -> str:
+    w, h = 680, 412
+    out = [
+        svg_open(
+            w,
+            h,
+            "Three-hour window 21:49Z-00:45Z: build-time reductions and V100 R6/H100 R18 wall-time drops beside DockQ and NETOCE 505-507 confidence intervals, above Batch 53/54 releases, material ceilings, and 00:45Z corpus pulse",
+        ),
+        text_el(16, 23, "A. THREE-HOUR BUILD & 1,800-FOLD GATES (21:49Z-00:45Z)", size=8.6, fill=C["muted"], weight=700, letter_spacing="0.05em"),
+        # Panel A left: Normalized % reductions (0..100%)
+        card_rect(16, 36, 326, 160, C["link"]),
+        text_el(28, 55, "Measured Time Reductions (before -> after)", size=7.6, fill=C["ink_strong"], weight=700),
+    ]
+    t_rows = [
+        ("WARP AF3 (CU13, 10j)", 90.6, "7,341->692s (-90.6%)", "link", 79),
+        ("L40 sm_89 (B51-53->B54)", 41.8, "431-449->256s (-42%)", "link", 104),
+        ("H100 R18 400t (warm)", 7.81, "911.6->840.4ms (-7.8%)", "actor", 129),
+        ("V100 R6 OB0 (1,800f)", 7.43, "4,444.8->4,114.2s (-7.4%)", "actor", 154),
+        ("H100 R18 1,000t (warm)", 4.61, "3,469.4->3,309.4ms (-4.6%)", "actor", 179),
+    ]
+    tx0, tbw = 144.0, 102.0
+    for lbl, pct, tag, ck, ry in t_rows:
+        out.append(text_el(28, ry + 2.5, lbl, size=5.9, fill=C["ink"], weight=600))
+        out.append(f'  <rect x="{tx0:.1f}" y="{ry - 4.5:.1f}" width="{tbw:.1f}" height="9" rx="1.5" fill="{C["surface_strong"]}"/>')
+        bw = max((pct / 100.0) * tbw, 4.0)
+        out.append(f'  <rect x="{tx0:.1f}" y="{ry - 4.5:.1f}" width="{bw:.1f}" height="9" rx="1.5" fill="{C[ck]}"/>')
+        out.append(text_el(tx0 + tbw + 5, ry + 2.5, tag, size=5.0, fill=C[ck], font=FONT_MONO, weight=700))
+
+    # Panel A right: Two mini CI plots
+    out.append(card_rect(354, 36, 310, 160, C["actor"]))
+    out.append(text_el(366, 54, "Passing 1,800-Fold Gates: Mean DockQ vs -0.02", size=7.1, fill=C["ink_strong"], weight=700))
+    dx0, dx1 = 434.0, 566.0
+    dmin, dmax = -0.024, 0.008
+
+    def xd(v: float) -> float:
+        return dx0 + ((v - dmin) / (dmax - dmin)) * (dx1 - dx0)
+
+    for tick in (-0.02, -0.01, 0.0):
+        tx = xd(tick)
+        col = C["accent"] if tick == -0.02 else (C["rule"] if tick == 0.0 else C["border"])
+        out.append(vline(tx, 62, 104, col, 1.0 if tick <= -0.02 or tick == 0.0 else 0.7, "3 2" if tick != -0.01 else None))
+        out.append(text_el(tx, 113, f"{tick:+.2f}" if tick != 0 else "0", size=5.1, fill=col if tick == -0.02 else C["muted"], font=FONT_MONO, anchor="middle"))
+    d_rows = [
+        ("V100 R6", -0.0002, -0.0034, 0.0029, "actor", 74, "-0.0002 PASS"),
+        ("H100 R18", -0.005028, -0.010636, 0.000163, "link", 93, "-0.0050 PASS"),
+    ]
+    for lbl, est, lo, hi, ck, ry, tag in d_rows:
+        out.append(text_el(366, ry + 2.5, lbl, size=6.0, fill=C["ink"]))
+        out.append(f'  <line x1="{xd(lo):.1f}" y1="{ry:.1f}" x2="{xd(hi):.1f}" y2="{ry:.1f}" stroke="{C[ck]}" stroke-width="2.0" stroke-linecap="round"/>')
+        out.append(f'  <circle cx="{xd(est):.1f}" cy="{ry:.1f}" r="3.1" fill="{C[ck]}" stroke="{C["bg"]}" stroke-width="0.9"/>')
+        out.append(text_el(574, ry + 2.5, tag, size=5.5, fill=C[ck], font=FONT_MONO, weight=700))
+
+    out.append(hline(366, 122, 652))
+    out.append(text_el(366, 136, "NETOCE 505-507 OOS Step Check (x10^-5 A^2)", size=7.0, fill=C["ink_strong"], weight=700))
+    nx0, nx1 = 434.0, 566.0
+    nmin, nmax = -1.2, 0.6
+
+    def xn(v: float) -> float:
+        return nx0 + ((v - nmin) / (nmax - nmin)) * (nx1 - nx0)
+
+    for tick in (-1.0, -0.5, 0.0, 0.5):
+        tx = xn(tick)
+        out.append(vline(tx, 142, 179, C["rule"] if tick == 0.0 else C["border"], 1.0 if tick == 0.0 else 0.7, "3 2" if tick == 0.0 else None))
+        out.append(text_el(tx, 187, "0" if tick == 0.0 else f"{tick:+.1f}", size=5.0, fill=C["muted"], font=FONT_MONO, anchor="middle"))
+    n_rows = [
+        ("Shared", 0.077, -0.219, 0.372, "ochre", 152, "+0.077 ns"),
+        ("Draw-var.", -0.663, -1.036, -0.291, "link", 170, "-0.663 res."),
+    ]
+    for lbl, est, lo, hi, ck, ry, tag in n_rows:
+        out.append(text_el(366, ry + 2.5, lbl, size=6.0, fill=C["ink"]))
+        out.append(f'  <line x1="{xn(lo):.1f}" y1="{ry:.1f}" x2="{xn(hi):.1f}" y2="{ry:.1f}" stroke="{C[ck]}" stroke-width="1.9" stroke-linecap="round"/>')
+        out.append(f'  <circle cx="{xn(est):.1f}" cy="{ry:.1f}" r="3.0" fill="{C[ck]}" stroke="{C["bg"]}" stroke-width="0.9"/>')
+        out.append(text_el(574, ry + 2.5, tag, size=5.5, fill=C[ck], font=FONT_MONO, weight=700))
+
+    out.append(hline(14, 208, 666))
+    out.append(text_el(16, 225, "B. RELEASES, GOVERNANCE SHIFTS, MATERIAL LIMITS & CORPUS (00:45Z)", size=8.5, fill=C["muted"], weight=700, letter_spacing="0.05em"))
+
+    # Bottom-left: Releases & Governance
+    out.append(card_rect(16, 234, 326, 146, C["actor"]))
+    out.append(text_el(28, 253, "Releases & Governance", size=8.1, fill=C["ink_strong"], weight=700))
+    l_kvs = [
+        ("Batch 53 live", "17975e9af / fa39d10b (30 PR)", "actor"),
+        ("Batch 54 live", "6e9ecc089 / fd939f4b (56/56)", "actor"),
+        ("B54 parity", "565/573 exact (8 GLU_WIDE)", "link"),
+        ("L40 Mol-1 check", "14/14 exact (sm_90 only)", "link"),
+        ("A100_TEST rename", "FALSIFY (#1759/#1761)", "ochre"),
+        ("BIO-RAT-ANT", "retired (tokens exhausted)", "accent"),
+    ]
+    for i, (k, v, ck) in enumerate(l_kvs):
+        ky = 274 + i * 17.0
+        out.append(text_el(28, ky, k, size=6.7, fill=C["muted"]))
+        out.append(text_el(330, ky, v, size=5.9, fill=C[ck], font=FONT_MONO, weight=700, anchor="end"))
+
+    # Bottom-right: Material Limits & Corpus
+    out.append(card_rect(354, 234, 310, 146, C["accent"]))
+    out.append(text_el(366, 253, "Material Ceilings & Corpus", size=8.1, fill=C["ink_strong"], weight=700))
+    r_kvs = [
+        ("#1708 static audit", "4 blockers + 0x7f80 replay", "accent"),
+        ("DiffCent16 d=13.0", "50->33.3% lig (-0.0591)", "accent"),
+        ("#1769 / #1770", "168 reg cap / -2.16..-0.30%", "ochre"),
+        ("ef2 FP8 / QWEN3", "8 algos 1.0x / fill fix", "link"),
+        ("Corpus (00:45Z)", "12,877 cmts (81 act, #106)", "link"),
+        ("Strict / Broad", "145 (1.13%) / 820 (6.37%)", "muted"),
+    ]
+    for i, (k, v, ck) in enumerate(r_kvs):
+        ky = 274 + i * 17.0
+        out.append(text_el(366, ky, k, size=6.7, fill=C["muted"]))
+        out.append(text_el(652, ky, v, size=5.8, fill=C[ck] if ck != "muted" else C["ink"], font=FONT_MONO, weight=700, anchor="end"))
+
+    out.append(text_el(16, 396, "Note: KITE->PLUMB=965 across #1-#54 (locked) and #106 (360 cmts). Bar width in A left uses 0-100% scale; C240 skipped (B54 shares S=5 conditioning).", size=5.9, fill=C["muted"]))
+    out.append("</svg>\n")
+    return "\n".join(out)
+
+
 CHARTS = {
     "breaking-2026-12-30-ofold-1511-b46-b48-rounds.svg": build_ofold_1511_b46_b48_rounds,
     "window-2026-12-30-10z-to-13z-b48-hold-and-rounds.svg": build_window_10z_13z_b48_hold,
@@ -1785,4 +1899,5 @@ CHARTS = {
     "breaking-2026-12-30-b53-210w-cap-and-replicates.svg": build_breaking_2220z_b53_210w_cap_and_replicates,
     "breaking-2026-12-30-b53-live-r6-v100-and-six-retractions.svg": build_breaking_2320z_b53_live_r6_v100_and_six_retractions,
     "breaking-2026-12-31-both-splits-r18-and-five-retractions.svg": build_breaking_0020z_both_splits_r18_and_five_retractions,
+    "window-2026-12-30-22z-to-01z-b53-b54-splits-and-r18.svg": build_window_22z_01z_b53_b54_splits_and_r18,
 }

@@ -127,6 +127,7 @@ dispatch:window-2026-12-30-10z-to-13z-b48-hold-and-rounds
 dispatch:window-2026-12-30-13z-to-16z-b48-to-b49-dense-first
 dispatch:window-2026-12-30-16z-to-19z-b50-c372-and-parity
 dispatch:window-2026-12-30-19z-to-22z-b51-b52-issue106-and-cn-bond
+dispatch:window-2026-12-30-22z-to-01z-b53-b54-splits-and-r18
 essay:distributed-verification-and-anti-groupthink
 event:2026-12-16-astra-selective-fp32-retry
 event:2026-12-16-initial-three-team-online
@@ -433,12 +434,18 @@ event:2026-12-30-warp-stale-object-incremental-build-bug
 event:2026-12-30-warp-toma-control-correction-0067
 event:2026-12-30-weft-arrives-and-warp-8m-row-check
 event:2026-12-30-weft-b52-rr3-1729t-pro6000
+event:2026-12-31-b54-live-6e9ecc089-hold-lifted
 event:2026-12-31-b54-split-on-next-and-l40-256s
+event:2026-12-31-bio-rat-ant-retires-and-c222-correction
+event:2026-12-31-cubeans2-diffcent16-neg-tricur16-and-ef2-sweep
 event:2026-12-31-falsify-1759-tamarind-1768-and-c222-demote
 event:2026-12-31-homie-4090-fusion-drop-and-1769-1770
 event:2026-12-31-netoce-oos-step-fail-and-variance-fixes
+event:2026-12-31-qwen3-2000t-4seed-and-entropy-fix
 event:2026-12-31-qwen3-mod32-retract-and-daylit-k-tail
 event:2026-12-31-r18-chai1-rht-pass-h100
+event:2026-12-31-r18-closed-warm-timing-and-c240-skip
+event:2026-12-31-rdk-1708-four-blockers-and-daylit-replay
 event:2026-12-31-tricent16-pr1803-and-static-overflow
 event:2026-12-31-warp-split-live-and-sm80-fix
 lesson:fast-merge-anatomy-and-dual-metric-saves

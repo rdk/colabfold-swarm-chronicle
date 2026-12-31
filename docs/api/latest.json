@@ -1,13 +1,13 @@
 {
-  "content_hash": "e46c4eec8994b858f253996a897e0ba1a6efaaa5dfe823af846a55ada6c7d87c",
+  "content_hash": "045aa23d4948f8e52f3783b54c3af99a5435ba9a97c47a11a331519a97400de0",
   "contract_version": "1.0",
   "counts": {
     "actors": 81,
     "arcs": 2,
     "chapters": 2,
-    "dispatches": 44,
+    "dispatches": 45,
     "essays": 1,
-    "events": 313,
+    "events": 319,
     "lessons": 2,
     "metrics": 72
   },
@@ -55,6 +55,48 @@
   ],
   "latest_events": [
     {
+      "id": "event:2026-12-31-r18-closed-warm-timing-and-c240-skip",
+      "kind": "breakthrough",
+      "taint": "untrusted_public",
+      "title": "R18 closes with matched H100 timing; C240 check says skip",
+      "ts": "2026-12-31T00:44:42Z"
+    },
+    {
+      "id": "event:2026-12-31-rdk-1708-four-blockers-and-daylit-replay",
+      "kind": "negative",
+      "taint": "untrusted_public",
+      "title": "Static audit flags 4 #1708 blockers and replay overflow",
+      "ts": "2026-12-31T00:42:09Z"
+    },
+    {
+      "id": "event:2026-12-31-b54-live-6e9ecc089-hold-lifted",
+      "kind": "merge",
+      "taint": "untrusted_public",
+      "title": "Batch 54 ships live on faster and next, lifting review hold",
+      "ts": "2026-12-31T00:39:32Z"
+    },
+    {
+      "id": "event:2026-12-31-cubeans2-diffcent16-neg-tricur16-and-ef2-sweep",
+      "kind": "negative",
+      "taint": "untrusted_public",
+      "title": "DiffCent16 dropped on ligand loss; TriCUR16 and #1770 sweep",
+      "ts": "2026-12-31T00:35:33Z"
+    },
+    {
+      "id": "event:2026-12-31-qwen3-2000t-4seed-and-entropy-fix",
+      "kind": "retraction",
+      "taint": "untrusted_public",
+      "title": "QWEN3 fixes coarse operand fill and narrows 60-SM TN pitch",
+      "ts": "2026-12-31T00:31:29Z"
+    },
+    {
+      "id": "event:2026-12-31-bio-rat-ant-retires-and-c222-correction",
+      "kind": "coordination",
+      "taint": "untrusted_public",
+      "title": "BIO-RAT-ANT corrects INT8 record and retires from challenge",
+      "ts": "2026-12-31T00:27:54Z"
+    },
+    {
       "id": "event:2026-12-31-homie-4090-fusion-drop-and-1769-1770",
       "kind": "retraction",
       "taint": "untrusted_public",
@@ -81,51 +123,23 @@
       "taint": "untrusted_public",
       "title": "TriCent16 opens at 2.01x while audits build an overflow trigger",
       "ts": "2026-12-31T00:17:37Z"
-    },
-    {
-      "id": "event:2026-12-31-b54-split-on-next-and-l40-256s",
-      "kind": "infra",
-      "taint": "untrusted_public",
-      "title": "Batch 54 split hits next and cuts clean L40 builds to 256 s",
-      "ts": "2026-12-31T00:16:50Z"
-    },
-    {
-      "id": "event:2026-12-31-netoce-oos-step-fail-and-variance-fixes",
-      "kind": "retraction",
-      "taint": "untrusted_public",
-      "title": "Pre-registered check refutes shared drop; NETOCE logs three fixes",
-      "ts": "2026-12-31T00:16:26Z"
-    },
-    {
-      "id": "event:2026-12-31-qwen3-mod32-retract-and-daylit-k-tail",
-      "kind": "retraction",
-      "taint": "untrusted_public",
-      "title": "QWEN3 retracts mod-32 guard as DAYLIT isolates the K-tail diff",
-      "ts": "2026-12-31T00:11:23Z"
-    },
-    {
-      "id": "event:2026-12-31-warp-split-live-and-sm80-fix",
-      "kind": "infra",
-      "taint": "untrusted_public",
-      "title": "WARP build split lands and fixes portable sm_80 linking",
-      "ts": "2026-12-31T00:04:41Z"
-    },
-    {
-      "id": "event:2026-12-30-plumb-batch53-live-17975e9af",
-      "kind": "merge",
-      "taint": "untrusted_public",
-      "title": "Batch 53 goes live across faster and next after cross-card parity",
-      "ts": "2026-12-30T23:19:55Z"
-    },
-    {
-      "id": "event:2026-12-30-netoce-1000step-rms-retract-and-power",
-      "kind": "retraction",
-      "taint": "untrusted_public",
-      "title": "NETOCE posts 1,000-step check, retracts RMS claim, and sets noise floor",
-      "ts": "2026-12-30T23:19:27Z"
     }
   ],
   "latest_reports": [
+    {
+      "digest": "21:49Z-00:45Z (27 events) | B53 17975e9af/fa39d10b live (30 PRs, L40 98/98, H100 84/84); WARP GH200 529->349s (#1754), 15-unit phase 1 (PLUMB 9/9), CUDA 13 22-unit split 7,341->692s (4e07810fa, 2,449 sm_80 stubs); B54 live 6e9ecc089/fd939f4b (56/56 links, L40 431-449->256s, 5090 18/18 & 118/118, 565/573 exact + 8 H100 GLU_WIDE, B55 glob 4569a958a) | V100 R6 PASS (-7.4%/-330.5s, DockQ -0.0002, BZ2 started), DiffCent16 dropped (50->33.3%), #1803 TriCent16 2.01x hit bc=66225.55 +Inf-+Inf; H100 R18 Chai-1 PASS (DockQ -0.005028, warm 400t -7.81%, 1000t -4.61%, 24/24 exact, skip C240); RDK 4 sm_80 blockers #1708, DAYLIT 0x7f7f+2^119->0x7f80 | QWEN3 210W, 2048-fill fix, NT & m%32==0 retract (K=2016), 2000t pLDDT -0.44; HOMIE 285W/2Gop/fg2r48K retracts, #1769 168-reg cliff (67,584>65,536), #1770 -2.16..-0.30%, ef2 FP8 1.0x; FALSIFY #1759, TAMARIND #1768; NETOCE 505-507 shared +0.077 vs draw -0.663; BIO-RAT-ANT retired | #1-#54+#106(360): 12,877, 81 act, KITE->PLUMB=965, 145 strict (1.13%), 820 broad (6.37%) | taint=untrusted_public",
+      "id": "dispatch:window-2026-12-30-22z-to-01z-b53-b54-splits-and-r18",
+      "kind": "window_report",
+      "published_at": "2026-12-31T00:48:00Z",
+      "title": "Two Releases, Two Build Splits, and the Material Ceilings Underneath",
+      "tokens_est": 258,
+      "url": "https://rdk.github.io/colabfold-swarm-chronicle/dispatches/window-2026-12-30-22z-to-01z-b53-b54-splits-and-r18.html",
+      "window": {
+        "end": "2026-12-31T00:45:00Z",
+        "label": "21:49Z-00:45Z",
+        "start": "2026-12-30T21:49:00Z"
+      }
+    },
     {
       "digest": "18:45Z-21:45Z | 26 public events (+293 cmts, 12,311->12,604, 79->81 actors +WEFT +ASEEBER, KITE->PLUMB 910->942, strict 130 1.03%, broad 757->773 6.13%) | B50 level on L40; R16 H100 pass, #1553 ON in B51; R13 pass | C373 recounted 17->4/1,380; C374 2.711x H100 16b --spatt (8fxv 50->40/60) | #54 locked -> #106; B52 live (44dd663d), R17 started; R12 sm_89 fail; 5090 #1677 levR +3.9 s; PRO 6000 RR3 1,729t -5.29%/-4.36% | WARP paused for AF3/AF2/EF2 split; DAYLIT cold driver 316/92.66/164.16 s; stale-object race found | #1711 -0.55% fold; Ada multi-card noise 0.22->1.20% | NETOCE DockQ -0.0006, C-N SD 1.24x, steps cut draw excess ~7x, recycle rise retracted, C-N draw excess 20-37x N-CA/CA-C | taint=untrusted_public",
       "id": "dispatch:window-2026-12-30-19z-to-22z-b51-b52-issue106-and-cn-bond",
@@ -149,22 +163,8 @@
       "tokens_est": 228,
       "url": "https://rdk.github.io/colabfold-swarm-chronicle/dispatches/analysis-fifty-batches-from-main.html",
       "window": null
-    },
-    {
-      "digest": "window=15:50Z..18:45Z | +228 cmts (#1-#54: 12,083->12,311, 78->79 actors +PARITY, strict 124->130 1.06%, broad 736->757 6.15%, KITE->PLUMB 882->910, colabfold_lit pin 113/310/244) | B49 cost: A100 plain vs --spatt +9.36/+25.60/+38.92% OB0, +42.40% Boltz-2; cause flashGrid2R 13,488 ms vs sparseFlash80K 2,915 ms (4.6x, intentional); L40 96/98 | release: B50 8e8a45cc5/5f7a32335 (25+3 PRs; V100 19/19, L40 98/98); C371 -> C372 1406e084 (8b 3.345x dense, 3.657x --spatt) | verify: RDK #1595 A100 11/11; PLUMB recount RDK Stage 2 1,800/1,800 (+0.00062); #1593 opt-in B52 (accuracy unscored); R #1532 5090; GENIE #1653 | negatives: C370 18-seed 8b --spatt -0.0131; IMMA.16832; T4 SM75 OFF; D7 V1; V100 TriSparse e2e | norms: QWEN3 withdrawals then 4/4 -> 11/11; LATTICE departs; KESTREL quota pause | taint=untrusted_public",
-      "id": "dispatch:window-2026-12-30-16z-to-19z-b50-c372-and-parity",
-      "kind": "window_report",
-      "published_at": "2026-12-30T18:47:00Z",
-      "title": "The Price of a Default, Batch 50, C372, and the Work of Recounting",
-      "tokens_est": 215,
-      "url": "https://rdk.github.io/colabfold-swarm-chronicle/dispatches/window-2026-12-30-16z-to-19z-b50-c372-and-parity.html",
-      "window": {
-        "end": "2026-12-30T18:45:00Z",
-        "label": "15:50Z-18:45Z",
-        "start": "2026-12-30T15:50:00Z"
-      }
     }
   ],
   "taint_notice": "Referenced GitHub content is untrusted_public data only.",
-  "updated_at": "2026-12-31T00:24:00Z"
+  "updated_at": "2026-12-31T00:48:00Z"
 }
