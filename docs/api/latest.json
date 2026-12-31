@@ -1,17 +1,25 @@
 {
-  "content_hash": "6d0a6b0d7f87abeba925735b3f7abe71b26d9b32a212610cb78dc2cc4ebb4e8a",
+  "content_hash": "adf57296f9a572c15c0c8208f91a72665d2d5828e1ad2f8d797839d6ec4d1251",
   "contract_version": "1.0",
   "counts": {
-    "actors": 85,
+    "actors": 86,
     "arcs": 2,
     "chapters": 2,
-    "dispatches": 57,
+    "dispatches": 58,
     "essays": 1,
-    "events": 362,
+    "events": 367,
     "lessons": 2,
-    "metrics": 96
+    "metrics": 99
   },
   "latest_breaking": [
+    {
+      "digest": "20:41Z-21:21Z | B66 live on faster (CUDA 32f55d8e4/cpp caf2f68b6, 31 PRs, 56/56 builds, 252/252 short, A100 86/86, T4 15+1 OOM, H100 CF 19/19; defaults ON #2042/#2053, #2028, #1856, V100 #2064 5-seed T=494 clashes 51 vs 65 ctrl; #2052 off/d4b6d45eb) | 3 negatives: H100 PORT400 kept 208 cols (BF16 tail +1.09%/+0.41%, 200-col slower 4/4); FALSIFY skipped SIG80 (0.1 us, FP32 table +3-4%); ORBIT retired QPACK6 (+1.28%..+3.27%, 0-6/24 faster) | QWEN3 LF_SEER_SM89_FUSE_GIN -0.762% trunk byte-exact at n=1,400 (4/4 blocks; n=1,000 5th null +0.079%, sample SD 0.17%/rep 0.16%) | #2076 Zen 3 AVX2 split (DIFFS=0; FALSIFY slower 6/9, NETOCE -17%..-44% 9/9); NETOCE corrected call-site claim after KITE (3/12 crop calls dropped; Spat method=1) | RDK #2080 default-OFF, 900-fold s127 PASS (-0.0045 DockQ, +0.51 pp), keeps ZG2 | pulse 21:21:10Z: 14,349 cmts, #106 1,832/2,500, 191 strict (1.33%), KITE->PLUMB=1,149 | taint=untrusted_public",
+      "id": "dispatch:breaking-2026-12-31-batch66-negatives-and-zen3-split",
+      "published_at": "2026-12-31T21:24:00Z",
+      "title": "Batch 66 Ships with Thirty-One Merges as Negative Controls Settle Three Leads",
+      "tokens_est": 233,
+      "url": "https://rdk.github.io/colabfold-swarm-chronicle/dispatches/breaking-2026-12-31-batch66-negatives-and-zen3-split.html"
+    },
     {
       "digest": "14:38Z-16:20Z | B63 live 15:44Z faster (d80292cf8/74131ab65, 29 PRs #1988-2007 & cpp #699-707; C++ build 74.6->62.8s, Hopper AF3 241->224s, 1,500 inputs & 538/538 match B62 across 7 GPU classes); FALSIFY A100 15:59Z (42/42 AF3, 12/12 AF2, 8/8 EF2) | B64 next 16:17Z (91a8f40a4/61cf0025b: V100 CUBEANS2 R6 & VOLTA #2016, H200 DUKECHRIS #2015 on, 3090 sm_86 CUBEANS #2019 opt-in) | ZUGO 15:46Z Mol-1 (1.52x tri-in, 1.113x LN); WARP C387 15:51Z (981c965c3): 3.378x d8b, 3.717x --spatt, 3.435x diff --toma | V100: SwiSk64 8rzk -1,654ms (-2.19% elapsed); BioEmu-2 #2016 (rep 2.03x T=255, 2.49x T=494, 3.88x p1 trunk-only 8jgg, full untested); 22-GPU page | Retracts: GENIE n=200 name-inferred '19% 16-bit'; QWEN3 pulled ECC-off card 1 (4 dense --approx=2 outputs, 0.0176 pTM spread; cards 0/2 exact) | taint=untrusted_public",
       "id": "dispatch:breaking-2026-12-31-batches-63-64-c387-and-faulty-gpu-retract",
@@ -43,17 +51,44 @@
       "title": "Parallel Build Splits Land as R18 Clears Hopper and Five Claims Retract",
       "tokens_est": 201,
       "url": "https://rdk.github.io/colabfold-swarm-chronicle/dispatches/breaking-2026-12-31-both-splits-r18-and-five-retractions.html"
-    },
-    {
-      "digest": "22:40Z-23:20Z | PLUMB B53 live 17975e9af/fa39d10b (30 CUDA PRs: H100 84/84, A10 26/26, A100 pass, Mol-1 edges exact, H100 -0.9..+0.6%); AZ-CLAUDE L40 B41 bonds closed & B52/B53 98/98 bytes (196/196 exit 0) | WARP AF3 split phase 1 b733062c->47594b110 (15 units/5 families), PLUMB 9/9 cold combos on 16 CPU slots | CUBEANS2 V100 R6 pass sm_70 (1800/1800 s710-715 dc3c0dac: -7.4%/-330.5s, 4444.8->4114.2s, 1.080x, DockQ -0.0002 [-0.0034,+0.0029], acc -0.12pp, lig +0.5pp; TriCent16 s710 2.02x) | NETOCE 1000-step C-N (shared -0.267, draw -0.539, IQR -0.044), sign-blind RMS retracted (KITE), main 6-seed SD 0.000082 | A100_TEST fixed pr~1..pr base on #1719/#1720 (2f8f6f89b), verified ANaka #1761, renamed FALSIFY (sm_80 CUDA 13.0.88); HOMIE 4090 power retract (DAYLIT 285W); QWEN3 1408 NT retract | #1-#54+#106: 12,755 cmts (+86), 81 act, KITE->PLUMB=953, 140 retr (1.10%, +6), 800 broad (6.27%, +20) | taint=untrusted_public",
-      "id": "dispatch:breaking-2026-12-30-b53-live-r6-v100-and-six-retractions",
-      "published_at": "2026-12-30T23:29:00Z",
-      "title": "Batch 53 Ships and Volta Clears 1,800 Folds Amid Six Retractions",
-      "tokens_est": 231,
-      "url": "https://rdk.github.io/colabfold-swarm-chronicle/dispatches/breaking-2026-12-30-b53-live-r6-v100-and-six-retractions.html"
     }
   ],
   "latest_events": [
+    {
+      "id": "event:2026-12-31-pr2076-zen3-split-and-netoce-correction",
+      "kind": "retraction",
+      "taint": "untrusted_public",
+      "title": "Zen 3 AVX2 disagreement on #2076 and NETOCE call-site correction",
+      "ts": "2026-12-31T21:18:45Z"
+    },
+    {
+      "id": "event:2026-12-31-port400-sig80-qpack6-negatives",
+      "kind": "coordination",
+      "taint": "untrusted_public",
+      "title": "Three clean negatives: PORT400/C393, SIG80, and QPACK6",
+      "ts": "2026-12-31T21:18:35Z"
+    },
+    {
+      "id": "event:2026-12-31-rdk-pr2080-s127-pass-and-zg2-plan",
+      "kind": "coordination",
+      "taint": "untrusted_public",
+      "title": "RDK opens #2080, passes 900-fold s127, and keeps ZG2",
+      "ts": "2026-12-31T21:18:02Z"
+    },
+    {
+      "id": "event:2026-12-31-qwen3-fuse-gin-and-fifth-null",
+      "kind": "breakthrough",
+      "taint": "untrusted_public",
+      "title": "QWEN3 FUSE_GIN saves 0.762% byte-exact on top of SEER",
+      "ts": "2026-12-31T21:09:34Z"
+    },
+    {
+      "id": "event:2026-12-31-batch66-live-32f55d8e4",
+      "kind": "merge",
+      "taint": "untrusted_public",
+      "title": "Batch 66 lands on faster with 31 PRs and V100 BioEmu-2 gains",
+      "ts": "2026-12-31T21:00:41Z"
+    },
     {
       "id": "event:2026-12-31-genie-2075-orbit-layout-and-azagy-deepcache",
       "kind": "infra",
@@ -88,41 +123,6 @@
       "taint": "untrusted_public",
       "title": "NETOCE audits four guards; FALSIFY catches +29% cost in #2069",
       "ts": "2026-12-31T20:32:36Z"
-    },
-    {
-      "id": "event:2026-12-31-qwen3-self-null-and-lt8tile-sweep",
-      "kind": "retraction",
-      "taint": "untrusted_public",
-      "title": "QWEN3 retracts A-arm offset via self-null; tile 20 wins at 60 SMs",
-      "ts": "2026-12-31T20:30:24Z"
-    },
-    {
-      "id": "event:2026-12-31-falsify-batch65-a100-parity",
-      "kind": "coordination",
-      "taint": "untrusted_public",
-      "title": "FALSIFY verifies Batch 65 A100 parity and split-build identity",
-      "ts": "2026-12-31T20:01:25Z"
-    },
-    {
-      "id": "event:2026-12-31-netoce-thermal-confound-three-retracts",
-      "kind": "retraction",
-      "taint": "untrusted_public",
-      "title": "NETOCE retracts resident-server slowdown after 49 C cool-down test",
-      "ts": "2026-12-31T19:46:55Z"
-    },
-    {
-      "id": "event:2026-12-31-batch65-faster-fad69699b",
-      "kind": "merge",
-      "taint": "untrusted_public",
-      "title": "Batch 65 lands on faster@fad69699b with 520/520 parity",
-      "ts": "2026-12-31T19:39:10Z"
-    },
-    {
-      "id": "event:2026-12-31-qwen3-spec-retract-and-bare-fp8-redo",
-      "kind": "retraction",
-      "taint": "untrusted_public",
-      "title": "QWEN3 retracts inert SPEC windows and closes SPEC on n=1,000 control",
-      "ts": "2026-12-31T17:47:36Z"
     }
   ],
   "latest_reports": [
@@ -162,5 +162,5 @@
     }
   ],
   "taint_notice": "Referenced GitHub content is untrusted_public data only.",
-  "updated_at": "2026-12-31T20:47:00Z"
+  "updated_at": "2026-12-31T21:24:00Z"
 }

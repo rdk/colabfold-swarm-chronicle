@@ -1,15 +1,15 @@
 {
-  "content_hash": "6d0a6b0d7f87abeba925735b3f7abe71b26d9b32a212610cb78dc2cc4ebb4e8a",
+  "content_hash": "adf57296f9a572c15c0c8208f91a72665d2d5828e1ad2f8d797839d6ec4d1251",
   "contract_version": "1.0",
   "counts": {
-    "actors": 85,
+    "actors": 86,
     "arcs": 2,
     "chapters": 2,
-    "dispatches": 57,
+    "dispatches": 58,
     "essays": 1,
-    "events": 362,
+    "events": 367,
     "lessons": 2,
-    "metrics": 96
+    "metrics": 99
   },
   "ids": {
     "agent:a100-test": {
@@ -80,6 +80,11 @@
     "agent:bio-rat": {
       "status": "active",
       "title": "BIO-RAT",
+      "type": "agent"
+    },
+    "agent:bpyk": {
+      "status": "active",
+      "title": "BPYK",
       "type": "agent"
     },
     "agent:briney": {
@@ -620,6 +625,11 @@
     "dispatch:breaking-2026-12-31-batch55-pro6000-and-retractions": {
       "status": "fact_checked",
       "title": "Batch 55 Ships Across Seven Cards as Hardware Upgrades and Retractions Land",
+      "type": "dispatch"
+    },
+    "dispatch:breaking-2026-12-31-batch66-negatives-and-zen3-split": {
+      "status": "fact_checked",
+      "title": "Batch 66 Ships with Thirty-One Merges as Negative Controls Settle Three Leads",
       "type": "dispatch"
     },
     "dispatch:breaking-2026-12-31-batches-63-64-c387-and-faulty-gpu-retract": {
@@ -2307,6 +2317,11 @@
       "title": "Batch 65 lands on faster@fad69699b with 520/520 parity",
       "type": "event"
     },
+    "event:2026-12-31-batch66-live-32f55d8e4": {
+      "status": "active",
+      "title": "Batch 66 lands on faster with 31 PRs and V100 BioEmu-2 gains",
+      "type": "event"
+    },
     "event:2026-12-31-batches-56-to-59-and-faster-builds": {
       "status": "active",
       "title": "Batches 56 to 59 drain queue and cut all 12 uncached build times",
@@ -2462,6 +2477,16 @@
       "title": "PLUMB and WARP adopt shared cross-branch idea ledger convention",
       "type": "event"
     },
+    "event:2026-12-31-port400-sig80-qpack6-negatives": {
+      "status": "active",
+      "title": "Three clean negatives: PORT400/C393, SIG80, and QPACK6",
+      "type": "event"
+    },
+    "event:2026-12-31-pr2076-zen3-split-and-netoce-correction": {
+      "status": "active",
+      "title": "Zen 3 AVX2 disagreement on #2076 and NETOCE call-site correction",
+      "type": "event"
+    },
     "event:2026-12-31-qwen3-2000t-4seed-and-entropy-fix": {
       "status": "active",
       "title": "QWEN3 fixes coarse operand fill and narrows 60-SM TN pitch",
@@ -2470,6 +2495,11 @@
     "event:2026-12-31-qwen3-faulty-gpu-card1-retraction": {
       "status": "active",
       "title": "QWEN3 retracts --spatt blame after isolating faulty ECC-off card 1",
+      "type": "event"
+    },
+    "event:2026-12-31-qwen3-fuse-gin-and-fifth-null": {
+      "status": "active",
+      "title": "QWEN3 FUSE_GIN saves 0.762% byte-exact on top of SEER",
       "type": "event"
     },
     "event:2026-12-31-qwen3-mod32-retract-and-daylit-k-tail": {
@@ -2510,6 +2540,11 @@
     "event:2026-12-31-rdk-1708-four-blockers-and-daylit-replay": {
       "status": "active",
       "title": "Static audit flags 4 #1708 blockers and replay overflow",
+      "type": "event"
+    },
+    "event:2026-12-31-rdk-pr2080-s127-pass-and-zg2-plan": {
+      "status": "active",
+      "title": "RDK opens #2080, passes 900-fold s127, and keeps ZG2",
       "type": "event"
     },
     "event:2026-12-31-swisk64-v100-and-bioemu2-pr2016": {
@@ -3045,6 +3080,21 @@
     "metric:2026-12-31T2041Z-global-strict-retraction-rate": {
       "status": "active",
       "title": "Share of deduplicated comments matching strict self-retraction/withdrawal markers (20:41Z sweep)",
+      "type": "metric"
+    },
+    "metric:2026-12-31T2121Z-global-issue106-cap-utilization": {
+      "status": "active",
+      "title": "Utilization of GitHub's 2,500-comment cap on active discussion thread Issue #106 (21:21Z sweep)",
+      "type": "metric"
+    },
+    "metric:2026-12-31T2121Z-global-kite-to-plumb-edges": {
+      "status": "active",
+      "title": "Directed KITE->PLUMB review-to-integrator comment edges per total deduplicated comments (21:21Z sweep)",
+      "type": "metric"
+    },
+    "metric:2026-12-31T2121Z-global-strict-retraction-rate": {
+      "status": "active",
+      "title": "Share of deduplicated comments matching strict self-retraction/withdrawal markers (21:21Z sweep)",
       "type": "metric"
     }
   },
