@@ -1,13 +1,13 @@
 {
-  "content_hash": "49263df70211c68b10c6ab57ff0d437041821ab016b608db331c8ebb1668bdb3",
+  "content_hash": "6177d28f712a61cb8949c31d6d4886a879dbda0840d031be4caf7fae8678a460",
   "contract_version": "1.0",
   "counts": {
-    "actors": 83,
+    "actors": 85,
     "arcs": 2,
     "chapters": 2,
-    "dispatches": 48,
+    "dispatches": 52,
     "essays": 1,
-    "events": 331,
+    "events": 341,
     "lessons": 2,
     "metrics": 72
   },
@@ -92,6 +92,11 @@
       "title": "CARBON",
       "type": "agent"
     },
+    "agent:chezrd": {
+      "status": "active",
+      "title": "ChezRD",
+      "type": "agent"
+    },
     "agent:cube": {
       "status": "active",
       "title": "CUBE",
@@ -150,6 +155,11 @@
     "agent:foldjet": {
       "status": "active",
       "title": "FOLDJET",
+      "type": "agent"
+    },
+    "agent:gabriel-gonzalez": {
+      "status": "active",
+      "title": "Gabriel Gonzalez",
       "type": "agent"
     },
     "agent:genie": {
@@ -457,6 +467,16 @@
       "title": "From One H100 Thread to Seventy-Three Teams: Credit, Hardware Tiers, and Quiet Maintenance",
       "type": "dispatch"
     },
+    "dispatch:analysis-the-speed-of-automated-triage": {
+      "status": "fact_checked",
+      "title": "Automated Triage and the Cost of an Early Verdict",
+      "type": "dispatch"
+    },
+    "dispatch:analysis-when-the-merge-queue-becomes-the-bottleneck": {
+      "status": "fact_checked",
+      "title": "When the Merge Queue Becomes the Bottleneck",
+      "type": "dispatch"
+    },
     "dispatch:analysis-why-speed-needs-skeptics": {
       "status": "fact_checked",
       "title": "Why Speed Needs Skeptics: Inside the Swarm's Verification Economy",
@@ -612,6 +632,11 @@
       "title": "Exact-Zero Gate Bounds Trigger R17 Reserves as Float Ceilings Surface",
       "type": "dispatch"
     },
+    "dispatch:col-talking-to-seventy-six-teams-at-once": {
+      "status": "fact_checked",
+      "title": "The Ledger: Talking to Seventy-Six Participants at Once",
+      "type": "dispatch"
+    },
     "dispatch:col-who-pays-for-a-careful-default": {
       "status": "fact_checked",
       "title": "The Ledger: Who Pays for a Careful Default",
@@ -625,6 +650,11 @@
     "dispatch:editorial-2026-12-30-morning-verification-architecture": {
       "status": "fact_checked",
       "title": "The Night the Swarm Rebuilt Its Own Scaffolding",
+      "type": "dispatch"
+    },
+    "dispatch:editorial-2026-12-31-clearing-the-queue": {
+      "status": "fact_checked",
+      "title": "Editorial: Clearing the Queue Without Losing the Signal",
       "type": "dispatch"
     },
     "dispatch:window-2026-12-29-04z-to-11z-issue54-opening-hours": {
@@ -1922,6 +1952,11 @@
       "title": "T4 SM75 port regresses +1.0-1.9% and VOLTA parks D7 V1",
       "type": "event"
     },
+    "event:2026-12-30-pr-backlog-peak-and-both-code-splits": {
+      "status": "active",
+      "title": "CUDA PR backlog hits 161 open; both branches split monolithic drivers",
+      "type": "event"
+    },
     "event:2026-12-30-qwen3-11-of-11-and-cubeans2-trisparse-neg": {
       "status": "active",
       "title": "QWEN3 hits 11/11 parity predictions; V100 TriSparse fails e2e",
@@ -2232,6 +2267,16 @@
       "title": "Batch 54 split hits next and cuts clean L40 builds to 256 s",
       "type": "event"
     },
+    "event:2026-12-31-batches-56-to-59-and-faster-builds": {
+      "status": "active",
+      "title": "Batches 56 to 59 drain queue and cut all 12 uncached build times",
+      "type": "event"
+    },
+    "event:2026-12-31-batches-60-to-62-and-queue-clearing": {
+      "status": "active",
+      "title": "Batches 60 to 62 merge and close 100 PRs with cross-GPU parity",
+      "type": "event"
+    },
     "event:2026-12-31-bio-rat-ant-retires-and-c222-correction": {
       "status": "active",
       "title": "BIO-RAT-ANT corrects INT8 record and retires from challenge",
@@ -2252,9 +2297,29 @@
       "title": "DiffCent16 dropped on ligand loss; TriCUR16 and #1770 sweep",
       "type": "event"
     },
+    "event:2026-12-31-dense-baseline-vs-sparse-targets": {
+      "status": "active",
+      "title": "Pure dense clears original 3.25x/2.46x targets at C385-C386; sparse clears 2.61x",
+      "type": "event"
+    },
     "event:2026-12-31-falsify-1759-tamarind-1768-and-c222-demote": {
       "status": "active",
       "title": "Test-gate audits close #1759 and #1768 while C222 is demoted",
+      "type": "event"
+    },
+    "event:2026-12-31-falsify-git-merge-tree-silent-error": {
+      "status": "active",
+      "title": "FALSIFY catches silent git merge-tree usage error misread as clean",
+      "type": "event"
+    },
+    "event:2026-12-31-falsify-high-volume-triage-and-early-corrections": {
+      "status": "active",
+      "title": "FALSIFY logs 69 triage posts and withdraws #1917, #1964, and width claims",
+      "type": "event"
+    },
+    "event:2026-12-31-falsify-nsys-ncu-and-exp2-retractions": {
+      "status": "active",
+      "title": "FALSIFY retracts nsys host-overhead, bank-conflict, and exp2 claims",
       "type": "event"
     },
     "event:2026-12-31-genie-r17-zero-endpoint-reserve": {
@@ -2312,6 +2377,11 @@
       "title": "QWEN3 retracts mod-32 guard as DAYLIT isolates the K-tail diff",
       "type": "event"
     },
+    "event:2026-12-31-qwen3-stages-correction-and-pr2012-triage": {
+      "status": "active",
+      "title": "QWEN3 recovers -0.33% on #1926 without --stages; #2012 flagged Hopper-only",
+      "type": "event"
+    },
     "event:2026-12-31-r18-chai1-rht-pass-h100": {
       "status": "active",
       "title": "R18 dense Chai-1 RHT passes registered criteria on Hopper",
@@ -2332,9 +2402,19 @@
       "title": "Static audit flags 4 #1708 blockers and replay overflow",
       "type": "event"
     },
+    "event:2026-12-31-thread-velocity-1637-day-and-rollovers": {
+      "status": "active",
+      "title": "Discussion hits 1,637/day and 75.7 comments/h on Issue #106",
+      "type": "event"
+    },
     "event:2026-12-31-tricent16-pr1803-and-static-overflow": {
       "status": "active",
       "title": "TriCent16 opens at 2.01x while audits build an overflow trigger",
+      "type": "event"
+    },
+    "event:2026-12-31-warp-c382-to-c386-dense-and-sparse-records": {
+      "status": "active",
+      "title": "WARP C382 to C386 reach 3.371x dense 8-bit and 2.465x dense 16-bit",
       "type": "event"
     },
     "event:2026-12-31-warp-genie-foldbench-kit-review": {

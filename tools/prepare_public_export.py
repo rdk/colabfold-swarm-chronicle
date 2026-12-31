@@ -29,7 +29,7 @@ PRIVATE_ONLY_FILES = {
     "lessons/roofline-pivot-and-scorer-integrity.md",
     "ledger/metrics/rdk_campaign.jsonl",
 }
-PRIVATE_ONLY_PREFIXES = ("editorial/notebooks/",)
+PRIVATE_ONLY_PREFIXES = ("editorial/notebooks/", "editorial/evolution/")
 PRIVATE_ARCS = {"arc:ada-sm89-unlocked-to-locked"}
 PRIVATE_ACTOR_ALIASES = {
     "pmx06-worker",

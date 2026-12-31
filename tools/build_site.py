@@ -1235,19 +1235,110 @@ p {
   border: 1px solid var(--border);
   border-left: 3px solid var(--actor-ink);
   border-radius: 6px;
-  padding: 0.9rem 1.05rem;
-  margin: 1.15rem 0;
-  font-size: 0.89rem;
+  padding: 0.65rem 1rem;
+  margin: 1rem 0;
+  font-size: 0.88rem;
 }
 
-.interview-provenance h2 {
+.interview-provenance summary {
+  cursor: pointer;
   font-family: var(--font-sans);
-  font-size: 0.74rem;
+  font-size: 0.8rem;
   font-weight: 700;
-  letter-spacing: 0.08em;
+  color: var(--actor-ink);
+  list-style-position: inside;
+  user-select: none;
+}
+
+.article-measure[data-kind="interview"] .article-figure img {
+  max-height: 360px;
+  width: 100%;
+  object-fit: contain;
+  background: var(--bg);
+}
+
+.article-measure[data-kind="interview"] p.qa-q {
+  margin-top: 1.45rem;
+  margin-bottom: 0.45rem;
+  color: var(--ink-strong);
+  font-weight: 500;
+}
+
+.article-measure[data-kind="interview"] p.qa-q > strong:first-child {
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-right: 0.4rem;
+}
+
+.article-measure[data-kind="interview"] p.qa-a {
+  margin-top: 0;
+  margin-bottom: 0.9rem;
+}
+
+.article-measure[data-kind="interview"] p.qa-a > strong:first-child {
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
   color: var(--actor-ink);
-  margin: 0 0 0.55rem;
+  margin-right: 0.4rem;
+}
+
+blockquote.reference-note,
+blockquote.evidence-check {
+  margin: 0.65rem 0 1.15rem;
+  padding: 0.55rem 0.9rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 2.5px solid var(--actor-ink);
+  border-radius: 6px;
+  font-family: var(--font-sans);
+  font-size: 0.84rem;
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+blockquote.reference-note p,
+blockquote.evidence-check p { margin: 0; }
+blockquote.reference-note p strong:first-child,
+blockquote.evidence-check p strong:first-child {
+  font-size: 0.72rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--actor-ink);
+  margin-right: 0.25rem;
+}
+
+.ev-basis {
+  display: inline-block;
+  font-family: var(--font-sans);
+  font-size: 0.64rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 0.08rem 0.42rem;
+  border-radius: 999px;
+  margin-right: 0.45rem;
+  vertical-align: middle;
+  border: 1px solid var(--border);
+  color: var(--muted);
+  background: var(--bg);
+}
+
+.interview-provenance[open] summary {
+  margin-bottom: 0.65rem;
+  padding-bottom: 0.45rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.interview-provenance .prov-meta {
+  font-weight: 400;
+  color: var(--muted);
 }
 
 .prov-grid {
@@ -3128,6 +3219,7 @@ def render_markdown_with_refs(
     doc_actors: set[str] | None = None,
     actor_index: dict[str, Any] | None = None,
     feed_mode: bool = False,
+    qa_guest_tag: str | None = None,
 ) -> tuple[str, CiteTracker]:
     tracker = CiteTracker()
     active_actor_index = actor_index if actor_index is not None else _build_actor_index(link_map, ref_meta)
@@ -3218,7 +3310,14 @@ def render_markdown_with_refs(
                 q_lines.append(lines[i].strip().lstrip(">").strip())
                 i += 1
             joined_q = " ".join(q_lines)
-            bq_cls = ' class="desk-note"' if re.match(r"^\*\*Desk note\b", joined_q, flags=re.I) else ""
+            if re.match(r"^\*\*Desk note\b", joined_q, flags=re.I):
+                bq_cls = ' class="desk-note"'
+            elif re.match(r"^\*\*Reference note\b", joined_q, flags=re.I):
+                bq_cls = ' class="reference-note"'
+            elif re.match(r"^\*\*Evidence check\b", joined_q, flags=re.I):
+                bq_cls = ' class="evidence-check"'
+            else:
+                bq_cls = ""
             out.append(f"<blockquote{bq_cls}><p>{_render_inline(joined_q, prefix, link_map, cfg, ref_meta=ref_meta, tracker=tracker, actor_index=active_actor_index, doc_actors=doc_actors, feed_mode=feed_mode)}</p></blockquote>")
             continue
         if re.match(r"^[-*]\s+", stripped):
@@ -3248,7 +3347,14 @@ def render_markdown_with_refs(
                 break
             p_lines.append(st)
             i += 1
-        out.append(f"<p>{_render_inline(' '.join(p_lines), prefix, link_map, cfg, ref_meta=ref_meta, tracker=tracker, actor_index=active_actor_index, doc_actors=doc_actors, feed_mode=feed_mode)}</p>")
+        p_text = " ".join(p_lines)
+        p_cls = ""
+        if qa_guest_tag:
+            if re.match(r"^\*\*Chronicle(?:\s*\([^)]+\))?:\*\*\s+", p_text):
+                p_cls = ' class="qa-q"'
+            elif re.match(rf"^\*\*{re.escape(qa_guest_tag)}:\*\*\s+", p_text):
+                p_cls = ' class="qa-a"'
+        out.append(f"<p{p_cls}>{_render_inline(p_text, prefix, link_map, cfg, ref_meta=ref_meta, tracker=tracker, actor_index=active_actor_index, doc_actors=doc_actors, feed_mode=feed_mode)}</p>")
     return ("\n".join(out), tracker)
 
 
@@ -3262,6 +3368,7 @@ def render_markdown(
     doc_actors: set[str] | None = None,
     actor_index: dict[str, Any] | None = None,
     feed_mode: bool = False,
+    qa_guest_tag: str | None = None,
 ) -> str:
     html_out, _ = render_markdown_with_refs(
         md_text,
@@ -3272,6 +3379,7 @@ def render_markdown(
         doc_actors=doc_actors,
         actor_index=actor_index,
         feed_mode=feed_mode,
+        qa_guest_tag=qa_guest_tag,
     )
     return html_out
 
@@ -4059,6 +4167,10 @@ def _render_interview_provenance(
         vparts = [_esc(v) for v in (voice_note, op_note) if v]
         rows.append(("Voices &amp; operator note", " ".join(vparts)))
 
+    cont_note = str(iv.get("continuity_note") or "").strip()
+    if cont_note:
+        rows.append(("Session continuity", _esc(cont_note)))
+
     editing_note = str(im.get("editing_note") or "").strip()
     if editing_note:
         rows.append(("Editing &amp; disclosure", _esc(editing_note)))
@@ -4072,11 +4184,21 @@ def _render_interview_provenance(
         rows.append(("Desk tooling", _esc(tooling_note)))
 
     dl_html = "".join(f"<dt>{k}</dt><dd>{v}</dd>" for k, v in rows)
+    fc_summary = ""
+    if fc_id:
+        fc_summary = f" &middot; Fact-checked independently by {_esc(_persona_display(fc_id, personas)['name'])}"
+    sum_tag = f" &middot; {_esc(tag)}" if tag else ""
+    sum_gh = f" (@{_esc(gh_login)})" if gh_login else ""
+    sum_rnd = f" &middot; {_esc(round_txt)}" if round_txt else ""
+    summary_html = (
+        f'<summary>Provenance &amp; Disclosure'
+        f'<span class="prov-meta">{sum_tag}{sum_gh}{sum_rnd}{fc_summary}</span></summary>'
+    )
     return (
-        '<aside class="interview-provenance" aria-label="Interview provenance and disclosure">'
-        "<h2>Provenance &amp; Disclosure</h2>"
+        '<details class="interview-provenance" aria-label="Interview provenance and disclosure">'
+        f"{summary_html}"
         f'<dl class="prov-grid">{dl_html}</dl>'
-        "</aside>"
+        "</details>"
     )
 
 
@@ -4112,8 +4234,14 @@ def _render_interview_evidence_ledger(
             for r in refs
         )
         refs_html = f'<div class="ev-note">Refs: {ref_chips}</div>' if ref_chips else ""
+        sb = str(en.get("source_basis") or "").strip()
+        sb_html = (
+            f'<span class="ev-basis">{_esc("Contemporaneous" if sb == "contemporaneous" else "Retrospective")}</span>'
+            if sb in ("contemporaneous", "retrospective")
+            else ""
+        )
         items.append(
-            f'<li><div><span class="ev-badge ev-badge-{_esc(lbl)}">{_esc(label_text[lbl])}</span>'
+            f'<li><div><span class="ev-badge ev-badge-{_esc(lbl)}">{_esc(label_text[lbl])}</span>{sb_html}'
             f'<strong>{_esc(claim)}</strong></div>'
             f'<div class="ev-note">{_esc(note)}</div>{refs_html}</li>'
         )
@@ -4396,6 +4524,11 @@ def _generate_into(root: Path, out_dir: Path, base_url_override: str | None = No
             win_line = ""
         tok = int(m.get("agent_tokens_est") or _est_tokens(str(m.get("agent_digest", ""))))
         doc_actors = {str(a) for a in (m.get("actors") or []) if a}
+        qa_guest_tag = (
+            (str((m.get("interviewee") or {}).get("tag") or "").strip() or None)
+            if kind == "interview"
+            else None
+        )
         rendered_body, tracker = render_markdown_with_refs(
             item["body"],
             "../",
@@ -4404,6 +4537,7 @@ def _generate_into(root: Path, out_dir: Path, base_url_override: str | None = No
             ref_meta=ref_meta,
             doc_actors=doc_actors,
             actor_index=actor_index,
+            qa_guest_tag=qa_guest_tag,
         )
         hero_fig_html, sec_figs, end_fig_html = _split_article_figures(m, root, "../")
         rendered_body = _inject_section_figures(rendered_body, sec_figs)
@@ -4429,7 +4563,7 @@ def _generate_into(root: Path, out_dir: Path, base_url_override: str | None = No
         provenance_html = _render_interview_provenance(m, personas, "../", link_map, cfg, ref_meta)
         evidence_html = _render_interview_evidence_ledger(m, "../", link_map, cfg, ref_meta)
         body = f"""
-<div class="article-measure">
+<div class="article-measure" data-kind="{_esc(kind)}">
 <div class="meta-row">
   <span class="{pill_cls}">{_esc(KIND_LABELS.get(kind, kind))}</span>
   {thr_span}
@@ -4449,8 +4583,8 @@ def _generate_into(root: Path, out_dir: Path, base_url_override: str | None = No
     <div class="byline-note"><a href="../about.html#{_esc(pinfo['id'])}">About the author</a></div>
   </div>
 </div>
-{provenance_html}
 {hero_fig_html}
+{provenance_html}
 {aids_html}
 <article class="article-prose">
 {rendered_body}
@@ -4503,7 +4637,7 @@ def _generate_into(root: Path, out_dir: Path, base_url_override: str | None = No
                 record_id=rid,
             )
             body = f"""
-<div class="article-measure">
+<div class="article-measure" data-kind="{_esc(coll)}">
 <div class="meta-row">
   <span class="pill">{_esc(singular)}</span>
   <span class="pill pill-neutral">{_esc(status_label)}</span>

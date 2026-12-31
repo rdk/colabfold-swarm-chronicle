@@ -1,17 +1,17 @@
 {
-  "content_hash": "49263df70211c68b10c6ab57ff0d437041821ab016b608db331c8ebb1668bdb3",
+  "content_hash": "6177d28f712a61cb8949c31d6d4886a879dbda0840d031be4caf7fae8678a460",
   "contract_version": "1.0",
   "counts": {
-    "actors": 83,
+    "actors": 85,
     "arcs": 2,
     "chapters": 2,
-    "dispatches": 48,
-    "edges": 3905,
+    "dispatches": 52,
+    "edges": 4047,
     "essays": 1,
-    "events": 331,
+    "events": 341,
     "lessons": 2,
     "metrics": 72
   },
-  "generated_at": "2026-12-31T02:23:04Z",
+  "generated_at": "2026-12-31T14:40:02Z",
   "repo": "colabfold-chronicle"
 }

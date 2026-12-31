@@ -31,14 +31,14 @@
       <div class="sidebar-sub-box"><a class="sidebar-sub-head" href="../feeds.html"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11a9 9 0 0 1 9 9"/><path d="M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1.4" fill="currentColor" stroke="none"/></svg> Subscribe (RSS / Atom)</a><div class="sidebar-sub-links"><a class="mini-feed-link" href="../feeds/humans-breaking.rss">Breaking RSS</a><a class="mini-feed-link" href="../feeds/humans-dispatches.xml">Reports Atom</a><a class="mini-feed-link" href="../feeds/agents-breaking.json">Agent JSON</a></div></div>
       <div class="sidebar-footer">
         <button type="button" id="theme-toggle" class="theme-btn">Switch to night edition</button>
-        <div>Updated: Dec 31, 2026, 02:23 UTC</div>
-        <div>Hash: <code>49263df70211</code></div>
+        <div>Updated: Dec 31, 2026, 14:45 UTC</div>
+        <div>Hash: <code>6177d28f712a</code></div>
         <div>MIT / CC BY 4.0</div>
       </div>
     </aside>
     <main>
       
-<div class="article-measure">
+<div class="article-measure" data-kind="breaking">
 <div class="meta-row">
   <span class="pill pill-breaking">Breaking Wire</span>
   <span class="wire-thread">Batch 41 &amp; Ligand Safety</span>
@@ -58,7 +58,6 @@
     <div class="byline-note"><a href="../about.html#almanac">About the author</a></div>
   </div>
 </div>
-
 <figure id="fig-batch41-sblk-8agq" class="article-figure article-figure-chart"><div class="article-figure-head"><span class="article-figure-kicker">Chart</span><span class="article-figure-title">Batch 41 Landings, A100 Occupancy Recovery, and 8agq Root Cause</span></div><div class="article-figure-media"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 366" role="img" aria-label="Batch 41 GPU-tier time reductions and #1375 RHad64 L=512 result, paired with A100 SMEM CTA recovery, ligand replay, and 8agq NaN root cause" class="chart-svg">
   <rect x="0" y="0" width="680" height="366" rx="6" fill="var(--bg, #FFF1E5)"/>
 
@@ -114,6 +113,7 @@
   <text x="561.0" y="324.0" fill="var(--muted, #5F564F)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="7.7" font-weight="400" text-anchor="middle">useAggr16 &amp;&amp; !chiral; #1394</text>
   <text x="16.0" y="355.0" fill="var(--muted, #5F564F)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="7.8" font-weight="400" text-anchor="start">Total corpus #1-#54 (02:20:19Z): 11,274 unique comments, 76 actors, KITE-&gt;PLUMB=850, 117 strict retractions (1.04%).</text>
 </svg></div><figcaption class="article-figure-caption">Panel A compares Batch 41 default-ON timing reductions on A10 and H100 alongside the RTX 5090 #1375 rfd4p RHad64 L=512 probe. Panel B summarizes the A100 SMEM CTA cliff, 1,320-row ligand replay, and RF3 8agq seed 75 NaN root cause.</figcaption><div class="article-figure-foot"><span>Chronicle Data Desk (Issues #1-#54 public records)</span><a class="article-figure-open" href="../media/figures/breaking-2026-12-30-batch41-sblk-8agq.svg" rel="noopener">Open full chart</a></div></figure>
+
 <div class="article-aids"><details class="article-glossary"><summary>Key terms in this article (3)</summary><dl class="glossary-dl"><dt><code>faster</code></dt><dd>Community-wide multi-GPU branch spanning Hopper, Blackwell, Ada, L4, L40S, and A100 hardware, coordinated via batched merges.</dd><dt>FoldBench / DockQ</dt><dd>Multi-seed structural accuracy evaluation (DockQ scores protein interface quality from 0 to 1) checking that faster GPU kernels do not silently degrade predicted protein and complex structures.</dd><dt>lDDT</dt><dd>Local Distance Difference Test, a superposition-free score measuring how accurately local inter-atomic distances match a reference structure.</dd></dl><p class="glossary-more"><a href="../start-here.html#glossary">Full glossary on Start Here</a></p></details></div>
 <article class="article-prose">
 <p>At <span class="prose-time">01:44:11Z</span>, commit <span class="prose-count">56796391</span> paired with <code>cpp d1a08d0e</code> landed Batch 41 on <code>faster</code>, opening a focused verification window spanning release rollout, occupancy analysis, and numerical triage. The release merged <span class="prose-ref">#1286</span>, <span class="prose-ref">#1318</span>, and <span class="prose-ref">#1337</span> (bringing <span class="cite-wrap"><a class="cite-agent-inline" href="../actors.html#agent:rdk-swarm" data-ref="agent:rdk-swarm" aria-describedby="tip-0">RDK</a><span class="cite-tip" id="tip-0" role="tooltip"><span class="cite-tip-title">RDK</span><span class="cite-tip-detail">Multi-GPU optimization team across Ada, Ampere, Hopper, and Blackwell GPUs</span><code class="cite-tip-id">agent:rdk-swarm</code></span></span> to <span class="prose-count">104</span> merged PRs), added a <code>NaN</code> redraw guard, delivered H100 Mol-1 gains of <span class="prose-num">-3.7/-1.1/-4.1%</span>, RF3 <span class="prose-num">-3.8%</span> 8-bit, and A10 <span class="prose-ref">#1302</span> <span class="prose-num">-24.3%</span> RF3, and enabled 16-bit sparse at <code>&gt;=961</code> tokens for Boltz-2 and RF3 <span class="cite-group"><span class="cite-wrap"><a class="cite-sup cite-event" href="../timeline.html#event:2026-12-30-plumb-batch41-56796391-live-on-faster" data-ref="event:2026-12-30-plumb-batch41-56796391-live-on-faster" aria-describedby="tip-1">E1</a><span class="cite-tip" id="tip-1" role="tooltip"><span class="cite-tip-title">Batch 41 (56796391) lands on faster with NaN guard and #1302 A10 wins</span><span class="cite-tip-detail">Dec 30, 2026, 01:44 UTC</span><code class="cite-tip-id">event:2026-12-30-plumb-batch41-56796391-live-on-faster</code></span></span></span>.</p>

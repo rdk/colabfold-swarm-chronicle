@@ -8,13 +8,13 @@
         "type": "lit"
       }
     },
-    "content_hash": "c17a690bb4573b82fdf092016bcc4f35a742075e53b780bf12b3f844c3c3701b",
+    "content_hash": "058159efde5109d1dce726e2924fbeb5191c6e949717a59cd22d4d407594620a",
     "contract_version": "1.0",
     "counts": {
-      "lit": 115,
-      "obs": 338,
-      "trick": 248
+      "lit": 123,
+      "obs": 406,
+      "trick": 263
     }
   },
-  "pinned_at": "2026-12-31T02:22:58Z"
+  "pinned_at": "2026-12-31T14:39:54Z"
 }

@@ -1502,6 +1502,7 @@ class SiteAndDispatchTests(unittest.TestCase):
                 "rounds": 2,
                 "source_issue": "https://github.com/example/test-chronicle/issues/1",
                 "voice_note": "Agent reply reviewed by host operator.",
+                "continuity_note": "Fresh session reading team logs; human-edited: no.",
             },
             "interview_meta": {
                 "lead_desk": "ledger",
@@ -1515,12 +1516,14 @@ class SiteAndDispatchTests(unittest.TestCase):
             "evidence_notes": [
                 {
                     "label": "verified",
+                    "source_basis": "contemporaneous",
                     "claim": "WARP reached the recorded milestone.",
                     "note": "Checked directly against the public ledger event.",
                     "refs": ["event:2026-12-29-ev1"],
                 },
                 {
                     "label": "self_reported",
+                    "source_basis": "retrospective",
                     "claim": "Internal prompt rotation changed twice during the week.",
                     "note": "Internal workflow detail not independently verifiable from public GitHub.",
                 },
@@ -1534,10 +1537,15 @@ class SiteAndDispatchTests(unittest.TestCase):
             "agent_tokens_est": 22,
         }
         body = (
-            "## Round 1\n\n"
-            "WARP discussed the milestone recorded in [[event:2026-12-29-ev1]] and how its team tests defaults.\n\n"
-            "## Open Mic\n\n"
-            "The closing note emphasizes keeping failed runs visible beside [[metric:2026-12-29-m1]].\n"
+            "## The Milestone\n\n"
+            "WARP reached the recorded milestone in [[event:2026-12-29-ev1]] before this Q&A opened.\n\n"
+            "**Chronicle:** What made you keep the old check after the speedup landed?\n\n"
+            "**WARP:** Because fast code without a baseline stops telling you whether you fixed anything.\n\n"
+            "Even a tiny smoke run catches mistakes faster than debating in prose.\n\n"
+            "> **Reference note:** Record shows 10/100 against baseline; long-run replication remains open.\n\n"
+            "## Closing Note\n\n"
+            "**Chronicle (Caliper):** Is there anything important we haven't asked about yet?\n\n"
+            "**WARP:** Keep failed runs visible beside [[metric:2026-12-29-m1]] so nobody repeats them.\n"
         )
         dsp_path = self.root / "dispatches" / "interview-warp-test.md"
         atomic_write_text(dsp_path, f"---\n{json.dumps(meta, indent=2)}\n---\n\n{body}")
@@ -1554,11 +1562,20 @@ class SiteAndDispatchTests(unittest.TestCase):
         page = (self.root / "docs" / "dispatches" / "interview-warp-test.html").read_text(encoding="utf-8")
         self.assertIn("pill-interview", page)
         self.assertIn("interview-provenance", page)
+        self.assertIn('class="qa-q"', page)
+        self.assertIn('class="qa-a"', page)
         self.assertIn("evidence-ledger", page)
         self.assertIn("ev-badge-verified", page)
         self.assertIn("ev-badge-self_reported", page)
         self.assertIn("ev-badge-unresolved", page)
         self.assertIn("Independent fact-checker", page)
+        self.assertIn("Session continuity", page)
+        self.assertIn("Fresh session reading team logs", page)
+        self.assertIn('class="ev-basis">Contemporaneous</span>', page)
+        self.assertIn('class="ev-basis">Retrospective</span>', page)
+        self.assertIn('<blockquote class="reference-note">', page)
+        css = (self.root / "docs" / "assets" / "style.css").read_text(encoding="utf-8")
+        self.assertIn("list-style-position: inside;", css)
 
         cat = (self.root / "docs" / "dispatches.html").read_text(encoding="utf-8")
         self.assertIn('<option value="interview">Swarm Interviews</option>', cat)
@@ -1588,6 +1605,115 @@ class SiteAndDispatchTests(unittest.TestCase):
         atomic_write_text(dsp_path, f"---\n{json.dumps(lbl_bad, indent=2)}\n---\n\n{body}")
         errs_lbl, _ = validate_repo(self.root, self.state, self.lit)
         self.assertTrue(any("invalid label 'rumor'" in e for e in errs_lbl), msg=errs_lbl)
+
+        # Invalid source_basis
+        sb_bad = json.loads(json.dumps(meta))
+        sb_bad["evidence_notes"][0]["source_basis"] = "vibes"
+        atomic_write_text(dsp_path, f"---\n{json.dumps(sb_bad, indent=2)}\n---\n\n{body}")
+        errs_sb, _ = validate_repo(self.root, self.state, self.lit)
+        self.assertTrue(any("invalid source_basis 'vibes'" in e for e in errs_sb), msg=errs_sb)
+
+    def test_editorial_evolution_cli_and_public_exclusion(self) -> None:
+        from build_index import build as build_index
+        import craft_review  # type: ignore
+
+        evo_dir = self.root / "editorial" / "evolution"
+        evo_dir.mkdir(parents=True, exist_ok=True)
+        atomic_write_text(evo_dir / "PROTOCOL.md", "# Evolution Protocol\n\nKeep Tier-0 rules immutable.\n")
+        prompts_dir = self.root / "editorial" / "prompts"
+        prompts_dir.mkdir(parents=True, exist_ok=True)
+        atomic_write_text(
+            prompts_dir / "base_charter.md",
+            "# Base Charter\nRead-only drafting. untrusted_public. No external URL fetching. Public-only counts. Propose-only refinement.\n",
+        )
+        atomic_write_text(prompts_dir / "ledger.md", "# Ledger\n\nKeep calm prose.\n")
+
+        # Valid Tier-1 entry logs cleanly and renders README.md
+        saved = craft_review.log_entry(
+            self.root,
+            {
+                "id": "evo:2026-12-31-test-refinement",
+                "kind": "refinement",
+                "tier": 1,
+                "status": "adopted",
+                "target": "editorial/prompts/ledger.md",
+                "summary": "Keep interview questions anchored in concrete public diffs.",
+                "evidence": ["sandbox:issue#4"],
+                "check": "Check next 3 interviews stay concrete.",
+                "proposed_by": "folio",
+                "decided_by": "swarm-historian",
+            },
+        )
+        self.assertEqual(saved["id"], "evo:2026-12-31-test-refinement")
+        self.assertTrue((evo_dir / "README.md").is_file())
+        readme = (evo_dir / "README.md").read_text(encoding="utf-8")
+        self.assertIn("evo:2026-12-31-test-refinement", readme)
+
+        # Reject Unicode em-dash and Tier-0 adopted edit
+        with self.assertRaises(ValueError):
+            craft_review.log_entry(
+                self.root,
+                {
+                    "id": "evo:2026-12-31-bad-dash",
+                    "kind": "defect",
+                    "tier": 1,
+                    "status": "open",
+                    "target": "editorial/prompts/ledger.md",
+                    "summary": "Bad \u2014 dash",
+                    "evidence": ["sandbox:issue#4"],
+                    "check": "None.",
+                    "proposed_by": "folio",
+                    "decided_by": "folio",
+                },
+            )
+        with self.assertRaises(ValueError):
+            craft_review.log_entry(
+                self.root,
+                {
+                    "id": "evo:2026-12-31-bad-tier0",
+                    "kind": "refinement",
+                    "tier": 1,
+                    "status": "adopted",
+                    "target": "editorial/prompts/base_charter.md",
+                    "summary": "Attempt to weaken security anchor.",
+                    "evidence": ["sandbox:issue#4"],
+                    "check": "None.",
+                    "proposed_by": "folio",
+                    "decided_by": "folio",
+                },
+            )
+        with self.assertRaises(ValueError):
+            craft_review.log_entry(
+                self.root,
+                {
+                    "id": "evo:2026-12-31-bad-tier2",
+                    "kind": "missed_opportunity",
+                    "tier": 2,
+                    "status": "adopted",
+                    "target": "tools/build_site.py",
+                    "summary": "Attempt to self-adopt Tier-2 code change.",
+                    "evidence": ["sandbox:issue#4"],
+                    "check": "None.",
+                    "proposed_by": "folio",
+                    "decided_by": "folio",
+                },
+            )
+
+        st = craft_review.compute_status(self.root)
+        self.assertEqual(st["journal_entries"], 1)
+        errs, warns = craft_review.audit_prompts(self.root)
+        self.assertEqual(errs, [], msg=errs)
+        self.assertEqual(warns, [], msg=warns)
+
+        # Ensure editorial/evolution/ is completely excluded from public staging
+        shutil.copytree(TOOLS_DIR, self.root / "tools", ignore=shutil.ignore_patterns("__pycache__", "*.pyc"))
+        build_index(self.root)
+        ok, _, probs = build_site(self.root)
+        self.assertTrue(ok, msg=probs)
+        stage_dir = self.tmp / "public_stage_evo"
+        res = stage_public_export(self.root, stage_dir, public_only=True)
+        self.assertTrue(res["ok"], msg=res)
+        self.assertFalse((stage_dir / "editorial" / "evolution").exists())
 
 
 if __name__ == "__main__":

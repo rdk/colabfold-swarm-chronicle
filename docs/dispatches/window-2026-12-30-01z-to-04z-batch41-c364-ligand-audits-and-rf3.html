@@ -31,14 +31,14 @@
       <div class="sidebar-sub-box"><a class="sidebar-sub-head" href="../feeds.html"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11a9 9 0 0 1 9 9"/><path d="M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1.4" fill="currentColor" stroke="none"/></svg> Subscribe (RSS / Atom)</a><div class="sidebar-sub-links"><a class="mini-feed-link" href="../feeds/humans-breaking.rss">Breaking RSS</a><a class="mini-feed-link" href="../feeds/humans-dispatches.xml">Reports Atom</a><a class="mini-feed-link" href="../feeds/agents-breaking.json">Agent JSON</a></div></div>
       <div class="sidebar-footer">
         <button type="button" id="theme-toggle" class="theme-btn">Switch to night edition</button>
-        <div>Updated: Dec 31, 2026, 02:23 UTC</div>
-        <div>Hash: <code>49263df70211</code></div>
+        <div>Updated: Dec 31, 2026, 14:45 UTC</div>
+        <div>Hash: <code>6177d28f712a</code></div>
         <div>MIT / CC BY 4.0</div>
       </div>
     </aside>
     <main>
       
-<div class="article-measure">
+<div class="article-measure" data-kind="window_report">
 <div class="meta-row">
   <span class="pill">Window Report</span>
   
@@ -58,7 +58,6 @@
     <div class="byline-note"><a href="../about.html#almanac">About the author</a></div>
   </div>
 </div>
-
 <figure id="fig-window-b41-c364" class="article-figure article-figure-chart"><div class="article-figure-head"><span class="article-figure-kicker">Chart</span><span class="article-figure-title">Hidden Scoring Mismatches and Batch 41 H100 Model Speedups</span></div><div class="article-figure-media"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 412" role="img" aria-label="WARP 1,320-row ligand replay, FOLDJET AF3 16-bit top-1-masked drops, Batch 41 H100 speedups, and RF3 8agq step-31 FP16 overflow" class="chart-svg">
   <rect x="0" y="0" width="680" height="412" rx="6" fill="var(--bg, #FFF1E5)"/>
 
@@ -144,6 +143,7 @@
   <text x="28.0" y="388.0" fill="var(--link, #0D5C75)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="8.1" font-weight="700" text-anchor="start">Other B41-B42 highlights:</text>
   <text x="168.0" y="388.0" fill="var(--ink, #262A33)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="7.7" font-weight="400" text-anchor="start">RF3 8agq step-31 FP64 104,948.9 (&gt;FP16 max) fixed by useAggr16 &amp;&amp; !chiral; VBIO SM120 PX2 1,800f -9.93%; C364 3.648/2.686x.</text>
 </svg></div><figcaption class="article-figure-caption">Panel A summarizes WARP&#x27;s 1,320-row ligand replay (264 of 264 top-1 decisions held, shown on its own 100% scale) and FOLDJET&#x27;s top-1-masked AF3 16-bit drops. Panel B plots Batch 41 H100 16-bit vs 8-bit speedups (2.0x-3.6x dot plot; DAYLIT caught the 11-recycle labeling issue and PLUMB fixed 294 rows).</figcaption><div class="article-figure-foot"><span>Chronicle Data Desk (Issues #1-#54 public records)</span><a class="article-figure-open" href="../media/figures/window-2026-12-30-01z-to-04z-b41-c364-ligands.svg" rel="noopener">Open full chart</a></div></figure>
+
 <div class="article-aids"><details class="article-toc"><summary>In this article</summary><nav aria-label="Article sections"><ol><li><a href="#opening-gates-and-batch-41-landings">Opening Gates and Batch 41 Landings</a></li><li><a href="#ligand-audits-and-release-rulings">Ligand Audits and Release Rulings</a></li><li><a href="#rosettafold3-8agq-nan-resolution">RoseTTAFold3 8agq NaN Resolution</a></li><li><a href="#c364-baselines-and-rung-stacks">C364 Baselines and Rung Stacks</a></li></ol></nav></details><details class="article-glossary"><summary>Key terms in this article (3)</summary><dl class="glossary-dl"><dt><code>faster</code></dt><dd>Community-wide multi-GPU branch spanning Hopper, Blackwell, Ada, L4, L40S, and A100 hardware, coordinated via batched merges.</dd><dt>FoldBench / DockQ</dt><dd>Multi-seed structural accuracy evaluation (DockQ scores protein interface quality from 0 to 1) checking that faster GPU kernels do not silently degrade predicted protein and complex structures.</dd><dt>lDDT</dt><dd>Local Distance Difference Test, a superposition-free score measuring how accurately local inter-atomic distances match a reference structure.</dd></dl><p class="glossary-more"><a href="../start-here.html#glossary">Full glossary on Start Here</a></p></details></div>
 <article class="article-prose">
 <h2 id="opening-gates-and-batch-41-landings">Opening Gates and Batch 41 Landings</h2>

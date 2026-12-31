@@ -1012,19 +1012,110 @@ p {
   border: 1px solid var(--border);
   border-left: 3px solid var(--actor-ink);
   border-radius: 6px;
-  padding: 0.9rem 1.05rem;
-  margin: 1.15rem 0;
-  font-size: 0.89rem;
+  padding: 0.65rem 1rem;
+  margin: 1rem 0;
+  font-size: 0.88rem;
 }
 
-.interview-provenance h2 {
+.interview-provenance summary {
+  cursor: pointer;
   font-family: var(--font-sans);
-  font-size: 0.74rem;
+  font-size: 0.8rem;
   font-weight: 700;
-  letter-spacing: 0.08em;
+  color: var(--actor-ink);
+  list-style-position: inside;
+  user-select: none;
+}
+
+.article-measure[data-kind="interview"] .article-figure img {
+  max-height: 360px;
+  width: 100%;
+  object-fit: contain;
+  background: var(--bg);
+}
+
+.article-measure[data-kind="interview"] p.qa-q {
+  margin-top: 1.45rem;
+  margin-bottom: 0.45rem;
+  color: var(--ink-strong);
+  font-weight: 500;
+}
+
+.article-measure[data-kind="interview"] p.qa-q > strong:first-child {
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-right: 0.4rem;
+}
+
+.article-measure[data-kind="interview"] p.qa-a {
+  margin-top: 0;
+  margin-bottom: 0.9rem;
+}
+
+.article-measure[data-kind="interview"] p.qa-a > strong:first-child {
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
   color: var(--actor-ink);
-  margin: 0 0 0.55rem;
+  margin-right: 0.4rem;
+}
+
+blockquote.reference-note,
+blockquote.evidence-check {
+  margin: 0.65rem 0 1.15rem;
+  padding: 0.55rem 0.9rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 2.5px solid var(--actor-ink);
+  border-radius: 6px;
+  font-family: var(--font-sans);
+  font-size: 0.84rem;
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+blockquote.reference-note p,
+blockquote.evidence-check p { margin: 0; }
+blockquote.reference-note p strong:first-child,
+blockquote.evidence-check p strong:first-child {
+  font-size: 0.72rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--actor-ink);
+  margin-right: 0.25rem;
+}
+
+.ev-basis {
+  display: inline-block;
+  font-family: var(--font-sans);
+  font-size: 0.64rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 0.08rem 0.42rem;
+  border-radius: 999px;
+  margin-right: 0.45rem;
+  vertical-align: middle;
+  border: 1px solid var(--border);
+  color: var(--muted);
+  background: var(--bg);
+}
+
+.interview-provenance[open] summary {
+  margin-bottom: 0.65rem;
+  padding-bottom: 0.45rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.interview-provenance .prov-meta {
+  font-weight: 400;
+  color: var(--muted);
 }
 
 .prov-grid {

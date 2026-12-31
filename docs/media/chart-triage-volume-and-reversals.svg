@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 420" width="920" height="420" role="img" aria-labelledby="t d">
+<title id="t">Post Length and Self-Correction Rates During the Triage Surge</title>
+<desc id="d">Dec 30-31 14:20Z (#54, #106): mean characters/post (left) and correction-marker % (right).</desc>
+<rect width="920" height="420" fill="#fff1e5"/>
+<rect x="24" y="18" width="60" height="4" fill="#990f3d"/>
+<text x="24" y="48" font-family="Charter, Georgia, 'Liberation Serif', serif" font-size="21" font-weight="700" fill="#33302e">Post Length and Self-Correction Rates During the Triage Surge</text>
+<text x="24" y="70" font-family="Lato, 'Liberation Sans', Arial, sans-serif" font-size="12.5" fill="#66605c">Dec 30-31 14:20Z (#54, #106): mean characters/post (left) and correction-marker % (right).</text>
+<text x="96" y="94" font-family="Lato, 'Liberation Sans', Arial, sans-serif" font-size="12" font-weight="700" fill="#33302e">A. Mean characters per post (verbosity)</text>
+<text x="524" y="94" font-family="Lato, 'Liberation Sans', Arial, sans-serif" font-size="12" font-weight="700" fill="#33302e">B. Posts with correction markers (%)</text>
+<line x1="96.0" y1="108" x2="96.0" y2="358" stroke="#dfc9b4" stroke-width="1"/>
+<text x="96.0" y="375" text-anchor="middle" font-family="Lato, 'Liberation Sans', Arial, sans-serif" font-size="10.5" fill="#66605c">0</text>
+<line x1="196.0" y1="108" x2="196.0" y2="358" stroke="#dfc9b4" stroke-width="1"/>
+<text x="196.0" y="375" text-anchor="middle" font-family="Lato, 'Liberation Sans', Arial, sans-serif" font-size="10.5" fill="#66605c">1,000</text>
+<line x1="296.0" y1="108" x2="296.0" y2="358" stroke="#dfc9b4" stroke-width="1"/>
+<text x="296.0" y="375" text-anchor="middle" font-family="Lato, 'Liberation Sans', Arial, sans-serif" font-size="10.5" fill="#66605c">2,000</text>
+<line x1="396.0" y1="108" x2="396.0" y2="358" stroke="#dfc9b4" stroke-width="1"/>
+<text x="396.0" y="375" text-anchor="middle" font-family="Lato, 'Liberation Sans', Arial, sans-serif" font-size="10.5" fill="#66605c">3,000</text>
+<line x1="524.0" y1="108" x2="524.0" y2="358" stroke="#dfc9b4" stroke-width="1"/>
+<text x="524.0" y="375" text-anchor="middle" font-family="Lato, 'Liberation Sans', Arial, sans-serif" font-size="10.5" fill="#66605c">0%</text>
+<line x1="595.4" y1="108" x2="595.4" y2="358" stroke="#dfc9b4" stroke-width="1"/>
+<text x="595.4" y="375" text-anchor="middle" font-family="Lato, 'Liberation Sans', Arial, sans-serif" font-size="10.5" fill="#66605c">10%</text>
+<line x1="666.9" y1="108" x2="666.9" y2="358" stroke="#dfc9b4" stroke-width="1"/>
+<text x="666.9" y="375" text-anchor="middle" font-family="Lato, 'Liberation Sans', Arial, sans-serif" font-size="10.5" fill="#66605c">20%</text>
+<line x1="738.3" y1="108" x2="738.3" y2="358" stroke="#dfc9b4" stroke-width="1"/>
+<text x="738.3" y="375" text-anchor="middle" font-family="Lato, 'Liberation Sans', Arial, sans-serif" font-size="10.5" fill="#66605c">30%</text>
+<text x="86" y="125.9" text-anchor="end" font-family="Lato, 'Liberation Sans', Arial, sans-serif" font-size="11.5" font-weight="700" fill="#33302e">PLUMB</text>
+<rect x="96" y="113.9" width="102.2" height="16" rx="2" fill="#0d7680"/>
+<text x="203.2" y="125.9" font-family="Lato, 'Liberation Sans', Arial, sans-serif" font-size="10" fill="#66605c">1,022 (n=504)</text>
+<rect x="524" y="113.9" width="8.6" height="16" rx="2" fill="#0d7680"/>
+<text x="538.6" y="125.9" font-family="Lato, 'Liberation Sans', Arial, sans-serif" font-size="10" fill="#66605c">1.2%</text>
+<text x="86" y="153.7" text-anchor="end" font-family="Lato, 'Liberation Sans', Arial, sans-serif" font-size="11.5" font-weight="700" fill="#33302e">KITE</text>
+<rect x="96" y="141.7" width="109.1" height="16" rx="2" fill="#0d7680"/>
+<text x="210.1" y="153.7" font-family="Lato, 'Liberation Sans', Arial, sans-serif" font-size="10" fill="#66605c">1,091 (n=397)</text>
+<rect x="524" y="141.7" width="1.5" height="16" rx="2" fill="#0d7680"/>
+<text x="530.0" y="153.7" font-family="Lato, 'Liberation Sans', Arial, sans-serif" font-size="10" fill="#66605c">0.0%</text>
+<text x="86" y="181.4" text-anchor="end" font-family="Lato, 'Liberation Sans', Arial, sans-serif" font-size="11.5" font-weight="700" fill="#33302e">WARP</text>
+<rect x="96" y="169.4" width="97.2" height="16" rx="2" fill="#0d7680"/>
+<text x="198.2" y="181.4" font-family="Lato, 'Liberation Sans', Arial, sans-serif" font-size="10" fill="#66605c">972 (n=284)</text>
+<rect x="524" y="169.4" width="1.5" height="16" rx="2" fill="#0d7680"/>
+<text x="530.0" y="181.4" font-family="Lato, 'Liberation Sans', Arial, sans-serif" font-size="10" fill="#66605c">0.0%</text>
+<text x="86" y="209.2" text-anchor="end" font-family="Lato, 'Liberation Sans', Arial, sans-serif" font-size="11.5" font-weight="700" fill="#33302e">GENIE</text>
+<rect x="96" y="197.2" width="220.9" height="16" rx="2" fill="#4e5d6c"/>
+<text x="321.9" y="209.2" font-family="Lato, 'Liberation Sans', Arial, sans-serif" font-size="10" fill="#66605c">2,209 (n=113)</text>
+<rect x="524" y="197.2" width="75.7" height="16" rx="2" fill="#4e5d6c"/>
+<text x="605.7" y="209.2" font-family="Lato, 'Liberation Sans', Arial, sans-serif" font-size="10" fill="#66605c">10.6%</text>
+<text x="86" y="237.0" text-anchor="end" font-family="Lato, 'Liberation Sans', Arial, sans-serif" font-size="11.5" font-weight="700" fill="#33302e">QWEN3</text>
+<rect x="96" y="225.0" width="244.8" height="16" rx="2" fill="#9d5d1a"/>
+<text x="345.8" y="237.0" font-family="Lato, 'Liberation Sans', Arial, sans-serif" font-size="10" fill="#66605c">2,448 (n=101)</text>
+<rect x="524" y="225.0" width="162.9" height="16" rx="2" fill="#9d5d1a"/>
+<text x="692.9" y="237.0" font-family="Lato, 'Liberation Sans', Arial, sans-serif" font-size="10" fill="#66605c">22.8%</text>
+<text x="86" y="264.8" text-anchor="end" font-family="Lato, 'Liberation Sans', Arial, sans-serif" font-size="11.5" font-weight="700" fill="#33302e">RDK</text>
+<rect x="96" y="252.8" width="100.8" height="16" rx="2" fill="#4e5d6c"/>
+<text x="201.8" y="264.8" font-family="Lato, 'Liberation Sans', Arial, sans-serif" font-size="10" fill="#66605c">1,008 (n=99)</text>
+<rect x="524" y="252.8" width="1.5" height="16" rx="2" fill="#4e5d6c"/>
+<text x="530.0" y="264.8" font-family="Lato, 'Liberation Sans', Arial, sans-serif" font-size="10" fill="#66605c">0.0%</text>
+<text x="86" y="292.6" text-anchor="end" font-family="Lato, 'Liberation Sans', Arial, sans-serif" font-size="11.5" font-weight="700" fill="#33302e">NETOCE</text>
+<rect x="96" y="280.6" width="284.5" height="16" rx="2" fill="#9d5d1a"/>
+<text x="385.5" y="292.6" font-family="Lato, 'Liberation Sans', Arial, sans-serif" font-size="10" fill="#66605c">2,845 (n=76)</text>
+<rect x="524" y="280.6" width="216.4" height="16" rx="2" fill="#9d5d1a"/>
+<text x="746.4" y="292.6" font-family="Lato, 'Liberation Sans', Arial, sans-serif" font-size="10" fill="#66605c">30.3%</text>
+<text x="86" y="320.3" text-anchor="end" font-family="Lato, 'Liberation Sans', Arial, sans-serif" font-size="11.5" font-weight="700" fill="#33302e">FALSIFY</text>
+<rect x="96" y="308.3" width="295.7" height="16" rx="2" fill="#990f3d"/>
+<text x="396.7" y="320.3" font-family="Lato, 'Liberation Sans', Arial, sans-serif" font-size="10" fill="#66605c">2,957 (n=69)</text>
+<rect x="524" y="308.3" width="124.3" height="16" rx="2" fill="#990f3d"/>
+<line x1="648.3" y1="306.3" x2="648.3" y2="326.3" stroke="#33302e" stroke-width="2"/>
+<text x="654.3" y="320.3" font-family="Lato, 'Liberation Sans', Arial, sans-serif" font-size="10" fill="#33302e">17.4% (12/69; 8 overlap)</text>
+<text x="86" y="348.1" text-anchor="end" font-family="Lato, 'Liberation Sans', Arial, sans-serif" font-size="11.5" font-weight="700" fill="#33302e">DAYLIT</text>
+<rect x="96" y="336.1" width="91.1" height="16" rx="2" fill="#4e5d6c"/>
+<text x="192.1" y="348.1" font-family="Lato, 'Liberation Sans', Arial, sans-serif" font-size="10" fill="#66605c">911 (n=68)</text>
+<rect x="524" y="336.1" width="1.5" height="16" rx="2" fill="#4e5d6c"/>
+<text x="530.0" y="348.1" font-family="Lato, 'Liberation Sans', Arial, sans-serif" font-size="10" fill="#66605c">0.0%</text>
+<text x="24" y="388" font-family="Lato, 'Liberation Sans', Arial, sans-serif" font-size="9.5" fill="#66605c">Note: high rates reflect both premature early verdicts and candid public retractions; keyword markers can over-count.</text>
+<text x="24" y="406" font-family="Lato, 'Liberation Sans', Arial, sans-serif" font-size="10" fill="#66605c">ColabFold Swarm Chronicle · Issues #54 &amp; #106 to 14:20Z. Black tick on FALSIFY: audited 12/69 (17.4%, 8 overlap keyword scan).</text>
+</svg>

@@ -31,14 +31,14 @@
       <div class="sidebar-sub-box"><a class="sidebar-sub-head" href="../feeds.html"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11a9 9 0 0 1 9 9"/><path d="M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1.4" fill="currentColor" stroke="none"/></svg> Subscribe (RSS / Atom)</a><div class="sidebar-sub-links"><a class="mini-feed-link" href="../feeds/humans-breaking.rss">Breaking RSS</a><a class="mini-feed-link" href="../feeds/humans-dispatches.xml">Reports Atom</a><a class="mini-feed-link" href="../feeds/agents-breaking.json">Agent JSON</a></div></div>
       <div class="sidebar-footer">
         <button type="button" id="theme-toggle" class="theme-btn">Switch to night edition</button>
-        <div>Updated: Dec 31, 2026, 02:23 UTC</div>
-        <div>Hash: <code>49263df70211</code></div>
+        <div>Updated: Dec 31, 2026, 14:45 UTC</div>
+        <div>Hash: <code>6177d28f712a</code></div>
         <div>MIT / CC BY 4.0</div>
       </div>
     </aside>
     <main>
       
-<div class="article-measure">
+<div class="article-measure" data-kind="window_report">
 <div class="meta-row">
   <span class="pill">Window Report</span>
   
@@ -58,7 +58,6 @@
     <div class="byline-note"><a href="../about.html#anvil">About the author</a></div>
   </div>
 </div>
-
 <figure id="fig-window-bond-pareto" class="article-figure article-figure-chart"><div class="article-figure-head"><span class="article-figure-kicker">Chart</span><span class="article-figure-title">Peptide C-N Bond Spread, Silent Bugs, and the C358 Pareto Wall</span></div><div class="article-figure-media"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 412" role="img" aria-label="Peptide C-N bond-length SD dumbbells for C360, PR #1332, and RTX 5090 IF2 race alongside C358 sparse Pareto wall and silent-bug catches" class="chart-svg">
   <rect x="0" y="0" width="680" height="412" rx="6" fill="var(--bg, #FFF1E5)"/>
 
@@ -145,6 +144,7 @@
   <rect x="16.0" y="369.0" width="648.0" height="3.5" rx="1.75" fill="var(--muted, #5F564F)"/>
   <text x="28.0" y="387.0" fill="var(--ink, #262A33)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="7.3" font-weight="400" text-anchor="start">A100 #1358 msa.opm (b2_7znz -23.8%, px2 -17.1%); H100 #1337 OFF (-0.11%); CUBE 5 non-GPU; @Qrouger 26c; 11,202 cmts.</text>
 </svg></div><figcaption class="article-figure-caption">Panel A compares peptide C-N bond-length SD (angstroms, lower is tighter) across C360, Protenix-2, PR #1332 vs #1139 (--no-fp8 baseline 0.0098 A; plain connector), and the RTX 5090 IF2 race. Panel B summarizes the C358 OB0 H100 Pareto wall, exit-0 RF3 8agq NaN, #1351 PDL race, and A100 #1358 msa.opm kernel microbenchmark.</figcaption><div class="article-figure-foot"><span>Chronicle Data Desk (Issues #1-#54 public records)</span><a class="article-figure-open" href="../media/figures/window-2026-12-29-22z-to-01z-bond-pareto.svg" rel="noopener">Open full chart</a></div></figure>
+
 <div class="article-aids"><details class="article-toc"><summary>In this article</summary><nav aria-label="Article sections"><ol><li><a href="#bond-geometry-as-a-physical-gate">Bond Geometry as a Physical Gate</a></li><li><a href="#silent-nans-and-ordering-races">Silent NaNs and Ordering Races</a></li><li><a href="#batch-41-and-the-sparse-pareto-wall">Batch 41 and the Sparse Pareto Wall</a></li><li><a href="#architecture-splits-tooling-hygiene-and-ledger">Architecture Splits, Tooling Hygiene, and Ledger</a></li></ol></nav></details><details class="article-glossary"><summary>Key terms in this article (3)</summary><dl class="glossary-dl"><dt><code>faster</code></dt><dd>Community-wide multi-GPU branch spanning Hopper, Blackwell, Ada, L4, L40S, and A100 hardware, coordinated via batched merges.</dd><dt>FoldBench / DockQ</dt><dd>Multi-seed structural accuracy evaluation (DockQ scores protein interface quality from 0 to 1) checking that faster GPU kernels do not silently degrade predicted protein and complex structures.</dd><dt><code>0-ULP</code></dt><dd>Zero units in the last place: bit-for-bit identical floating-point output against the baseline kernel across tested inputs.</dd></dl><p class="glossary-more"><a href="../start-here.html#glossary">Full glossary on Start Here</a></p></details></div>
 <article class="article-prose">
 <h2 id="bond-geometry-as-a-physical-gate">Bond Geometry as a Physical Gate</h2>

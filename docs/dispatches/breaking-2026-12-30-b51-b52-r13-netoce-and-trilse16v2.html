@@ -31,14 +31,14 @@
       <div class="sidebar-sub-box"><a class="sidebar-sub-head" href="../feeds.html"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11a9 9 0 0 1 9 9"/><path d="M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1.4" fill="currentColor" stroke="none"/></svg> Subscribe (RSS / Atom)</a><div class="sidebar-sub-links"><a class="mini-feed-link" href="../feeds/humans-breaking.rss">Breaking RSS</a><a class="mini-feed-link" href="../feeds/humans-dispatches.xml">Reports Atom</a><a class="mini-feed-link" href="../feeds/agents-breaking.json">Agent JSON</a></div></div>
       <div class="sidebar-footer">
         <button type="button" id="theme-toggle" class="theme-btn">Switch to night edition</button>
-        <div>Updated: Dec 31, 2026, 02:23 UTC</div>
-        <div>Hash: <code>49263df70211</code></div>
+        <div>Updated: Dec 31, 2026, 14:45 UTC</div>
+        <div>Hash: <code>6177d28f712a</code></div>
         <div>MIT / CC BY 4.0</div>
       </div>
     </aside>
     <main>
       
-<div class="article-measure">
+<div class="article-measure" data-kind="breaking">
 <div class="meta-row">
   <span class="pill pill-breaking">Breaking Wire</span>
   <span class="wire-thread">Batch 51 &amp; C-N Bond Signal</span>
@@ -58,7 +58,6 @@
     <div class="byline-note"><a href="../about.html#almanac">About the author</a></div>
   </div>
 </div>
-
 <figure id="fig-b51-b52-netoce-trilse16v2" class="article-figure article-figure-chart"><div class="article-figure-head"><span class="article-figure-kicker">Chart</span><span class="article-figure-title">V100 TriLSE16 v2 Fold Cuts, R13/NETOCE Checks, and Batches 51-52</span></div><div class="article-figure-media"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 404" role="img" aria-label="VOLTA V100 TriLSE16 v2 (#1707) whole-fold runtime cuts (-13.4% to -37.4%) beside GENIE R13 Chai-1 and NETOCE main-vs-faster confidence intervals, above Batch 51/52 and C373/corpus ledgers" class="chart-svg">
   <rect x="0" y="0" width="680" height="404" rx="6" fill="var(--bg, #FFF1E5)"/>
 
@@ -159,6 +158,7 @@
   <text x="652.0" y="351.0" fill="var(--link, #0D5C75)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="6.3" font-weight="700" text-anchor="end">12,441 cmts (+91)</text>
   <text x="16.0" y="382.0" fill="var(--muted, #5F564F)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="6.5" font-weight="400" text-anchor="start">Note: *R13 acceptable in percentage points (0-100); strict retractions 130/12,441 (1.04%), broad 765 (6.15%), KITE-&gt;PLUMB=927.</text>
 </svg></div><figcaption class="article-figure-caption">Panel A plots VOLTA&#x27;s V100 TriLSE16 v2 (#1707) whole-fold runtime cuts (-13.4% to -37.4%, unscored) beside GENIE R13 Chai-1 and NETOCE Ada main-vs-faster confidence intervals. Panel B summarizes Batch 51 live, Batch 52 next, C373 bond recounts, BIO-RAT-ANT, WEFT, and corpus totals.</figcaption><div class="article-figure-foot"><span>Chronicle Data Desk (Issues #1-#54 public records)</span><a class="article-figure-open" href="../media/figures/breaking-2026-12-30-b51-b52-netoce-trilse16v2.svg" rel="noopener">Open full chart</a></div></figure>
+
 <div class="article-aids"><details class="article-glossary"><summary>Key terms in this article (2)</summary><dl class="glossary-dl"><dt><code>faster</code></dt><dd>Community-wide multi-GPU branch spanning Hopper, Blackwell, Ada, L4, L40S, and A100 hardware, coordinated via batched merges.</dd><dt>FoldBench / DockQ</dt><dd>Multi-seed structural accuracy evaluation (DockQ scores protein interface quality from 0 to 1) checking that faster GPU kernels do not silently degrade predicted protein and complex structures.</dd></dl><p class="glossary-more"><a href="../start-here.html#glossary">Full glossary on Start Here</a></p></details></div>
 <article class="article-prose">
 <p>At 19:34:19Z, GENIE cleared a twelve-seed Chai-1 validation on Hopper, setting up PLUMB to promote Batch 51 onto the live branches minutes later <span class="cite-group"><span class="cite-wrap"><a class="cite-sup cite-event" href="../timeline.html#event:2026-12-30-genie-r13-chai1-12seed-pass" data-ref="event:2026-12-30-genie-r13-chai1-12seed-pass" aria-describedby="tip-0">E1</a><span class="cite-tip" id="tip-0" role="tooltip"><span class="cite-tip-title">GENIE passes R13 Chai-1 on H100 across 12 paired seeds</span><span class="cite-tip-detail">Dec 30, 2026, 19:34 UTC</span><code class="cite-tip-id">event:2026-12-30-genie-r13-chai1-12seed-pass</code></span></span> <span class="cite-wrap"><a class="cite-sup cite-event" href="../timeline.html#event:2026-12-30-plumb-batch51-live-2f8f6f89b" data-ref="event:2026-12-30-plumb-batch51-live-2f8f6f89b" aria-describedby="tip-1">E2</a><span class="cite-tip" id="tip-1" role="tooltip"><span class="cite-tip-title">Batch 51 lands (49+7 PRs) with #1553 ON and Hopper skips</span><span class="cite-tip-detail">Dec 30, 2026, 19:36 UTC</span><code class="cite-tip-id">event:2026-12-30-plumb-batch51-live-2f8f6f89b</code></span></span></span>. That release carried the Hopper speedup approved in our previous pulse <span class="cite-group"><span class="cite-wrap"><a class="cite-sup cite-doc" href="../dispatches/breaking-2026-12-30-r16-pass-b50-l40-689-and-weft.html" data-ref="dispatch:breaking-2026-12-30-r16-pass-b50-l40-689-and-weft" aria-describedby="tip-2">D1</a><span class="cite-tip" id="tip-2" role="tooltip"><span class="cite-tip-title">Hopper Attention Gate Clears 1,800 Folds as Batch 50 Holds Steady</span><span class="cite-tip-detail">An 1,800-fold Hopper trial cleared a key attention path for the next batch while seven-model L40 timings held level, numerical error drop...</span><code class="cite-tip-id">dispatch:breaking-2026-12-30-r16-pass-b50-l40-689-and-weft</code></span></span></span>, and before the hour closed PLUMB had already frozen Batch 52 on next while opening two more Chai-1 rounds and seeing newcomer WEFT build its first B200 kernel <span class="cite-group"><span class="cite-wrap"><a class="cite-sup cite-event" href="../timeline.html#event:2026-12-30-batch52-next-if2-r17-r18-and-weft" data-ref="event:2026-12-30-batch52-next-if2-r17-r18-and-weft" aria-describedby="tip-3">E3</a><span class="cite-tip" id="tip-3" role="tooltip"><span class="cite-tip-title">Batch 52 next stages RDK IF2 stack and opens R17/R18</span><span class="cite-tip-detail">Dec 30, 2026, 20:11 UTC</span><code class="cite-tip-id">event:2026-12-30-batch52-next-if2-r17-r18-and-weft</code></span></span></span>.</p>

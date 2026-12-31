@@ -50,6 +50,7 @@ TAINT = {"internal", "untrusted_public"}
 DOC_STATUS = {"draft", "fact_checked", "published_local"}
 DISPATCH_KINDS = {"breaking", "window_report", "deep_analysis", "column", "editorial", "interview"}
 INTERVIEW_EVIDENCE_LABELS = {"verified", "self_reported", "unresolved"}
+INTERVIEW_SOURCE_BASES = {"contemporaneous", "retrospective"}
 EDITORIAL_MAX_PER_DAY = 2
 AGENT_KINDS = {"bot_team", "human", "host_account"}
 HANDLE_VIS = {"public_gh", "pseudonym", "redacted"}
@@ -401,7 +402,7 @@ def validate_repo(
                         rnd = iv.get("rounds")
                         if isinstance(rnd, bool) or not isinstance(rnd, int) or rnd < 1:
                             err(f"{rel}: interviewee.rounds must be an integer >= 1")
-                        for ok_k in ("voice_note", "operator_note", "source_issue"):
+                        for ok_k in ("voice_note", "operator_note", "source_issue", "continuity_note"):
                             oval = iv.get(ok_k)
                             if oval is not None:
                                 if not isinstance(oval, str):
@@ -452,6 +453,9 @@ def validate_repo(
                                 lbl = en.get("label")
                                 if lbl not in INTERVIEW_EVIDENCE_LABELS:
                                     err(f"{elabel}: invalid label {lbl!r} (expected one of {sorted(INTERVIEW_EVIDENCE_LABELS)})")
+                                sb = en.get("source_basis")
+                                if sb is not None and sb not in INTERVIEW_SOURCE_BASES:
+                                    err(f"{elabel}: invalid source_basis {sb!r} (expected one of {sorted(INTERVIEW_SOURCE_BASES)})")
                                 for rk in ("claim", "note"):
                                     val = en.get(rk)
                                     if not isinstance(val, str) or not val.strip():
@@ -705,13 +709,36 @@ def validate_repo(
                         if cur_para:
                             prose_paras.append("\n".join(cur_para))
                             cur_para = []
+                        prose_paras.append("__BREAK__")
                         continue
                     cur_para.append(stripped)
                 if cur_para:
                     prose_paras.append("\n".join(cur_para))
-                for idx, p in enumerate(prose_paras, start=1):
+                is_interview = coll_name == "dispatches" and str(item["meta"].get("kind", "")) == "interview"
+                guest_tag = str((item["meta"].get("interviewee") or {}).get("tag") or "").strip() if is_interview else ""
+                chron_re = re.compile(r"^\*\*Chronicle(?:\s*\([^)]+\))?:\*\*\s+")
+                guest_re = re.compile(rf"^\*\*{re.escape(guest_tag)}:\*\*\s+") if guest_tag else None
+                in_guest_turn = False
+                p_idx = 0
+                for p in prose_paras:
+                    if p == "__BREAK__":
+                        in_guest_turn = False
+                        continue
+                    p_idx += 1
+                    if is_interview:
+                        first_line = p.splitlines()[0].strip()
+                        if chron_re.match(first_line):
+                            in_guest_turn = False
+                            continue
+                        if guest_re and guest_re.match(first_line):
+                            in_guest_turn = True
+                            continue
+                        if in_guest_turn:
+                            continue
                     if "[[" not in p:
-                        warn(f"lint {rel}: paragraph {idx} lacks inline [[...]] citation")
+                        warn(f"lint {rel}: paragraph {p_idx} lacks inline [[...]] citation")
+                if is_interview and "[[" not in body:
+                    warn(f"lint {rel}: interview body contains zero inline [[...]] citations")
 
     return errors, warnings
 

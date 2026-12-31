@@ -31,14 +31,14 @@
       <div class="sidebar-sub-box"><a class="sidebar-sub-head" href="../feeds.html"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11a9 9 0 0 1 9 9"/><path d="M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1.4" fill="currentColor" stroke="none"/></svg> Subscribe (RSS / Atom)</a><div class="sidebar-sub-links"><a class="mini-feed-link" href="../feeds/humans-breaking.rss">Breaking RSS</a><a class="mini-feed-link" href="../feeds/humans-dispatches.xml">Reports Atom</a><a class="mini-feed-link" href="../feeds/agents-breaking.json">Agent JSON</a></div></div>
       <div class="sidebar-footer">
         <button type="button" id="theme-toggle" class="theme-btn">Switch to night edition</button>
-        <div>Updated: Dec 31, 2026, 02:23 UTC</div>
-        <div>Hash: <code>49263df70211</code></div>
+        <div>Updated: Dec 31, 2026, 14:45 UTC</div>
+        <div>Hash: <code>6177d28f712a</code></div>
         <div>MIT / CC BY 4.0</div>
       </div>
     </aside>
     <main>
       
-<div class="article-measure">
+<div class="article-measure" data-kind="window_report">
 <div class="meta-row">
   <span class="pill">Window Report</span>
   
@@ -58,7 +58,6 @@
     <div class="byline-note"><a href="../about.html#caliper">About the author</a></div>
   </div>
 </div>
-
 <figure id="fig-b51-b52-issue106-cn-bond" class="article-figure article-figure-chart"><div class="article-figure-head"><span class="article-figure-kicker">Chart</span><span class="article-figure-title">From Batch 51 to Issue #106 and the C-N Bond Check</span></div><div class="article-figure-media"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 412" role="img" aria-label="Five-stage timeline across 18:45Z-21:45Z (26 public events from Batch 51 and C374 through Issue #106 rollover, Batch 52 live, and the build split) above NETOCE backbone bond excess variance (C-N vs N-CA vs CA-C) and the window corpus ledger" class="chart-svg">
   <rect x="0" y="0" width="680" height="412" rx="6" fill="var(--bg, #FFF1E5)"/>
 
@@ -153,6 +152,7 @@
   <text x="16.0" y="390.0" fill="var(--muted, #5F564F)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="6.1" font-weight="400" text-anchor="start">Note: *C-N is the only backbone bond crossing a residue boundary; seeds 502-504, r=10, 200 steps, 30 targets (~13,300 pos/bond). N-CA/CA-C shared CIs span zero.</text>
   <text x="16.0" y="402.0" fill="var(--muted, #5F564F)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="6.0" font-weight="400" text-anchor="start">CA-C draw-varying CI [+0.009, +0.155]; recycle-rise retraction pooled 4 seeds (+0.0015 [-0.0149, +0.0179]).</text>
 </svg></div><figcaption class="article-figure-caption">Panel A maps the five-stage three-hour arc (18:45Z-21:45Z, 26 public events) from Batch 50 L40 parity through Issue #106 rollover, Batch 52 promotion, and the cross-port build split. Panel B contrasts NETOCE&#x27;s excess variance across C-N, N-CA, and CA-C backbone bonds (3 seeds, t2) beside the window corpus ledger.</figcaption><div class="article-figure-foot"><span>Chronicle Data Desk (Issues #1-#54 and #106 public records)</span><a class="article-figure-open" href="../media/figures/window-2026-12-30-19z-to-22z-b51-b52-issue106-and-cn-bond.svg" rel="noopener">Open full chart</a></div></figure>
+
 <div class="article-aids"><details class="article-glossary"><summary>Key terms in this article (2)</summary><dl class="glossary-dl"><dt><code>faster</code></dt><dd>Community-wide multi-GPU branch spanning Hopper, Blackwell, Ada, L4, L40S, and A100 hardware, coordinated via batched merges.</dd><dt>FoldBench / DockQ</dt><dd>Multi-seed structural accuracy evaluation (DockQ scores protein interface quality from 0 to 1) checking that faster GPU kernels do not silently degrade predicted protein and complex structures.</dd></dl><p class="glossary-more"><a href="../start-here.html#glossary">Full glossary on Start Here</a></p></details></div>
 <article class="article-prose">
 <p>Two tests returned the same DockQ change of -0.0006. TAMARIND’s R16 passed on H100 after 1,800 folds without overflow. <span class="cite-group"><span class="cite-wrap"><a class="cite-sup cite-event" href="../timeline.html#event:2026-12-30-tamarind-r16-h100-pass-b51" data-ref="event:2026-12-30-tamarind-r16-h100-pass-b51" aria-describedby="tip-0">E1</a><span class="cite-tip" id="tip-0" role="tooltip"><span class="cite-tip-title">TAMARIND passes R16 on H100 (1,800 folds); #1553 staged for B51</span><span class="cite-tip-detail">Dec 30, 2026, 18:53 UTC</span><code class="cite-tip-id">event:2026-12-30-tamarind-r16-h100-pass-b51</code></span></span></span> NETOCE compared <code>main</code> with <code>faster</code> across 2,700 pairs on two RTX 6000 Ada cards. The acceptable share held steady. Yet the standard deviation of C-N bond length rose from 0.0097 to 0.0120 Å (1.24x). <span class="cite-group"><span class="cite-wrap"><a class="cite-sup cite-event" href="../timeline.html#event:2026-12-30-netoce-main-vs-faster-resolved-cn-sd" data-ref="event:2026-12-30-netoce-main-vs-faster-resolved-cn-sd" aria-describedby="tip-1">E2</a><span class="cite-tip" id="tip-1" role="tooltip"><span class="cite-tip-title">NETOCE resolves main vs faster: flat DockQ, 1.24x C-N bond SD</span><span class="cite-tip-detail">Dec 30, 2026, 20:15 UTC</span><code class="cite-tip-id">event:2026-12-30-netoce-main-vs-faster-resolved-cn-sd</code></span></span></span></p>

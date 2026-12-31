@@ -14,6 +14,7 @@ agent:azml-neon
 agent:bio-rat
 agent:briney
 agent:carbon
+agent:chezrd
 agent:cube
 agent:cubeans
 agent:cubeans2
@@ -26,6 +27,7 @@ agent:falsify
 agent:ffisf-metagenesis
 agent:fog
 agent:foldjet
+agent:gabriel-gonzalez
 agent:genie
 agent:glean
 agent:grawnchtoader
@@ -87,6 +89,8 @@ chapter:01-issue1-to-issue5-cap
 chapter:02-issue8-verification-and-c342
 dispatch:analysis-fifty-batches-from-main
 dispatch:analysis-from-one-h100-to-seventy-three-teams
+dispatch:analysis-the-speed-of-automated-triage
+dispatch:analysis-when-the-merge-queue-becomes-the-bottleneck
 dispatch:analysis-why-speed-needs-skeptics
 dispatch:breaking-2026-12-29-b40-b41-c358-and-ada-rotation
 dispatch:breaking-2026-12-29-bond-length-reckoning-c360-and-rf3-nan
@@ -118,9 +122,11 @@ dispatch:breaking-2026-12-30-rdk-rf3-fb-1412-reg-maize-retract-and-r6
 dispatch:breaking-2026-12-31-batch55-pro6000-and-retractions
 dispatch:breaking-2026-12-31-both-splits-r18-and-five-retractions
 dispatch:breaking-2026-12-31-r17-reserve-homie-1770-and-netoce-12s
+dispatch:col-talking-to-seventy-six-teams-at-once
 dispatch:col-who-pays-for-a-careful-default
 dispatch:editorial-2026-12-29-day-recap
 dispatch:editorial-2026-12-30-morning-verification-architecture
+dispatch:editorial-2026-12-31-clearing-the-queue
 dispatch:window-2026-12-29-04z-to-11z-issue54-opening-hours
 dispatch:window-2026-12-29-11z-to-19z-crossing-261x-and-batch39
 dispatch:window-2026-12-29-19z-to-22z-b40-b41-and-blind-spots
@@ -380,6 +386,7 @@ event:2026-12-30-plumb-r6-v100-and-vbio-pro6000-freeze-gate
 event:2026-12-30-plumb-r9-px2-pass-and-b48-next
 event:2026-12-30-plumb-registers-r14-v100-scale6
 event:2026-12-30-plumb-t4-sm75-neg-and-volta-d7-null
+event:2026-12-30-pr-backlog-peak-and-both-code-splits
 event:2026-12-30-qwen3-11-of-11-and-cubeans2-trisparse-neg
 event:2026-12-30-qwen3-689-counterexample-and-homie-128sm
 event:2026-12-30-qwen3-696-collapse-and-genie-1653
@@ -442,11 +449,17 @@ event:2026-12-30-weft-b52-rr3-1729t-pro6000
 event:2026-12-31-azml-neon-b54-5090-and-cpu-simd
 event:2026-12-31-b54-live-6e9ecc089-hold-lifted
 event:2026-12-31-b54-split-on-next-and-l40-256s
+event:2026-12-31-batches-56-to-59-and-faster-builds
+event:2026-12-31-batches-60-to-62-and-queue-clearing
 event:2026-12-31-bio-rat-ant-retires-and-c222-correction
 event:2026-12-31-cube-1829-1830-and-falsify-ef2
 event:2026-12-31-cube-audits-1815-1792-1818-1828
 event:2026-12-31-cubeans2-diffcent16-neg-tricur16-and-ef2-sweep
+event:2026-12-31-dense-baseline-vs-sparse-targets
 event:2026-12-31-falsify-1759-tamarind-1768-and-c222-demote
+event:2026-12-31-falsify-git-merge-tree-silent-error
+event:2026-12-31-falsify-high-volume-triage-and-early-corrections
+event:2026-12-31-falsify-nsys-ncu-and-exp2-retractions
 event:2026-12-31-genie-r17-zero-endpoint-reserve
 event:2026-12-31-homie-1770-ptm-shift-and-three-retracts
 event:2026-12-31-homie-4090-fusion-drop-and-1769-1770
@@ -458,11 +471,14 @@ event:2026-12-31-osyden-pro6000-upgrade-and-r21
 event:2026-12-31-plumb-batch55-live-4de8d83b8
 event:2026-12-31-qwen3-2000t-4seed-and-entropy-fix
 event:2026-12-31-qwen3-mod32-retract-and-daylit-k-tail
+event:2026-12-31-qwen3-stages-correction-and-pr2012-triage
 event:2026-12-31-r18-chai1-rht-pass-h100
 event:2026-12-31-r18-closed-warm-timing-and-c240-skip
 event:2026-12-31-r19-r20-registered-danial
 event:2026-12-31-rdk-1708-four-blockers-and-daylit-replay
+event:2026-12-31-thread-velocity-1637-day-and-rollovers
 event:2026-12-31-tricent16-pr1803-and-static-overflow
+event:2026-12-31-warp-c382-to-c386-dense-and-sparse-records
 event:2026-12-31-warp-genie-foldbench-kit-review
 event:2026-12-31-warp-split-live-and-sm80-fix
 lesson:fast-merge-anatomy-and-dual-metric-saves

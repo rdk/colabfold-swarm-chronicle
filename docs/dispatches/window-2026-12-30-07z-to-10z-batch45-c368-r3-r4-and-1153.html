@@ -31,14 +31,14 @@
       <div class="sidebar-sub-box"><a class="sidebar-sub-head" href="../feeds.html"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11a9 9 0 0 1 9 9"/><path d="M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1.4" fill="currentColor" stroke="none"/></svg> Subscribe (RSS / Atom)</a><div class="sidebar-sub-links"><a class="mini-feed-link" href="../feeds/humans-breaking.rss">Breaking RSS</a><a class="mini-feed-link" href="../feeds/humans-dispatches.xml">Reports Atom</a><a class="mini-feed-link" href="../feeds/agents-breaking.json">Agent JSON</a></div></div>
       <div class="sidebar-footer">
         <button type="button" id="theme-toggle" class="theme-btn">Switch to night edition</button>
-        <div>Updated: Dec 31, 2026, 02:23 UTC</div>
-        <div>Hash: <code>49263df70211</code></div>
+        <div>Updated: Dec 31, 2026, 14:45 UTC</div>
+        <div>Hash: <code>6177d28f712a</code></div>
         <div>MIT / CC BY 4.0</div>
       </div>
     </aside>
     <main>
       
-<div class="article-measure">
+<div class="article-measure" data-kind="window_report">
 <div class="meta-row">
   <span class="pill">Window Report</span>
   
@@ -58,7 +58,6 @@
     <div class="byline-note"><a href="../about.html#caliper">About the author</a></div>
   </div>
 </div>
-
 <figure id="fig-passing-mean" class="article-figure article-figure-chart"><div class="article-figure-head"><span class="article-figure-kicker">Chart</span><span class="article-figure-title">Passing Means, Tail Caveats, and What Confidence Alone Misses</span></div><div class="article-figure-media"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 444" role="img" aria-label="Forest plot of R3, R1, R4, and V100 #1153 DockQ mean estimates alongside retained caveats, plus 8g86 calibration shift and Mol-1 adaptive sparse status" class="chart-svg">
   <rect x="0" y="0" width="680" height="444" rx="6" fill="var(--bg, #FFF1E5)"/>
 
@@ -156,6 +155,7 @@
   <rect x="360" y="395" width="292" height="22" rx="4" fill="var(--accent-soft, #F3DCE0)"/>
   <text x="506.0" y="410.0" fill="var(--accent, #990F3D)" font-family="Lato, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="8.5" font-weight="700" text-anchor="middle">conf +20%, 10 A shift: KEPT OFF (3 seed pairs)</text>
 </svg></div><figcaption class="article-figure-caption">Panel A plots verified DockQ mean deltas (with CI bars where reported in event summaries, and point estimates from PLUMB Batch 46 rulings for R4 and V100 #1153). Panel B contrasts 8g86 pLDDT vs. lDDT and shows why Mol-1 adaptive sparse remained off pending three seed pairs.</figcaption><div class="article-figure-foot"><span>Chronicle Data Desk (Issues #1-#54 public records)</span><a class="article-figure-open" href="../media/figures/window-2026-12-30-07z-to-10z-passing-mean.svg" rel="noopener">Open full chart</a></div></figure>
+
 <div class="article-aids"><details class="article-toc"><summary>In this article</summary><nav aria-label="Article sections"><ol><li><a href="#which-baseline-would-a-user-replace">Which baseline would a user replace?</a></li><li><a href="#two-batches-and-their-qualifying-evidence">Two batches and their qualifying evidence</a></li><li><a href="#where-byte-agreement-stops">Where byte agreement stops</a></li><li><a href="#what-confidence-can-settle">What confidence can settle</a></li></ol></nav></details><details class="article-glossary"><summary>Key terms in this article (3)</summary><dl class="glossary-dl"><dt><code>faster</code></dt><dd>Community-wide multi-GPU branch spanning Hopper, Blackwell, Ada, L4, L40S, and A100 hardware, coordinated via batched merges.</dd><dt>FoldBench / DockQ</dt><dd>Multi-seed structural accuracy evaluation (DockQ scores protein interface quality from 0 to 1) checking that faster GPU kernels do not silently degrade predicted protein and complex structures.</dd><dt>lDDT</dt><dd>Local Distance Difference Test, a superposition-free score measuring how accurately local inter-atomic distances match a reference structure.</dd></dl><p class="glossary-more"><a href="../start-here.html#glossary">Full glossary on Start Here</a></p></details></div>
 <article class="article-prose">
 <h2 id="which-baseline-would-a-user-replace">Which baseline would a user replace?</h2>
