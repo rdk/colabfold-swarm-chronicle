@@ -1881,6 +1881,127 @@ def build_window_22z_01z_b53_b54_splits_and_r18() -> str:
     return "\n".join(out)
 
 
+def build_breaking_0120z_r17_reserve_homie_1770_and_netoce_12s() -> str:
+    w, h = 680, 400
+    out = [
+        svg_open(
+            w,
+            h,
+            "NETOCE 12-seed sample-count intervals across four triples and pooled estimate, beside GENIE R17 Chai-1 DockQ and ligand intervals hitting exact 0.0 endpoint, above audit, retraction, Batch 54 parity, and 01:20Z corpus cards",
+        ),
+        text_el(16, 23, "A. NETOCE 12-SEED SAMPLE CHECK & GENIE R17 EXACT-ZERO ENDPOINT", size=8.6, fill=C["muted"], weight=700, letter_spacing="0.05em"),
+        # Panel A left: NETOCE dT across 4 triples + pooled 12 (-0.85..+0.95)
+        card_rect(16, 36, 326, 158, C["link"]),
+        text_el(28, 55, "NETOCE main: dT (2 vs 5 draws, x10^-5 A^2)", size=7.2, fill=C["ink_strong"], weight=700),
+    ]
+    nx0, nx1 = 96.0, 276.0
+    nmin, nmax = -0.85, 0.98
+
+    def xn(v: float) -> float:
+        return nx0 + ((v - nmin) / (nmax - nmin)) * (nx1 - nx0)
+
+    for tick in (-0.8, -0.4, 0.0, 0.4, 0.8):
+        tx = xn(tick)
+        out.append(vline(tx, 68, 166, C["rule"] if tick == 0.0 else C["border"], 1.0 if tick == 0.0 else 0.7, "3 2" if tick == 0.0 else None))
+        out.append(text_el(tx, 175, "0" if tick == 0.0 else f"{tick:+.1f}", size=5.1, fill=C["muted"], font=FONT_MONO, anchor="middle"))
+
+    n_rows = [
+        ("505-507", -0.0674, -0.3578, 0.2230, "muted", 79, "-0.067"),
+        ("508-510", 0.0672, -0.7894, 0.9238, "muted", 98, "+0.067"),
+        ("511-513*", 0.0388, -0.0004, 0.0781, "ochre", 117, "+0.039*"),
+        ("514-516", 0.0182, -0.2700, 0.3065, "muted", 136, "+0.018"),
+        ("Pooled 12", 0.0142, -0.0946, 0.1231, "link", 156, "+0.014"),
+    ]
+    for lbl, est, lo, hi, ck, ry, tag in n_rows:
+        out.append(text_el(28, ry + 2.5, lbl, size=5.9, fill=C["ink"], weight=700 if "Pooled" in lbl else 400))
+        out.append(f'  <line x1="{xn(lo):.1f}" y1="{ry:.1f}" x2="{xn(hi):.1f}" y2="{ry:.1f}" stroke="{C[ck]}" stroke-width="1.9" stroke-linecap="round"/>')
+        out.append(f'  <circle cx="{xn(est):.1f}" cy="{ry:.1f}" r="3.0" fill="{C[ck]}" stroke="{C["bg"]}" stroke-width="0.9"/>')
+        out.append(text_el(284, ry + 2.5, tag, size=5.5, fill=C[ck] if ck != "muted" else C["ink"], font=FONT_MONO, weight=700 if ck != "muted" else 400))
+    out.append(text_el(179, 187, "*511-513 missed 0 by 0.0004; 22x spread across triples. n=15 spans 0.", size=5.3, fill=C["muted"], anchor="middle"))
+
+    # Panel A right: GENIE R17 Chai-1 first half (s436-441)
+    out.append(card_rect(354, 36, 310, 158, C["accent"]))
+    out.append(text_el(366, 55, "GENIE R17 Chai-1 First 6 Seeds (s436-441)", size=7.2, fill=C["ink_strong"], weight=700))
+    # Mini DockQ (-0.025..+0.012)
+    dx0, dx1 = 434.0, 566.0
+    dmin, dmax = -0.024, 0.012
+
+    def xd(v: float) -> float:
+        return dx0 + ((v - dmin) / (dmax - dmin)) * (dx1 - dx0)
+
+    for tick in (-0.02, -0.01, 0.0, 0.01):
+        tx = xd(tick)
+        col = C["accent"] if tick == -0.02 else (C["rule"] if tick == 0.0 else C["border"])
+        out.append(vline(tx, 65, 89, col, 1.0 if tick in (-0.02, 0.0) else 0.7, "3 2" if tick in (-0.02, 0.0) else None))
+        out.append(text_el(tx, 97, f"{tick:+.2f}" if tick else "0", size=4.9, fill=col if tick == -0.02 else C["muted"], font=FONT_MONO, anchor="middle"))
+    out.append(text_el(366, 79, "Mean DockQ", size=5.9, fill=C["ink"]))
+    out.append(f'  <line x1="{xd(-0.0012):.1f}" y1="76.5" x2="{xd(0.0077):.1f}" y2="76.5" stroke="{C["actor"]}" stroke-width="2.0" stroke-linecap="round"/>')
+    out.append(f'  <circle cx="{xd(0.0029):.1f}" cy="76.5" r="3.1" fill="{C["actor"]}" stroke="{C["bg"]}" stroke-width="0.9"/>')
+    out.append(text_el(574, 79, "+0.0029 PASS", size=5.4, fill=C["actor"], font=FONT_MONO, weight=700))
+
+    out.append(hline(366, 108, 652))
+    out.append(text_el(366, 121, "Ligand Success Delta (pp, gate upper > 0)", size=6.6, fill=C["ink_strong"], weight=700))
+    lx0, lx1 = 434.0, 566.0
+    lmin, lmax = -2.0, 1.8
+
+    def xl(v: float) -> float:
+        return lx0 + ((v - lmin) / (lmax - lmin)) * (lx1 - lx0)
+
+    for tick in (-2.0, -1.0, 0.0, 1.0):
+        tx = xl(tick)
+        out.append(vline(tx, 128, 168, C["accent"] if tick == 0.0 else C["border"], 1.0 if tick == 0.0 else 0.7, "3 2" if tick == 0.0 else None))
+        out.append(text_el(tx, 177, "0" if tick == 0.0 else f"{tick:+.0f}", size=5.0, fill=C["accent"] if tick == 0.0 else C["muted"], font=FONT_MONO, anchor="middle"))
+    l_rows = [
+        ("Top sample", -0.5, -1.6, 0.0, "accent", 139, "-0.5 RES."),
+        ("All 5 samp.", 0.3, -0.4, 1.4, "actor", 158, "+0.3 PASS"),
+    ]
+    for lbl, est, lo, hi, ck, ry, tag in l_rows:
+        out.append(text_el(366, ry + 2.5, lbl, size=5.9, fill=C["ink"]))
+        out.append(f'  <line x1="{xl(lo):.1f}" y1="{ry:.1f}" x2="{xl(hi):.1f}" y2="{ry:.1f}" stroke="{C[ck]}" stroke-width="2.0" stroke-linecap="round"/>')
+        out.append(f'  <circle cx="{xl(est):.1f}" cy="{ry:.1f}" r="3.0" fill="{C[ck]}" stroke="{C["bg"]}" stroke-width="0.9"/>')
+        out.append(text_el(574, ry + 2.5, tag, size=5.5, fill=C[ck], font=FONT_MONO, weight=700))
+    out.append(text_el(509, 188, "Top 1/2 flips at exact +0.0 -> reserve seeds 442-447 (~05:00Z).", size=5.3, fill=C["accent"], anchor="middle"))
+
+    out.append(hline(14, 206, 666))
+    out.append(text_el(16, 223, "B. #1770 RETRACTIONS, STATIC AUDITS, B54 PARITY & CORPUS (01:20Z)", size=8.5, fill=C["muted"], weight=700, letter_spacing="0.05em"))
+
+    # Bottom-left: Retractions & Static Audits
+    out.append(card_rect(16, 232, 332, 142, C["accent"]))
+    out.append(text_el(28, 251, "#1770 Retractions & CUBE Audits", size=8.0, fill=C["ink_strong"], weight=700))
+    l_kvs = [
+        ("8x5v (5s matched)", "pTM +0.1093 / lDDT +0.0008", "ochre"),
+        ("HOMIE (3 retracts)", "struct / miscal / 12x bug", "accent"),
+        ("CUBE #1815 (MoE120)", "LGTM CLEAN (+4 PRs pass)", "actor"),
+        ("CUBE #1792 / #1803", "P1 mem-sw / 2 ovf bugs", "accent"),
+        ("CUBE #1818 / #1828", "3 bugs / Hopper harden", "link"),
+        ("AZML #1823 / #1824", "1.55-1.61x (MXCSR 129)", "actor"),
+    ]
+    for i, (k, v, ck) in enumerate(l_kvs):
+        ky = 272 + i * 17.0
+        out.append(text_el(28, ky, k, size=6.6, fill=C["muted"]))
+        out.append(text_el(336, ky, v, size=5.8, fill=C[ck], font=FONT_MONO, weight=700, anchor="end"))
+
+    # Bottom-right: B54 Fleet, New Rounds & Corpus
+    out.append(card_rect(360, 232, 304, 142, C["link"]))
+    out.append(text_el(372, 251, "B54 Fleet, Rounds & Corpus", size=8.0, fill=C["ink_strong"], weight=700))
+    r_kvs = [
+        ("B54 5090 (149.6s)", "20/20 (316 files exact)", "actor"),
+        ("B54 L40 (sm_89)", "98/98 exact (+0.32% M1)", "actor"),
+        ("R19 / R20 (DANIAL)", "BZ2 s472 / RF3 s478", "link"),
+        ("CZ #1826 (BioEmu2)", "sm_80..121a (423M w)", "link"),
+        ("Corpus total", "12,917 cmts (+40, 83a)", "link"),
+        ("Strict / Broad", "148 (1.15%) / 824 (6.38%)", "muted"),
+    ]
+    for i, (k, v, ck) in enumerate(r_kvs):
+        ky = 272 + i * 17.0
+        out.append(text_el(372, ky, k, size=6.6, fill=C["muted"]))
+        out.append(text_el(652, ky, v, size=5.8, fill=C[ck] if ck != "muted" else C["ink"], font=FONT_MONO, weight=700, anchor="end"))
+
+    out.append(text_el(16, 390, "Note: KITE->PLUMB=969 across #1-#54 (locked) and #106 (400 cmts). Strict retractions +3 since 00:45Z (145->148); NETOCE batch order 90/90 exact.", size=5.9, fill=C["muted"]))
+    out.append("</svg>\n")
+    return "\n".join(out)
+
+
 CHARTS = {
     "breaking-2026-12-30-ofold-1511-b46-b48-rounds.svg": build_ofold_1511_b46_b48_rounds,
     "window-2026-12-30-10z-to-13z-b48-hold-and-rounds.svg": build_window_10z_13z_b48_hold,
@@ -1900,4 +2021,5 @@ CHARTS = {
     "breaking-2026-12-30-b53-live-r6-v100-and-six-retractions.svg": build_breaking_2320z_b53_live_r6_v100_and_six_retractions,
     "breaking-2026-12-31-both-splits-r18-and-five-retractions.svg": build_breaking_0020z_both_splits_r18_and_five_retractions,
     "window-2026-12-30-22z-to-01z-b53-b54-splits-and-r18.svg": build_window_22z_01z_b53_b54_splits_and_r18,
+    "breaking-2026-12-31-r17-reserve-homie-1770-and-netoce-12s.svg": build_breaking_0120z_r17_reserve_homie_1770_and_netoce_12s,
 }

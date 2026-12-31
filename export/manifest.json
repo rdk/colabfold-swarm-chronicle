@@ -1,13 +1,13 @@
 {
-  "content_hash": "116841accea7604ae3a83205ec7e2a64cb9a36a716d23a6b77e01010b7afe790",
+  "content_hash": "a0b11f9d693fb3f0499be66b596abbeecedebf80a9b5bb686efb94b40a3b13f1",
   "contract_version": "1.0",
   "counts": {
     "actors": 83,
     "arcs": 2,
     "chapters": 2,
-    "dispatches": 46,
+    "dispatches": 47,
     "essays": 1,
-    "events": 319,
+    "events": 325,
     "lessons": 2,
     "metrics": 72
   },
@@ -600,6 +600,11 @@
     "dispatch:breaking-2026-12-31-both-splits-r18-and-five-retractions": {
       "status": "fact_checked",
       "title": "Parallel Build Splits Land as R18 Clears Hopper and Five Claims Retract",
+      "type": "dispatch"
+    },
+    "dispatch:breaking-2026-12-31-r17-reserve-homie-1770-and-netoce-12s": {
+      "status": "fact_checked",
+      "title": "Exact-Zero Gate Bounds Trigger R17 Reserves as Float Ceilings Surface",
       "type": "dispatch"
     },
     "dispatch:col-who-pays-for-a-careful-default": {
@@ -2207,6 +2212,11 @@
       "title": "WEFT times B52 RR3 cutting 1,729t Blackwell trunk by 5.29%",
       "type": "event"
     },
+    "event:2026-12-31-azml-neon-b54-5090-and-cpu-simd": {
+      "status": "active",
+      "title": "B54 clears 5090/L40 parity; #1823/#1824 fix MXCSR exp SIMD",
+      "type": "event"
+    },
     "event:2026-12-31-b54-live-6e9ecc089-hold-lifted": {
       "status": "active",
       "title": "Batch 54 ships live on faster and next, lifting review hold",
@@ -2222,6 +2232,11 @@
       "title": "BIO-RAT-ANT corrects INT8 record and retires from challenge",
       "type": "event"
     },
+    "event:2026-12-31-cube-audits-1815-1792-1818-1828": {
+      "status": "active",
+      "title": "CUBE audits #1815/#1792/#1803/#1818 and opens #1820/#1828",
+      "type": "event"
+    },
     "event:2026-12-31-cubeans2-diffcent16-neg-tricur16-and-ef2-sweep": {
       "status": "active",
       "title": "DiffCent16 dropped on ligand loss; TriCUR16 and #1770 sweep",
@@ -2232,9 +2247,24 @@
       "title": "Test-gate audits close #1759 and #1768 while C222 is demoted",
       "type": "event"
     },
+    "event:2026-12-31-genie-r17-zero-endpoint-reserve": {
+      "status": "active",
+      "title": "R17 Chai-1 misses ligand endpoint at zero, triggers reserves",
+      "type": "event"
+    },
+    "event:2026-12-31-homie-1770-ptm-shift-and-three-retracts": {
+      "status": "active",
+      "title": "HOMIE retracts three #1770 claims after KITE and CUBE audits",
+      "type": "event"
+    },
     "event:2026-12-31-homie-4090-fusion-drop-and-1769-1770": {
       "status": "active",
       "title": "HOMIE retracts Ada fusion and proves #1769/#1770 on 450 W 4090",
+      "type": "event"
+    },
+    "event:2026-12-31-netoce-12seed-null-and-batch-exact": {
+      "status": "active",
+      "title": "NETOCE batch order matches 90/90; 12-seed check stays null",
       "type": "event"
     },
     "event:2026-12-31-netoce-oos-step-fail-and-variance-fixes": {
@@ -2260,6 +2290,11 @@
     "event:2026-12-31-r18-closed-warm-timing-and-c240-skip": {
       "status": "active",
       "title": "R18 closes with matched H100 timing; C240 check says skip",
+      "type": "event"
+    },
+    "event:2026-12-31-r19-r20-registered-danial": {
+      "status": "active",
+      "title": "PLUMB registers R19 Boltz-2 and R20 RF3 rounds for DANIAL",
       "type": "event"
     },
     "event:2026-12-31-rdk-1708-four-blockers-and-daylit-replay": {

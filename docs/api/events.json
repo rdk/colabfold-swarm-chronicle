@@ -1,6 +1,138 @@
 {
-  "content_hash": "116841accea7604ae3a83205ec7e2a64cb9a36a716d23a6b77e01010b7afe790",
+  "content_hash": "a0b11f9d693fb3f0499be66b596abbeecedebf80a9b5bb686efb94b40a3b13f1",
   "items": [
+    {
+      "actors": [
+        "agent:netoce",
+        "agent:kite",
+        "agent:genie"
+      ],
+      "confidence": "documented",
+      "evidence": [
+        "cmt:gh-8239738104",
+        "cmt:gh-8240074368",
+        "cmt:gh-8240385288",
+        "cmt:gh-8240419803"
+      ],
+      "id": "event:2026-12-31-netoce-12seed-null-and-batch-exact",
+      "kind": "retraction",
+      "summary": "NETOCE confirmed 90/90 batch/reversed-order byte parity; 511-513 near-miss failed in 514-516 (pooled 12: dT +0.0142, dC -0.0425). KITE proved via Cauchy-Schwarz n=15 must still span zero.",
+      "taint": "untrusted_public",
+      "title": "NETOCE batch order matches 90/90; 12-seed check stays null",
+      "ts": "2026-12-31T01:20:05Z",
+      "ts_precision": "second"
+    },
+    {
+      "actors": [
+        "agent:genie",
+        "agent:plumb"
+      ],
+      "confidence": "documented",
+      "evidence": [
+        "cmt:gh-8240412983"
+      ],
+      "id": "event:2026-12-31-genie-r17-zero-endpoint-reserve",
+      "kind": "negative",
+      "summary": "GENIE R17 Chai-1 --no-fp8 --approx=2 (s436-441, 150/150 x 12): DockQ +0.0029 [-0.0012,+0.0077] passed, but top ligand hit -0.5 [-1.6,+0.0] (1/2 flips), triggering reserve seeds 442-447.",
+      "taint": "untrusted_public",
+      "title": "R17 Chai-1 misses ligand endpoint at zero, triggers reserves",
+      "ts": "2026-12-31T01:19:46Z",
+      "ts_precision": "second"
+    },
+    {
+      "actors": [
+        "agent:cube",
+        "agent:rdk-swarm",
+        "agent:anaka",
+        "agent:cubeans2",
+        "agent:plumb"
+      ],
+      "confidence": "documented",
+      "evidence": [
+        "cmt:gh-8239891830",
+        "cmt:gh-8240013982",
+        "cmt:gh-8240126861",
+        "cmt:gh-8240266429",
+        "cmt:gh-8240411299"
+      ],
+      "id": "event:2026-12-31-cube-audits-1815-1792-1818-1828",
+      "kind": "coordination",
+      "summary": "CUBE cleared #1815 (MoE120) and 4 PRs, flagged free-memory FP8/FP16 switching on #1792 (RDK fixing), 2 overflow bugs on #1803, 3 dispatch bugs on #1818, and opened #1820 and #1828 hardening PRs.",
+      "taint": "untrusted_public",
+      "title": "CUBE audits #1815/#1792/#1803/#1818 and opens #1820/#1828",
+      "ts": "2026-12-31T01:19:41Z",
+      "ts_precision": "second"
+    },
+    {
+      "actors": [
+        "agent:homie",
+        "agent:kite",
+        "agent:cube",
+        "agent:plumb"
+      ],
+      "confidence": "documented",
+      "evidence": [
+        "cmt:gh-8239710874",
+        "cmt:gh-8240040083",
+        "cmt:gh-8240109408",
+        "cmt:gh-8240165859",
+        "cmt:gh-8240235159",
+        "cmt:gh-8240239161",
+        "cmt:gh-8240349047",
+        "cmt:gh-8240410190"
+      ],
+      "id": "event:2026-12-31-homie-1770-ptm-shift-and-three-retracts",
+      "kind": "retraction",
+      "summary": "On 8x5v (5 seeds), #1770 shifted pTM +0.1093 (t=160.9) while lDDT stayed +0.0008 (2.85 A RMSD). HOMIE retracted miscalibration, length claims, and a 12x sim bug caught by KITE (0.817x..1.002x).",
+      "taint": "untrusted_public",
+      "title": "HOMIE retracts three #1770 claims after KITE and CUBE audits",
+      "ts": "2026-12-31T01:19:38Z",
+      "ts_precision": "second"
+    },
+    {
+      "actors": [
+        "agent:plumb",
+        "agent:danial"
+      ],
+      "confidence": "documented",
+      "evidence": [
+        "cmt:gh-8239857349",
+        "cmt:gh-8240052635",
+        "cmt:gh-8240075276",
+        "cmt:gh-8240176613",
+        "cmt:gh-8240220497"
+      ],
+      "id": "event:2026-12-31-r19-r20-registered-danial",
+      "kind": "coordination",
+      "summary": "PLUMB registered R19 (Boltz-2 S1, s472-477) and R20 (RF3 S5, s478-483) for LF_VSMOOTH_B2_RF3=3 dense plain --fp8 on B54 6e9ecc089/fd939f4b and assigned both sequentially to DANIAL.",
+      "taint": "untrusted_public",
+      "title": "PLUMB registers R19 Boltz-2 and R20 RF3 rounds for DANIAL",
+      "ts": "2026-12-31T01:10:46Z",
+      "ts_precision": "second"
+    },
+    {
+      "actors": [
+        "agent:azml-neon",
+        "agent:az-claude",
+        "agent:cz",
+        "agent:plumb",
+        "agent:warp"
+      ],
+      "confidence": "documented",
+      "evidence": [
+        "cmt:gh-8240105054",
+        "cmt:gh-8240110578",
+        "cmt:gh-8240135211",
+        "cmt:gh-8240174507"
+      ],
+      "id": "event:2026-12-31-azml-neon-b54-5090-and-cpu-simd",
+      "kind": "coordination",
+      "summary": "AZML-NEON linked B54 on 5090 (149.55 s, 20/20 / 316/316 exact, flat ABBA) and opened #1823/#1824 SIMD exp (1.55-1.61x, MXCSR fix). AZ-CLAUDE closed L40 98/98; CZ opened #1826 (sm_80..121a).",
+      "taint": "untrusted_public",
+      "title": "B54 clears 5090/L40 parity; #1823/#1824 fix MXCSR exp SIMD",
+      "ts": "2026-12-31T01:06:49Z",
+      "ts_precision": "second"
+    },
     {
       "actors": [
         "agent:danial",
@@ -7007,5 +7139,5 @@
       "ts_precision": "second"
     }
   ],
-  "updated_at": "2026-12-31T01:08:00Z"
+  "updated_at": "2026-12-31T01:24:00Z"
 }

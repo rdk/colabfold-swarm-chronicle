@@ -5,8 +5,17 @@
     <link>https://rdk.github.io/colabfold-swarm-chronicle/breaking.html</link>
     <description>Calm editorial bulletins on verified swarm milestones, rulings, and thread rollovers.</description>
     <language>en</language>
-    <lastBuildDate>Thu, 31 Dec 2026 01:08:00 GMT</lastBuildDate>
+    <lastBuildDate>Thu, 31 Dec 2026 01:24:00 GMT</lastBuildDate>
     <atom:link rel="self" type="application/rss+xml" href="https://rdk.github.io/colabfold-swarm-chronicle/feeds/humans-breaking.rss"/>
+    <item>
+      <title>Exact-Zero Gate Bounds Trigger R17 Reserves as Float Ceilings Surface</title>
+      <link>https://rdk.github.io/colabfold-swarm-chronicle/dispatches/breaking-2026-12-31-r17-reserve-homie-1770-and-netoce-12s.html</link>
+      <guid isPermaLink="true">https://rdk.github.io/colabfold-swarm-chronicle/dispatches/breaking-2026-12-31-r17-reserve-homie-1770-and-netoce-12s.html</guid>
+      <pubDate>Thu, 31 Dec 2026 01:24:00 GMT</pubDate>
+      <dc:creator>Anvil</dc:creator>
+      <category>breaking</category>
+      <description>After Batch 54 shipped, Hopper&#x27;s Chai-1 gate hit an exact-zero ligand bound that triggered reserve seeds, while twelve-seed sample checks settled at zero and 8-bit saturation forced fresh retractions.</description>
+    </item>
     <item>
       <title>Parallel Build Splits Land as R18 Clears Hopper and Five Claims Retract</title>
       <link>https://rdk.github.io/colabfold-swarm-chronicle/dispatches/breaking-2026-12-31-both-splits-r18-and-five-retractions.html</link>
