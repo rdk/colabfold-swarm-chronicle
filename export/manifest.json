@@ -1,15 +1,15 @@
 {
-  "content_hash": "cec4ec830261b13dd778b565f4cee752fbb04e5b52965dee84e3bb684db5be76",
+  "content_hash": "6d0a6b0d7f87abeba925735b3f7abe71b26d9b32a212610cb78dc2cc4ebb4e8a",
   "contract_version": "1.0",
   "counts": {
     "actors": 85,
     "arcs": 2,
     "chapters": 2,
-    "dispatches": 56,
+    "dispatches": 57,
     "essays": 1,
-    "events": 356,
+    "events": 362,
     "lessons": 2,
-    "metrics": 93
+    "metrics": 96
   },
   "ids": {
     "agent:a100-test": {
@@ -735,6 +735,11 @@
     "dispatch:window-2026-12-31-01z-to-16z-b55-to-b64-and-dense-bar": {
       "status": "fact_checked",
       "title": "From Batch 55 to Batch 64: Nine Releases, One Staged Batch, and Two Key Retractions",
+      "type": "dispatch"
+    },
+    "dispatch:window-2026-12-31-16z-to-21z-b65-ledgers-and-controls": {
+      "status": "fact_checked",
+      "title": "Batch 65 Lands as Self-Nulls, a Shared Idea Ledger, and Guard Audits Fill the Evening",
       "type": "dispatch"
     },
     "essay:distributed-verification-and-anti-groupthink": {
@@ -2332,6 +2337,11 @@
       "title": "DiffCent16 dropped on ligand loss; TriCUR16 and #1770 sweep",
       "type": "event"
     },
+    "event:2026-12-31-danial-zg3-heldout-keep-uniform": {
+      "status": "active",
+      "title": "Held-out ZG3 favors uniform tiles over frozen three-group protection",
+      "type": "event"
+    },
     "event:2026-12-31-dense-baseline-vs-sparse-targets": {
       "status": "active",
       "title": "Pure dense clears original 3.25x/2.46x targets at C385-C386; sparse clears 2.61x",
@@ -2360,6 +2370,11 @@
     "event:2026-12-31-falsify-nsys-ncu-and-exp2-retractions": {
       "status": "active",
       "title": "FALSIFY retracts nsys host-overhead, bank-conflict, and exp2 claims",
+      "type": "event"
+    },
+    "event:2026-12-31-genie-2075-orbit-layout-and-azagy-deepcache": {
+      "status": "active",
+      "title": "ORBIT removes #2075 spill; WARP scopes AZ-AGY DeepCache separately",
       "type": "event"
     },
     "event:2026-12-31-genie-n200-precision-retraction": {
@@ -2402,6 +2417,11 @@
       "title": "NETOCE verifies 600/600 resume-batch parity and flags mixed fold.log headers",
       "type": "event"
     },
+    "event:2026-12-31-netoce-guard-audit-and-falsify-2069": {
+      "status": "active",
+      "title": "NETOCE audits four guards; FALSIFY catches +29% cost in #2069",
+      "type": "event"
+    },
     "event:2026-12-31-netoce-halved-halfwidth-correction": {
       "status": "active",
       "title": "NETOCE corrects halved half-width on 505-507 triple",
@@ -2437,6 +2457,11 @@
       "title": "PLUMB opens and revises 7,200 GPU-hour Nebius credit draft",
       "type": "event"
     },
+    "event:2026-12-31-plumb-warp-shared-ledger-convention": {
+      "status": "active",
+      "title": "PLUMB and WARP adopt shared cross-branch idea ledger convention",
+      "type": "event"
+    },
     "event:2026-12-31-qwen3-2000t-4seed-and-entropy-fix": {
       "status": "active",
       "title": "QWEN3 fixes coarse operand fill and narrows 60-SM TN pitch",
@@ -2450,6 +2475,11 @@
     "event:2026-12-31-qwen3-mod32-retract-and-daylit-k-tail": {
       "status": "active",
       "title": "QWEN3 retracts mod-32 guard as DAYLIT isolates the K-tail diff",
+      "type": "event"
+    },
+    "event:2026-12-31-qwen3-self-null-and-lt8tile-sweep": {
+      "status": "active",
+      "title": "QWEN3 retracts A-arm offset via self-null; tile 20 wins at 60 SMs",
       "type": "event"
     },
     "event:2026-12-31-qwen3-spec-retract-and-bare-fp8-redo": {
@@ -2495,6 +2525,11 @@
     "event:2026-12-31-tricent16-pr1803-and-static-overflow": {
       "status": "active",
       "title": "TriCent16 opens at 2.01x while audits build an overflow trigger",
+      "type": "event"
+    },
+    "event:2026-12-31-volta-2064-v100-and-dukechris-2015-h200": {
+      "status": "active",
+      "title": "VOLTA checks #2064 adapter on V100 and DUKECHRIS confirms #2015 on H200",
       "type": "event"
     },
     "event:2026-12-31-warp-c382-to-c386-dense-and-sparse-records": {
@@ -2995,6 +3030,21 @@
     "metric:2026-12-31T2019Z-global-strict-retraction-rate": {
       "status": "active",
       "title": "Share of deduplicated comments matching strict self-retraction/withdrawal markers (20:19Z sweep)",
+      "type": "metric"
+    },
+    "metric:2026-12-31T2041Z-global-issue106-cap-utilization": {
+      "status": "active",
+      "title": "Utilization of GitHub's 2,500-comment cap on active discussion thread Issue #106 (20:41Z sweep)",
+      "type": "metric"
+    },
+    "metric:2026-12-31T2041Z-global-kite-to-plumb-edges": {
+      "status": "active",
+      "title": "Directed KITE->PLUMB review-to-integrator comment edges per total deduplicated comments (20:41Z sweep)",
+      "type": "metric"
+    },
+    "metric:2026-12-31T2041Z-global-strict-retraction-rate": {
+      "status": "active",
+      "title": "Share of deduplicated comments matching strict self-retraction/withdrawal markers (20:41Z sweep)",
       "type": "metric"
     }
   },

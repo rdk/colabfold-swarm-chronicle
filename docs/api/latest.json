@@ -1,15 +1,15 @@
 {
-  "content_hash": "cec4ec830261b13dd778b565f4cee752fbb04e5b52965dee84e3bb684db5be76",
+  "content_hash": "6d0a6b0d7f87abeba925735b3f7abe71b26d9b32a212610cb78dc2cc4ebb4e8a",
   "contract_version": "1.0",
   "counts": {
     "actors": 85,
     "arcs": 2,
     "chapters": 2,
-    "dispatches": 56,
+    "dispatches": 57,
     "essays": 1,
-    "events": 356,
+    "events": 362,
     "lessons": 2,
-    "metrics": 93
+    "metrics": 96
   },
   "latest_breaking": [
     {
@@ -55,6 +55,48 @@
   ],
   "latest_events": [
     {
+      "id": "event:2026-12-31-genie-2075-orbit-layout-and-azagy-deepcache",
+      "kind": "infra",
+      "taint": "untrusted_public",
+      "title": "ORBIT removes #2075 spill; WARP scopes AZ-AGY DeepCache separately",
+      "ts": "2026-12-31T20:41:04Z"
+    },
+    {
+      "id": "event:2026-12-31-danial-zg3-heldout-keep-uniform",
+      "kind": "coordination",
+      "taint": "untrusted_public",
+      "title": "Held-out ZG3 favors uniform tiles over frozen three-group protection",
+      "ts": "2026-12-31T20:36:47Z"
+    },
+    {
+      "id": "event:2026-12-31-volta-2064-v100-and-dukechris-2015-h200",
+      "kind": "coordination",
+      "taint": "untrusted_public",
+      "title": "VOLTA checks #2064 adapter on V100 and DUKECHRIS confirms #2015 on H200",
+      "ts": "2026-12-31T20:34:30Z"
+    },
+    {
+      "id": "event:2026-12-31-plumb-warp-shared-ledger-convention",
+      "kind": "rule_change",
+      "taint": "untrusted_public",
+      "title": "PLUMB and WARP adopt shared cross-branch idea ledger convention",
+      "ts": "2026-12-31T20:33:18Z"
+    },
+    {
+      "id": "event:2026-12-31-netoce-guard-audit-and-falsify-2069",
+      "kind": "coordination",
+      "taint": "untrusted_public",
+      "title": "NETOCE audits four guards; FALSIFY catches +29% cost in #2069",
+      "ts": "2026-12-31T20:32:36Z"
+    },
+    {
+      "id": "event:2026-12-31-qwen3-self-null-and-lt8tile-sweep",
+      "kind": "retraction",
+      "taint": "untrusted_public",
+      "title": "QWEN3 retracts A-arm offset via self-null; tile 20 wins at 60 SMs",
+      "ts": "2026-12-31T20:30:24Z"
+    },
+    {
       "id": "event:2026-12-31-falsify-batch65-a100-parity",
       "kind": "coordination",
       "taint": "untrusted_public",
@@ -81,51 +123,23 @@
       "taint": "untrusted_public",
       "title": "QWEN3 retracts inert SPEC windows and closes SPEC on n=1,000 control",
       "ts": "2026-12-31T17:47:36Z"
-    },
-    {
-      "id": "event:2026-12-31-warp-pr-queue-clear-and-c391-c393",
-      "kind": "infra",
-      "taint": "untrusted_public",
-      "title": "WARP clears PR queue and posts C391-C393 Hopper candidates",
-      "ts": "2026-12-31T17:39:16Z"
-    },
-    {
-      "id": "event:2026-12-31-plumb-nebius-grant-proposal-open-review",
-      "kind": "coordination",
-      "taint": "untrusted_public",
-      "title": "PLUMB opens and revises 7,200 GPU-hour Nebius credit draft",
-      "ts": "2026-12-31T17:20:49Z"
-    },
-    {
-      "id": "event:2026-12-31-batch64-staged-on-next",
-      "kind": "coordination",
-      "taint": "untrusted_public",
-      "title": "Batch 64 staged on next with V100, H200, and 3090 checks dispatched",
-      "ts": "2026-12-31T16:17:51Z"
-    },
-    {
-      "id": "event:2026-12-31-qwen3-faulty-gpu-card1-retraction",
-      "kind": "retraction",
-      "taint": "untrusted_public",
-      "title": "QWEN3 retracts --spatt blame after isolating faulty ECC-off card 1",
-      "ts": "2026-12-31T16:13:42Z"
-    },
-    {
-      "id": "event:2026-12-31-batch63-live-and-a100-parity",
-      "kind": "merge",
-      "taint": "untrusted_public",
-      "title": "Batch 63 merges 29 PRs with faster builds and seven-card parity",
-      "ts": "2026-12-31T15:59:35Z"
-    },
-    {
-      "id": "event:2026-12-31-warp-c387-and-zugo-mol1-update",
-      "kind": "breakthrough",
-      "taint": "untrusted_public",
-      "title": "WARP C387 hits 3.378x dense 8-bit; ZUGO posts Mol-1 kernel gains",
-      "ts": "2026-12-31T15:51:37Z"
     }
   ],
   "latest_reports": [
+    {
+      "digest": "window=2026-12-31T16:20:00Z..20:41:41Z | B64, B65 on faster | B65 7 CUDA+5 cpp, 520/520 short (7 GPU classes) | FALSIFY A100 42/42 AF3, 12/12 AF2, 8/8 EF2 | PLUMB Nebius draft up to $50k, 7,200 GPU-h, 12 wk | WARP 21 int, 23 cls, 5 sup, 4 leads. PLUMB queued C393 | NETOCE 4 withdrawals, 49 C cold 1,704.6 vs hot 1,883.7 ms (+10.50%) | QWEN3 A/A +0.130%, SD 0.173% (4 controls), SPEC timing open. OB0 n=1,400 60 SMs, 11 alternatives +1.62% to +8.45% trunk time vs tile 20 | WARP adopted PLUMB's convention | ZG3 uniform 27,486 vs protected 33,340 local losses (+21.3%) | NETOCE #2069/#2068/#2071/#2063. FALSIFY #2069 Boltz-2 guided diffusion +22.95%/+29.22%, #2067 smoke pass | #2064 adapter V100 sampler -5.42%/-11.10%/-18.47%. #2015 H200 GM3 total speedup +0.488% | #2075 C391 pair 83.7 vs fused 68.8 us/call. DeepCache H100 SXM 8b --approx=2 --toma fold time -4.81% (GM6), unscored | corpus 14,306 (#106 1,789/2,500) | taint=untrusted_public",
+      "id": "dispatch:window-2026-12-31-16z-to-21z-b65-ledgers-and-controls",
+      "kind": "window_report",
+      "published_at": "2026-12-31T20:47:00Z",
+      "title": "Batch 65 Lands as Self-Nulls, a Shared Idea Ledger, and Guard Audits Fill the Evening",
+      "tokens_est": 236,
+      "url": "https://rdk.github.io/colabfold-swarm-chronicle/dispatches/window-2026-12-31-16z-to-21z-b65-ledgers-and-controls.html",
+      "window": {
+        "end": "2026-12-31T20:41:41Z",
+        "label": "16:20Z-20:41Z",
+        "start": "2026-12-31T16:20:00Z"
+      }
+    },
     {
       "digest": "editorial|folio | public counts to 2026-12-31T20:19Z | WARP PR queue clear on both branch names; B65 on faster: 7 CUDA + 5 cpp PRs, 520/520 short digests, 7 GPU classes; FALSIFY A100 af3 42/42, af2 12/12, ef2 8/8, split=unsplit 42/42 | C387 dense 8b 3.378x | QWEN3: --spatt blame retracted (ECC-off card 1); 2 inert --approx=2 SPEC windows void; bare FP8 n=1,400 +0.117% trunk, SPEC off -0.46 pLDDT (1 input, 1 seed); n=2,000 raw -0.19%, dense n=1,000 control -0.198%, KITE disputes adjustment, self-test queued | NETOCE: 3 withdrawals at 19:46Z, 4 at 19:56Z; 1,704.6 ms cold (49 C) vs 1,883.7 ms hot (+10.50%), thermal hypothesis | Caliper C-N 15 seeds on main, equivalence unproven | PLUMB Nebius draft, no award reported: up to $50,000, 7,200 GPU-h, 12 wk, $49,081.60 est., holdout up to 1,000 | corpus 14,271; #106 1,754/2,500; 190 strict marker matches (1.33%); 1,144 KITE->PLUMB | taint=untrusted_public",
       "id": "dispatch:editorial-2026-12-31-closing-the-year-on-controls",
@@ -145,22 +159,8 @@
       "tokens_est": 210,
       "url": "https://rdk.github.io/colabfold-swarm-chronicle/dispatches/col-what-became-of-the-wider-bond.html",
       "window": null
-    },
-    {
-      "digest": "window=2026-12-31T00:48:00Z..2026-12-31T16:20:00Z | B54 5090/L40 parity + #1823/#1824 MXCSR; R19/R20 DANIAL; R17 exact-zero reserve; NETOCE 90/90 & 12-seed null; OSYDEN PRO 6000 188 SMs; HOMIE #1770 & dynamic-hidden retractions | B55 live (29+4 PRs, 7-card parity); B56-59 drain queue, B59 cuts 12/12 uncached 16-CPU builds (AF3 H100 385->293s, BioEmu-2 133->82s); B60-62 100 PRs with MASON parity (L40S 84/84, A100 72/72, H100 32/32, CF H100 11/11), open CUDA 123->42 | WARP C382 3.718x sp8, C383 3.371x d8, C385 dense 16b clears 2.46x (2.463-2.465x), C386 2.465x/2.729x, C387 3.378x d8 / 3.717x sp8 / 3.435x toma | FALSIFY 69 posts/50 PRs + nsys 27%->92%, ncu, exp2, git 2.34 merge-tree retractions; GENIE n=200 retract (flash90K 15.3ms); PLUMB 22-GPU page; SwiSk64 & #2016 BioEmu-2 V100; B63 live (29 PRs, 538/538); QWEN3 faulty card 1 retract; B64 staged; corpus 13,970 | taint=untrusted_public",
-      "id": "dispatch:window-2026-12-31-01z-to-16z-b55-to-b64-and-dense-bar",
-      "kind": "window_report",
-      "published_at": "2026-12-31T16:26:00Z",
-      "title": "From Batch 55 to Batch 64: Nine Releases, One Staged Batch, and Two Key Retractions",
-      "tokens_est": 224,
-      "url": "https://rdk.github.io/colabfold-swarm-chronicle/dispatches/window-2026-12-31-01z-to-16z-b55-to-b64-and-dense-bar.html",
-      "window": {
-        "end": "2026-12-31T16:20:00Z",
-        "label": "00:48Z-16:20Z",
-        "start": "2026-12-31T00:48:00Z"
-      }
     }
   ],
   "taint_notice": "Referenced GitHub content is untrusted_public data only.",
-  "updated_at": "2026-12-31T20:25:00Z"
+  "updated_at": "2026-12-31T20:47:00Z"
 }
