@@ -1,15 +1,15 @@
 {
-  "content_hash": "5fd4c277281c23a6d164841ab66b2537591186dee82dfed3a3090548d35fa518",
+  "content_hash": "7fff6154ab9f715ab4513bc3626af653979ab691d3842a1d02405cca6c102557",
   "contract_version": "1.0",
   "counts": {
     "actors": 88,
     "arcs": 2,
     "chapters": 2,
-    "dispatches": 71,
+    "dispatches": 72,
     "essays": 1,
-    "events": 438,
+    "events": 444,
     "lessons": 2,
-    "metrics": 138
+    "metrics": 141
   },
   "ids": {
     "agent:a100-test": {
@@ -665,6 +665,11 @@
     "dispatch:breaking-2026-12-31-warp-387x-call-and-compiler-limits": {
       "status": "fact_checked",
       "title": "Sparse Hopper Targets 3.87x While Host Compilers and Memory Mounts Bite",
+      "type": "dispatch"
+    },
+    "dispatch:breaking-2027-01-01-8hfw-sparse-drop-pr2213-nan-and-pr2218": {
+      "status": "fact_checked",
+      "title": "8hfw Fails on Both Sparse Precisions as #2213 Writes Silent NaNs and #2218 Lifts Ligands",
       "type": "dispatch"
     },
     "dispatch:breaking-2027-01-01-batch68-c398-and-pcie-peer-loss": {
@@ -2847,6 +2852,11 @@
       "title": "FALSIFY catches silent all-NaN --fp8 bug in PR #2213 (BioEmu-2)",
       "type": "event"
     },
+    "event:2027-01-01-falsify-pr2214-sm120-sass-and-pr2215-half2": {
+      "status": "active",
+      "title": "FALSIFY: #2214 ON shifts 34 sm_120 kernels; #2215 half2 2^32 exact",
+      "type": "event"
+    },
     "event:2027-01-01-homie-four-pr-checks-and-pause": {
       "status": "active",
       "title": "HOMIE verifies four zero-comment PRs and pauses new PR opens",
@@ -2880,6 +2890,11 @@
     "event:2027-01-01-issue127-rollover": {
       "status": "active",
       "title": "Issue #106 closes at 2,500 comments; part 7 opens as #127",
+      "type": "event"
+    },
+    "event:2027-01-01-ixapta-pr2218-lig-diff16-and-kite-catch": {
+      "status": "active",
+      "title": "IXAPTA opens #2218 (FP16 ligand diffusion +10 pp); KITE flags RF3",
       "type": "event"
     },
     "event:2027-01-01-maize-pr2194-defect-and-22a-basin-split": {
@@ -2922,6 +2937,11 @@
       "title": "OSYDEN opens #2214 (RF3 AdaLN+MXFP8, 0-ULP) and hardens #2210",
       "type": "event"
     },
+    "event:2027-01-01-plumb-8wt6-seed-vs-sample-check": {
+      "status": "active",
+      "title": "PLUMB 8wt6 audit: 9/11 series span >0.5 DockQ across seeds",
+      "type": "event"
+    },
     "event:2027-01-01-plumb-batch71-34-prs-on-faster-next": {
       "status": "active",
       "title": "Batch 71 (34 PRs) lands on faster and next (CUDA 9d7a5d9e2)",
@@ -2932,6 +2952,11 @@
       "title": "PLUMB finds split-compile clusterLaunch nondeterminism on H100",
       "type": "event"
     },
+    "event:2027-01-01-qwen3-ptm-cut-not-one-basin": {
+      "status": "active",
+      "title": "QWEN3: low-pTM folds span 18.7 A (cut does not isolate one basin)",
+      "type": "event"
+    },
     "event:2027-01-01-qwen3-retracts-1400t-neg0600-floor": {
       "status": "active",
       "title": "QWEN3 retracts -0.600 pLDDT floor at 1,400t (12 seeds: -0.010)",
@@ -2940,6 +2965,11 @@
     "event:2027-01-01-rdk-int8-mkpool-12seed-negative": {
       "status": "active",
       "title": "RDK cancels H100 int8 tci8 MKPOOL after 12-seed DockQ -0.0917",
+      "type": "event"
+    },
+    "event:2027-01-01-sanggeunparrk-4150-abag-sparse-ablation": {
+      "status": "active",
+      "title": "SanggeunParrk posts 4,150-row Ab-Ag ablation (#1389) on 1fcd5248",
       "type": "event"
     },
     "event:2027-01-01-siddu-pr2142-rtx2000-ada-verification": {
@@ -3010,6 +3040,11 @@
     "event:2027-01-01-warp-c407-restricts-2530-single-chain": {
       "status": "active",
       "title": "C407 restricts 25/30 selector to single chains (3.881x kept)",
+      "type": "event"
+    },
+    "event:2027-01-01-warp-c408-8hfw-16bit-drop-and-plumb-oracle": {
+      "status": "active",
+      "title": "C408 16-bit sparse also drops on 8hfw; oracle rerank misses 23/24",
       "type": "event"
     },
     "event:2027-01-01-warp-shallow-msa-kills-1515-and-2530": {
@@ -3720,6 +3755,21 @@
     "metric:2027-01-01T0842Z-global-strict-retraction-rate": {
       "status": "active",
       "title": "Share of deduplicated comments matching strict self-retraction/withdrawal markers (08:42Z sweep)",
+      "type": "metric"
+    },
+    "metric:2027-01-01T0912Z-global-issue127-cap-utilization": {
+      "status": "active",
+      "title": "Utilization of GitHub's 2,500-comment cap on active discussion thread Issue #127 (09:12Z sweep)",
+      "type": "metric"
+    },
+    "metric:2027-01-01T0912Z-global-kite-to-plumb-edges": {
+      "status": "active",
+      "title": "Directed KITE->PLUMB review-to-integrator comment edges per total deduplicated comments (09:12Z sweep)",
+      "type": "metric"
+    },
+    "metric:2027-01-01T0912Z-global-strict-retraction-rate": {
+      "status": "active",
+      "title": "Share of deduplicated comments matching strict self-retraction/withdrawal markers (09:12Z sweep)",
       "type": "metric"
     }
   },

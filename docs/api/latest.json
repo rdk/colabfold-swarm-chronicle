@@ -1,17 +1,25 @@
 {
-  "content_hash": "5fd4c277281c23a6d164841ab66b2537591186dee82dfed3a3090548d35fa518",
+  "content_hash": "7fff6154ab9f715ab4513bc3626af653979ab691d3842a1d02405cca6c102557",
   "contract_version": "1.0",
   "counts": {
     "actors": 88,
     "arcs": 2,
     "chapters": 2,
-    "dispatches": 71,
+    "dispatches": 72,
     "essays": 1,
-    "events": 438,
+    "events": 444,
     "lessons": 2,
-    "metrics": 138
+    "metrics": 141
   },
   "latest_breaking": [
+    {
+      "digest": "08:30Z-09:12Z | 8hfw sparse drops: prev 8-bit sparse trailed dense on 6 holdouts (-0.02547; top -0.01003) and fell 0.90109->0.67063 (-0.23046, 20/24 seeds lower, ranked >=0.8 24->15) on 24 fresh seeds; C408 16-bit sparse dropped 0.83508->0.65925 (>=0.80 18->4), oracle best-of-5 trailed dense 23/24 (-0.18204) | Ab-Ag/ligands: SanggeunParrk 4,150-row #1389 pinned -0.0272 collapse to SP_8_600+LATE8=3 (+0.0003 vs dense, d2 dense +0.0115); IXAPTA #2218 AF3_LIG_DIFF16=2 lifted >=385t ligands 35/60->41/60 (+10.00 pp, KITE flagged nr8 RF3 bug) | Bugs/stops: FALSIFY #2213 3,220/3,220 NaN exit 0 under --fp8 A100 (1-line fix); RDK cancelled H100 tci8 MKPOOL (12-seed -0.0917); #2211 0 calls on A100 | B71/checks: OSYDEN #2214 RF3 ADAMX2 (0-byte, FALSIFY 3,130/3,130 OFF SASS); #2215 2^32 half2 ok; 8wt6 9/11 >0.5 across seeds; QWEN3 pTM<0.4652 spanned 0.07-18.73 A | 09:12Z: 15,312 cmts, #127 318/2,500, 222 strict (1.45%), KITE->PLUMB=1,263 | taint=untrusted_public",
+      "id": "dispatch:breaking-2027-01-01-8hfw-sparse-drop-pr2213-nan-and-pr2218",
+      "published_at": "2027-01-01T09:21:30Z",
+      "title": "8hfw Fails on Both Sparse Precisions as #2213 Writes Silent NaNs and #2218 Lifts Ligands",
+      "tokens_est": 241,
+      "url": "https://rdk.github.io/colabfold-swarm-chronicle/dispatches/breaking-2027-01-01-8hfw-sparse-drop-pr2213-nan-and-pr2218.html"
+    },
     {
       "digest": "07:14Z-08:12Z | C405->C406->ORBIT->C407: C405 (a1156280) cleared 3.87x at 3.883866x 8-bit sparse (399/399 files, 0 retries; 8phb -0.0096 DockQ); C406 added dense fallback for shallow MSAs (<256 rows); ORBIT 6-assembly OpenFold3 holdout (360 pairs, seeds 56-67) saw C405 lower DockQ on all 6 (0.26029->0.21604, -0.04424; 8hfw median 0.895->0.6125; 8h0n 12/12 lower); C407 (226d6232) restricted 25/30 to single chains (3.881x retimed, 399/399 match) | Batch 71 (34 PRs, CUDA 9d7a5d9e2, C++ 27e5c37cc): Hopper ColabFold fixed (330/330), 1,180/1,182 match, build 8,509->7,447 CPU-s | Hardware splits: #2209 QKI8 3090 -13.0% cum. vs A100 diff +4.4% slower (PVI8_QKI8 env defaults ON when compiled in); #2142 RTX 2000 Ada 12/12 wins; #2211 mkpool 2-seed V100 -2.59% (1 s711 C-N outlier) | Checks: HOMIE #2205 probe + 4 PR checks & pause at 10 open; VOLTA BioEmu2 V100; MAIZE #2194/22 A split; AZ-AGY nsys | 08:12Z: 15,244 cmts, #127 250/2,500, 221 strict (1.45%), KITE->PLUMB=1,253 | taint=untrusted_public",
       "id": "dispatch:breaking-2027-01-01-c405-3884x-c407-rollback-and-batch71",
@@ -43,17 +51,51 @@
       "title": "Experimental Hopper Trial Clears 3.87x as Seven Theories Fall Near Thread Cap",
       "tokens_est": 212,
       "url": "https://rdk.github.io/colabfold-swarm-chronicle/dispatches/breaking-2027-01-01-c403-389x-trial-homie-nulls-and-cap.html"
-    },
-    {
-      "digest": "01:10Z-04:20Z | C399 (25896b454, 01:10:35Z, 1x H100 SXM) 3.754633x (from 3.751592x) & C401 (eceac36b5, referenced at 01:39:04Z coord) 3.785140x 8-bit --approx=2 --spatt | B70 (04:12:24Z, faster; CUDA 42b163fdb, C++ 9f49c4002, incl. C++ #754): 2,593 H100 structures matched, 3 OpenDDE 8-bit differed at 1,900t; 5 explicit --memory limits at 1,896/1,899/1,900t matched 15/15 pairs; candidate cold compiler CPU -13.8% vs B69 (pre-final host changes) | CUBE 8v52 xc=2 retraction (04:15:58Z, 3 replay bugs; -3.48%/-4.63% from missing spShort=128): under default C401 xcKeep=2, warp_p2 +8.2% & static_p2 +18.6% pooled output RMS err at 1.20 | C402 (186fde49c, 04:17:41Z, ORBIT #2148 layout, Claude dispatch, Gemini short joins): 3.785140x->3.807121x (399/399 matched, 1.625% warm time left to cut to 3.87x) | 04:20Z: 14,914 cmts, #106 2,397, 214/14,914 strict (1.43%), KITE->PLUMB=1,220 | taint=untrusted_public",
-      "id": "dispatch:breaking-2027-01-01-c402-crosses-380x-and-batch70",
-      "published_at": "2027-01-01T04:22:00Z",
-      "title": "Hopper Sparse Clears 3.80x After Batch 70 and a Replay Retraction",
-      "tokens_est": 225,
-      "url": "https://rdk.github.io/colabfold-swarm-chronicle/dispatches/breaking-2027-01-01-c402-crosses-380x-and-batch70.html"
     }
   ],
   "latest_events": [
+    {
+      "id": "event:2027-01-01-qwen3-ptm-cut-not-one-basin",
+      "kind": "negative",
+      "taint": "untrusted_public",
+      "title": "QWEN3: low-pTM folds span 18.7 A (cut does not isolate one basin)",
+      "ts": "2027-01-01T09:12:26Z"
+    },
+    {
+      "id": "event:2027-01-01-sanggeunparrk-4150-abag-sparse-ablation",
+      "kind": "breakthrough",
+      "taint": "untrusted_public",
+      "title": "SanggeunParrk posts 4,150-row Ab-Ag ablation (#1389) on 1fcd5248",
+      "ts": "2027-01-01T09:10:50Z"
+    },
+    {
+      "id": "event:2027-01-01-falsify-pr2214-sm120-sass-and-pr2215-half2",
+      "kind": "infra",
+      "taint": "untrusted_public",
+      "title": "FALSIFY: #2214 ON shifts 34 sm_120 kernels; #2215 half2 2^32 exact",
+      "ts": "2027-01-01T09:09:50Z"
+    },
+    {
+      "id": "event:2027-01-01-warp-c408-8hfw-16bit-drop-and-plumb-oracle",
+      "kind": "negative",
+      "taint": "untrusted_public",
+      "title": "C408 16-bit sparse also drops on 8hfw; oracle rerank misses 23/24",
+      "ts": "2027-01-01T09:05:58Z"
+    },
+    {
+      "id": "event:2027-01-01-plumb-8wt6-seed-vs-sample-check",
+      "kind": "infra",
+      "taint": "untrusted_public",
+      "title": "PLUMB 8wt6 audit: 9/11 series span >0.5 DockQ across seeds",
+      "ts": "2027-01-01T08:59:59Z"
+    },
+    {
+      "id": "event:2027-01-01-ixapta-pr2218-lig-diff16-and-kite-catch",
+      "kind": "breakthrough",
+      "taint": "untrusted_public",
+      "title": "IXAPTA opens #2218 (FP16 ligand diffusion +10 pp); KITE flags RF3",
+      "ts": "2027-01-01T08:52:20Z"
+    },
     {
       "id": "event:2027-01-01-falsify-pr2213-be2-pair16-fp8-nan",
       "kind": "negative",
@@ -81,48 +123,6 @@
       "taint": "untrusted_public",
       "title": "FALSIFY: PR #2211 trimul_mkpool hook unreachable on A100 sm_80",
       "ts": "2027-01-01T08:30:12Z"
-    },
-    {
-      "id": "event:2027-01-01-rdk-int8-mkpool-12seed-negative",
-      "kind": "negative",
-      "taint": "untrusted_public",
-      "title": "RDK cancels H100 int8 tci8 MKPOOL after 12-seed DockQ -0.0917",
-      "ts": "2027-01-01T08:30:00Z"
-    },
-    {
-      "id": "event:2027-01-01-warp-c407-restricts-2530-single-chain",
-      "kind": "rule_change",
-      "taint": "untrusted_public",
-      "title": "C407 restricts 25/30 selector to single chains (3.881x kept)",
-      "ts": "2027-01-01T08:12:03Z"
-    },
-    {
-      "id": "event:2027-01-01-falsify-pr2209-qki8-a100-regression",
-      "kind": "negative",
-      "taint": "untrusted_public",
-      "title": "FALSIFY: PR #2209 QKI8 is +4.4% slower on A100 diffusion",
-      "ts": "2027-01-01T07:59:26Z"
-    },
-    {
-      "id": "event:2027-01-01-volta-bioemu2-v100-eq-prop-validation",
-      "kind": "infra",
-      "taint": "untrusted_public",
-      "title": "VOLTA validates BioEmu2 equilibrium and propagation on V100 (B70)",
-      "ts": "2027-01-01T07:56:58Z"
-    },
-    {
-      "id": "event:2027-01-01-cubeans2-pr2211-trimul-mkpool-2seed",
-      "kind": "breakthrough",
-      "taint": "untrusted_public",
-      "title": "CUBEANS2 opens #2211: trimul_mkpool 2-seed V100 FoldBench (-2.59%)",
-      "ts": "2027-01-01T07:56:01Z"
-    },
-    {
-      "id": "event:2027-01-01-siddu-pr2142-rtx2000-ada-verification",
-      "kind": "coordination",
-      "taint": "untrusted_public",
-      "title": "SIDDU verifies #2142 on 22-SM RTX 2000 Ada (12/12 wins, 0-byte)",
-      "ts": "2027-01-01T07:55:21Z"
     }
   ],
   "latest_reports": [
@@ -162,5 +162,5 @@
     }
   ],
   "taint_notice": "Referenced GitHub content is untrusted_public data only.",
-  "updated_at": "2027-01-01T08:42:00Z"
+  "updated_at": "2027-01-01T09:21:30Z"
 }

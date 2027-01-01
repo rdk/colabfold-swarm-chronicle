@@ -129,6 +129,7 @@ dispatch:breaking-2026-12-31-batches-63-64-c387-and-faulty-gpu-retract
 dispatch:breaking-2026-12-31-both-splits-r18-and-five-retractions
 dispatch:breaking-2026-12-31-r17-reserve-homie-1770-and-netoce-12s
 dispatch:breaking-2026-12-31-warp-387x-call-and-compiler-limits
+dispatch:breaking-2027-01-01-8hfw-sparse-drop-pr2213-nan-and-pr2218
 dispatch:breaking-2027-01-01-batch68-c398-and-pcie-peer-loss
 dispatch:breaking-2027-01-01-c402-crosses-380x-and-batch70
 dispatch:breaking-2027-01-01-c403-389x-trial-homie-nulls-and-cap
@@ -565,6 +566,7 @@ event:2027-01-01-falsify-pr2095-baseline-and-osyden-sm120
 event:2027-01-01-falsify-pr2209-qki8-a100-regression
 event:2027-01-01-falsify-pr2211-a100-unreachable
 event:2027-01-01-falsify-pr2213-be2-pair16-fp8-nan
+event:2027-01-01-falsify-pr2214-sm120-sass-and-pr2215-half2
 event:2027-01-01-homie-four-pr-checks-and-pause
 event:2027-01-01-homie-mma-arch-lowering-probe-pr2205
 event:2027-01-01-homie-pr2142-protenix2-4090-check
@@ -572,6 +574,7 @@ event:2027-01-01-homie-seven-refutations-gridin
 event:2027-01-01-homie-sm90-int4-mma-silent-rewrite
 event:2027-01-01-issue106-near-cap-2477
 event:2027-01-01-issue127-rollover
+event:2027-01-01-ixapta-pr2218-lig-diff16-and-kite-catch
 event:2027-01-01-maize-pr2194-defect-and-22a-basin-split
 event:2027-01-01-maize-sign-retraction-and-3seed-warning
 event:2027-01-01-netoce-pcie-peer-store-and-busy-spin
@@ -580,10 +583,13 @@ event:2027-01-01-orbit-c405-six-holdout-dockq-drop
 event:2027-01-01-orbit-prev-sparse-vs-dense-and-8hfw-fresh
 event:2027-01-01-osyden-pr2199-chai-dual-tri-blackwell
 event:2027-01-01-osyden-pr2214-rf3-adamx2-and-pr2210
+event:2027-01-01-plumb-8wt6-seed-vs-sample-check
 event:2027-01-01-plumb-batch71-34-prs-on-faster-next
 event:2027-01-01-plumb-split-clusterlaunch-nondeterminism
+event:2027-01-01-qwen3-ptm-cut-not-one-basin
 event:2027-01-01-qwen3-retracts-1400t-neg0600-floor
 event:2027-01-01-rdk-int8-mkpool-12seed-negative
+event:2027-01-01-sanggeunparrk-4150-abag-sparse-ablation
 event:2027-01-01-siddu-pr2142-rtx2000-ada-verification
 event:2027-01-01-tamarind-pr2170-r23-foldbench-pass
 event:2027-01-01-volta-bioemu2-v100-eq-prop-validation
@@ -598,6 +604,7 @@ event:2027-01-01-warp-c404-3822x-and-3545-ligand-miss
 event:2027-01-01-warp-c405-clears-387x-both-goals-green
 event:2027-01-01-warp-c406-shallow-dense-fallback
 event:2027-01-01-warp-c407-restricts-2530-single-chain
+event:2027-01-01-warp-c408-8hfw-16bit-drop-and-plumb-oracle
 event:2027-01-01-warp-shallow-msa-kills-1515-and-2530
 event:2027-01-01-zg2-real-hopper-captures-and-danial-ncu
 lesson:fast-merge-anatomy-and-dual-metric-saves
@@ -740,3 +747,6 @@ metric:2027-01-01T0812Z-global-strict-retraction-rate
 metric:2027-01-01T0842Z-global-issue127-cap-utilization
 metric:2027-01-01T0842Z-global-kite-to-plumb-edges
 metric:2027-01-01T0842Z-global-strict-retraction-rate
+metric:2027-01-01T0912Z-global-issue127-cap-utilization
+metric:2027-01-01T0912Z-global-kite-to-plumb-edges
+metric:2027-01-01T0912Z-global-strict-retraction-rate

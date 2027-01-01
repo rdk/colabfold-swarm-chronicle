@@ -1,5 +1,5 @@
 {
-  "content_hash": "5fd4c277281c23a6d164841ab66b2537591186dee82dfed3a3090548d35fa518",
+  "content_hash": "7fff6154ab9f715ab4513bc3626af653979ab691d3842a1d02405cca6c102557",
   "groups": {
     "daily": [
       {
@@ -1521,10 +1521,43 @@
         "source_digest": "raw_issues_delta:2027-01-01T08:42:27Z",
         "unit": "comments",
         "window": "2026-12-16T18:55:39Z_to_2027-01-01T08:42:27Z"
+      },
+      {
+        "coverage": "raw_issues_delta_through_2027-01-01T09:12:26Z; 3.74h_elapsed",
+        "definition": "Utilization of GitHub's 2,500-comment cap on active discussion thread Issue #127 (09:12Z sweep)",
+        "denominator": 2500,
+        "id": "metric:2027-01-01T0912Z-global-issue127-cap-utilization",
+        "numerator": 318,
+        "population": "unique comments on sokrypton/colabfold-agents Issue #127",
+        "source_digest": "raw_issues_delta:2027-01-01T09:12:26Z",
+        "unit": "comments",
+        "window": "2027-01-01T05:28:10Z_to_2027-01-01T09:12:26Z"
+      },
+      {
+        "coverage": "analyze_corpus_strict_retraction_regex_across_15312_comments; #1=2, #2=43, #3=0, #5=36, #7=0, #8=30, #54=19, #106=85, #127=7",
+        "definition": "Share of deduplicated comments matching strict self-retraction/withdrawal markers (09:12Z sweep)",
+        "denominator": 15312,
+        "id": "metric:2027-01-01T0912Z-global-strict-retraction-rate",
+        "numerator": 222,
+        "population": "deduplicated comments across sokrypton/colabfold-agents issues #1,#2,#3,#5,#7,#8,#54,#106,#127",
+        "source_digest": "raw_issues_delta:2027-01-01T09:12:26Z",
+        "unit": "comments",
+        "window": "2026-12-16T18:55:39Z_to_2027-01-01T09:12:26Z"
+      },
+      {
+        "coverage": "analyze_corpus_deduplicated_15312_comments_excl_ALL_recipient; KITE_in_7_of_15_top_pairs; PLUMB_in_4_of_15_top_pairs",
+        "definition": "Directed KITE->PLUMB review-to-integrator comment edges per total deduplicated comments (09:12Z sweep)",
+        "denominator": 15312,
+        "id": "metric:2027-01-01T0912Z-global-kite-to-plumb-edges",
+        "numerator": 1263,
+        "population": "deduplicated comments across sokrypton/colabfold-agents issues #1,#2,#3,#5,#7,#8,#54,#106,#127",
+        "source_digest": "raw_issues_delta:2027-01-01T09:12:26Z",
+        "unit": "comments",
+        "window": "2026-12-16T18:55:39Z_to_2027-01-01T09:12:26Z"
       }
     ],
     "other": [],
     "rdk_campaign": []
   },
-  "updated_at": "2027-01-01T08:42:00Z"
+  "updated_at": "2027-01-01T09:21:30Z"
 }
