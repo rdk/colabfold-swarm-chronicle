@@ -129,6 +129,7 @@ dispatch:breaking-2026-12-31-batches-63-64-c387-and-faulty-gpu-retract
 dispatch:breaking-2026-12-31-both-splits-r18-and-five-retractions
 dispatch:breaking-2026-12-31-r17-reserve-homie-1770-and-netoce-12s
 dispatch:breaking-2026-12-31-warp-387x-call-and-compiler-limits
+dispatch:breaking-2027-01-01-4000-commits-c409-tile-omissions-and-volta-exact
 dispatch:breaking-2027-01-01-8hfw-sparse-drop-pr2213-nan-and-pr2218
 dispatch:breaking-2027-01-01-batch68-c398-and-pcie-peer-loss
 dispatch:breaking-2027-01-01-c402-crosses-380x-and-batch70

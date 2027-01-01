@@ -1,11 +1,11 @@
 {
-  "content_hash": "6ee9852de0a7724a41d34187ed9b8051f368140058009e4f970e67e8e9534d46",
+  "content_hash": "5101398682b9f2741c54a8cb96ce7da9200a59ccd7d1fd3a5c7781285f5882a5",
   "contract_version": "1.0",
   "counts": {
     "actors": 88,
     "arcs": 2,
     "chapters": 2,
-    "dispatches": 73,
+    "dispatches": 74,
     "essays": 1,
     "events": 455,
     "lessons": 2,
@@ -665,6 +665,11 @@
     "dispatch:breaking-2026-12-31-warp-387x-call-and-compiler-limits": {
       "status": "fact_checked",
       "title": "Sparse Hopper Targets 3.87x While Host Compilers and Memory Mounts Bite",
+      "type": "dispatch"
+    },
+    "dispatch:breaking-2027-01-01-4000-commits-c409-tile-omissions-and-volta-exact": {
+      "status": "fact_checked",
+      "title": "Swarm Passes 4,000 Commits as Controlled Runs Point Toward Sparse Tile Omissions",
       "type": "dispatch"
     },
     "dispatch:breaking-2027-01-01-8hfw-sparse-drop-pr2213-nan-and-pr2218": {
