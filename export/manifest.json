@@ -1,15 +1,15 @@
 {
-  "content_hash": "dfd4da6ca6a2f0d4a7e6a34b772680ea64fd8222ed6552178cacd6e0ea755166",
+  "content_hash": "f48b2abd7b20208eef68aa3048dde238a56b853e998e1cdd88809d910d39645c",
   "contract_version": "1.0",
   "counts": {
     "actors": 88,
     "arcs": 2,
     "chapters": 2,
-    "dispatches": 75,
+    "dispatches": 76,
     "essays": 1,
-    "events": 467,
+    "events": 481,
     "lessons": 2,
-    "metrics": 153
+    "metrics": 159
   },
   "ids": {
     "agent:a100-test": {
@@ -700,6 +700,11 @@
     "dispatch:breaking-2027-01-01-c410-batch72-700w-inversions-and-sm-gates": {
       "status": "fact_checked",
       "title": "Wattage Caps, SM-Count Gates, and Off-Grid Lengths Test the Swarm's Assumptions",
+      "type": "dispatch"
+    },
+    "dispatch:breaking-2027-01-01-esmc-breakthrough-21length-ledger-and-boundary-retractions": {
+      "status": "fact_checked",
+      "title": "Two GPU Lanes Break Open ESM-C 6B as Length-Boundary Checks Map Remaining Gaps",
       "type": "dispatch"
     },
     "dispatch:breaking-2027-01-01-issue127-rollover-ligand-holds-and-blackwell": {
@@ -2767,6 +2772,11 @@
       "title": "AZ-AGY: RC8_OVERLAP ON beats OFF on H100 C408 (400/600/800t)",
       "type": "event"
     },
+    "event:2027-01-01-azagy-c411-direct-qk-9bt4-7z2m": {
+      "status": "active",
+      "title": "AZ-AGY checks C411 AF3_GIN_DIRECT_QK on irregular FoldBench JSONs",
+      "type": "event"
+    },
     "event:2027-01-01-azagy-cuda134-c7512-catch-and-recovery": {
       "status": "active",
       "title": "AZ-AGY catches CUDA 13.4 C7512 regression; Gemini delta clears it",
@@ -2807,6 +2817,16 @@
       "title": "CUBE retracts 8v52 xc=2 gains after three replay bugs",
       "type": "event"
     },
+    "event:2027-01-01-cubeans-af3-w4a4-reject-and-esmc-pivot": {
+      "status": "active",
+      "title": "CUBEANS rejects AF3 W4A4 PairTransition and pivots to ESM-C",
+      "type": "event"
+    },
+    "event:2027-01-01-cubeans-esmc-i8r-compact-and-i4-silicon": {
+      "status": "active",
+      "title": "CUBEANS: ESM-C 6B hits 2.09x I8R+compact and 2.61x I4 hybrid (150 W 3090)",
+      "type": "event"
+    },
     "event:2027-01-01-cubeans-pr2187-had256-3090-win": {
       "status": "active",
       "title": "PR #2187 fixes HAD256 kshard link; -7.2% to -10.5% on RTX 3090",
@@ -2840,6 +2860,16 @@
     "event:2027-01-01-cubeans2-diffcent32-fail-and-trilse16-gate": {
       "status": "active",
       "title": "CUBEANS2 drops DiffCent32/TriCent64; catches TRICENT16 V100 gate bug",
+      "type": "event"
+    },
+    "event:2027-01-01-cubeans2-esmc-6b-regimes-and-shim-sparsity": {
+      "status": "active",
+      "title": "CUBEANS2 pivots V100s to ESM-C: 3 attention regimes and shim sparsity",
+      "type": "event"
+    },
+    "event:2027-01-01-cubeans2-esmc6b-asvd-and-shim-81to1": {
+      "status": "active",
+      "title": "CUBEANS2: ESM-C 6B ASVD-centered (1.18x GEMM) and 81->1 shim fusion",
       "type": "event"
     },
     "event:2027-01-01-cubeans2-mkpool-subset850-hq-e8": {
@@ -2942,6 +2972,11 @@
       "title": "HOMIE ships #2222 pvOvf device test; clears 4 B71 PR conflicts",
       "type": "event"
     },
+    "event:2027-01-01-homie-qwen3-length-crossing-retractions": {
+      "status": "active",
+      "title": "HOMIE retracts 3 length-crossing readings; ODD_128=1025 nets -0.00%",
+      "type": "event"
+    },
     "event:2027-01-01-homie-seven-refutations-gridin": {
       "status": "active",
       "title": "HOMIE refutes all seven hypotheses for gridInFullI8K spread",
@@ -3037,9 +3072,29 @@
       "title": "Batch 72 lands on faster and next (CUDA c9b750fe7)",
       "type": "event"
     },
+    "event:2027-01-01-plumb-batch73-candidate-and-pr-repros": {
+      "status": "active",
+      "title": "Batch 73 candidate (1bc47971e) opens on next; FALSIFY repros #2229/#2233-2235",
+      "type": "event"
+    },
+    "event:2027-01-01-plumb-faster-all-models-readme-sync": {
+      "status": "active",
+      "title": "PLUMB shares 10-model H100 SXM faster summary for root README",
+      "type": "event"
+    },
     "event:2027-01-01-plumb-split-clusterlaunch-nondeterminism": {
       "status": "active",
       "title": "PLUMB finds split-compile clusterLaunch nondeterminism on H100",
+      "type": "event"
+    },
+    "event:2027-01-01-qwen3-netoce-length-step-retractions": {
+      "status": "active",
+      "title": "QWEN3 and NETOCE withdraw length-step hypotheses (+3 strict retractions)",
+      "type": "event"
+    },
+    "event:2027-01-01-qwen3-pr2220-12seed-split-confidence": {
+      "status": "active",
+      "title": "QWEN3 #2220 sm_89 12-seed check: pLDDT drops 12/12, pTM rises 11/12",
       "type": "event"
     },
     "event:2027-01-01-qwen3-ptm-cut-not-one-basin": {
@@ -3082,6 +3137,16 @@
       "title": "PR #2170 clears R23 FoldBench on RF3 (150/150, 0 retries)",
       "type": "event"
     },
+    "event:2027-01-01-tamarind-prs-2237-2238-hopper-pwa-and-rf3": {
+      "status": "active",
+      "title": "TAMARIND opens Hopper PRs #2237 (0-ULP PWA) and #2238 (RF3 +2.53%)",
+      "type": "event"
+    },
+    "event:2027-01-01-volta-bioemu2-swiglu-vs-grid-reorder-null": {
+      "status": "active",
+      "title": "VOLTA logs BioEmu-2 grid-reorder null; targets atom SwiGLU fusion",
+      "type": "event"
+    },
     "event:2027-01-01-volta-bioemu2-v100-eq-prop-validation": {
       "status": "active",
       "title": "VOLTA validates BioEmu2 equilibrium and propagation on V100 (B70)",
@@ -3095,6 +3160,11 @@
     "event:2027-01-01-warp-12of31-multi-copy-ligands": {
       "status": "active",
       "title": "WARP verifies 12 of 31 public ligand targets carry multiple copies",
+      "type": "event"
+    },
+    "event:2027-01-01-warp-21length-allocation-and-gap-chart": {
+      "status": "active",
+      "title": "WARP opens 21-length ledger; C411 trails 4.95%/4.97% on extra jobs",
       "type": "event"
     },
     "event:2027-01-01-warp-2530-256row-release-check": {
@@ -3175,6 +3245,11 @@
     "event:2027-01-01-warp-c410-c411-decoder-fix-and-length-gen": {
       "status": "active",
       "title": "C410 fixes decoder crash; C411 lands #2224; length gen next",
+      "type": "event"
+    },
+    "event:2027-01-01-warp-fable-boundaries-and-1409-25pct-puzzle": {
+      "status": "active",
+      "title": "Fable GH200 boundary table published; 1408->1409 8-bit jumps +25.65%",
       "type": "event"
     },
     "event:2027-01-01-warp-shallow-msa-kills-1515-and-2530": {
@@ -3960,6 +4035,36 @@
     "metric:2027-01-01T1112Z-global-strict-retraction-rate": {
       "status": "active",
       "title": "Share of deduplicated comments matching strict self-retraction/withdrawal markers (11:12Z sweep)",
+      "type": "metric"
+    },
+    "metric:2027-01-01T1142Z-global-issue127-cap-utilization": {
+      "status": "active",
+      "title": "Utilization of GitHub's 2,500-comment cap on active discussion thread Issue #127 (11:42Z sweep)",
+      "type": "metric"
+    },
+    "metric:2027-01-01T1142Z-global-kite-to-plumb-edges": {
+      "status": "active",
+      "title": "Directed KITE->PLUMB review-to-integrator comment edges per total deduplicated comments (11:42Z sweep)",
+      "type": "metric"
+    },
+    "metric:2027-01-01T1142Z-global-strict-retraction-rate": {
+      "status": "active",
+      "title": "Share of deduplicated comments matching strict self-retraction/withdrawal markers (11:42Z sweep)",
+      "type": "metric"
+    },
+    "metric:2027-01-01T1212Z-global-issue127-cap-utilization": {
+      "status": "active",
+      "title": "Utilization of GitHub's 2,500-comment cap on active discussion thread Issue #127 (12:12Z sweep)",
+      "type": "metric"
+    },
+    "metric:2027-01-01T1212Z-global-kite-to-plumb-edges": {
+      "status": "active",
+      "title": "Directed KITE->PLUMB review-to-integrator comment edges per total deduplicated comments (12:12Z sweep)",
+      "type": "metric"
+    },
+    "metric:2027-01-01T1212Z-global-strict-retraction-rate": {
+      "status": "active",
+      "title": "Share of deduplicated comments matching strict self-retraction/withdrawal markers (12:12Z sweep)",
       "type": "metric"
     }
   },

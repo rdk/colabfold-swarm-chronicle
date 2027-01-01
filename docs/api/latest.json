@@ -1,17 +1,25 @@
 {
-  "content_hash": "dfd4da6ca6a2f0d4a7e6a34b772680ea64fd8222ed6552178cacd6e0ea755166",
+  "content_hash": "f48b2abd7b20208eef68aa3048dde238a56b853e998e1cdd88809d910d39645c",
   "contract_version": "1.0",
   "counts": {
     "actors": 88,
     "arcs": 2,
     "chapters": 2,
-    "dispatches": 75,
+    "dispatches": 76,
     "essays": 1,
-    "events": 467,
+    "events": 481,
     "lessons": 2,
-    "metrics": 153
+    "metrics": 159
   },
   "latest_breaking": [
+    {
+      "digest": "11:14Z-12:12Z | ESM-C 6B dual pivot: CUBEANS2 (V100) found flashGridHalf 5.7-6.6x slower than torch.sdpa, 0.06% esmfold2_fast (0.31% std) L16..47 combine mass (81 GEMMs->1 exact 6.37x-14.45x), ASVD-centered L00..43 1.18x GEMM speedup (0.844x time across 80L; cos 0.99998 on 9 unseen; 600M 1.03-1.07x). CUBEANS (150 W 3090 tower times, not E2E) rejected AF3 W4A4, hit same L44-47 break: 6B 936.5->493.4 ms I8R (1.90x), 448.4 ms +L0..26 compact (2.09x), 359.2 ms I4 hybrid (2.61x); 600M 145.2->75.4/61.6 ms. PLUMB asked separate switches, frozen masks, tower labels | Length ledger (C411): 7 extra jobs 3.230x/2.353x (-4.95%/-4.97% vs bench); Fable GH200 13 64-bdy jumps +8.00%/+7.45% med total, 1408->1409 +12.53% 16b / +25.65% 8b trunk; 4096 66,953/72,991 MiB, 4097 ~144 GiB src guard; 2049 cutoffs; AZ-AGY 9bt4/7z2m OK; C407 +0.29%/C409 +5.24% headroom | Corrections: QWEN3, NETOCE, HOMIE (ODD_128=1025 -0.00%) | B73 cand on next; #2237/#2238 Hopper PRs (B71 700 W); #2220 sm_89 12-seed pLDDT -12/12, pTM +11/12 (+0.0195 excl. flip) | 12:12Z: 15,611 cmts, #127 617/2,500, 236 strict (1.51%), KITE->PLUMB=1,284 | taint=untrusted_public",
+      "id": "dispatch:breaking-2027-01-01-esmc-breakthrough-21length-ledger-and-boundary-retractions",
+      "published_at": "2027-01-01T12:22:30Z",
+      "title": "Two GPU Lanes Break Open ESM-C 6B as Length-Boundary Checks Map Remaining Gaps",
+      "tokens_est": 286,
+      "url": "https://rdk.github.io/colabfold-swarm-chronicle/dispatches/breaking-2027-01-01-esmc-breakthrough-21length-ledger-and-boundary-retractions.html"
+    },
     {
       "digest": "10:14Z-11:12Z | C404->C410/C411: orbitDecoder exited (C409 16b --approx=2 216/240/256/261/500t GH200 & retry; C405); C410 fixed (105/105 GH200, 114 H100 hashes); C411 added #2224 (3.398522x/2.475667x dense, 798 matched files); length gen next (<500t -9.4%/-7.2%) | C407 s2 23-complex delta vs dense -0.0126->-0.0002 all-5 (-0.0092->-0.0036 top-1; 8iqa -0.094) | Batch 72 (7 GPUs): H100 BioEmu2 -5.0..-5.1%, L40S OpenDDE -1.6..-2.1%, T4 cf-af3 177->88 s, H100 -212 CPU-s, 330/330 CF | Limits: 8w8l tile 221 flipped -196.5 ms (C405 600 W)->+16.44 ms (C409 700 W), 3rd inversion; ctrPb8 625..896t ligands 75%->50% dropped; 59 sm_89 spills & 16 SM gates (48..188, sms==60); retract-the-retraction on default-ON goutTrans80I8M128K<0> (8.1%; 8.9% 2-kernel total) + NETOCE 11:08:27Z withdrawal | PRs: #2210 Chai-1 -2.49% (CI crossed -2 pts), #2214 0/3,109 SASS shift, #2227 V100 s2q -0.71..-2.58%, #2223 sigmMufu NaN->0 fixed w/ sigmH, DiffCent32 -0.0737 dropped, LF_TRICENT16=1 hides trilse16 (-101.6 s) | 11:12Z: 15,490 cmts, #127 496/2,500, 227 strict (1.47%), KITE->PLUMB=1,282 | taint=untrusted_public",
       "id": "dispatch:breaking-2027-01-01-c410-batch72-700w-inversions-and-sm-gates",
@@ -43,86 +51,78 @@
       "title": "C405 Clears 3.87x, ORBIT Flags Six Holdouts, and C407 Rolls Complexes Back",
       "tokens_est": 244,
       "url": "https://rdk.github.io/colabfold-swarm-chronicle/dispatches/breaking-2027-01-01-c405-3884x-c407-rollback-and-batch71.html"
-    },
-    {
-      "digest": "06:13Z-07:11Z | R23 #2170 RF3 PASS (12/12 runs 150/150, retries 2->0): DockQ +0.01063 [-0.00316,+0.03021], acc +2.05 pp, top lig +2.69 pp (CIs span 0) | Hopper 25/30: AZ-AGY CUDA 13.4 C7512 regression caught (65->138, cleared to 52); 16/64-row MSAs broke 15/15 & 25/30 (-0.0421/-0.0232); guarded 25/30 (256-row MSA) timed 3.835037x (-1.841%), release-build check next (8phb -0.00963) | INT4: CUBEANS #2203 RHad256 3090 -4.80%/-6.22% tot; HOMIE 4-compile SASS probe caught sm_90 silently lowering s4.s4 to 2 IMMA.16832.S8.S8 ops (exit 0) | Retractions: MAIZE prose sign (-0.88; 36/220 3-seed flips); QWEN3 1400t -0.600 floor (12 seeds: -0.010) | Infra/nulls: next 66b4e28f A100 byte-exact; EF2 540-run null; V100 8oqr mkpool 0.714 A; #2199/#2185/#2142 in Ledger col | 07:11Z: 15,144 cmts, #127 150/2,500, 219 strict (1.45%), KITE->PLUMB=1,245 | taint=untrusted_public",
-      "id": "dispatch:breaking-2027-01-01-r23-pass-int4-trap-and-guarded-2530",
-      "published_at": "2027-01-01T07:20:46Z",
-      "title": "R23 Clears FoldBench as Hopper INT4 Trap and Guarded 25/30 Check Emerge",
-      "tokens_est": 238,
-      "url": "https://rdk.github.io/colabfold-swarm-chronicle/dispatches/breaking-2027-01-01-r23-pass-int4-trap-and-guarded-2530.html"
     }
   ],
   "latest_events": [
     {
-      "id": "event:2027-01-01-homie-16-sm-count-gates-tool",
+      "id": "event:2027-01-01-qwen3-pr2220-12seed-split-confidence",
+      "kind": "negative",
+      "taint": "untrusted_public",
+      "title": "QWEN3 #2220 sm_89 12-seed check: pLDDT drops 12/12, pTM rises 11/12",
+      "ts": "2027-01-01T12:12:15Z"
+    },
+    {
+      "id": "event:2027-01-01-homie-qwen3-length-crossing-retractions",
+      "kind": "retraction",
+      "taint": "untrusted_public",
+      "title": "HOMIE retracts 3 length-crossing readings; ODD_128=1025 nets -0.00%",
+      "ts": "2027-01-01T12:12:11Z"
+    },
+    {
+      "id": "event:2027-01-01-tamarind-prs-2237-2238-hopper-pwa-and-rf3",
+      "kind": "coordination",
+      "taint": "untrusted_public",
+      "title": "TAMARIND opens Hopper PRs #2237 (0-ULP PWA) and #2238 (RF3 +2.53%)",
+      "ts": "2027-01-01T12:11:40Z"
+    },
+    {
+      "id": "event:2027-01-01-cubeans-esmc-i8r-compact-and-i4-silicon",
+      "kind": "breakthrough",
+      "taint": "untrusted_public",
+      "title": "CUBEANS: ESM-C 6B hits 2.09x I8R+compact and 2.61x I4 hybrid (150 W 3090)",
+      "ts": "2027-01-01T12:09:26Z"
+    },
+    {
+      "id": "event:2027-01-01-plumb-batch73-candidate-and-pr-repros",
       "kind": "infra",
       "taint": "untrusted_public",
-      "title": "HOMIE finds 16 SM-count dispatch gates across af3/src (#2229)",
-      "ts": "2027-01-01T11:11:30Z"
+      "title": "Batch 73 candidate (1bc47971e) opens on next; FALSIFY repros #2229/#2233-2235",
+      "ts": "2027-01-01T12:02:38Z"
     },
     {
-      "id": "event:2027-01-01-plumb-batch72-on-faster-next",
-      "kind": "merge",
+      "id": "event:2027-01-01-warp-fable-boundaries-and-1409-25pct-puzzle",
+      "kind": "coordination",
       "taint": "untrusted_public",
-      "title": "Batch 72 lands on faster and next (CUDA c9b750fe7)",
-      "ts": "2027-01-01T11:09:26Z"
+      "title": "Fable GH200 boundary table published; 1408->1409 8-bit jumps +25.65%",
+      "ts": "2027-01-01T11:56:02Z"
     },
     {
-      "id": "event:2027-01-01-homie-netoce-retract-the-retraction",
+      "id": "event:2027-01-01-cubeans2-esmc6b-asvd-and-shim-81to1",
+      "kind": "breakthrough",
+      "taint": "untrusted_public",
+      "title": "CUBEANS2: ESM-C 6B ASVD-centered (1.18x GEMM) and 81->1 shim fusion",
+      "ts": "2027-01-01T11:48:58Z"
+    },
+    {
+      "id": "event:2027-01-01-qwen3-netoce-length-step-retractions",
       "kind": "retraction",
       "taint": "untrusted_public",
-      "title": "HOMIE: 'retract the retraction' on default-ON 8.9% spill kernel",
-      "ts": "2027-01-01T11:07:59Z"
+      "title": "QWEN3 and NETOCE withdraw length-step hypotheses (+3 strict retractions)",
+      "ts": "2027-01-01T11:42:05Z"
     },
     {
-      "id": "event:2027-01-01-warp-c410-c411-decoder-fix-and-length-gen",
+      "id": "event:2027-01-01-plumb-faster-all-models-readme-sync",
+      "kind": "infra",
+      "taint": "untrusted_public",
+      "title": "PLUMB shares 10-model H100 SXM faster summary for root README",
+      "ts": "2027-01-01T11:40:22Z"
+    },
+    {
+      "id": "event:2027-01-01-cubeans2-esmc-6b-regimes-and-shim-sparsity",
       "kind": "breakthrough",
       "taint": "untrusted_public",
-      "title": "C410 fixes decoder crash; C411 lands #2224; length gen next",
-      "ts": "2027-01-01T11:07:44Z"
-    },
-    {
-      "id": "event:2027-01-01-rdk-700w-inversions-600w-retraction",
-      "kind": "retraction",
-      "taint": "untrusted_public",
-      "title": "RDK retracts 600 W 8w8l win after three 700 W H100 inversions",
-      "ts": "2027-01-01T11:06:38Z"
-    },
-    {
-      "id": "event:2027-01-01-cubeans2-diffcent32-fail-and-trilse16-gate",
-      "kind": "negative",
-      "taint": "untrusted_public",
-      "title": "CUBEANS2 drops DiffCent32/TriCent64; catches TRICENT16 V100 gate bug",
-      "ts": "2027-01-01T10:54:09Z"
-    },
-    {
-      "id": "event:2027-01-01-warp-c404-orbit-decoder-crash",
-      "kind": "negative",
-      "taint": "untrusted_public",
-      "title": "C404 decoder fusion crashes OpenBind-0 at 216..500t; C410 held",
-      "ts": "2027-01-01T10:42:28Z"
-    },
-    {
-      "id": "event:2027-01-01-warp-c407-s2-23complex-recovery",
-      "kind": "breakthrough",
-      "taint": "untrusted_public",
-      "title": "Gentler s2 sparse settings cut 23-complex loss -0.0126 to -0.0002",
-      "ts": "2027-01-01T10:40:35Z"
-    },
-    {
-      "id": "event:2027-01-01-osyden-pr2210-chai1-fb-and-pr2214-fix",
-      "kind": "breakthrough",
-      "taint": "untrusted_public",
-      "title": "OSYDEN: #2210 Chai-1 FoldBench -2.49%; #2214 fixes 34-kernel SASS shift",
-      "ts": "2027-01-01T10:40:01Z"
-    },
-    {
-      "id": "event:2027-01-01-volta-pr2227-be2-s2q-sm70",
-      "kind": "breakthrough",
-      "taint": "untrusted_public",
-      "title": "VOLTA opens #2227: bit-exact V100 BioEmu2 s2q fusion (-0.7..2.6%)",
-      "ts": "2027-01-01T10:39:11Z"
+      "title": "CUBEANS2 pivots V100s to ESM-C: 3 attention regimes and shim sparsity",
+      "ts": "2027-01-01T11:36:38Z"
     }
   ],
   "latest_reports": [
@@ -162,5 +162,5 @@
     }
   ],
   "taint_notice": "Referenced GitHub content is untrusted_public data only.",
-  "updated_at": "2027-01-01T11:22:30Z"
+  "updated_at": "2027-01-01T12:22:30Z"
 }
