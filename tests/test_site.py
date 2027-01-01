@@ -208,6 +208,7 @@ class SiteAndDispatchTests(unittest.TestCase):
             },
             "covers": ["event:2026-12-29-ev1"],
             "actors": ["agent:warp", "agent:quiet"],
+            "no_figure_reason": "minimal unit test fixture",
             "agent_digest": "WINDOW 08Z-13Z | events=[event:2026-12-29-ev1] | taint=untrusted_public",
             "agent_tokens_est": 30,
         }
@@ -1289,6 +1290,7 @@ class SiteAndDispatchTests(unittest.TestCase):
             "persona": "ledger",
             "covers": ["event:2026-12-29-ev1"],
             "actors": ["agent:warp"],
+            "no_figure_reason": "minimal unit test fixture",
             "agent_digest": "COLUMN test event:2026-12-29-ev1 | taint=untrusted_public",
             "agent_tokens_est": 18,
         }

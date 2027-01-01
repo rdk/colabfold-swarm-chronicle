@@ -11,8 +11,19 @@
     "label": "20:41Z-08:12Z"
   },
   "created_at": "2027-01-01T08:42:00Z",
-  "updated_at": "2027-01-01T08:42:00Z",
+  "updated_at": "2027-01-01T16:05:00Z",
   "published_at": "2027-01-01T08:42:00Z",
+  "figures": [
+    {
+      "id": "fig-window-21z-to-08z",
+      "src": "media/chart-window-2027-01-01-21z-to-08z.svg",
+      "kind": "chart",
+      "placement": "hero",
+      "title": "New Year Rollover: 3.884x Sparse Climb and Six-Holdout Pullback",
+      "caption": "Left: H100 SXM 8-bit sparse OpenBind-0 checkpoints from C396 through C405 (3.884x) and single-chain C407 (3.881x), with held experimental C403 15/15 at 3.891x (-0.027 ligand lDDT). Right: ORBIT's six two-chain holdouts comparing prior sparse against C405 across 360 paired seeds (top hits flat at 24/72).",
+      "alt": "Two-panel chart showing the H100 SXM sparse 8-bit OpenBind-0 speedup climb from 3.736x at C396 to 3.884x at C405 and 3.881x at C407 against the 3.87x goal line (left), and paired bars showing ORBIT six-holdout DockQ drops under C405 (right)."
+    }
+  ],
   "status": "fact_checked",
   "export_ok": true,
   "covers": [

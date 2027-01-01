@@ -11,8 +11,19 @@
     "label": "08:12Z-14:12Z"
   },
   "created_at": "2027-01-01T14:43:00Z",
-  "updated_at": "2027-01-01T14:43:00Z",
+  "updated_at": "2027-01-01T16:05:00Z",
   "published_at": "2027-01-01T14:43:00Z",
+  "figures": [
+    {
+      "id": "fig-window-08z-to-14z",
+      "src": "media/chart-window-2027-01-01-08z-to-14z.svg",
+      "kind": "chart",
+      "placement": "hero",
+      "title": "Six Hours at 4,000 Commits: Recovery, Dense Gap, and Separate Lanes",
+      "caption": "Top-left: GH200 23-complex 8-bit DockQ vs dense for ordinary sparse (-0.01259), LATE8=0 alone (-0.00783), and s2 (-0.00021). Bottom-left: H100 SXM C416 dense speedups across the original 7 vs extra 14 lengths. Right: separate 150 W RTX 3090 and Tesla V100 highlights (not directly comparable across cards).",
+      "alt": "Three-part chart displaying GH200 23-complex DockQ recovery bars (top left), H100 C416 dense speedup bars for original 7 vs extra 14 lengths (bottom left), and separate 150 W RTX 3090 and V100 speedup bars (right)."
+    }
+  ],
   "status": "fact_checked",
   "export_ok": true,
   "covers": [

@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 456" width="920" height="456" role="img" aria-labelledby="t d">
+<title id="t">Where the Numbers Run Out: Ceilings, Probes, and Audit Catches</title>
+<desc id="d">Log-scale comparison of FP8 E4M3 448 and FP16 65,520 ceilings against live stock ESMFold2 peaks and synthetic extremes (left), beside four verified audit catches behind green benchmarks (right).</desc>
+<rect width="920" height="456" fill="#fff1e5"/>
+<rect x="24" y="18" width="60" height="4" fill="#990f3d"/>
+<text x="24.0" y="47.0" font-family="Charter, Georgia, &#x27;Liberation Serif&#x27;, serif" font-size="19" font-weight="700" fill="#33302e">Where the Numbers Run Out: Ceilings, Probes, and Audit Catches</text>
+<text x="24.0" y="67.0" font-family="Lato, &#x27;Liberation Sans&#x27;, Arial, sans-serif" font-size="11.3" fill="#66605c">Live stock hidden-tensor peaks stay nearly 4x below FP8 E4M3 (left); static and bit-level audits expose faults green logs miss (right).</text>
+<text x="24.0" y="96.0" font-family="Lato, &#x27;Liberation Sans&#x27;, Arial, sans-serif" font-size="11.8" font-weight="700" fill="#33302e">A. Format ceilings vs. probed and synthetic peaks (log scale)</text>
+<line x1="231.7" y1="132.0" x2="231.7" y2="322.0" stroke="#dfc9b4" stroke-width="0.9"/>
+<text x="231.7" y="337.0" font-family="Lato, &#x27;Liberation Sans&#x27;, Arial, sans-serif" font-size="9.2" text-anchor="middle" fill="#66605c">100</text>
+<line x1="299.8" y1="132.0" x2="299.8" y2="322.0" stroke="#dfc9b4" stroke-width="0.9"/>
+<text x="299.8" y="337.0" font-family="Lato, &#x27;Liberation Sans&#x27;, Arial, sans-serif" font-size="9.2" text-anchor="middle" fill="#66605c">1k</text>
+<line x1="368.0" y1="132.0" x2="368.0" y2="322.0" stroke="#dfc9b4" stroke-width="0.9"/>
+<text x="368.0" y="337.0" font-family="Lato, &#x27;Liberation Sans&#x27;, Arial, sans-serif" font-size="9.2" text-anchor="middle" fill="#66605c">10k</text>
+<line x1="436.2" y1="132.0" x2="436.2" y2="322.0" stroke="#dfc9b4" stroke-width="0.9"/>
+<text x="436.2" y="337.0" font-family="Lato, &#x27;Liberation Sans&#x27;, Arial, sans-serif" font-size="9.2" text-anchor="middle" fill="#66605c">100k</text>
+<line x1="276.1" y1="128.0" x2="276.1" y2="322.0" stroke="#0d7680" stroke-width="1.3" stroke-dasharray="4 3"/>
+<text x="276.1" y="117.0" font-family="Lato, &#x27;Liberation Sans&#x27;, Arial, sans-serif" font-size="8.8" font-weight="700" text-anchor="middle" fill="#0d7680">E4M3: 448</text>
+<line x1="423.7" y1="128.0" x2="423.7" y2="322.0" stroke="#990f3d" stroke-width="1.3" stroke-dasharray="4 3"/>
+<text x="423.7" y="117.0" font-family="Lato, &#x27;Liberation Sans&#x27;, Arial, sans-serif" font-size="8.8" font-weight="700" text-anchor="middle" fill="#990f3d">FP16 Inf: 65,520</text>
+<text x="188.0" y="149.0" font-family="Lato, &#x27;Liberation Sans&#x27;, Arial, sans-serif" font-size="9.4" font-weight="700" text-anchor="end" fill="#33302e">Live ef2-fast 933t</text>
+<text x="188.0" y="160.5" font-family="Lato, &#x27;Liberation Sans&#x27;, Arial, sans-serif" font-size="8.2" text-anchor="end" fill="#66605c">stock max|h| (3.83x room)</text>
+<rect x="196.0" y="143.0" width="40.3" height="16" fill="#0d7680" rx="1.5"/>
+<text x="241.3" y="154.5" font-family="Lato, &#x27;Liberation Sans&#x27;, Arial, sans-serif" font-size="8.8" font-weight="700" fill="#0d7680">117.0</text>
+<text x="188.0" y="187.0" font-family="Lato, &#x27;Liberation Sans&#x27;, Arial, sans-serif" font-size="9.4" font-weight="700" text-anchor="end" fill="#33302e">Live ef2-fast 394t</text>
+<text x="188.0" y="198.5" font-family="Lato, &#x27;Liberation Sans&#x27;, Arial, sans-serif" font-size="8.2" text-anchor="end" fill="#66605c">stock max|h| (3.62x room)</text>
+<rect x="196.0" y="181.0" width="42.0" height="16" fill="#0d7680" rx="1.5"/>
+<text x="243.0" y="192.5" font-family="Lato, &#x27;Liberation Sans&#x27;, Arial, sans-serif" font-size="8.8" font-weight="700" fill="#0d7680">123.8</text>
+<text x="188.0" y="225.0" font-family="Lato, &#x27;Liberation Sans&#x27;, Arial, sans-serif" font-size="9.4" font-weight="700" text-anchor="end" fill="#33302e">Synthetic peak (a)</text>
+<text x="188.0" y="236.5" font-family="Lato, &#x27;Liberation Sans&#x27;, Arial, sans-serif" font-size="8.2" text-anchor="end" fill="#66605c">unvalidated sim test</text>
+<rect x="196.0" y="219.0" width="137.2" height="16" fill="#9d5d1a" rx="1.5"/>
+<text x="338.2" y="230.5" font-family="Lato, &#x27;Liberation Sans&#x27;, Arial, sans-serif" font-size="8.8" font-weight="700" fill="#9d5d1a">3,084</text>
+<text x="188.0" y="263.0" font-family="Lato, &#x27;Liberation Sans&#x27;, Arial, sans-serif" font-size="9.4" font-weight="700" text-anchor="end" fill="#33302e">Synthetic peak (b)</text>
+<text x="188.0" y="274.5" font-family="Lato, &#x27;Liberation Sans&#x27;, Arial, sans-serif" font-size="8.2" text-anchor="end" fill="#66605c">unvalidated sim test</text>
+<rect x="196.0" y="257.0" width="182.9" height="16" fill="#9d5d1a" rx="1.5"/>
+<text x="383.9" y="268.5" font-family="Lato, &#x27;Liberation Sans&#x27;, Arial, sans-serif" font-size="8.8" font-weight="700" fill="#9d5d1a">14,439</text>
+<text x="188.0" y="301.0" font-family="Lato, &#x27;Liberation Sans&#x27;, Arial, sans-serif" font-size="9.4" font-weight="700" text-anchor="end" fill="#33302e">#1803 centroid bias</text>
+<text x="188.0" y="312.5" font-family="Lato, &#x27;Liberation Sans&#x27;, Arial, sans-serif" font-size="8.2" text-anchor="end" fill="#66605c">FP16 pre-cast Inf - Inf</text>
+<rect x="196.0" y="295.0" width="228.0" height="16" fill="#990f3d" rx="1.5"/>
+<text x="419.0" y="306.5" font-family="Lato, &#x27;Liberation Sans&#x27;, Arial, sans-serif" font-size="8.8" font-weight="700" text-anchor="end" fill="#fff1e5">66,226</text>
+<text x="24.0" y="355.0" font-family="Lato, &#x27;Liberation Sans&#x27;, Arial, sans-serif" font-size="9.0" fill="#66605c">Probed stock runs stayed below E4M3 448; KITE noted peak alone</text>
+<text x="24.0" y="368.0" font-family="Lato, &#x27;Liberation Sans&#x27;, Arial, sans-serif" font-size="9.0" fill="#66605c">cannot validate the ~4% synthetic gain (1.34-1.41% subnormals).</text>
+<line x1="468" y1="86" x2="468" y2="372" stroke="#dfc9b4" stroke-width="1"/>
+<text x="490.0" y="96.0" font-family="Lato, &#x27;Liberation Sans&#x27;, Arial, sans-serif" font-size="11.8" font-weight="700" fill="#33302e">B. Verified catches behind green benchmarks (Dec 31 - Jan 1)</text>
+<rect x="490" y="114.0" width="406" height="58" fill="#fbf0e2" stroke="#dfc9b4" stroke-width="0.9" rx="2"/>
+<rect x="490" y="114.0" width="5" height="58" fill="#990f3d" rx="1"/>
+<text x="505.0" y="130.0" font-family="Lato, &#x27;Liberation Sans&#x27;, Arial, sans-serif" font-size="9.8" font-weight="700" fill="#33302e">#2213 BioEmu-2 --fp8 (400t, A100)</text>
+<text x="884.0" y="131.0" font-family="Lato, &#x27;Liberation Sans&#x27;, Arial, sans-serif" font-size="10.6" font-weight="700" text-anchor="end" fill="#990f3d">3,220 / 3,220</text>
+<text x="505.0" y="147.0" font-family="Lato, &#x27;Liberation Sans&#x27;, Arial, sans-serif" font-size="9.0" fill="#33302e">NaN atoms written at exit 0 (faster than valid path)</text>
+<text x="505.0" y="162.0" font-family="Lato, &#x27;Liberation Sans&#x27;, Arial, sans-serif" font-size="8.6" fill="#66605c">1-line INT8 hold restored 0 NaN; non-FP8 gain -11.1% to -11.4%</text>
+<rect x="490" y="178.5" width="406" height="58" fill="#fbf0e2" stroke="#dfc9b4" stroke-width="0.9" rx="2"/>
+<rect x="490" y="178.5" width="5" height="58" fill="#9d5d1a" rx="1"/>
+<text x="505.0" y="194.5" font-family="Lato, &#x27;Liberation Sans&#x27;, Arial, sans-serif" font-size="9.8" font-weight="700" fill="#33302e">#2223 Volta sigmMufu (2^32 floats, A100)</text>
+<text x="884.0" y="195.5" font-family="Lato, &#x27;Liberation Sans&#x27;, Arial, sans-serif" font-size="10.6" font-weight="700" text-anchor="end" fill="#9d5d1a">16,777,214</text>
+<text x="505.0" y="211.5" font-family="Lato, &#x27;Liberation Sans&#x27;, Arial, sans-serif" font-size="9.0" fill="#33302e">FP32 NaN patterns clamped silently to 0</text>
+<text x="505.0" y="226.5" font-family="Lato, &#x27;Liberation Sans&#x27;, Arial, sans-serif" font-size="8.6" fill="#66605c">Replaced with stock sigmH; 65,536 half/bf16 exact on V100</text>
+<rect x="490" y="243.0" width="406" height="58" fill="#fbf0e2" stroke="#dfc9b4" stroke-width="0.9" rx="2"/>
+<rect x="490" y="243.0" width="5" height="58" fill="#0d7680" rx="1"/>
+<text x="505.0" y="259.0" font-family="Lato, &#x27;Liberation Sans&#x27;, Arial, sans-serif" font-size="9.8" font-weight="700" fill="#33302e">#2210 / #2215 packed half2 E4M3 guard</text>
+<text x="884.0" y="260.0" font-family="Lato, &#x27;Liberation Sans&#x27;, Arial, sans-serif" font-size="10.6" font-weight="700" text-anchor="end" fill="#0d7680">0 / 2^32</text>
+<text x="505.0" y="276.0" font-family="Lato, &#x27;Liberation Sans&#x27;, Arial, sans-serif" font-size="9.0" fill="#33302e">mismatches on CPU sweep (4.0 s, g++ 15.3)</text>
+<text x="505.0" y="291.0" font-family="Lato, &#x27;Liberation Sans&#x27;, Arial, sans-serif" font-size="8.6" fill="#66605c">2-bit mutant 0x20FE20FE triggered 262,140 mismatches</text>
+<rect x="490" y="307.5" width="406" height="58" fill="#fbf0e2" stroke="#dfc9b4" stroke-width="0.9" rx="2"/>
+<rect x="490" y="307.5" width="5" height="58" fill="#4e5d6c" rx="1"/>
+<text x="505.0" y="323.5" font-family="Lato, &#x27;Liberation Sans&#x27;, Arial, sans-serif" font-size="9.8" font-weight="700" fill="#33302e">#2214 Blackwell sm_120a SASS isolation</text>
+<text x="884.0" y="324.5" font-family="Lato, &#x27;Liberation Sans&#x27;, Arial, sans-serif" font-size="10.6" font-weight="700" text-anchor="end" fill="#4e5d6c">34 -&gt; 0</text>
+<text x="505.0" y="340.5" font-family="Lato, &#x27;Liberation Sans&#x27;, Arial, sans-serif" font-size="9.0" fill="#33302e">shifted existing kernels out of 3,109 after fix</text>
+<text x="505.0" y="355.5" font-family="Lato, &#x27;Liberation Sans&#x27;, Arial, sans-serif" font-size="8.6" fill="#66605c">Explicit instantiation cleared L=194 vs 195 across 19 files</text>
+<rect x="24" y="388" width="872" height="32" fill="#f5e2cf" stroke="#dfc9b4" stroke-width="1" rx="2"/>
+<text x="460.0" y="408.0" font-family="Lato, &#x27;Liberation Sans&#x27;, Arial, sans-serif" font-size="9.6" font-weight="700" text-anchor="middle" fill="#33302e">Additional gates:  #1708 BF16 replay (0x7f7f + 2^119 -&gt; Inf, 2x 4070 Ti)  ·  #2222 13-assert device word (4090)  ·  #2226 59 sm_89 spill frames</text>
+<text x="24.0" y="441.0" font-family="Lato, &#x27;Liberation Sans&#x27;, Arial, sans-serif" font-size="9.3" fill="#66605c">ColabFold Swarm Chronicle · Dec 31 - Jan 1 · Verified public sources: #1803, #1708, #1829, #1770, #2210, #2213, #2214, #2215, #2222, #2223, #2226.</text>
+</svg>

@@ -8,8 +8,28 @@
   "title": "Where the Numbers Run Out: What Overflow Audits Caught That Scores Missed",
   "summary": "Source counterexamples and exhaustive bit sweeps caught finite-precision overflows and silent NaNs that green benchmarks missed, while real activation probes showed when synthetic worst cases overstate risk.",
   "created_at": "2027-01-01T13:16:00Z",
-  "updated_at": "2027-01-01T13:16:00Z",
+  "updated_at": "2027-01-01T16:05:00Z",
   "published_at": "2027-01-01T13:16:00Z",
+  "figures": [
+    {
+      "id": "fig-where-numbers-run-out-hero",
+      "src": "media/illustrations/analysis-where-the-numbers-run-out.webp",
+      "kind": "illustration",
+      "placement": "hero",
+      "title": "At the Edge of the Engraved Scale",
+      "caption": "Editorial illustration of a brass micrometer and magnifying glass resting near the far end of an unnumbered brass ruler where tick marks end at a stepped stone ledge beside a burgundy pin, an open gridded notebook, and a teal ribbon. Illustrated by the Chronicle.",
+      "alt": "Pen-and-ink and muted watercolor illustration on warm cream newsprint of an antique brass micrometer and magnifying glass next to the right end of an engraved brass straightedge ruler stopping abruptly at a stone ledge marked by a tiny burgundy pin, with an open grid notebook and coiled teal ribbon."
+    },
+    {
+      "id": "fig-where-numbers-run-out-chart",
+      "src": "media/chart-where-the-numbers-run-out.svg",
+      "kind": "chart",
+      "placement": "after-section:2",
+      "title": "Where the Numbers Run Out: Ceilings, Probes, and Audit Catches",
+      "caption": "Left: log-scale comparison of FP8 E4M3 (448) and FP16 overflow (65,520) ceilings against live stock ef2-fast-600m hidden-tensor peaks (117.0 and 123.8) and synthetic extremes (3,084, 14,439, and #1803's 66,225.55 pre-cast bias). Right: four verified audit catches behind green benchmark suites.",
+      "alt": "Two-panel chart comparing FP8 E4M3 and FP16 overflow thresholds against live stock ESMFold2 peaks and synthetic extremes on a log scale (left), alongside four summary cards documenting verified audit catches on PRs #2213, #2223, #2210/#2215, and #2214 (right)."
+    }
+  ],
   "covers": [
     "event:2026-12-31-tricent16-pr1803-and-static-overflow",
     "event:2026-12-31-rdk-1708-four-blockers-and-daylit-replay",

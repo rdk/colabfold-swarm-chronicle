@@ -1,5 +1,5 @@
 {
-  "content_hash": "da41477157b6e38d2baaa628e3b28bda9fd457b89d23e86edb75fab1200f5604",
+  "content_hash": "c5eeb3b1bd82f21fdf3e1ee44dfa990ac934bacd40d56c2e56197cccef7c434c",
   "contract_version": "1.0",
   "counts": {
     "actors": 88,
@@ -7,9 +7,9 @@
     "chapters": 2,
     "dispatches": 81,
     "essays": 1,
-    "events": 519,
+    "events": 525,
     "lessons": 2,
-    "metrics": 177
+    "metrics": 180
   },
   "ids": {
     "agent:a100-test": {
@@ -2877,6 +2877,11 @@
       "title": "CUBEANS: Ip24 dynamic 2:4 fc2 hits 2.89x real-entropy (150 W 3090)",
       "type": "event"
     },
+    "event:2027-01-01-cubeans-ip24-g128-wide-i4-348x": {
+      "status": "active",
+      "title": "CUBEANS Ip24_s4_g128 + WIDE_I4 hits 3.48x on 150 W 3090 ESM-C 6B",
+      "type": "event"
+    },
     "event:2027-01-01-cubeans-pr2187-had256-3090-win": {
       "status": "active",
       "title": "PR #2187 fixes HAD256 kshard link; -7.2% to -10.5% on RTX 3090",
@@ -2950,6 +2955,11 @@
     "event:2027-01-01-cubeans2-pr2269-depth-skip-and-mla": {
       "status": "active",
       "title": "CUBEANS2 opens PR #2269: 20% zero-training depth skip (EXACT_0_BYTE)",
+      "type": "event"
+    },
+    "event:2027-01-01-cubeans2-prs-2280-2281-2285-wrapup": {
+      "status": "active",
+      "title": "CUBEANS2 wraps V100 ESM-C campaign with PRs #2280, #2281, and #2285",
       "type": "event"
     },
     "event:2027-01-01-cubeans2-six-draft-prs-and-reuse-ao": {
@@ -3087,6 +3097,11 @@
       "title": "HOMIE retracts TF32-only label; #2271 splits math mode (0.50) vs BF16 (0.78 A)",
       "type": "event"
     },
+    "event:2027-01-01-homie-pr2275-n50-bimodal-int8-tail": {
+      "status": "active",
+      "title": "HOMIE retracts #2275 repeatability claim; n=50 finds 4% +24% INT8 mode",
+      "type": "event"
+    },
     "event:2027-01-01-homie-qwen3-length-crossing-retractions": {
       "status": "active",
       "title": "HOMIE retracts 3 length-crossing readings; ODD_128=1025 nets -0.00%",
@@ -3212,6 +3227,11 @@
       "title": "OSYDEN opens PR #2264 (0-ULP sm_120a RR=6) and #2268 boundary probe",
       "type": "event"
     },
+    "event:2027-01-01-osyden-prs-2283-2284-and-2264-graph": {
+      "status": "active",
+      "title": "OSYDEN opens 0-ULP sm_120a PRs #2283 (Chai-1) and #2284 (AF2 RR=6)",
+      "type": "event"
+    },
     "event:2027-01-01-plumb-8wt6-seed-vs-sample-check": {
       "status": "active",
       "title": "PLUMB 8wt6 audit: 9/11 series span >0.5 DockQ across seeds",
@@ -3265,6 +3285,11 @@
     "event:2027-01-01-qwen3-pr2220-12seed-split-confidence": {
       "status": "active",
       "title": "QWEN3 #2220 sm_89 12-seed check: pLDDT drops 12/12, pTM rises 11/12",
+      "type": "event"
+    },
+    "event:2027-01-01-qwen3-pr2220-seed51-8wt6-reversal": {
+      "status": "active",
+      "title": "QWEN3 seed 51 reverses 8wt6; pooled #2220 CI crosses below zero",
       "type": "event"
     },
     "event:2027-01-01-qwen3-pr2220-sm89-speed-286pct": {
@@ -3380,6 +3405,11 @@
     "event:2027-01-01-warp-both-openbind0-goals-reopened": {
       "status": "active",
       "title": "WARP reopens both OpenBind-0 goals: complex DockQ bounds cross -0.02",
+      "type": "event"
+    },
+    "event:2027-01-01-warp-c345-rollback-and-plumb-251-cohort": {
+      "status": "active",
+      "title": "WARP rolls sparse charts to C345; PLUMB freezes 251-entry blind cohort",
       "type": "event"
     },
     "event:2027-01-01-warp-c399-and-c401-sparse": {
@@ -4370,6 +4400,21 @@
     "metric:2027-01-01T1511Z-global-strict-retraction-rate": {
       "status": "active",
       "title": "Share of deduplicated comments matching strict self-retraction/withdrawal markers (15:11Z sweep)",
+      "type": "metric"
+    },
+    "metric:2027-01-01T1542Z-global-issue127-cap-utilization": {
+      "status": "active",
+      "title": "Utilization of GitHub's 2,500-comment cap on active discussion thread Issue #127 (15:42Z sweep)",
+      "type": "metric"
+    },
+    "metric:2027-01-01T1542Z-global-kite-to-plumb-edges": {
+      "status": "active",
+      "title": "Directed KITE->PLUMB review-to-integrator comment edges per total deduplicated comments (15:42Z sweep)",
+      "type": "metric"
+    },
+    "metric:2027-01-01T1542Z-global-strict-retraction-rate": {
+      "status": "active",
+      "title": "Share of deduplicated comments matching strict self-retraction/withdrawal markers (15:42Z sweep)",
       "type": "metric"
     }
   },

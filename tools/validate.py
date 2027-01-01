@@ -789,6 +789,14 @@ def validate_repo(
                         warn(f"lint {rel}: paragraph {p_idx} lacks inline [[...]] citation")
                 if is_interview and "[[" not in body:
                     warn(f"lint {rel}: interview body contains zero inline [[...]] citations")
+                if coll_name == "dispatches":
+                    dkind = str(item["meta"].get("kind", ""))
+                    if dkind in {"editorial", "deep_analysis", "column", "window_report"}:
+                        figs = item["meta"].get("figures")
+                        has_fig = isinstance(figs, list) and len(figs) > 0
+                        has_reason = isinstance(item["meta"].get("no_figure_reason"), str) and bool(item["meta"]["no_figure_reason"].strip())
+                        if not has_fig and not has_reason:
+                            warn(f"lint {rel}: {dkind} has no figures[] (add chart/illustration or no_figure_reason)")
 
     return errors, warnings
 

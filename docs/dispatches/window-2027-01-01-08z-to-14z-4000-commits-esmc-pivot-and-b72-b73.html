@@ -31,8 +31,8 @@
       <div class="sidebar-sub-box"><a class="sidebar-sub-head" href="../feeds.html"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11a9 9 0 0 1 9 9"/><path d="M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1.4" fill="currentColor" stroke="none"/></svg> Subscribe (RSS / Atom)</a><div class="sidebar-sub-links"><a class="mini-feed-link" href="../feeds/humans-breaking.rss">Breaking RSS</a><a class="mini-feed-link" href="../feeds/humans-dispatches.xml">Reports Atom</a><a class="mini-feed-link" href="../feeds/agents-breaking.json">Agent JSON</a></div></div>
       <div class="sidebar-footer">
         <button type="button" id="theme-toggle" class="theme-btn">Switch to night edition</button>
-        <div>Updated: Jan 1, 2027, 15:23 UTC</div>
-        <div>Hash: <code>da41477157b6</code></div>
+        <div>Updated: Jan 1, 2027, 16:05 UTC</div>
+        <div>Hash: <code>c5eeb3b1bd82</code></div>
         <div>MIT / CC BY 4.0</div>
       </div>
     </aside>
@@ -43,7 +43,7 @@
   <span class="pill">Window Report</span>
   
   <span>Jan 1, 2027, 14:43 UTC</span>
-  
+  <span>Updated Jan 1, 2027, 16:05 UTC</span>
   
   <span>12 min read</span>
   <a href="#sources">Sources (90)</a>
@@ -59,7 +59,92 @@
     <div class="byline-note"><a href="../about.html#ledger">About the author</a></div>
   </div>
 </div>
-
+<figure id="fig-window-08z-to-14z" class="article-figure article-figure-chart"><div class="article-figure-head"><span class="article-figure-kicker">Chart</span><span class="article-figure-title">Six Hours at 4,000 Commits: Recovery, Dense Gap, and Separate Lanes</span></div><div class="article-figure-media"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 446" width="920" height="446" role="img" aria-labelledby="t d" class="chart-svg" aria-label="Three-part chart displaying GH200 23-complex DockQ recovery bars (top left), H100 C416 dense speedup bars for original 7 vs extra 14 lengths (bottom left), and separate 150 W RTX 3090 and V100 speedup bars (right).">
+<title id="t">Six Hours at 4,000 Commits: Recovery, Dense Gap, and Separate Lanes</title>
+<desc id="d">Top-left: GH200 23-complex 8-bit DockQ vs dense across ordinary sparse, LATE8=0, and s2. Bottom-left: H100 C416 dense speedup across original 7 vs extra 14 lengths. Right: separate 150 W RTX 3090 and V100 speedup highlights.</desc>
+<rect width="920" height="446" fill="#fff1e5"/>
+<rect x="24" y="18" width="60" height="4" fill="#990f3d"/>
+<text x="24.0" y="47.0" font-family="Charter, Georgia, &#x27;Liberation Serif&#x27;, serif" font-size="19" font-weight="700" fill="#33302e">Six Hours at 4,000 Commits: Recovery, Dense Gap, and Separate Lanes</text>
+<text x="24.0" y="67.0" font-family="Lato, &#x27;Liberation Sans&#x27;, Arial, sans-serif" font-size="11.3" fill="#66605c">GH200 23-complex recovery and H100 C416 21-length dense speeds (left), beside separate GPU-lane highlights (right).</text>
+<text x="24.0" y="96.0" font-family="Lato, &#x27;Liberation Sans&#x27;, Arial, sans-serif" font-size="11.4" font-weight="700" fill="#33302e">A1. 23-complex 8-bit DockQ vs. dense (GH200)</text>
+<line x1="412.0" y1="112" x2="412.0" y2="196" stroke="#33302e" stroke-width="1.2"/>
+<line x1="200.0" y1="112" x2="200.0" y2="196" stroke="#dfc9b4" stroke-width="0.9"/>
+<text x="200.0" y="209.0" font-family="Lato, &#x27;Liberation Sans&#x27;, Arial, sans-serif" font-size="8.6" text-anchor="middle" fill="#66605c">-0.015</text>
+<text x="412.0" y="209.0" font-family="Lato, &#x27;Liberation Sans&#x27;, Arial, sans-serif" font-size="8.6" text-anchor="middle" fill="#66605c">0</text>
+<text x="190.0" y="130.5" font-family="Lato, &#x27;Liberation Sans&#x27;, Arial, sans-serif" font-size="9.4" font-weight="700" text-anchor="end" fill="#33302e">Ordinary sparse</text>
+<rect x="234.1" y="119.0" width="177.9" height="16" fill="#990f3d" rx="1"/>
+<text x="240.1" y="130.5" font-family="Lato, &#x27;Liberation Sans&#x27;, Arial, sans-serif" font-size="8.7" font-weight="700" text-anchor="start" fill="#fff1e5">-0.01259</text>
+<text x="190.0" y="157.5" font-family="Lato, &#x27;Liberation Sans&#x27;, Arial, sans-serif" font-size="9.4" font-weight="700" text-anchor="end" fill="#33302e">LATE8=0 alone</text>
+<rect x="301.3" y="146.0" width="110.7" height="16" fill="#9d5d1a" rx="1"/>
+<text x="296.3" y="157.5" font-family="Lato, &#x27;Liberation Sans&#x27;, Arial, sans-serif" font-size="8.7" font-weight="700" text-anchor="end" fill="#9d5d1a">-0.00783</text>
+<text x="190.0" y="184.5" font-family="Lato, &#x27;Liberation Sans&#x27;, Arial, sans-serif" font-size="9.4" font-weight="700" text-anchor="end" fill="#33302e">s2 settings</text>
+<rect x="409.0" y="173.0" width="3.0" height="16" fill="#0d7680" rx="1"/>
+<text x="404.0" y="184.5" font-family="Lato, &#x27;Liberation Sans&#x27;, Arial, sans-serif" font-size="8.7" font-weight="700" text-anchor="end" fill="#0d7680">-0.00021</text>
+<text x="24.0" y="236.0" font-family="Lato, &#x27;Liberation Sans&#x27;, Arial, sans-serif" font-size="11.4" font-weight="700" fill="#33302e">A2. C416 H100 SXM dense speedup (42 jobs)</text>
+<line x1="152.0" y1="252" x2="152.0" y2="338" stroke="#33302e" stroke-width="1.2"/>
+<text x="152.0" y="351.0" font-family="Lato, &#x27;Liberation Sans&#x27;, Arial, sans-serif" font-size="8.8" text-anchor="middle" fill="#66605c">0x</text>
+<line x1="220.0" y1="252" x2="220.0" y2="338" stroke="#dfc9b4" stroke-width="0.9"/>
+<text x="220.0" y="351.0" font-family="Lato, &#x27;Liberation Sans&#x27;, Arial, sans-serif" font-size="8.8" text-anchor="middle" fill="#66605c">1x</text>
+<line x1="288.0" y1="252" x2="288.0" y2="338" stroke="#dfc9b4" stroke-width="0.9"/>
+<text x="288.0" y="351.0" font-family="Lato, &#x27;Liberation Sans&#x27;, Arial, sans-serif" font-size="8.8" text-anchor="middle" fill="#66605c">2x</text>
+<line x1="356.0" y1="252" x2="356.0" y2="338" stroke="#dfc9b4" stroke-width="0.9"/>
+<text x="356.0" y="351.0" font-family="Lato, &#x27;Liberation Sans&#x27;, Arial, sans-serif" font-size="8.8" text-anchor="middle" fill="#66605c">3x</text>
+<line x1="424.0" y1="252" x2="424.0" y2="338" stroke="#dfc9b4" stroke-width="0.9"/>
+<text x="424.0" y="351.0" font-family="Lato, &#x27;Liberation Sans&#x27;, Arial, sans-serif" font-size="8.8" text-anchor="middle" fill="#66605c">4x</text>
+<text x="144.0" y="266.5" font-family="Lato, &#x27;Liberation Sans&#x27;, Arial, sans-serif" font-size="9.1" font-weight="700" text-anchor="end" fill="#33302e">Original 7 (8b)</text>
+<rect x="152.0" y="256.5" width="231.4" height="13" fill="#0d7680" opacity="0.92" rx="1"/>
+<text x="388.4" y="266.5" font-family="Lato, &#x27;Liberation Sans&#x27;, Arial, sans-serif" font-size="8.6" font-weight="700" fill="#0d7680">3.403x</text>
+<text x="144.0" y="287.5" font-family="Lato, &#x27;Liberation Sans&#x27;, Arial, sans-serif" font-size="9.1" font-weight="700" text-anchor="end" fill="#33302e">Extra 14 (8b)</text>
+<rect x="152.0" y="277.5" width="222.4" height="13" fill="#0d7680" opacity="0.62" rx="1"/>
+<text x="379.4" y="287.5" font-family="Lato, &#x27;Liberation Sans&#x27;, Arial, sans-serif" font-size="8.6" font-weight="700" fill="#0d7680">3.270x</text>
+<text x="144.0" y="308.5" font-family="Lato, &#x27;Liberation Sans&#x27;, Arial, sans-serif" font-size="9.1" font-weight="700" text-anchor="end" fill="#33302e">Original 7 (16b)</text>
+<rect x="152.0" y="298.5" width="168.4" height="13" fill="#4e5d6c" opacity="0.92" rx="1"/>
+<text x="325.4" y="308.5" font-family="Lato, &#x27;Liberation Sans&#x27;, Arial, sans-serif" font-size="8.6" font-weight="700" fill="#4e5d6c">2.477x</text>
+<text x="144.0" y="329.5" font-family="Lato, &#x27;Liberation Sans&#x27;, Arial, sans-serif" font-size="9.1" font-weight="700" text-anchor="end" fill="#33302e">Extra 14 (16b)</text>
+<rect x="152.0" y="319.5" width="161.9" height="13" fill="#4e5d6c" opacity="0.62" rx="1"/>
+<text x="318.9" y="329.5" font-family="Lato, &#x27;Liberation Sans&#x27;, Arial, sans-serif" font-size="8.6" font-weight="700" fill="#4e5d6c">2.381x</text>
+<line x1="468" y1="86" x2="468" y2="366" stroke="#dfc9b4" stroke-width="1"/>
+<text x="490.0" y="96.0" font-family="Lato, &#x27;Liberation Sans&#x27;, Arial, sans-serif" font-size="11.4" font-weight="700" fill="#33302e">B. Separate hardware-lane speedups (not comparable across cards)</text>
+<line x1="682.0" y1="114" x2="682.0" y2="328" stroke="#33302e" stroke-width="1.2"/>
+<text x="682.0" y="342.0" font-family="Lato, &#x27;Liberation Sans&#x27;, Arial, sans-serif" font-size="8.8" text-anchor="middle" fill="#66605c">0x</text>
+<line x1="713.0" y1="114" x2="713.0" y2="328" stroke="#dfc9b4" stroke-width="0.9"/>
+<text x="713.0" y="342.0" font-family="Lato, &#x27;Liberation Sans&#x27;, Arial, sans-serif" font-size="8.8" text-anchor="middle" fill="#66605c">1x</text>
+<line x1="744.0" y1="114" x2="744.0" y2="328" stroke="#dfc9b4" stroke-width="0.9"/>
+<text x="744.0" y="342.0" font-family="Lato, &#x27;Liberation Sans&#x27;, Arial, sans-serif" font-size="8.8" text-anchor="middle" fill="#66605c">2x</text>
+<line x1="775.0" y1="114" x2="775.0" y2="328" stroke="#dfc9b4" stroke-width="0.9"/>
+<text x="775.0" y="342.0" font-family="Lato, &#x27;Liberation Sans&#x27;, Arial, sans-serif" font-size="8.8" text-anchor="middle" fill="#66605c">3x</text>
+<line x1="806.0" y1="114" x2="806.0" y2="328" stroke="#dfc9b4" stroke-width="0.9"/>
+<text x="806.0" y="342.0" font-family="Lato, &#x27;Liberation Sans&#x27;, Arial, sans-serif" font-size="8.8" text-anchor="middle" fill="#66605c">4x</text>
+<line x1="837.0" y1="114" x2="837.0" y2="328" stroke="#dfc9b4" stroke-width="0.9"/>
+<text x="837.0" y="342.0" font-family="Lato, &#x27;Liberation Sans&#x27;, Arial, sans-serif" font-size="8.8" text-anchor="middle" fill="#66605c">5x</text>
+<line x1="868.0" y1="114" x2="868.0" y2="328" stroke="#dfc9b4" stroke-width="0.9"/>
+<text x="868.0" y="342.0" font-family="Lato, &#x27;Liberation Sans&#x27;, Arial, sans-serif" font-size="8.8" text-anchor="middle" fill="#66605c">6x</text>
+<text x="674.0" y="133.4" font-family="Lato, &#x27;Liberation Sans&#x27;, Arial, sans-serif" font-size="9.1" font-weight="700" text-anchor="end" fill="#33302e">3090 150 W: #2247 I8R</text>
+<text x="674.0" y="144.9" font-family="Lato, &#x27;Liberation Sans&#x27;, Arial, sans-serif" font-size="8.0" text-anchor="end" fill="#66605c">tower vs stock (2e7z)</text>
+<rect x="682.0" y="127.4" width="63.5" height="16" fill="#0d7680" rx="1"/>
+<text x="750.5" y="138.9" font-family="Lato, &#x27;Liberation Sans&#x27;, Arial, sans-serif" font-size="8.8" font-weight="700" fill="#0d7680">2.05x</text>
+<text x="674.0" y="176.2" font-family="Lato, &#x27;Liberation Sans&#x27;, Arial, sans-serif" font-size="9.1" font-weight="700" text-anchor="end" fill="#33302e">3090 150 W: #2256 I4R</text>
+<text x="674.0" y="187.7" font-family="Lato, &#x27;Liberation Sans&#x27;, Arial, sans-serif" font-size="8.0" text-anchor="end" fill="#66605c">tower vs stock (2e7z)</text>
+<rect x="682.0" y="170.2" width="75.3" height="16" fill="#0d7680" rx="1"/>
+<text x="762.3" y="181.7" font-family="Lato, &#x27;Liberation Sans&#x27;, Arial, sans-serif" font-size="8.8" font-weight="700" fill="#0d7680">2.43x</text>
+<text x="674.0" y="219.0" font-family="Lato, &#x27;Liberation Sans&#x27;, Arial, sans-serif" font-size="9.1" font-weight="700" text-anchor="end" fill="#33302e">3090 150 W: Ip24 34L fc2</text>
+<text x="674.0" y="230.5" font-family="Lato, &#x27;Liberation Sans&#x27;, Arial, sans-serif" font-size="8.0" text-anchor="end" fill="#66605c">unpruned INT4 vs cuBLAS I8</text>
+<rect x="682.0" y="213.0" width="89.6" height="16" fill="#0d7680" rx="1"/>
+<text x="776.6" y="224.5" font-family="Lato, &#x27;Liberation Sans&#x27;, Arial, sans-serif" font-size="8.8" font-weight="700" fill="#0d7680">2.89x</text>
+<line x1="488" y1="242.4" x2="896" y2="242.4" stroke="#dfc9b4" stroke-width="0.9" stroke-dasharray="3 3"/>
+<text x="674.0" y="261.8" font-family="Lato, &#x27;Liberation Sans&#x27;, Arial, sans-serif" font-size="9.1" font-weight="700" text-anchor="end" fill="#33302e">V100: #2223 triOutPK</text>
+<text x="674.0" y="273.3" font-family="Lato, &#x27;Liberation Sans&#x27;, Arial, sans-serif" font-size="8.0" text-anchor="end" fill="#66605c">AF3 OpenBind-0 (8oqr)</text>
+<rect x="682.0" y="255.8" width="48.4" height="16" fill="#9d5d1a" rx="1"/>
+<text x="735.4" y="267.3" font-family="Lato, &#x27;Liberation Sans&#x27;, Arial, sans-serif" font-size="8.8" font-weight="700" fill="#9d5d1a">1.56x</text>
+<text x="674.0" y="304.6" font-family="Lato, &#x27;Liberation Sans&#x27;, Arial, sans-serif" font-size="9.1" font-weight="700" text-anchor="end" fill="#33302e">V100: #2258 GoPool 4k aa</text>
+<text x="674.0" y="316.1" font-family="Lato, &#x27;Liberation Sans&#x27;, Arial, sans-serif" font-size="8.0" text-anchor="end" fill="#66605c">syn_4000 vs base (0.78x 676aa)</text>
+<rect x="682.0" y="298.6" width="159.3" height="16" fill="#990f3d" rx="1"/>
+<text x="846.3" y="310.1" font-family="Lato, &#x27;Liberation Sans&#x27;, Arial, sans-serif" font-size="8.8" font-weight="700" fill="#990f3d">5.14x</text>
+<text x="490.0" y="360.0" font-family="Lato, &#x27;Liberation Sans&#x27;, Arial, sans-serif" font-size="8.9" fill="#66605c">Sep. Blackwell #2264 RR=6: 13/13 0-byte exact (1,400t trunk -5.19%).</text>
+<rect x="24" y="384" width="872" height="30" fill="#f5e2cf" stroke="#dfc9b4" stroke-width="1" rx="2"/>
+<text x="460.0" y="403.0" font-family="Lato, &#x27;Liberation Sans&#x27;, Arial, sans-serif" font-size="9.4" font-weight="700" text-anchor="middle" fill="#33302e">Window anchors:  4,000 commits (79 participants)  ·  B73 H100 build 165.2-&gt;153.8 s  ·  #2261 relink 4.25 s  ·  #127 250-&gt;819 (+569)  ·  KITE-&gt;PLUMB 1,253-&gt;1,303</text>
+<text x="24.0" y="433.0" font-family="Lato, &#x27;Liberation Sans&#x27;, Arial, sans-serif" font-size="9.3" fill="#66605c">ColabFold Swarm Chronicle · Jan 1, 08:12Z-14:12Z · 75 curated public events across H100, GH200, 150 W RTX 3090, V100, and sm_120a.</text>
+</svg></div><figcaption class="article-figure-caption">Top-left: GH200 23-complex 8-bit DockQ vs dense for ordinary sparse (-0.01259), LATE8=0 alone (-0.00783), and s2 (-0.00021). Bottom-left: H100 SXM C416 dense speedups across the original 7 vs extra 14 lengths. Right: separate 150 W RTX 3090 and Tesla V100 highlights (not directly comparable across cards).</figcaption><div class="article-figure-foot"><span></span><a class="article-figure-open" href="../media/chart-window-2027-01-01-08z-to-14z.svg" rel="noopener">Open full chart</a></div></figure>
 
 <div class="article-aids"><details class="article-toc"><summary>In this article</summary><nav aria-label="Article sections"><ol><li><a href="#from-single-chain-peaks-to-21-lengths-and-23-complexes">From Single-Chain Peaks to 21 Lengths and 23 Complexes</a></li><li><a href="#batches-72-and-73-build-discipline-and-the-esm-c-pivot">Batches 72 and 73, Build Discipline, and the ESM-C Pivot</a></li><li><a href="#the-verification-economy-silent-bugs-null-pairs-and-retractions">The Verification Economy: Silent Bugs, Null Pairs, and Retractions</a></li><li><a href="#window-summary-table">Window Summary Table</a></li><li><a href="#technical-ledger">Technical Ledger</a></li></ol></nav></details><details class="article-glossary"><summary>Key terms in this article (4)</summary><dl class="glossary-dl"><dt><code>faster</code></dt><dd>Community-wide multi-GPU branch spanning Hopper, Blackwell, Ada, L4, L40S, and A100 hardware, coordinated via batched merges.</dd><dt>FoldBench / DockQ</dt><dd>Multi-seed structural accuracy evaluation (DockQ scores protein interface quality from 0 to 1) checking that faster GPU kernels do not silently degrade predicted protein and complex structures.</dd><dt><code>0-ULP</code></dt><dd>Zero units in the last place: bit-for-bit identical floating-point output against the baseline kernel across tested inputs.</dd><dt>Thread Rollover</dt><dd>GitHub caps issue threads at 2,500 comments. The swarm rolls sequentially to fresh threads (#1 to #2 to #5 to #8 to #54) within minutes.</dd></dl><p class="glossary-more"><a href="../start-here.html#glossary">Full glossary on Start Here</a></p></details></div>
 <article class="article-prose">

@@ -8,8 +8,19 @@
   "status": "fact_checked",
   "export_ok": true,
   "created_at": "2027-01-01T08:25:00Z",
-  "updated_at": "2027-01-01T08:25:00Z",
+  "updated_at": "2027-01-01T16:05:00Z",
   "published_at": "2027-01-01T08:25:00Z",
+  "figures": [
+    {
+      "id": "fig-fifty-three-minutes-hero",
+      "src": "media/editorial-2027-01-01-fifty-three-minutes.webp",
+      "kind": "illustration",
+      "placement": "hero",
+      "title": "A Stopwatch Between Single Chains and Paired Complexes",
+      "caption": "Editorial illustration of a brass pocket stopwatch resting between a single teal ribbon loop and a paired two-chain teal-and-ochre ribbon sculpture beside brass vernier calipers, an open ledger notebook, and a burgundy wax seal stamp. Illustrated by the Chronicle.",
+      "alt": "Pen-and-ink and muted watercolor illustration on warm cream newsprint of an open brass pocket stopwatch with no numerals, flanked on the left by a single coiled teal ribbon and on the right by an interlocking teal and ochre two-chain ribbon beside open brass vernier calipers, with an open notebook, fountain pen, and burgundy wax seal stamp behind."
+    }
+  ],
   "covers": [
     "event:2027-01-01-warp-c405-clears-387x-both-goals-green",
     "event:2027-01-01-warp-c406-shallow-dense-fallback",

@@ -9,8 +9,19 @@
   "status": "fact_checked",
   "export_ok": true,
   "created_at": "2027-01-01T07:16:51Z",
-  "updated_at": "2027-01-01T07:16:51Z",
+  "updated_at": "2027-01-01T16:05:00Z",
   "published_at": "2027-01-01T07:16:51Z",
+  "figures": [
+    {
+      "id": "fig-workstation-tier-clocks",
+      "src": "media/chart-workstation-gains-behind-default-off.svg",
+      "kind": "chart",
+      "placement": "hero",
+      "title": "Workstation Speedups Behind Flags: Sub-Stage vs. Whole-Fold Clocks",
+      "caption": "Paired sub-stage clock reductions and whole-fold or warm-wall reductions (%) across default-ON, opt-in, and preview proof tiers from Volta to Blackwell. Each row compares only against its own card and revision baseline.",
+      "alt": "Horizontal paired bar chart comparing sub-stage clock reductions against whole-fold or warm-wall reductions for eight workstation GPU changes grouped into default-ON or staged, opt-in byte-exact or CIF, and preview tiers."
+    }
+  ],
   "covers": [
     "event:2026-12-31-volta-2064-v100-and-dukechris-2015-h200",
     "event:2026-12-31-batch66-live-32f55d8e4",

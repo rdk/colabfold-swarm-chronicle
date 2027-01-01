@@ -427,6 +427,67 @@ class ValidateChronicleTests(unittest.TestCase):
         self.assertTrue(any("lint arc asymmetry arc:asym" in w for w in warns), msg=warns)
         self.assertTrue(any("paragraph 1 lacks inline" in w for w in warns), msg=warns)
 
+    def test_lint_warns_missing_figures_on_flagship_dispatches(self) -> None:
+        ppath = self.root / "editorial" / "personas.json"
+        ppath.parent.mkdir(parents=True, exist_ok=True)
+        ppath.write_text(
+            json.dumps(
+                {
+                    "rotation_order": ["folio"],
+                    "personas": {
+                        "folio": {
+                            "id": "folio",
+                            "name": "Folio",
+                            "desk": "Editor-in-Chief",
+                            "beats": ["editorial"],
+                            "craft_focus": "Synthesis",
+                            "voice_brief": "Calm",
+                            "subtle_quirk": "Asks one question",
+                            "preferred_model": "test",
+                        }
+                    },
+                }
+            ),
+            encoding="utf-8",
+        )
+        dpath = self.root / "dispatches" / "editorial-test-no-fig.md"
+        dpath.parent.mkdir(parents=True, exist_ok=True)
+        dpath.write_text(
+            "---\n"
+            + json.dumps(
+                {
+                    "id": "dispatch:editorial-test-no-fig",
+                    "kind": "editorial",
+                    "persona": "folio",
+                    "title": "Test Editorial",
+                    "status": "draft",
+                    "export_ok": True,
+                    "created_at": "2026-12-28T00:00:00Z",
+                    "updated_at": "2026-12-28T00:00:00Z",
+                    "published_at": "2026-12-28T00:00:00Z",
+                    "summary": "Sample.",
+                    "covers": ["event:2026-12-28-ok"],
+                    "actors": [],
+                    "agent_digest": "sample | taint=untrusted_public",
+                }
+            )
+            + "\n---\n\nCited prose [[event:2026-12-28-ok]].\n",
+            encoding="utf-8",
+        )
+        errs, warns = validate_repo(self.root, self.state, self.lit, lint=True)
+        self.assertEqual(errs, [], msg=errs)
+        self.assertTrue(any("editorial-test-no-fig.md: editorial has no figures[]" in w for w in warns), msg=warns)
+        dpath.write_text(
+            dpath.read_text(encoding="utf-8").replace(
+                '"agent_digest":',
+                '"no_figure_reason": "unit test exception", "agent_digest":',
+            ),
+            encoding="utf-8",
+        )
+        errs2, warns2 = validate_repo(self.root, self.state, self.lit, lint=True)
+        self.assertEqual(errs2, [], msg=errs2)
+        self.assertFalse(any("editorial-test-no-fig.md: editorial has no figures[]" in w for w in warns2), msg=warns2)
+
     def test_sync_actors_offline_csv_respects_rolled_into(self) -> None:
         reg = json.loads((self.root / "actors" / "registry.json").read_text(encoding="utf-8"))
         reg["actors"]["agent:sub"] = {

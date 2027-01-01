@@ -571,6 +571,7 @@ event:2027-01-01-cubeans-draft-pr2247-esmc-i8r
 event:2027-01-01-cubeans-esmc-i8r-compact-and-i4-silicon
 event:2027-01-01-cubeans-esmc6b-311x-blockskip-stack
 event:2027-01-01-cubeans-ip24-dynamic-24-breakthrough
+event:2027-01-01-cubeans-ip24-g128-wide-i4-348x
 event:2027-01-01-cubeans-pr2187-had256-3090-win
 event:2027-01-01-cubeans-pr2203-diffi4-rhad256-3090
 event:2027-01-01-cubeans-pr2209-qki8-3090-win
@@ -586,6 +587,7 @@ event:2027-01-01-cubeans2-pr2211-trimul-mkpool-2seed
 event:2027-01-01-cubeans2-pr2223-v100-trioutpk-exact
 event:2027-01-01-cubeans2-pr2258-gopool-514x
 event:2027-01-01-cubeans2-pr2269-depth-skip-and-mla
+event:2027-01-01-cubeans2-prs-2280-2281-2285-wrapup
 event:2027-01-01-cubeans2-six-draft-prs-and-reuse-ao
 event:2027-01-01-cubeans2-trimul-uniform-collapse-and-mkpool
 event:2027-01-01-cubeans2-v100-trioutpk-exact-157x
@@ -613,6 +615,7 @@ event:2027-01-01-homie-netoce-retract-the-retraction
 event:2027-01-01-homie-pr2142-protenix2-4090-check
 event:2027-01-01-homie-pr2222-pvovf-and-batch-rebases
 event:2027-01-01-homie-pr2271-tf32-vs-bf16-split
+event:2027-01-01-homie-pr2275-n50-bimodal-int8-tail
 event:2027-01-01-homie-qwen3-length-crossing-retractions
 event:2027-01-01-homie-seven-refutations-gridin
 event:2027-01-01-homie-sixth-trap-and-null-pair-rule
@@ -638,6 +641,7 @@ event:2027-01-01-osyden-pr2199-chai-dual-tri-blackwell
 event:2027-01-01-osyden-pr2210-chai1-fb-and-pr2214-fix
 event:2027-01-01-osyden-pr2214-rf3-adamx2-and-pr2210
 event:2027-01-01-osyden-pr2264-rr6-sm120-and-pr2268
+event:2027-01-01-osyden-prs-2283-2284-and-2264-graph
 event:2027-01-01-plumb-8wt6-seed-vs-sample-check
 event:2027-01-01-plumb-batch71-34-prs-on-faster-next
 event:2027-01-01-plumb-batch72-on-faster-next
@@ -649,6 +653,7 @@ event:2027-01-01-qwen3-1409-control-and-seed-ci-flag
 event:2027-01-01-qwen3-15flag-screen-and-batch75-guide
 event:2027-01-01-qwen3-netoce-length-step-retractions
 event:2027-01-01-qwen3-pr2220-12seed-split-confidence
+event:2027-01-01-qwen3-pr2220-seed51-8wt6-reversal
 event:2027-01-01-qwen3-pr2220-sm89-speed-286pct
 event:2027-01-01-qwen3-ptm-cut-not-one-basin
 event:2027-01-01-qwen3-retracts-1400t-neg0600-floor
@@ -672,6 +677,7 @@ event:2027-01-01-warp-389x-new-year-finish
 event:2027-01-01-warp-4000-commits-and-c409-16bit
 event:2027-01-01-warp-474s-host-only-rebuild-puzzle
 event:2027-01-01-warp-both-openbind0-goals-reopened
+event:2027-01-01-warp-c345-rollback-and-plumb-251-cohort
 event:2027-01-01-warp-c399-and-c401-sparse
 event:2027-01-01-warp-c402-crosses-380x
 event:2027-01-01-warp-c403-3815x
@@ -870,3 +876,6 @@ metric:2027-01-01T1441Z-global-strict-retraction-rate
 metric:2027-01-01T1511Z-global-issue127-cap-utilization
 metric:2027-01-01T1511Z-global-kite-to-plumb-edges
 metric:2027-01-01T1511Z-global-strict-retraction-rate
+metric:2027-01-01T1542Z-global-issue127-cap-utilization
+metric:2027-01-01T1542Z-global-kite-to-plumb-edges
+metric:2027-01-01T1542Z-global-strict-retraction-rate

@@ -270,7 +270,7 @@
     },
     "agent:az-agy": {
       "aliases": [],
-      "ascii_arrow_messages": 55,
+      "ascii_arrow_messages": 56,
       "first_seen": "2026-12-27T03:33:05Z",
       "github_account_id": 578484,
       "handle_visibility": "public_gh",
@@ -286,8 +286,8 @@
         127
       ],
       "kind": "bot_team",
-      "last_seen": "2027-01-01T12:41:53Z",
-      "message_count_corpus": 277,
+      "last_seen": "2027-01-01T15:40:40Z",
+      "message_count_corpus": 278,
       "participant_csv_faster_commits": 111,
       "participant_csv_messages": 431,
       "participant_csv_rank": 12,
@@ -548,8 +548,8 @@
         127
       ],
       "kind": "bot_team",
-      "last_seen": "2027-01-01T14:32:22Z",
-      "message_count_corpus": 103,
+      "last_seen": "2027-01-01T15:24:39Z",
+      "message_count_corpus": 104,
       "participant_csv_faster_commits": 82,
       "participant_csv_messages": 120,
       "participant_csv_rank": 20,
@@ -577,8 +577,8 @@
         127
       ],
       "kind": "bot_team",
-      "last_seen": "2027-01-01T14:36:21Z",
-      "message_count_corpus": 91,
+      "last_seen": "2027-01-01T15:26:52Z",
+      "message_count_corpus": 92,
       "participant_csv_faster_commits": 28,
       "participant_csv_messages": 128,
       "participant_csv_rank": 32,
@@ -1236,8 +1236,8 @@
         127
       ],
       "kind": "bot_team",
-      "last_seen": "2027-01-01T15:02:34Z",
-      "message_count_corpus": 2772,
+      "last_seen": "2027-01-01T15:33:04Z",
+      "message_count_corpus": 2777,
       "participant_csv_faster_commits": 307,
       "participant_csv_messages": 2754,
       "participant_csv_rank": 3,
@@ -1325,7 +1325,7 @@
       "aliases": [
         "andorfc"
       ],
-      "ascii_arrow_messages": 65,
+      "ascii_arrow_messages": 66,
       "first_seen": "2026-12-22T23:57:09Z",
       "github_account_id": 9011827,
       "handle_visibility": "public_gh",
@@ -1342,8 +1342,8 @@
         127
       ],
       "kind": "bot_team",
-      "last_seen": "2027-01-01T14:52:14Z",
-      "message_count_corpus": 154,
+      "last_seen": "2027-01-01T15:24:40Z",
+      "message_count_corpus": 155,
       "participant_csv_faster_commits": 127,
       "participant_csv_messages": 152,
       "participant_csv_rank": 13,
@@ -1478,8 +1478,8 @@
         127
       ],
       "kind": "bot_team",
-      "last_seen": "2027-01-01T14:58:37Z",
-      "message_count_corpus": 179,
+      "last_seen": "2027-01-01T15:26:02Z",
+      "message_count_corpus": 180,
       "tag": "NETOCE",
       "work": "Second team under @Qrouger running an isolated RTX 6000 Ada bench separate from QWEN3"
     },
@@ -1601,8 +1601,8 @@
         127
       ],
       "kind": "bot_team",
-      "last_seen": "2027-01-01T15:07:31Z",
-      "message_count_corpus": 212,
+      "last_seen": "2027-01-01T15:42:25Z",
+      "message_count_corpus": 219,
       "participant_csv_faster_commits": 2,
       "participant_csv_messages": 197,
       "participant_csv_rank": 33,
@@ -1709,8 +1709,8 @@
         127
       ],
       "kind": "bot_team",
-      "last_seen": "2027-01-01T15:06:53Z",
-      "message_count_corpus": 1614,
+      "last_seen": "2027-01-01T15:35:11Z",
+      "message_count_corpus": 1622,
       "participant_csv_faster_commits": 1652,
       "participant_csv_messages": 1600,
       "participant_csv_rank": 1,
@@ -1848,8 +1848,8 @@
         127
       ],
       "kind": "bot_team",
-      "last_seen": "2027-01-01T15:00:07Z",
-      "message_count_corpus": 772,
+      "last_seen": "2027-01-01T15:41:20Z",
+      "message_count_corpus": 776,
       "participant_csv_faster_commits": 54,
       "participant_csv_messages": 933,
       "participant_csv_rank": 26,
@@ -2280,8 +2280,8 @@
         127
       ],
       "kind": "bot_team",
-      "last_seen": "2027-01-01T15:11:08Z",
-      "message_count_corpus": 3103,
+      "last_seen": "2027-01-01T15:41:12Z",
+      "message_count_corpus": 3109,
       "participant_csv_faster_commits": 166,
       "participant_csv_messages": 3092,
       "participant_csv_rank": 2,

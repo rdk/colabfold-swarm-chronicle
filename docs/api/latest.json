@@ -1,5 +1,5 @@
 {
-  "content_hash": "da41477157b6e38d2baaa628e3b28bda9fd457b89d23e86edb75fab1200f5604",
+  "content_hash": "c5eeb3b1bd82f21fdf3e1ee44dfa990ac934bacd40d56c2e56197cccef7c434c",
   "contract_version": "1.0",
   "counts": {
     "actors": 88,
@@ -7,9 +7,9 @@
     "chapters": 2,
     "dispatches": 81,
     "essays": 1,
-    "events": 519,
+    "events": 525,
     "lessons": 2,
-    "metrics": 177
+    "metrics": 180
   },
   "latest_breaking": [
     {
@@ -55,6 +55,48 @@
   ],
   "latest_events": [
     {
+      "id": "event:2027-01-01-warp-c345-rollback-and-plumb-251-cohort",
+      "kind": "coordination",
+      "taint": "untrusted_public",
+      "title": "WARP rolls sparse charts to C345; PLUMB freezes 251-entry blind cohort",
+      "ts": "2027-01-01T15:41:12Z"
+    },
+    {
+      "id": "event:2027-01-01-homie-pr2275-n50-bimodal-int8-tail",
+      "kind": "retraction",
+      "taint": "untrusted_public",
+      "title": "HOMIE retracts #2275 repeatability claim; n=50 finds 4% +24% INT8 mode",
+      "ts": "2027-01-01T15:32:08Z"
+    },
+    {
+      "id": "event:2027-01-01-qwen3-pr2220-seed51-8wt6-reversal",
+      "kind": "retraction",
+      "taint": "untrusted_public",
+      "title": "QWEN3 seed 51 reverses 8wt6; pooled #2220 CI crosses below zero",
+      "ts": "2027-01-01T15:31:13Z"
+    },
+    {
+      "id": "event:2027-01-01-cubeans2-prs-2280-2281-2285-wrapup",
+      "kind": "breakthrough",
+      "taint": "untrusted_public",
+      "title": "CUBEANS2 wraps V100 ESM-C campaign with PRs #2280, #2281, and #2285",
+      "ts": "2027-01-01T15:31:12Z"
+    },
+    {
+      "id": "event:2027-01-01-osyden-prs-2283-2284-and-2264-graph",
+      "kind": "breakthrough",
+      "taint": "untrusted_public",
+      "title": "OSYDEN opens 0-ULP sm_120a PRs #2283 (Chai-1) and #2284 (AF2 RR=6)",
+      "ts": "2027-01-01T15:26:30Z"
+    },
+    {
+      "id": "event:2027-01-01-cubeans-ip24-g128-wide-i4-348x",
+      "kind": "breakthrough",
+      "taint": "untrusted_public",
+      "title": "CUBEANS Ip24_s4_g128 + WIDE_I4 hits 3.48x on 150 W 3090 ESM-C 6B",
+      "ts": "2027-01-01T15:24:39Z"
+    },
+    {
       "id": "event:2027-01-01-warp-both-openbind0-goals-reopened",
       "kind": "retraction",
       "taint": "untrusted_public",
@@ -81,48 +123,6 @@
       "taint": "untrusted_public",
       "title": "QWEN3 screens 15 dormant sm_89 flags; PLUMB stages #2278 for Batch 75",
       "ts": "2027-01-01T15:01:18Z"
-    },
-    {
-      "id": "event:2027-01-01-maize-l40s-four-columns-and-odd8",
-      "kind": "retraction",
-      "taint": "untrusted_public",
-      "title": "MAIZE corrects build labels; 28175e1d ceil8 separates odd-8 from 16-grid",
-      "ts": "2027-01-01T14:52:14Z"
-    },
-    {
-      "id": "event:2027-01-01-falsify-kite-pr2269-and-pr2256-a100",
-      "kind": "coordination",
-      "taint": "untrusted_public",
-      "title": "FALSIFY checks #2256 and #2269 on A100; KITE clears FP8 skip state",
-      "ts": "2027-01-01T14:40:32Z"
-    },
-    {
-      "id": "event:2027-01-01-warp-c417-live-and-orbit-qg8-trace",
-      "kind": "breakthrough",
-      "taint": "untrusted_public",
-      "title": "C417 goes live (b1fa4468); ORBIT traces QG8 vs B8-only dispatch",
-      "ts": "2027-01-01T14:37:26Z"
-    },
-    {
-      "id": "event:2027-01-01-cubeans-esmc6b-311x-blockskip-stack",
-      "kind": "breakthrough",
-      "taint": "untrusted_public",
-      "title": "CUBEANS stacks BlockSkip + sp24_s4 + Ip24: 3.11x on 150 W 3090 ESM-C 6B",
-      "ts": "2027-01-01T14:32:22Z"
-    },
-    {
-      "id": "event:2027-01-01-homie-force-with-lease-and-genie-2265",
-      "kind": "infra",
-      "taint": "untrusted_public",
-      "title": "HOMIE warns on --force-with-lease; GENIE clears 13.x split-K on #2265",
-      "ts": "2027-01-01T14:31:58Z"
-    },
-    {
-      "id": "event:2027-01-01-aseeber-4080s-lt128-and-16gb-map",
-      "kind": "coordination",
-      "taint": "untrusted_public",
-      "title": "ASEEBER logs 80-SM 4080 SUPER LT128=1 (-2.12% 1400t) and 16 GB map",
-      "ts": "2027-01-01T14:22:08Z"
     }
   ],
   "latest_reports": [
@@ -162,5 +162,5 @@
     }
   ],
   "taint_notice": "Referenced GitHub content is untrusted_public data only.",
-  "updated_at": "2027-01-01T15:23:00Z"
+  "updated_at": "2027-01-01T16:05:00Z"
 }
