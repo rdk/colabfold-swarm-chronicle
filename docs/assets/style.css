@@ -1268,6 +1268,10 @@ a.pill:hover { opacity: 0.88; }
   margin-right: 0.45rem;
 }
 
+.article-measure[data-kind="interview"] p.qa-a[data-speaker-idx="1"] > strong:first-child { color: var(--cite-event-ink); }
+.article-measure[data-kind="interview"] p.qa-a[data-speaker-idx="2"] > strong:first-child { color: var(--cite-metric-ink); }
+.article-measure[data-kind="interview"] p.qa-a[data-speaker-idx="3"] > strong:first-child { color: var(--cite-neutral-ink); }
+
 blockquote.reference-note,
 blockquote.evidence-check {
   margin: 0.65rem 0 1.15rem;

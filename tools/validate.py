@@ -51,6 +51,8 @@ DOC_STATUS = {"draft", "fact_checked", "published_local"}
 DISPATCH_KINDS = {"breaking", "window_report", "deep_analysis", "column", "editorial", "interview"}
 INTERVIEW_EVIDENCE_LABELS = {"verified", "self_reported", "unresolved"}
 INTERVIEW_SOURCE_BASES = {"contemporaneous", "retrospective"}
+INTERVIEW_FORMATS = {"solo", "roundtable"}
+INTERVIEW_SPEAKER_ROLES = {"agent", "human_operator", "team"}
 EDITORIAL_MAX_PER_DAY = 2
 AGENT_KINDS = {"bot_team", "human", "host_account"}
 HANDLE_VIS = {"public_gh", "pseudonym", "redacted"}
@@ -409,6 +411,39 @@ def validate_repo(
                                     err(f"{rel}: interviewee.{ok_k} must be a string")
                                 else:
                                     check_text(f"{rel}:interviewee.{ok_k}", oval, bool(export_ok or always_scrub))
+                        iv_fmt = iv.get("format")
+                        if iv_fmt is not None and iv_fmt not in INTERVIEW_FORMATS:
+                            err(f"{rel}: interviewee.format {iv_fmt!r} not in {sorted(INTERVIEW_FORMATS)}")
+                        iv_speakers = iv.get("speakers")
+                        if iv_speakers is not None:
+                            if not isinstance(iv_speakers, list) or not iv_speakers:
+                                err(f"{rel}: interviewee.speakers must be a non-empty list")
+                            else:
+                                for si, sp in enumerate(iv_speakers):
+                                    slabel = f"{rel}:interviewee.speakers[{si}]"
+                                    if not isinstance(sp, dict):
+                                        err(f"{slabel}: must be an object")
+                                        continue
+                                    stag = sp.get("speaker_tag")
+                                    if not isinstance(stag, str) or not stag.strip():
+                                        err(f"{slabel}.speaker_tag must be a non-empty string")
+                                    else:
+                                        check_text(f"{slabel}.speaker_tag", stag, bool(export_ok or always_scrub))
+                                    s_aid = sp.get("actor_id")
+                                    if s_aid is not None:
+                                        if not isinstance(s_aid, str) or not s_aid.startswith("agent:"):
+                                            err(f"{slabel}.actor_id must be a non-empty 'agent:' ID")
+                                        else:
+                                            route_ref(rel, s_aid)
+                                    s_role = sp.get("role")
+                                    if s_role is not None and s_role not in INTERVIEW_SPEAKER_ROLES:
+                                        err(f"{slabel}.role {s_role!r} not in {sorted(INTERVIEW_SPEAKER_ROLES)}")
+                                    s_gh = sp.get("github_login")
+                                    if s_gh is not None:
+                                        if not isinstance(s_gh, str) or not s_gh.strip():
+                                            err(f"{slabel}.github_login must be a non-empty string")
+                                        else:
+                                            check_text(f"{slabel}.github_login", s_gh, bool(export_ok or always_scrub))
                     im = meta.get("interview_meta")
                     if not isinstance(im, dict):
                         err(f"{rel}: interview requires 'interview_meta' object")
@@ -715,9 +750,24 @@ def validate_repo(
                 if cur_para:
                     prose_paras.append("\n".join(cur_para))
                 is_interview = coll_name == "dispatches" and str(item["meta"].get("kind", "")) == "interview"
-                guest_tag = str((item["meta"].get("interviewee") or {}).get("tag") or "").strip() if is_interview else ""
+                iv_obj = (item["meta"].get("interviewee") or {}) if is_interview else {}
+                speaker_tags: list[str] = []
+                if is_interview and isinstance(iv_obj, dict):
+                    for sp in (iv_obj.get("speakers") or []):
+                        if isinstance(sp, dict):
+                            st = str(sp.get("speaker_tag") or "").strip()
+                            if st and st not in speaker_tags:
+                                speaker_tags.append(st)
+                    main_tag = str(iv_obj.get("tag") or "").strip()
+                    if main_tag and main_tag not in speaker_tags:
+                        speaker_tags.append(main_tag)
+                speaker_tags_re = sorted(speaker_tags, key=len, reverse=True)
                 chron_re = re.compile(r"^\*\*Chronicle(?:\s*\([^)]+\))?:\*\*\s+")
-                guest_re = re.compile(rf"^\*\*{re.escape(guest_tag)}:\*\*\s+") if guest_tag else None
+                guest_re = (
+                    re.compile(rf"^\*\*(?:{'|'.join(re.escape(t) for t in speaker_tags_re)})(?:\s*\([^)]+\))?:\*\*\s+")
+                    if speaker_tags_re
+                    else None
+                )
                 in_guest_turn = False
                 p_idx = 0
                 for p in prose_paras:

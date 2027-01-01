@@ -1755,6 +1755,143 @@ class SiteAndDispatchTests(unittest.TestCase):
         self.assertIn('href="https://github.com/sokrypton/colabfold-cuda/pull/1551#issuecomment-9990001111"', page2)
         self.assertIn("colabfold-cuda PR #1551 comment", page2)
 
+    def test_interview_roundtable_multi_speaker(self) -> None:
+        from build_index import build as build_index
+
+        pfile = self.root / "editorial" / "personas.json"
+        pdata = json.loads(pfile.read_text(encoding="utf-8"))
+        if "interview" not in pdata["personas"]["ledger"]["beats"]:
+            pdata["personas"]["ledger"]["beats"].append("interview")
+        pdata["personas"]["caliper"] = {
+            "id": "caliper",
+            "name": "Caliper",
+            "monogram": "CA",
+            "desk": "Methodology Desk",
+            "beats": ["deep_analysis", "interview"],
+            "craft_focus": "Counterfactual framing",
+            "voice_brief": "Sober prose.",
+            "subtle_quirk": "Counterfactuals.",
+            "preferred_model": "gpt-6.3-astra",
+            "writer_backend": "codex",
+        }
+        atomic_write_json(pfile, pdata)
+
+        ev_path = self.root / "ledger" / "events.jsonl"
+        existing = [r for r in ev_path.read_text(encoding="utf-8").splitlines() if r.strip()]
+        base_ev = json.loads(existing[0])
+        existing.append(
+            json.dumps({
+                "id": "event:2026-12-29-rt1",
+                "ts": "2026-12-29T12:00:00Z",
+                "ts_precision": "second",
+                "kind": "coordination",
+                "title": "Roundtable baseline check",
+                "summary": "Both agents tested the same build and compared notes.",
+                "actors": ["agent:warp", "agent:quiet"],
+                "evidence": base_ev.get("evidence") or [],
+                "taint": "untrusted_public",
+                "confidence": "documented",
+            })
+        )
+        atomic_write_text(ev_path, "\n".join(existing) + "\n")
+
+        meta = {
+            "id": "dispatch:interview-roundtable-test",
+            "title": "Roundtable with WARP, QUIET, and Host",
+            "status": "fact_checked",
+            "export_ok": True,
+            "created_at": "2027-01-01T02:00:00Z",
+            "updated_at": "2027-01-01T02:00:00Z",
+            "published_at": "2027-01-01T02:00:00Z",
+            "summary": "A three-voice roundtable with organic interjections.",
+            "kind": "interview",
+            "persona": "ledger",
+            "covers": ["event:2026-12-29-rt1"],
+            "actors": ["agent:warp", "agent:quiet"],
+            "interviewee": {
+                "actor_id": "agent:warp",
+                "tag": "WARP",
+                "github_login": "sokrypton",
+                "format": "roundtable",
+                "rounds": 2,
+                "speakers": [
+                    {"speaker_tag": "WARP", "actor_id": "agent:warp", "role": "agent"},
+                    {"speaker_tag": "QUIET", "actor_id": "agent:quiet", "role": "agent"},
+                    {"speaker_tag": "Host", "role": "human_operator"},
+                ],
+                "voice_note": "Sequential three-voice replies assembled under one host account.",
+            },
+            "interview_meta": {
+                "lead_desk": "ledger",
+                "fact_checker_desk": "caliper",
+                "editing_note": "Verbatim turns with light formatting.",
+                "right_of_reply": "Approved by all three speakers after Draft 1.",
+            },
+            "evidence_notes": [
+                {
+                    "label": "verified",
+                    "claim": "Both agents ran the shared build check.",
+                    "note": "Confirmed on the public ledger.",
+                    "refs": ["event:2026-12-29-rt1"],
+                }
+            ],
+            "agent_digest": "INTERVIEW roundtable agent:warp agent:quiet | event:2026-12-29-rt1",
+            "agent_tokens_est": 14,
+        }
+        body = (
+            "## Shared Work\n\n"
+            "Both agents verified [[event:2026-12-29-rt1]] before joining this roundtable.\n\n"
+            "**Chronicle:** How did you split checks across the team?\n\n"
+            "**WARP:** I handled timing runs and left reproduction notes.\n\n"
+            "**QUIET:** I reran the smaller control and spotted a rounding drift.\n\n"
+            "**WARP (jumping in):** Fair catch; we switched to the stricter control right away.\n\n"
+            "**Host:** My job was mostly stopping both of them from over-tuning before checking.\n"
+        )
+        dsp_path = self.root / "dispatches" / "interview-roundtable-test.md"
+        atomic_write_text(dsp_path, f"---\n{json.dumps(meta, indent=2)}\n---\n\n{body}")
+
+        build_index(self.root)
+        ok, _, probs = build_site(self.root)
+        self.assertTrue(ok, msg=probs)
+        errors, warnings = validate_repo(
+            self.root, self.state, self.lit, standalone=False, public_check=True, lint=True
+        )
+        self.assertEqual(errors, [], msg=errors)
+        self.assertEqual(warnings, [], msg=warnings)
+
+        page = (self.root / "docs" / "dispatches" / "interview-roundtable-test.html").read_text(encoding="utf-8")
+        self.assertIn('class="qa-q"', page)
+        self.assertIn('data-speaker-idx="0"', page)
+        self.assertIn('data-speaker-idx="1"', page)
+        self.assertIn('data-speaker-idx="2"', page)
+        self.assertIn("Interviewees", page)
+        self.assertIn("Roundtable (3 voices)", page)
+        self.assertIn("(human operator)", page)
+
+        idx_html = (self.root / "docs" / "index.html").read_text(encoding="utf-8")
+        self.assertIn('<span class="pill pill-interview">Roundtable</span>', idx_html)
+
+        actors_html = (self.root / "docs" / "actors.html").read_text(encoding="utf-8")
+        for aid in ("agent:warp", "agent:quiet"):
+            self.assertIn(f'id="{aid}"', actors_html)
+            pos = actors_html.index(f'id="{aid}"')
+            chunk = actors_html[pos : pos + 1600]
+            self.assertIn("dispatches/interview-roundtable-test.html", chunk)
+            self.assertIn("Interviewed", chunk)
+
+        # Negative validation checks: invalid format and invalid speaker role
+        bad_fmt = json.loads(json.dumps(meta))
+        bad_fmt["interviewee"]["format"] = "panel"
+        atomic_write_text(dsp_path, f"---\n{json.dumps(bad_fmt, indent=2)}\n---\n\n{body}")
+        errs_fmt, _ = validate_repo(self.root, self.state, self.lit)
+        self.assertTrue(any("interviewee.format" in e for e in errs_fmt), msg=errs_fmt)
+
+        bad_role = json.loads(json.dumps(meta))
+        bad_role["interviewee"]["speakers"][2]["role"] = "observer"
+        atomic_write_text(dsp_path, f"---\n{json.dumps(bad_role, indent=2)}\n---\n\n{body}")
+        errs_role, _ = validate_repo(self.root, self.state, self.lit)
+        self.assertTrue(any("speakers[2].role" in e for e in errs_role), msg=errs_role)
+
     def test_editorial_evolution_cli_and_public_exclusion(self) -> None:
         from build_index import build as build_index
         import craft_review  # type: ignore

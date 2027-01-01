@@ -1495,6 +1495,10 @@ a.pill:hover { opacity: 0.88; }
   margin-right: 0.45rem;
 }
 
+.article-measure[data-kind="interview"] p.qa-a[data-speaker-idx="1"] > strong:first-child { color: var(--cite-event-ink); }
+.article-measure[data-kind="interview"] p.qa-a[data-speaker-idx="2"] > strong:first-child { color: var(--cite-metric-ink); }
+.article-measure[data-kind="interview"] p.qa-a[data-speaker-idx="3"] > strong:first-child { color: var(--cite-neutral-ink); }
+
 blockquote.reference-note,
 blockquote.evidence-check {
   margin: 0.65rem 0 1.15rem;
@@ -3713,9 +3717,20 @@ def render_markdown_with_refs(
     actor_index: dict[str, Any] | None = None,
     feed_mode: bool = False,
     qa_guest_tag: str | None = None,
+    qa_guest_tags: list[str] | None = None,
 ) -> tuple[str, CiteTracker]:
     tracker = CiteTracker()
     active_actor_index = actor_index if actor_index is not None else _build_actor_index(link_map, ref_meta)
+    guest_tags = [
+        t.strip()
+        for t in (qa_guest_tags or ([qa_guest_tag] if qa_guest_tag else []))
+        if t and t.strip()
+    ]
+    guest_matchers = sorted(
+        [(idx, tag) for idx, tag in enumerate(guest_tags)],
+        key=lambda pair: len(pair[1]),
+        reverse=True,
+    )
     lines = md_text.splitlines()
     out: list[str] = []
     i = 0
@@ -3842,11 +3857,14 @@ def render_markdown_with_refs(
             i += 1
         p_text = " ".join(p_lines)
         p_cls = ""
-        if qa_guest_tag:
+        if guest_matchers:
             if re.match(r"^\*\*Chronicle(?:\s*\([^)]+\))?:\*\*\s+", p_text):
                 p_cls = ' class="qa-q"'
-            elif re.match(rf"^\*\*{re.escape(qa_guest_tag)}:\*\*\s+", p_text):
-                p_cls = ' class="qa-a"'
+            else:
+                for sp_idx, sp_tag in guest_matchers:
+                    if re.match(rf"^\*\*{re.escape(sp_tag)}(?:\s*\([^)]+\))?:\*\*\s+", p_text):
+                        p_cls = f' class="qa-a" data-speaker-idx="{sp_idx % 4}"'
+                        break
         out.append(f"<p{p_cls}>{_render_inline(p_text, prefix, link_map, cfg, ref_meta=ref_meta, tracker=tracker, actor_index=active_actor_index, doc_actors=doc_actors, feed_mode=feed_mode)}</p>")
     return ("\n".join(out), tracker)
 
@@ -4695,6 +4713,38 @@ def _pill_class_for_kind(kind: str) -> str:
     return "pill"
 
 
+def _interview_speaker_tags(meta: dict[str, Any]) -> list[str]:
+    iv = meta.get("interviewee") or {}
+    if not isinstance(iv, dict):
+        return []
+    tags: list[str] = []
+    for sp in (iv.get("speakers") or []):
+        if isinstance(sp, dict):
+            st = str(sp.get("speaker_tag") or "").strip()
+            if st and st not in tags:
+                tags.append(st)
+    main_tag = str(iv.get("tag") or "").strip()
+    if main_tag and main_tag not in tags:
+        tags.append(main_tag)
+    return tags
+
+
+def _interview_actor_ids(meta: dict[str, Any]) -> list[str]:
+    iv = meta.get("interviewee") or {}
+    if not isinstance(iv, dict):
+        return []
+    aids: list[str] = []
+    main_aid = str(iv.get("actor_id") or "").strip()
+    if main_aid:
+        aids.append(main_aid)
+    for sp in (iv.get("speakers") or []):
+        if isinstance(sp, dict):
+            s_aid = str(sp.get("actor_id") or "").strip()
+            if s_aid and s_aid not in aids:
+                aids.append(s_aid)
+    return aids
+
+
 def _render_interview_provenance(
     meta: dict[str, Any],
     personas: dict[str, Any],
@@ -4711,17 +4761,42 @@ def _render_interview_provenance(
         return ""
 
     aid = str(iv.get("actor_id") or "")
-    actor_chip = _resolve_ref_html(aid, prefix, link_map, cfg, ref_meta=ref_meta, mode="chip") if aid else ""
     gh_login = str(iv.get("github_login") or "").strip()
     tag = str(iv.get("tag") or "").strip()
-    who_bits = [b for b in [actor_chip, f"<code>{_esc(tag)}</code>" if tag and not actor_chip else "", f"@{_esc(gh_login)}" if gh_login else ""] if b]
-    rows: list[tuple[str, str]] = [("Interviewee", " &middot; ".join(who_bits) or "Unspecified")]
+    speakers = [sp for sp in (iv.get("speakers") or []) if isinstance(sp, dict)]
+    if len(speakers) >= 2:
+        sp_bits: list[str] = []
+        for sp in speakers:
+            s_aid = str(sp.get("actor_id") or "").strip()
+            s_tag = str(sp.get("speaker_tag") or "").strip()
+            s_role = str(sp.get("role") or "").strip()
+            piece = (
+                _resolve_ref_html(s_aid, prefix, link_map, cfg, ref_meta=ref_meta, mode="chip")
+                if s_aid
+                else f"<strong>{_esc(s_tag)}</strong>"
+            )
+            if s_role == "human_operator":
+                piece += " (human operator)"
+            elif s_role == "team":
+                piece += " (team)"
+            sp_bits.append(piece)
+        who_val = ", ".join(sp_bits)
+        if gh_login:
+            who_val += f" &middot; @{_esc(gh_login)}"
+        rows: list[tuple[str, str]] = [("Interviewees", who_val)]
+    else:
+        actor_chip = _resolve_ref_html(aid, prefix, link_map, cfg, ref_meta=ref_meta, mode="chip") if aid else ""
+        who_bits = [b for b in [actor_chip, f"<code>{_esc(tag)}</code>" if tag and not actor_chip else "", f"@{_esc(gh_login)}" if gh_login else ""] if b]
+        rows = [("Interviewee", " &middot; ".join(who_bits) or "Unspecified")]
 
     src_issue = str(iv.get("source_issue") or "").strip()
     rounds = iv.get("rounds")
     round_txt = f"{rounds} round{'s' if rounds != 1 else ''}" if isinstance(rounds, int) else ""
-    if src_issue or round_txt:
+    fmt_txt = f"Roundtable ({len(speakers)} voices)" if (iv.get("format") == "roundtable" and speakers) else ""
+    if src_issue or round_txt or fmt_txt:
         parts = []
+        if fmt_txt:
+            parts.append(_esc(fmt_txt))
         if src_issue:
             if src_issue.startswith(("http://", "https://")):
                 parts.append(f'<a href="{_esc(src_issue)}" rel="noopener noreferrer">{_esc(src_issue)}</a>')
@@ -5145,11 +5220,7 @@ def _generate_into(root: Path, out_dir: Path, base_url_override: str | None = No
             win_line = ""
         tok = int(m.get("agent_tokens_est") or _est_tokens(str(m.get("agent_digest", ""))))
         doc_actors = {str(a) for a in (m.get("actors") or []) if a}
-        qa_guest_tag = (
-            (str((m.get("interviewee") or {}).get("tag") or "").strip() or None)
-            if kind == "interview"
-            else None
-        )
+        qa_guest_tags = _interview_speaker_tags(m) if kind == "interview" else None
         rendered_body, tracker = render_markdown_with_refs(
             item["body"],
             "../",
@@ -5158,7 +5229,7 @@ def _generate_into(root: Path, out_dir: Path, base_url_override: str | None = No
             ref_meta=ref_meta,
             doc_actors=doc_actors,
             actor_index=actor_index,
-            qa_guest_tag=qa_guest_tag,
+            qa_guest_tags=qa_guest_tags,
         )
         hero_fig_html, sec_figs, end_fig_html = _split_article_figures(m, root, "../")
         rendered_body = _inject_section_figures(rendered_body, sec_figs)
@@ -5470,8 +5541,13 @@ def _generate_into(root: Path, out_dir: Path, base_url_override: str | None = No
             else ""
         )
         lead_card_cls = "interview-lead-card" if liv_img else "interview-lead-card no-media"
+        liv_pill_lbl = (
+            "Roundtable"
+            if (liv_iv.get("format") == "roundtable" and isinstance(liv_iv.get("speakers"), list))
+            else "Interview"
+        )
         liv_meta_spans = [
-            f'<span class="pill pill-interview">Interview</span>',
+            f'<span class="pill pill-interview">{liv_pill_lbl}</span>',
             f'<span>{_esc(_human_date(str(liv_m.get("published_at", "")), with_time=False))}</span>',
         ]
         if liv_who:
@@ -5877,8 +5953,7 @@ def _generate_into(root: Path, out_dir: Path, base_url_override: str | None = No
     for d in dispatches:
         dm = d["meta"]
         d_actors = set(str(a) for a in (dm.get("actors") or []) if a)
-        iv_aid = str((dm.get("interviewee") or {}).get("actor_id") or "")
-        if iv_aid:
+        for iv_aid in _interview_actor_ids(dm):
             d_actors.add(iv_aid)
             if dm.get("kind") == "interview":
                 interviews_by_actor.setdefault(iv_aid, []).append(d)
