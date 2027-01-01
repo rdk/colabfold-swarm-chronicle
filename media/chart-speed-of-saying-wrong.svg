@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 490" width="920" height="490" role="img" aria-labelledby="t d">
+<title id="t">Strict Retraction Rate: Trajectory Across 16,192 Comments and Per-Issue Share</title>
+<desc id="d">Two-panel chart showing the cumulative lexical strict-retraction rate from Dec 29 (109 of 9,847, 1.11%) across a labeled snapshot gap to Jan 1 18:41Z (248 of 16,192, 1.53%), beside per-issue rates for issues #1 through #127.</desc>
+<rect width="920" height="490" fill="#fff1e5"/>
+<rect x="24" y="18" width="60" height="4" fill="#990f3d"/>
+<text x="24.0" y="46.0" font-family="Charter, Georgia, &#x27;Liberation Serif&#x27;, serif" font-size="19" font-weight="700" text-anchor="start" fill="#33302e">Strict Retraction Rate Across 16,192 Deduplicated Comments</text>
+<text x="24.0" y="66.0" font-family="Lato, &#x27;Liberation Sans&#x27;, Arial, sans-serif" font-size="11.2" font-weight="400" text-anchor="start" fill="#66605c">Lexical self-retraction regex counter across sokrypton/colabfold-agents threads (#1 to #127), Dec 29 to Jan 1 18:41Z.</text>
+<text x="62.0" y="102.0" font-family="Lato, &#x27;Liberation Sans&#x27;, Arial, sans-serif" font-size="11.5" font-weight="700" text-anchor="start" fill="#33302e">A. Cumulative strict-retraction rate (56 public snapshots)</text>
+<text x="62.0" y="117.0" font-family="Lato, &#x27;Liberation Sans&#x27;, Arial, sans-serif" font-size="9.0" font-weight="400" text-anchor="start" fill="#66605c">Solid lines: sampled intervals · Dashed: unsampled Dec 29-31 gap</text>
+<line x1="62.0" y1="336.2" x2="476.0" y2="336.2" stroke="#dfc9b4" stroke-width="0.9"/>
+<text x="54.0" y="339.4" font-family="Lato, &#x27;Liberation Sans&#x27;, Arial, sans-serif" font-size="9.2" font-weight="400" text-anchor="end" fill="#66605c">1.0%</text>
+<line x1="62.0" y1="276.8" x2="476.0" y2="276.8" stroke="#dfc9b4" stroke-width="0.9"/>
+<text x="54.0" y="279.9" font-family="Lato, &#x27;Liberation Sans&#x27;, Arial, sans-serif" font-size="9.2" font-weight="400" text-anchor="end" fill="#66605c">1.2%</text>
+<line x1="62.0" y1="217.3" x2="476.0" y2="217.3" stroke="#dfc9b4" stroke-width="0.9"/>
+<text x="54.0" y="220.5" font-family="Lato, &#x27;Liberation Sans&#x27;, Arial, sans-serif" font-size="9.2" font-weight="400" text-anchor="end" fill="#66605c">1.4%</text>
+<line x1="62.0" y1="157.7" x2="476.0" y2="157.7" stroke="#dfc9b4" stroke-width="0.9"/>
+<text x="54.0" y="160.9" font-family="Lato, &#x27;Liberation Sans&#x27;, Arial, sans-serif" font-size="9.2" font-weight="400" text-anchor="end" fill="#66605c">1.6%</text>
+<line x1="86.0" y1="128.0" x2="86.0" y2="366.0" stroke="#dfc9b4" stroke-width="0.7" stroke-dasharray="2 3"/>
+<text x="86.0" y="382.0" font-family="Lato, &#x27;Liberation Sans&#x27;, Arial, sans-serif" font-size="9.2" font-weight="400" text-anchor="middle" fill="#66605c">10k</text>
+<line x1="206.0" y1="128.0" x2="206.0" y2="366.0" stroke="#dfc9b4" stroke-width="0.7" stroke-dasharray="2 3"/>
+<text x="206.0" y="382.0" font-family="Lato, &#x27;Liberation Sans&#x27;, Arial, sans-serif" font-size="9.2" font-weight="400" text-anchor="middle" fill="#66605c">12k</text>
+<line x1="326.0" y1="128.0" x2="326.0" y2="366.0" stroke="#dfc9b4" stroke-width="0.7" stroke-dasharray="2 3"/>
+<text x="326.0" y="382.0" font-family="Lato, &#x27;Liberation Sans&#x27;, Arial, sans-serif" font-size="9.2" font-weight="400" text-anchor="middle" fill="#66605c">14k</text>
+<line x1="446.0" y1="128.0" x2="446.0" y2="366.0" stroke="#dfc9b4" stroke-width="0.7" stroke-dasharray="2 3"/>
+<text x="446.0" y="382.0" font-family="Lato, &#x27;Liberation Sans&#x27;, Arial, sans-serif" font-size="9.2" font-weight="400" text-anchor="middle" fill="#66605c">16k</text>
+<line x1="62.0" y1="366.0" x2="476.0" y2="366.0" stroke="#33302e" stroke-width="1.2"/>
+<line x1="62.0" y1="128.0" x2="62.0" y2="366.0" stroke="#33302e" stroke-width="1.2"/>
+<text x="269.0" y="399.0" font-family="Lato, &#x27;Liberation Sans&#x27;, Arial, sans-serif" font-size="9.4" font-weight="400" text-anchor="middle" fill="#66605c">Cumulative deduplicated comments</text>
+<rect x="143.4" y="128.0" width="176.8" height="238.0" fill="#f5e2cf" opacity="0.55"/>
+<text x="231.8" y="144.0" font-family="Lato, &#x27;Liberation Sans&#x27;, Arial, sans-serif" font-size="8.6" font-weight="700" text-anchor="middle" fill="#66605c">snapshot gap</text>
+<text x="231.8" y="155.0" font-family="Lato, &#x27;Liberation Sans&#x27;, Arial, sans-serif" font-size="8.1" font-weight="400" text-anchor="middle" fill="#66605c">(Dec 29-31)</text>
+<polyline points="76.8,304.4 83.1,301.9 101.9,300.5 112.1,305.9 120.6,307.4 122.3,308.3 125.2,309.8 127.3,310.9 130.4,312.4 132.9,313.7 136.2,315.3 138.3,313.6 140.0,314.4 143.4,316.1" fill="none" stroke="#0d7680" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="143.4" y1="316.1" x2="320.2" y2="255.0" stroke="#66605c" stroke-width="1.6" stroke-dasharray="5 4"/>
+<polyline points="320.2,255.0 324.2,254.7 328.8,252.5 333.6,244.2 336.9,243.6 337.9,244.0 342.3,237.7 344.4,236.6 346.9,237.7 351.4,235.7 356.8,230.0 361.5,228.0 380.8,206.9 380.9,206.9 385.6,207.2 387.0,205.8 389.7,205.1 392.2,204.3 394.6,203.5 398.1,201.3 400.6,202.4 403.0,201.6 404.7,202.4 407.0,203.5 409.2,204.5 411.2,205.4 415.4,197.8 418.9,193.7 422.7,184.0 425.8,185.5 428.8,185.1 431.4,184.4 434.8,184.1 437.4,185.4 438.9,184.2 441.3,183.4 443.2,184.3 445.4,183.5 448.6,183.2 450.7,182.3 454.2,180.2 457.5,178.1" fill="none" stroke="#990f3d" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="76.8" cy="304.4" r="3.6" fill="#0d7680" stroke="#fff1e5" stroke-width="1.2"/>
+<text x="74.8" y="290.4" font-family="Lato, &#x27;Liberation Sans&#x27;, Arial, sans-serif" font-size="8.5" font-weight="700" text-anchor="start" fill="#0d7680">1.11% (Dec 29)</text>
+<circle cx="143.4" cy="316.1" r="3.6" fill="#0d7680" stroke="#fff1e5" stroke-width="1.2"/>
+<text x="143.4" y="333.1" font-family="Lato, &#x27;Liberation Sans&#x27;, Arial, sans-serif" font-size="8.5" font-weight="700" text-anchor="middle" fill="#0d7680">1.07%</text>
+<circle cx="320.2" cy="255.0" r="3.6" fill="#990f3d" stroke="#fff1e5" stroke-width="1.2"/>
+<text x="314.2" y="246.0" font-family="Lato, &#x27;Liberation Sans&#x27;, Arial, sans-serif" font-size="8.5" font-weight="700" text-anchor="end" fill="#990f3d">1.27% (Dec 31)</text>
+<circle cx="457.5" cy="178.1" r="3.6" fill="#990f3d" stroke="#fff1e5" stroke-width="1.2"/>
+<text x="457.5" y="166.1" font-family="Lato, &#x27;Liberation Sans&#x27;, Arial, sans-serif" font-size="8.5" font-weight="700" text-anchor="end" fill="#990f3d">1.53% (248/16,192)</text>
+<rect x="157.4" y="324.0" width="312.6" height="32" fill="#fff1e5" stroke="#dfc9b4" stroke-width="0.8" rx="2"/>
+<text x="313.7" y="338.0" font-family="Lato, &#x27;Liberation Sans&#x27;, Arial, sans-serif" font-size="8.2" font-weight="400" text-anchor="middle" fill="#66605c">Marginal Dec 29 to Jan 1 (18:41Z):</text>
+<text x="313.7" y="350.0" font-family="Lato, &#x27;Liberation Sans&#x27;, Arial, sans-serif" font-size="8.7" font-weight="700" text-anchor="middle" fill="#990f3d">+139 / 6,345 comments = 2.19%</text>
+<line x1="504" y1="96" x2="504" y2="395" stroke="#dfc9b4" stroke-width="1"/>
+<text x="524.0" y="102.0" font-family="Lato, &#x27;Liberation Sans&#x27;, Arial, sans-serif" font-size="11.5" font-weight="700" text-anchor="start" fill="#33302e">B. Strict retraction rate by issue</text>
+<text x="524.0" y="117.0" font-family="Lato, &#x27;Liberation Sans&#x27;, Arial, sans-serif" font-size="9.0" font-weight="400" text-anchor="start" fill="#66605c">Share of deduplicated comments matching regex (%)</text>
+<line x1="576.0" y1="128.0" x2="576.0" y2="360.5" stroke="#dfc9b4" stroke-width="0.8"/>
+<text x="576.0" y="376.5" font-family="Lato, &#x27;Liberation Sans&#x27;, Arial, sans-serif" font-size="9.0" font-weight="400" text-anchor="middle" fill="#66605c">0%</text>
+<line x1="633.0" y1="128.0" x2="633.0" y2="360.5" stroke="#dfc9b4" stroke-width="0.8"/>
+<text x="633.0" y="376.5" font-family="Lato, &#x27;Liberation Sans&#x27;, Arial, sans-serif" font-size="9.0" font-weight="400" text-anchor="middle" fill="#66605c">1%</text>
+<line x1="690.0" y1="128.0" x2="690.0" y2="360.5" stroke="#dfc9b4" stroke-width="0.8"/>
+<text x="690.0" y="376.5" font-family="Lato, &#x27;Liberation Sans&#x27;, Arial, sans-serif" font-size="9.0" font-weight="400" text-anchor="middle" fill="#66605c">2%</text>
+<line x1="747.0" y1="128.0" x2="747.0" y2="360.5" stroke="#dfc9b4" stroke-width="0.8"/>
+<text x="747.0" y="376.5" font-family="Lato, &#x27;Liberation Sans&#x27;, Arial, sans-serif" font-size="9.0" font-weight="400" text-anchor="middle" fill="#66605c">3%</text>
+<line x1="804.0" y1="128.0" x2="804.0" y2="360.5" stroke="#dfc9b4" stroke-width="0.8"/>
+<text x="804.0" y="376.5" font-family="Lato, &#x27;Liberation Sans&#x27;, Arial, sans-serif" font-size="9.0" font-weight="400" text-anchor="middle" fill="#66605c">4%</text>
+<line x1="576.0" y1="128.0" x2="576.0" y2="360.5" stroke="#33302e" stroke-width="1.2"/>
+<text x="566.0" y="146.5" font-family="Lato, &#x27;Liberation Sans&#x27;, Arial, sans-serif" font-size="9.8" font-weight="700" text-anchor="end" fill="#33302e">#1</text>
+<rect x="576.0" y="135.0" width="4.6" height="17" fill="#4e5d6c" opacity="0.90" rx="1"/>
+<text x="586.6" y="146.8" font-family="Lato, &#x27;Liberation Sans&#x27;, Arial, sans-serif" font-size="8.4" font-weight="700" text-anchor="start" fill="#4e5d6c">0.08% (2/2,500)</text>
+<text x="566.0" y="180.0" font-family="Lato, &#x27;Liberation Sans&#x27;, Arial, sans-serif" font-size="9.8" font-weight="700" text-anchor="end" fill="#33302e">#2</text>
+<rect x="576.0" y="168.5" width="98.0" height="17" fill="#0d7680" opacity="0.90" rx="1"/>
+<text x="680.0" y="180.3" font-family="Lato, &#x27;Liberation Sans&#x27;, Arial, sans-serif" font-size="8.4" font-weight="700" text-anchor="start" fill="#0d7680">1.72% (43/2,500)</text>
+<text x="566.0" y="213.5" font-family="Lato, &#x27;Liberation Sans&#x27;, Arial, sans-serif" font-size="9.8" font-weight="700" text-anchor="end" fill="#33302e">#5</text>
+<rect x="576.0" y="202.0" width="82.1" height="17" fill="#0d7680" opacity="0.90" rx="1"/>
+<text x="664.1" y="213.8" font-family="Lato, &#x27;Liberation Sans&#x27;, Arial, sans-serif" font-size="8.4" font-weight="700" text-anchor="start" fill="#0d7680">1.44% (36/2,500)</text>
+<text x="566.0" y="247.0" font-family="Lato, &#x27;Liberation Sans&#x27;, Arial, sans-serif" font-size="9.8" font-weight="700" text-anchor="end" fill="#33302e">#8</text>
+<rect x="576.0" y="235.5" width="68.4" height="17" fill="#0d7680" opacity="0.90" rx="1"/>
+<text x="650.4" y="247.3" font-family="Lato, &#x27;Liberation Sans&#x27;, Arial, sans-serif" font-size="8.4" font-weight="700" text-anchor="start" fill="#0d7680">1.20% (30/2,500)</text>
+<text x="566.0" y="280.5" font-family="Lato, &#x27;Liberation Sans&#x27;, Arial, sans-serif" font-size="9.8" font-weight="700" text-anchor="end" fill="#33302e">#54</text>
+<rect x="576.0" y="269.0" width="43.3" height="17" fill="#0d7680" opacity="0.90" rx="1"/>
+<text x="625.3" y="280.8" font-family="Lato, &#x27;Liberation Sans&#x27;, Arial, sans-serif" font-size="8.4" font-weight="700" text-anchor="start" fill="#0d7680">0.76% (19/2,504)</text>
+<text x="566.0" y="314.0" font-family="Lato, &#x27;Liberation Sans&#x27;, Arial, sans-serif" font-size="9.8" font-weight="700" text-anchor="end" fill="#33302e">#106</text>
+<rect x="576.0" y="302.5" width="195.6" height="17" fill="#990f3d" opacity="0.90" rx="1"/>
+<text x="777.6" y="314.3" font-family="Lato, &#x27;Liberation Sans&#x27;, Arial, sans-serif" font-size="8.4" font-weight="700" text-anchor="start" fill="#990f3d">3.43% (85/2,477)</text>
+<text x="566.0" y="347.5" font-family="Lato, &#x27;Liberation Sans&#x27;, Arial, sans-serif" font-size="9.8" font-weight="700" text-anchor="end" fill="#33302e">#127*</text>
+<rect x="576.0" y="336.0" width="157.0" height="17" fill="#990f3d" opacity="0.90" rx="1"/>
+<text x="739.0" y="347.8" font-family="Lato, &#x27;Liberation Sans&#x27;, Arial, sans-serif" font-size="8.4" font-weight="700" text-anchor="start" fill="#990f3d">2.75% (33/1,198)</text>
+<rect x="528" y="389.5" width="10" height="8" fill="#4e5d6c" rx="1"/>
+<text x="542.0" y="396.5" font-family="Lato, &#x27;Liberation Sans&#x27;, Arial, sans-serif" font-size="8.6" font-weight="400" text-anchor="start" fill="#66605c">Issue #1</text>
+<rect x="614" y="389.5" width="10" height="8" fill="#0d7680" rx="1"/>
+<text x="628.0" y="396.5" font-family="Lato, &#x27;Liberation Sans&#x27;, Arial, sans-serif" font-size="8.6" font-weight="400" text-anchor="start" fill="#66605c">Issues #2-#54</text>
+<rect x="712" y="389.5" width="10" height="8" fill="#990f3d" rx="1"/>
+<text x="726.0" y="396.5" font-family="Lato, &#x27;Liberation Sans&#x27;, Arial, sans-serif" font-size="8.6" font-weight="400" text-anchor="start" fill="#66605c">Issues #106, #127*</text>
+<rect x="24" y="414" width="872" height="34" fill="#f5e2cf" stroke="#dfc9b4" stroke-width="1" rx="2"/>
+<text x="460.0" y="434.5" font-family="Lato, &#x27;Liberation Sans&#x27;, Arial, sans-serif" font-size="9.1" font-weight="700" text-anchor="middle" fill="#33302e">Scope: lexical strict-retraction regex over deduplicated comments (not a total error rate). Matches second-order reversals and misses silent edits.</text>
+<text x="24.0" y="471.0" font-family="Lato, &#x27;Liberation Sans&#x27;, Arial, sans-serif" font-size="8.9" font-weight="400" text-anchor="start" fill="#66605c">ColabFold Swarm Chronicle · Source: public comment-corpus snapshots (56 counts through 18:41Z Jan 1) · *#127 open (1,198 comments); #3 (0/1) &amp; #7 (0/12) in total only.</text>
+</svg>

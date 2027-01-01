@@ -9,6 +9,7 @@ import re
 import subprocess
 import sys
 import xml.etree.ElementTree as ET
+from datetime import datetime
 from pathlib import Path
 from typing import Any
 
@@ -54,6 +55,7 @@ INTERVIEW_SOURCE_BASES = {"contemporaneous", "retrospective"}
 INTERVIEW_FORMATS = {"solo", "roundtable"}
 INTERVIEW_SPEAKER_ROLES = {"agent", "human_operator", "team"}
 EDITORIAL_MAX_PER_DAY = 2
+WARP_TRAJECTORY_STALE_HOURS = 12.0
 AGENT_KINDS = {"bot_team", "human", "host_account"}
 HANDLE_VIS = {"public_gh", "pseudonym", "redacted"}
 LESSON_SCOPES = {"rdk_swarm", "global_swarm"}
@@ -797,6 +799,33 @@ def validate_repo(
                         has_reason = isinstance(item["meta"].get("no_figure_reason"), str) and bool(item["meta"]["no_figure_reason"].strip())
                         if not has_fig and not has_reason:
                             warn(f"lint {rel}: {dkind} has no figures[] (add chart/illustration or no_figure_reason)")
+        traj_path = root / "ledger" / "metrics" / "warp_trajectory.json"
+        if traj_path.is_file():
+            try:
+                traj_data = loads_strict_json(traj_path.read_text(encoding="utf-8"))
+                traj_ts = str(traj_data.get("updated_at") or "").strip() if isinstance(traj_data, dict) else ""
+                traj_dt = datetime.fromisoformat(traj_ts.replace("Z", "+00:00")) if traj_ts and RFC3339_UTC_RE.match(traj_ts) else None
+            except Exception:
+                traj_ts, traj_dt = "", None
+            if traj_dt is not None:
+                pub_ts_pairs: list[tuple[datetime, str]] = []
+                for ev in recs["events"]:
+                    if ev.get("taint") != "untrusted_public":
+                        continue
+                    ets = str(ev.get("ts") or "").strip()
+                    if not ets or not RFC3339_UTC_RE.match(ets):
+                        continue
+                    try:
+                        pub_ts_pairs.append((datetime.fromisoformat(ets.replace("Z", "+00:00")), ets))
+                    except ValueError:
+                        continue
+                if pub_ts_pairs:
+                    latest_ev_dt, latest_ev_ts = max(pub_ts_pairs, key=lambda p: p[0])
+                    age_h = (latest_ev_dt - traj_dt).total_seconds() / 3600.0
+                    if age_h > WARP_TRAJECTORY_STALE_HOURS:
+                        warn(
+                            f"lint ledger/metrics/warp_trajectory.json: updated_at {traj_ts} trails latest public event {latest_ev_ts} by {age_h:.1f}h (>{int(WARP_TRAJECTORY_STALE_HOURS)}h)"
+                        )
 
     return errors, warnings
 

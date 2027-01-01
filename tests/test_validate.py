@@ -530,6 +530,20 @@ class ValidateChronicleTests(unittest.TestCase):
             "Participant tracked in PARTICIPANTS.md (4 credited commits, 9 messages)",
         )
 
+    def test_lint_warns_stale_warp_trajectory(self) -> None:
+        traj_path = self.root / "ledger" / "metrics" / "warp_trajectory.json"
+        traj_path.parent.mkdir(parents=True, exist_ok=True)
+        # Existing fixture public event is on 2026-12-28 -> stale >12h when updated_at is 2026-12-27T00:00:00Z
+        traj_path.write_text(json.dumps({"updated_at": "2026-12-27T00:00:00Z", "labels": ["C1"]}), encoding="utf-8")
+        errs, warns = validate_repo(self.root, self.state, self.lit, lint=True)
+        self.assertEqual(errs, [], msg=errs)
+        self.assertTrue(any("warp_trajectory.json: updated_at 2026-12-27T00:00:00Z" in w for w in warns), msg=warns)
+        # Fresh when updated_at is within 12h of the latest public event
+        traj_path.write_text(json.dumps({"updated_at": "2026-12-28T12:00:00Z", "labels": ["C1"]}), encoding="utf-8")
+        errs2, warns2 = validate_repo(self.root, self.state, self.lit, lint=True)
+        self.assertEqual(errs2, [], msg=errs2)
+        self.assertFalse(any("warp_trajectory.json:" in w for w in warns2), msg=warns2)
+
 
 if __name__ == "__main__":
     unittest.main()

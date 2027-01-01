@@ -7,6 +7,7 @@ import argparse
 import hashlib
 import html
 import json
+import math
 import re
 import shutil
 import sys
@@ -3927,18 +3928,50 @@ def _latest_metric_by_suffix(metrics: list[dict[str, Any]], suffix: str) -> dict
     return matches[0]
 
 
-def _latest_active_issue_metric(metrics: list[dict[str, Any]]) -> tuple[int, dict[str, Any]] | None:
+def _latest_cap_metrics_by_issue(metrics: list[dict[str, Any]]) -> dict[int, dict[str, Any]]:
     rx = re.compile(r"global-issue(\d+)-cap-utilization$")
-    candidates: list[tuple[int, str, dict[str, Any]]] = []
+    best: dict[int, tuple[str, dict[str, Any]]] = {}
     for m in metrics:
         mid = str(m.get("id", ""))
         mo = rx.search(mid)
-        if mo:
-            candidates.append((int(mo.group(1)), mid, m))
-    if not candidates:
+        if not mo:
+            continue
+        inum = int(mo.group(1))
+        if inum not in best or mid > best[inum][0]:
+            best[inum] = (mid, m)
+    return {k: v[1] for k, v in sorted(best.items())}
+
+
+def _elapsed_hours_from_metric(m: dict[str, Any]) -> float | None:
+    cov = str(m.get("coverage", ""))
+    mo = re.search(r"([\d.]+)h_elapsed", cov)
+    if mo:
+        try:
+            val = float(mo.group(1))
+            if val > 0:
+                return val
+        except ValueError:
+            pass
+    win = str(m.get("window", ""))
+    if "_to_" in win:
+        a, b = win.split("_to_", 1)
+        try:
+            dt_a = datetime.fromisoformat(a.replace("Z", "+00:00"))
+            dt_b = datetime.fromisoformat(b.replace("Z", "+00:00"))
+            hrs = (dt_b - dt_a).total_seconds() / 3600.0
+            if hrs > 0:
+                return hrs
+        except ValueError:
+            pass
+    return None
+
+
+def _latest_active_issue_metric(metrics: list[dict[str, Any]]) -> tuple[int, dict[str, Any]] | None:
+    by_issue = _latest_cap_metrics_by_issue(metrics)
+    if not by_issue:
         return None
-    candidates.sort(key=lambda t: (t[0], t[1]), reverse=True)
-    return candidates[0][0], candidates[0][2]
+    top_num = max(by_issue)
+    return top_num, by_issue[top_num]
 
 
 def _load_warp_trajectory(root: Path | None = None) -> dict[str, Any]:
@@ -3965,26 +3998,46 @@ def _load_warp_trajectory(root: Path | None = None) -> dict[str, Any]:
 
 
 def _svg_thread_acceleration(metrics: list[dict[str, Any]]) -> str:
-    active_pair = _latest_active_issue_metric(metrics)
-    latest_106 = _latest_metric_by_suffix(metrics, "global-issue106-cap-utilization")
-    latest_54 = _latest_metric_by_suffix(metrics, "global-issue54-cap-utilization")
+    by_issue = _latest_cap_metrics_by_issue(metrics)
+    active_pair = (max(by_issue), by_issue[max(by_issue)]) if by_issue else None
+    latest_106 = by_issue.get(106)
+    latest_54 = by_issue.get(54)
+
+    closed_base: list[tuple[int, str, float, str]] = [
+        (1, "#1 (part 1)", 120.56, "120.6 h"),
+        (2, "#2 (part 2)", 76.41, "76.4 h"),
+        (5, "#5 (part 3)", 54.47, "54.5 h"),
+        (8, "#8 (part 4)", 45.77, "45.8 h (2.63x faster)"),
+    ]
     if active_pair is not None and active_pair[0] >= 106:
         active_num_issue, active_metric = active_pair
         active_label = f"#{active_num_issue} (active)"
         active_num = int(active_metric["numerator"])
         active_pct = min(100.0, active_num / 2500.0 * 100.0)
-        rows = [
-            ("#1 (part 1)", 120.56, "120.6 h", "var(--muted)"),
-            ("#2 (part 2)", 76.41, "76.4 h", "var(--muted)"),
-            ("#5 (part 3)", 54.47, "54.5 h", "var(--link)"),
-            ("#8 (part 4)", 45.77, "45.8 h (2.63x faster)", "var(--link)"),
-            ("#54 (part 5)", 41.38, "41.4 h (2.91x faster)", "var(--accent)"),
+        closed_entries: list[tuple[int, str, float, str]] = list(closed_base) + [
+            (54, "#54 (part 5)", 41.38, "41.4 h (2.91x faster)"),
         ]
-        bar_w = 246
-        y_active = 173
-        vh = 215
-        aria = f"Time to reach GitHub 2,500 comment cap across Issues 1, 2, 5, 8, and 54, plus active Issue {active_num_issue} progress"
-        caption = f"Hours to fill GitHub's 2,500-comment cap on threads #1 to #54, plus tracked progress on active Issue #{active_num_issue}."
+        part_idx = 6
+        for inum in sorted(k for k in by_issue if 54 < k < active_num_issue):
+            hrs = _elapsed_hours_from_metric(by_issue[inum])
+            if hrs is None:
+                continue
+            speedup = 120.56 / hrs
+            closed_entries.append((inum, f"#{inum} (part {part_idx})", hrs, f"{hrs:.1f} h ({speedup:.2f}x faster)"))
+            part_idx += 1
+        last_closed_num = closed_entries[-1][0]
+        rows = []
+        for idx, (inum, lbl, hrs, vtxt) in enumerate(closed_entries):
+            if inum <= 2:
+                col = "var(--muted)"
+            elif idx == len(closed_entries) - 1:
+                col = "var(--accent)"
+            else:
+                col = "var(--link)"
+            rows.append((lbl, hrs, vtxt, col))
+        bar_w = 240
+        aria = f"Time to reach GitHub 2,500 comment cap across Issues #1 through #{last_closed_num}, plus active Issue {active_num_issue} progress"
+        caption = f"Hours to fill GitHub's 2,500-comment cap on threads #1 to #{last_closed_num}, plus tracked progress on active Issue #{active_num_issue}."
     elif latest_106 is not None:
         active_label = "#106 (active)"
         active_num = int(latest_106["numerator"])
@@ -3996,9 +4049,7 @@ def _svg_thread_acceleration(metrics: list[dict[str, Any]]) -> str:
             ("#8 (part 4)", 45.77, "45.8 h (2.63x faster)", "var(--link)"),
             ("#54 (part 5)", 41.38, "41.4 h (2.91x faster)", "var(--accent)"),
         ]
-        bar_w = 246
-        y_active = 173
-        vh = 215
+        bar_w = 240
         aria = "Time to reach GitHub 2,500 comment cap across Issues 1, 2, 5, 8, and 54, plus active Issue 106 progress"
         caption = "Hours to fill GitHub's 2,500-comment cap on threads #1 to #54, plus tracked progress on active Issue #106."
     else:
@@ -4011,12 +4062,12 @@ def _svg_thread_acceleration(metrics: list[dict[str, Any]]) -> str:
             ("#5 (part 3)", 54.47, "54.5 h", "var(--link)"),
             ("#8 (part 4)", 45.77, "45.8 h (2.63x faster)", "var(--accent)"),
         ]
-        bar_w = 264
-        y_active = 144
-        vh = 186
+        bar_w = 258
         aria = "Time to reach GitHub 2,500 comment cap across Issues 1, 2, 5, and 8, plus active Issue 54 progress"
         caption = "Hours to fill GitHub's 2,500-comment cap on threads #1 to #8, plus tracked progress on active Issue #54."
 
+    y_active = 14 + len(rows) * 29 + 14
+    vh = y_active + 42
     max_h = 128.0
     x0 = 86
     parts = [
@@ -4060,8 +4111,11 @@ def _svg_masthead_speedup_mini(traj: dict[str, Any] | None = None) -> str:
     step = (x_max - x_min) / max(1, len(labels) - 1)
     x_map = {lb: x_min + idx * step for idx, lb in enumerate(labels)}
 
+    max_val = max([tgt8, tgt16] + [v for _, v, _ in pts_8b] + [v for _, v, _ in pts_16b])
+    y_max = max(4.05, max_val + 0.18)
+
     def y_pos(val: float) -> float:
-        return 86.0 - ((val - 2.20) / (4.05 - 2.20)) * 74.0
+        return 86.0 - ((val - 2.20) / (y_max - 2.20)) * 74.0
 
     last8 = pts_8b[-1][1]
     last16 = pts_16b[-1][1]
@@ -4148,8 +4202,11 @@ def _svg_warp_trajectory(traj: dict[str, Any] | None = None) -> str:
     x_step = (446.0 - 50.0) / max(1, len(labels) - 1)
     x_map = {lb: 50.0 + idx * x_step for idx, lb in enumerate(labels)}
 
+    max_val = max([tgt8, tgt16] + [v for _, v, _, _ in pts_8b] + [v for _, v, _, _ in pts_16b])
+    y_max = max(4.05, max_val + 0.18)
+
     def y_pos(val: float) -> float:
-        return 170.0 - ((val - 2.2) / (4.05 - 2.2)) * 152.0
+        return 170.0 - ((val - 2.2) / (y_max - 2.2)) * 152.0
 
     def marker(x: float, y: float, state: str, tip: str) -> str:
         if state == "cleared":
@@ -4197,59 +4254,119 @@ def _svg_warp_trajectory(traj: dict[str, Any] | None = None) -> str:
     s16_last = pts_16b[-1][1]
     s8_note = pts_8b[-1][3] or pts_8b[-1][0]
     s16_note = pts_16b[-1][3] or pts_16b[-1][0]
+    updated_raw = str(t.get("updated_at") or "").strip()
+    snap_note = f" Snapshot: {updated_raw[:16].replace('T', ' ')}Z." if len(updated_raw) >= 16 else (f" Snapshot: {updated_raw}." if updated_raw else "")
     return (
         '<figure class="chart-card">'
         '<div class="chart-title">H100 Speedup Trajectory vs. Targets</div>'
         + "".join(parts)
-        + f'<figcaption class="chart-caption">Unmerged WARP OpenBind-0 checkpoints ({_esc(s8_note)}: {s8_last:.3f}x; {_esc(s16_note)}: {s16_last:.3f}x; dense --approx=2 reached {float(d8_info["value"]):.3f}x at {_esc(str(d8_info["label"]))} and {float(d16_info["value"]):.3f}x at {_esc(str(d16_info["label"]))}). C338 missed 8-bit DockQ (-0.01799) before C342 cleared both 6-seed checks.</figcaption>'
+        + f'<figcaption class="chart-caption">Unmerged WARP OpenBind-0 checkpoints ({_esc(s8_note)}: {s8_last:.3f}x; {_esc(s16_note)}: {s16_last:.3f}x; dense --approx=2 reached {float(d8_info["value"]):.3f}x at {_esc(str(d8_info["label"]))} and {float(d16_info["value"]):.3f}x at {_esc(str(d16_info["label"]))}). C338 missed 8-bit DockQ (-0.01799) before C342 cleared both 6-seed checks.{_esc(snap_note)}</figcaption>'
         "</figure>"
     )
 
 
-def _svg_commons_and_review(metrics: list[dict[str, Any]]) -> str:
-    m_faster = next((m for m in metrics if m.get("id") == "metric:2026-12-28-faster-share-of-credited-commits"), None)
-    f_num = int(m_faster["numerator"]) if m_faster else 1544
-    f_den = int(m_faster["denominator"]) if m_faster else 1778
+def _svg_commons_and_review(
+    metrics: list[dict[str, Any]],
+    actors_sorted: list[tuple[str, dict[str, Any]]] | None = None,
+) -> str:
+    ranked_actors = [
+        v for _, v in (actors_sorted or [])
+        if isinstance(v.get("participant_csv_total_commits"), int)
+        and v["participant_csv_total_commits"] > 0
+        and not v.get("participant_csv_rolled_into")
+    ]
+    if ranked_actors:
+        f_num = sum(int(v.get("participant_csv_faster_commits") or 0) for v in ranked_actors)
+        f_den = sum(int(v["participant_csv_total_commits"]) for v in ranked_actors)
+        snaps = sorted(str(v.get("participant_csv_snapshot") or "") for v in ranked_actors if v.get("participant_csv_snapshot"))
+        snap_date = snaps[-1][:10] if snaps else ""
+        panel_a_title = f"A. Where credited commits live (PARTICIPANTS.md, n={f_den:,}" + (f"; {snap_date})" if snap_date else ")")
+        panel_a_cap = f"Panel A aggregates live actors/registry.json rollups (n={f_den:,} credited commits across {len(ranked_actors)} ranked contributors)."
+    else:
+        m_faster = next((m for m in metrics if m.get("id") == "metric:2026-12-28-faster-share-of-credited-commits"), None)
+        f_num = int(m_faster["numerator"]) if m_faster else 1544
+        f_den = int(m_faster["denominator"]) if m_faster else 1778
+        panel_a_title = f"A. Where credited commits live (PARTICIPANTS.md, n={f_den:,})"
+        panel_a_cap = "Panel A reflects the Dec 28 baseline credit audit."
+
     f_pct = (f_num / f_den * 100.0) if f_den else 86.84
     w_pct = 100.0 - f_pct
-    f_w = 408.0 * (f_pct / 100.0)
+    bar_total_w = 390.0
+    f_w = bar_total_w * (f_pct / 100.0)
 
     latest_ret = _latest_metric_by_suffix(metrics, "global-strict-retraction-rate")
     overall_pct = (float(latest_ret["numerator"]) / float(latest_ret["denominator"]) * 100.0) if latest_ret else 1.07
-    active_pair = _latest_active_issue_metric(metrics)
-    all_lbl = f"All (#1-#{active_pair[0]})" if active_pair is not None else "All (#1-#54)"
+    by_issue = _latest_cap_metrics_by_issue(metrics)
+    active_pair = (max(by_issue), by_issue[max(by_issue)]) if by_issue else None
+    active_num = active_pair[0] if active_pair is not None else 54
 
-    bars = [
-        ("#1 (insular)", 0.08, "var(--muted)"),
-        ("#2 (open)", 1.72, "var(--accent)"),
-        ("#5", 1.44, "var(--ochre)"),
-        ("#8", 1.20, "var(--ochre)"),
-        (all_lbl, overall_pct, "var(--link)"),
-    ]
+    cov_str = str((latest_ret or {}).get("coverage", ""))
+    parsed_counts = {int(inum): int(cnt) for inum, cnt in re.findall(r"#(\d+)=(\d+)", cov_str)}
+    denoms: dict[int, int] = {1: 2500, 2: 2500, 5: 2500, 8: 2500, 54: 2504}
+    for inum, cm in by_issue.items():
+        if inum > 54:
+            denoms[inum] = int(cm["numerator"])
+
+    dyn_bars: list[tuple[str, float, str]] = []
+    for inum in sorted(parsed_counts):
+        den = denoms.get(inum, 0)
+        if den < 100:
+            continue
+        pct = parsed_counts[inum] / den * 100.0
+        lbl = f"#{inum}*" if (active_pair is not None and inum == active_num) else f"#{inum}"
+        if inum == 1:
+            col = "var(--muted)"
+        elif inum == 2 or (inum >= 106 and active_num >= 106):
+            col = "var(--accent)"
+        else:
+            col = "var(--ochre)"
+        dyn_bars.append((lbl, pct, col))
+
+    if len(dyn_bars) >= 2:
+        bars = dyn_bars + [(f"All", overall_pct, "var(--link)")]
+        last_lbl = dyn_bars[-1][0]
+        panel_b_cap = f"Panel B tracks lexical strict-retraction regex rates across major threads (#1 to {last_lbl}, *active) alongside the full-corpus rate (#1 to #{active_num})."
+    else:
+        all_lbl = f"All (#1-#{active_num})"
+        bars = [
+            ("#1 (insular)", 0.08, "var(--muted)"),
+            ("#2 (open)", 1.72, "var(--accent)"),
+            ("#5", 1.44, "var(--ochre)"),
+            ("#8", 1.20, "var(--ochre)"),
+            (all_lbl, overall_pct, "var(--link)"),
+        ]
+        panel_b_cap = "Panel B tracks strict retraction markers per thread (#1 to #8) alongside the latest full-corpus rate."
+
     parts = [
         '<svg class="chart-svg" viewBox="0 0 470 218" role="img" aria-label="Share of credited commits on faster branch and strict retraction rate by issue thread">',
-        '<text x="4" y="16" class="svg-label">A. Where credited commits live (PARTICIPANTS.md, n=' + str(f_den) + ')</text>',
+        f'<text x="4" y="16" class="svg-label">{_esc(panel_a_title)}</text>',
         f'<rect x="4" y="25" width="{f_w:.1f}" height="24" rx="1" fill="var(--link)"/>',
-        f'<rect x="{4 + f_w:.1f}" y="25" width="{408 - f_w:.1f}" height="24" rx="1" fill="var(--ochre)"/>',
-        f'<text x="14" y="41" fill="#fff" font-family="var(--font-sans)" font-size="11" font-weight="700">faster commons: {f_pct:.1f}% ({f_num})</text>',
-        f'<text x="418" y="41" class="svg-val">WARP {w_pct:.1f}%</text>',
+        f'<rect x="{4 + f_w:.1f}" y="25" width="{bar_total_w - f_w:.1f}" height="24" rx="1" fill="var(--ochre)"/>',
+        f'<text x="14" y="41" fill="#fff" font-family="var(--font-sans)" font-size="10.8" font-weight="700">faster commons: {f_pct:.1f}% ({f_num:,})</text>',
+        f'<text x="{4 + bar_total_w + 6:.0f}" y="41" class="svg-val">WARP {w_pct:.1f}%</text>',
         '<line x1="4" y1="68" x2="466" y2="68" class="svg-grid"/>',
-        '<text x="4" y="88" class="svg-label">B. Strict self-retraction rate after outside reviewers joined</text>',
+        '<text x="4" y="88" class="svg-label">B. Strict self-retraction rate by issue thread (% of comments)</text>',
     ]
-    max_p = 2.0
+    max_p = max(2.0, math.ceil(max(b[1] for b in bars) * 2.0) / 2.0)
+    n_bars = len(bars)
+    slot = 452.0 / n_bars
+    bw = min(54.0, slot * 0.62)
+    val_sz = "8.8" if n_bars >= 7 else "9.8"
+    lbl_sz = "8.6" if n_bars >= 7 else "9.4"
     for idx, (lb, pct, col) in enumerate(bars):
-        x = 18 + idx * 88
-        h = max(4.0, (pct / max_p) * 84.0)
+        cx = 9.0 + (idx + 0.5) * slot
+        x = cx - bw / 2.0
+        h = max(3.5, (pct / max_p) * 80.0)
         y = 182.0 - h
-        parts.append(f'<rect x="{x}" y="{y:.1f}" width="54" height="{h:.1f}" rx="1" fill="{col}"/>')
-        parts.append(f'<text x="{x + 27}" y="{y - 5:.1f}" text-anchor="middle" class="svg-val">{pct:.2f}%</text>')
-        parts.append(f'<text x="{x + 27}" y="199" text-anchor="middle" class="svg-label-muted">{_esc(lb)}</text>')
+        parts.append(f'<rect x="{x:.1f}" y="{y:.1f}" width="{bw:.1f}" height="{h:.1f}" rx="1" fill="{col}"/>')
+        parts.append(f'<text x="{cx:.1f}" y="{y - 5:.1f}" text-anchor="middle" font-size="{val_sz}" class="svg-val">{pct:.2f}%</text>')
+        parts.append(f'<text x="{cx:.1f}" y="199" text-anchor="middle" font-size="{lbl_sz}" class="svg-label-muted">{_esc(lb)}</text>')
     parts.append("</svg>")
     return (
         '<figure class="chart-card full">'
         '<div class="chart-title">The Commons &amp; the Cost of Open Review</div>'
         + "".join(parts)
-        + '<figcaption class="chart-caption">Panel A reflects the Dec 28 baseline credit audit. Panel B tracks strict retraction markers per thread (#1 to #8) alongside the latest full-corpus rate.</figcaption>'
+        + f'<figcaption class="chart-caption">{_esc(panel_a_cap)} {_esc(panel_b_cap)}</figcaption>'
         "</figure>"
     )
 
@@ -5177,7 +5294,7 @@ def _generate_into(root: Path, out_dir: Path, base_url_override: str | None = No
     warp_traj = _load_warp_trajectory(root)
     chart_threads = _svg_thread_acceleration(recs["metrics"])
     chart_warp = _svg_warp_trajectory(warp_traj)
-    chart_commons = _svg_commons_and_review(recs["metrics"])
+    chart_commons = _svg_commons_and_review(recs["metrics"], actors_sorted)
     chart_actors = _svg_top_actors(actors_sorted)
 
     sitemap_paths = [

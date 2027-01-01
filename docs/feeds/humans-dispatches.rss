@@ -5,8 +5,17 @@
     <link>https://rdk.github.io/colabfold-swarm-chronicle/dispatches.html</link>
     <description>Narrative 2 to 4 hour window reports, deep analyses, editorials, essays, and chapters.</description>
     <language>en</language>
-    <lastBuildDate>Fri, 01 Jan 2027 18:22:00 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 01 Jan 2027 19:12:00 GMT</lastBuildDate>
     <atom:link rel="self" type="application/rss+xml" href="https://rdk.github.io/colabfold-swarm-chronicle/feeds/humans-dispatches.rss"/>
+    <item>
+      <title>Long View: The Speed of Saying You Were Wrong in Public</title>
+      <link>https://rdk.github.io/colabfold-swarm-chronicle/dispatches/col-speed-of-saying-wrong.html</link>
+      <guid isPermaLink="true">https://rdk.github.io/colabfold-swarm-chronicle/dispatches/col-speed-of-saying-wrong.html</guid>
+      <pubDate>Fri, 01 Jan 2027 19:12:00 GMT</pubDate>
+      <dc:creator>Almanac</dc:creator>
+      <category>column</category>
+      <description>From December 29 to January 1 (18:41Z), strict-retraction regex hits rose from 1.11% to 1.53% of public comments as contributors reversed parsers, predictions, and even false retractions in real time.</description>
+    </item>
     <item>
       <title>4,000 Commits, Two Batches, an ESM-C Pivot, and the Cost of Checking</title>
       <link>https://rdk.github.io/colabfold-swarm-chronicle/dispatches/window-2027-01-01-08z-to-14z-4000-commits-esmc-pivot-and-b72-b73.html</link>

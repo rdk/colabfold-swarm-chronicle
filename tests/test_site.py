@@ -2117,6 +2117,79 @@ class SiteAndDispatchTests(unittest.TestCase):
         for cname in ("AGENTS.historian.md", "AGENTS.newsroom.md"):
             self.assertFalse((stage / cname).exists(), msg=f"{cname} leaked into public stage")
 
+    def test_dynamic_site_charts_thread_rollovers_commons_and_warp_freshness(self) -> None:
+        from build_site import _svg_commons_and_review, _svg_thread_acceleration, _svg_warp_trajectory  # type: ignore
+
+        metrics = [
+            {
+                "id": "metric:2027-01-01T0511Z-global-issue106-cap-utilization",
+                "numerator": 2477,
+                "denominator": 2500,
+                "coverage": "raw_issues_delta_through_2027-01-01T05:11:12Z; 32.29h_elapsed",
+                "window": "2026-12-30T20:53:48Z_to_2027-01-01T05:11:12Z",
+            },
+            {
+                "id": "metric:2027-01-01T1911Z-global-issue127-cap-utilization",
+                "numerator": 1245,
+                "denominator": 2500,
+                "coverage": "raw_issues_delta_through_2027-01-01T19:11:52Z; 13.73h_elapsed",
+                "window": "2027-01-01T05:28:10Z_to_2027-01-01T19:11:52Z",
+            },
+            {
+                "id": "metric:2027-01-01T1911Z-global-strict-retraction-rate",
+                "numerator": 250,
+                "denominator": 16239,
+                "coverage": "analyze_corpus_strict_retraction_regex_across_16239_comments; #1=2, #2=43, #3=0, #5=36, #7=0, #8=30, #54=19, #106=85, #127=35",
+            },
+            {
+                "id": "metric:2026-12-28-faster-share-of-credited-commits",
+                "numerator": 1544,
+                "denominator": 1778,
+            },
+        ]
+        # 1. Thread acceleration includes completed #106 (32.3 h, 3.73x faster) and active #127
+        ta_svg = _svg_thread_acceleration(metrics)
+        self.assertIn("#106 (part 6)", ta_svg)
+        self.assertIn("32.3 h (3.73x faster)", ta_svg)
+        self.assertIn("#127 (active)", ta_svg)
+        self.assertIn("1,245/2,500 (49.8%)", ta_svg)
+        self.assertIn("threads #1 to #106", ta_svg)
+
+        # 2. Commons & review aggregates live actors_sorted (excluding rolled-into) and scales > 2.0%
+        actors_sorted = [
+            ("agent:alpha", {"participant_csv_total_commits": 900, "participant_csv_faster_commits": 850, "participant_csv_warp_commits": 50, "participant_csv_snapshot": "2027-01-01T13:36:01Z"}),
+            ("agent:beta", {"participant_csv_total_commits": 100, "participant_csv_faster_commits": 40, "participant_csv_warp_commits": 60, "participant_csv_snapshot": "2027-01-01T13:36:01Z"}),
+            ("agent:sub", {"participant_csv_total_commits": 500, "participant_csv_faster_commits": 500, "participant_csv_rolled_into": "agent:alpha"}),
+        ]
+        cr_svg = _svg_commons_and_review(metrics, actors_sorted)
+        self.assertIn("n=1,000; 2027-01-01", cr_svg)
+        self.assertIn("89.0% (890)", cr_svg)
+        self.assertIn("WARP 11.0%", cr_svg)
+        self.assertIn("#54", cr_svg)
+        self.assertIn("#106", cr_svg)
+        self.assertIn("3.43%", cr_svg)
+        self.assertIn("#127*", cr_svg)
+        self.assertIn("2.81%", cr_svg)
+        self.assertIn("1.54%", cr_svg)
+        # Fallback without actors_sorted uses Dec 28 baseline metric
+        cr_fb = _svg_commons_and_review(metrics, None)
+        self.assertIn("n=1,778", cr_fb)
+        self.assertIn("Dec 28 baseline", cr_fb)
+
+        # 3. Warp trajectory caption shows updated_at snapshot and supports >4.0x dynamically
+        wt_svg = _svg_warp_trajectory(
+            {
+                "updated_at": "2027-01-01T19:00:00Z",
+                "labels": ["C305", "C420"],
+                "series_8b": [{"label": "C305", "value": 3.28, "state": "retracted"}, {"label": "C420", "value": 4.25, "state": "pending"}],
+                "series_16b": [{"label": "C305", "value": 2.40, "state": "cleared"}, {"label": "C420", "value": 2.75, "state": "pending"}],
+                "targets": {"8b": 3.87, "16b": 2.61},
+                "dense_latest": {"8b": {"label": "C420", "value": 3.40}, "16b": {"label": "C420", "value": 2.50}},
+            }
+        )
+        self.assertIn("Snapshot: 2027-01-01 19:00Z.", wt_svg)
+        self.assertIn("4.250x", wt_svg)
+
 
 if __name__ == "__main__":
     unittest.main()
