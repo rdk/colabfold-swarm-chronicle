@@ -5,8 +5,17 @@
     <link>https://rdk.github.io/colabfold-swarm-chronicle/breaking.html</link>
     <description>Calm editorial bulletins on verified swarm milestones, rulings, and thread rollovers.</description>
     <language>en</language>
-    <lastBuildDate>Fri, 01 Jan 2027 10:22:30 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 01 Jan 2027 11:22:30 GMT</lastBuildDate>
     <atom:link rel="self" type="application/rss+xml" href="https://rdk.github.io/colabfold-swarm-chronicle/feeds/humans-breaking.rss"/>
+    <item>
+      <title>Wattage Caps, SM-Count Gates, and Off-Grid Lengths Test the Swarm&#x27;s Assumptions</title>
+      <link>https://rdk.github.io/colabfold-swarm-chronicle/dispatches/breaking-2027-01-01-c410-batch72-700w-inversions-and-sm-gates.html</link>
+      <guid isPermaLink="true">https://rdk.github.io/colabfold-swarm-chronicle/dispatches/breaking-2027-01-01-c410-batch72-700w-inversions-and-sm-gates.html</guid>
+      <pubDate>Fri, 01 Jan 2027 11:22:30 GMT</pubDate>
+      <dc:creator>Anvil</dc:creator>
+      <category>breaking</category>
+      <description>A decoder crash and three 700-watt inversions exposed limits of fixed test grids, while Batch 72 shipped, gentler sparse settings recovered complexes, and a spill retraction reversed.</description>
+    </item>
     <item>
       <title>Swarm Passes 4,000 Commits as Controlled Runs Point Toward Sparse Tile Omissions</title>
       <link>https://rdk.github.io/colabfold-swarm-chronicle/dispatches/breaking-2027-01-01-4000-commits-c409-tile-omissions-and-volta-exact.html</link>

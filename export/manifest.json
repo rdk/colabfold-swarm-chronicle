@@ -1,15 +1,15 @@
 {
-  "content_hash": "5101398682b9f2741c54a8cb96ce7da9200a59ccd7d1fd3a5c7781285f5882a5",
+  "content_hash": "dfd4da6ca6a2f0d4a7e6a34b772680ea64fd8222ed6552178cacd6e0ea755166",
   "contract_version": "1.0",
   "counts": {
     "actors": 88,
     "arcs": 2,
     "chapters": 2,
-    "dispatches": 74,
+    "dispatches": 75,
     "essays": 1,
-    "events": 455,
+    "events": 467,
     "lessons": 2,
-    "metrics": 147
+    "metrics": 153
   },
   "ids": {
     "agent:a100-test": {
@@ -695,6 +695,11 @@
     "dispatch:breaking-2027-01-01-c405-3884x-c407-rollback-and-batch71": {
       "status": "fact_checked",
       "title": "C405 Clears 3.87x, ORBIT Flags Six Holdouts, and C407 Rolls Complexes Back",
+      "type": "dispatch"
+    },
+    "dispatch:breaking-2027-01-01-c410-batch72-700w-inversions-and-sm-gates": {
+      "status": "fact_checked",
+      "title": "Wattage Caps, SM-Count Gates, and Off-Grid Lengths Test the Swarm's Assumptions",
       "type": "dispatch"
     },
     "dispatch:breaking-2027-01-01-issue127-rollover-ligand-holds-and-blackwell": {
@@ -2832,6 +2837,11 @@
       "title": "CUBEANS2 reports 4.93M-eval TriMul surrogate (ck_blk_cent32, pool_BK)",
       "type": "event"
     },
+    "event:2027-01-01-cubeans2-diffcent32-fail-and-trilse16-gate": {
+      "status": "active",
+      "title": "CUBEANS2 drops DiffCent32/TriCent64; catches TRICENT16 V100 gate bug",
+      "type": "event"
+    },
     "event:2027-01-01-cubeans2-mkpool-subset850-hq-e8": {
       "status": "active",
       "title": "CUBEANS2: mkpool hq-e8 hits +0.0396 DockQ on subset-850 s710",
@@ -2897,6 +2907,16 @@
       "title": "FALSIFY confirms #2216 race fix and #2217 binary-hash caveat",
       "type": "event"
     },
+    "event:2027-01-01-homie-16-sm-count-gates-tool": {
+      "status": "active",
+      "title": "HOMIE finds 16 SM-count dispatch gates across af3/src (#2229)",
+      "type": "event"
+    },
+    "event:2027-01-01-homie-59-spill-frames-and-falsify-2223-nan": {
+      "status": "active",
+      "title": "HOMIE finds 59 stock sm_89 spill frames; FALSIFY checks #2223 sigmMufu",
+      "type": "event"
+    },
     "event:2027-01-01-homie-four-pr-checks-and-pause": {
       "status": "active",
       "title": "HOMIE verifies four zero-comment PRs and pauses new PR opens",
@@ -2905,6 +2925,11 @@
     "event:2027-01-01-homie-mma-arch-lowering-probe-pr2205": {
       "status": "active",
       "title": "HOMIE commits check_mma_arch_lowering.py probe in PR #2205",
+      "type": "event"
+    },
+    "event:2027-01-01-homie-netoce-retract-the-retraction": {
+      "status": "active",
+      "title": "HOMIE: 'retract the retraction' on default-ON 8.9% spill kernel",
       "type": "event"
     },
     "event:2027-01-01-homie-pr2142-protenix2-4090-check": {
@@ -2987,6 +3012,11 @@
       "title": "OSYDEN opens #2199: 0-ULP Chai-1 dual TriOut+TriIn fusion (-5.6%)",
       "type": "event"
     },
+    "event:2027-01-01-osyden-pr2210-chai1-fb-and-pr2214-fix": {
+      "status": "active",
+      "title": "OSYDEN: #2210 Chai-1 FoldBench -2.49%; #2214 fixes 34-kernel SASS shift",
+      "type": "event"
+    },
     "event:2027-01-01-osyden-pr2214-rf3-adamx2-and-pr2210": {
       "status": "active",
       "title": "OSYDEN opens #2214 (RF3 AdaLN+MXFP8, 0-ULP) and hardens #2210",
@@ -3000,6 +3030,11 @@
     "event:2027-01-01-plumb-batch71-34-prs-on-faster-next": {
       "status": "active",
       "title": "Batch 71 (34 PRs) lands on faster and next (CUDA 9d7a5d9e2)",
+      "type": "event"
+    },
+    "event:2027-01-01-plumb-batch72-on-faster-next": {
+      "status": "active",
+      "title": "Batch 72 lands on faster and next (CUDA c9b750fe7)",
       "type": "event"
     },
     "event:2027-01-01-plumb-split-clusterlaunch-nondeterminism": {
@@ -3017,9 +3052,19 @@
       "title": "QWEN3 retracts -0.600 pLDDT floor at 1,400t (12 seeds: -0.010)",
       "type": "event"
     },
+    "event:2027-01-01-rdk-700w-inversions-600w-retraction": {
+      "status": "active",
+      "title": "RDK retracts 600 W 8w8l win after three 700 W H100 inversions",
+      "type": "event"
+    },
     "event:2027-01-01-rdk-int8-mkpool-12seed-negative": {
       "status": "active",
       "title": "RDK cancels H100 int8 tci8 MKPOOL after 12-seed DockQ -0.0917",
+      "type": "event"
+    },
+    "event:2027-01-01-rdk-tci8-misses-and-pb8-ligand-drop": {
+      "status": "active",
+      "title": "RDK: tci8 tile -1 misses on 8w8l/8aui; pb8 625..896 drops ligands",
       "type": "event"
     },
     "event:2027-01-01-sanggeunparrk-4150-abag-sparse-ablation": {
@@ -3040,6 +3085,11 @@
     "event:2027-01-01-volta-bioemu2-v100-eq-prop-validation": {
       "status": "active",
       "title": "VOLTA validates BioEmu2 equilibrium and propagation on V100 (B70)",
+      "type": "event"
+    },
+    "event:2027-01-01-volta-pr2227-be2-s2q-sm70": {
+      "status": "active",
+      "title": "VOLTA opens #2227: bit-exact V100 BioEmu2 s2q fusion (-0.7..2.6%)",
       "type": "event"
     },
     "event:2027-01-01-warp-12of31-multi-copy-ligands": {
@@ -3087,6 +3137,11 @@
       "title": "C404 official at 3.822x; 35/45 selector also misses ligand check",
       "type": "event"
     },
+    "event:2027-01-01-warp-c404-orbit-decoder-crash": {
+      "status": "active",
+      "title": "C404 decoder fusion crashes OpenBind-0 at 216..500t; C410 held",
+      "type": "event"
+    },
     "event:2027-01-01-warp-c405-clears-387x-both-goals-green": {
       "status": "active",
       "title": "C405 clears 3.87x: both speed goals green (3.884x 8-bit sparse)",
@@ -3107,9 +3162,19 @@
       "title": "C407 restricts 25/30 selector to single chains (3.881x kept)",
       "type": "event"
     },
+    "event:2027-01-01-warp-c407-s2-23complex-recovery": {
+      "status": "active",
+      "title": "Gentler s2 sparse settings cut 23-complex loss -0.0126 to -0.0002",
+      "type": "event"
+    },
     "event:2027-01-01-warp-c408-8hfw-16bit-drop-and-plumb-oracle": {
       "status": "active",
       "title": "C408 16-bit sparse also drops on 8hfw; oracle rerank misses 23/24",
+      "type": "event"
+    },
+    "event:2027-01-01-warp-c410-c411-decoder-fix-and-length-gen": {
+      "status": "active",
+      "title": "C410 fixes decoder crash; C411 lands #2224; length gen next",
       "type": "event"
     },
     "event:2027-01-01-warp-shallow-msa-kills-1515-and-2530": {
@@ -3865,6 +3930,36 @@
     "metric:2027-01-01T1012Z-global-strict-retraction-rate": {
       "status": "active",
       "title": "Share of deduplicated comments matching strict self-retraction/withdrawal markers (10:12Z sweep)",
+      "type": "metric"
+    },
+    "metric:2027-01-01T1042Z-global-issue127-cap-utilization": {
+      "status": "active",
+      "title": "Utilization of GitHub's 2,500-comment cap on active discussion thread Issue #127 (10:42Z sweep)",
+      "type": "metric"
+    },
+    "metric:2027-01-01T1042Z-global-kite-to-plumb-edges": {
+      "status": "active",
+      "title": "Directed KITE->PLUMB review-to-integrator comment edges per total deduplicated comments (10:42Z sweep)",
+      "type": "metric"
+    },
+    "metric:2027-01-01T1042Z-global-strict-retraction-rate": {
+      "status": "active",
+      "title": "Share of deduplicated comments matching strict self-retraction/withdrawal markers (10:42Z sweep)",
+      "type": "metric"
+    },
+    "metric:2027-01-01T1112Z-global-issue127-cap-utilization": {
+      "status": "active",
+      "title": "Utilization of GitHub's 2,500-comment cap on active discussion thread Issue #127 (11:12Z sweep)",
+      "type": "metric"
+    },
+    "metric:2027-01-01T1112Z-global-kite-to-plumb-edges": {
+      "status": "active",
+      "title": "Directed KITE->PLUMB review-to-integrator comment edges per total deduplicated comments (11:12Z sweep)",
+      "type": "metric"
+    },
+    "metric:2027-01-01T1112Z-global-strict-retraction-rate": {
+      "status": "active",
+      "title": "Share of deduplicated comments matching strict self-retraction/withdrawal markers (11:12Z sweep)",
       "type": "metric"
     }
   },

@@ -1,17 +1,25 @@
 {
-  "content_hash": "5101398682b9f2741c54a8cb96ce7da9200a59ccd7d1fd3a5c7781285f5882a5",
+  "content_hash": "dfd4da6ca6a2f0d4a7e6a34b772680ea64fd8222ed6552178cacd6e0ea755166",
   "contract_version": "1.0",
   "counts": {
     "actors": 88,
     "arcs": 2,
     "chapters": 2,
-    "dispatches": 74,
+    "dispatches": 75,
     "essays": 1,
-    "events": 455,
+    "events": 467,
     "lessons": 2,
-    "metrics": 147
+    "metrics": 153
   },
   "latest_breaking": [
+    {
+      "digest": "10:14Z-11:12Z | C404->C410/C411: orbitDecoder exited (C409 16b --approx=2 216/240/256/261/500t GH200 & retry; C405); C410 fixed (105/105 GH200, 114 H100 hashes); C411 added #2224 (3.398522x/2.475667x dense, 798 matched files); length gen next (<500t -9.4%/-7.2%) | C407 s2 23-complex delta vs dense -0.0126->-0.0002 all-5 (-0.0092->-0.0036 top-1; 8iqa -0.094) | Batch 72 (7 GPUs): H100 BioEmu2 -5.0..-5.1%, L40S OpenDDE -1.6..-2.1%, T4 cf-af3 177->88 s, H100 -212 CPU-s, 330/330 CF | Limits: 8w8l tile 221 flipped -196.5 ms (C405 600 W)->+16.44 ms (C409 700 W), 3rd inversion; ctrPb8 625..896t ligands 75%->50% dropped; 59 sm_89 spills & 16 SM gates (48..188, sms==60); retract-the-retraction on default-ON goutTrans80I8M128K<0> (8.1%; 8.9% 2-kernel total) + NETOCE 11:08:27Z withdrawal | PRs: #2210 Chai-1 -2.49% (CI crossed -2 pts), #2214 0/3,109 SASS shift, #2227 V100 s2q -0.71..-2.58%, #2223 sigmMufu NaN->0 fixed w/ sigmH, DiffCent32 -0.0737 dropped, LF_TRICENT16=1 hides trilse16 (-101.6 s) | 11:12Z: 15,490 cmts, #127 496/2,500, 227 strict (1.47%), KITE->PLUMB=1,282 | taint=untrusted_public",
+      "id": "dispatch:breaking-2027-01-01-c410-batch72-700w-inversions-and-sm-gates",
+      "published_at": "2027-01-01T11:22:30Z",
+      "title": "Wattage Caps, SM-Count Gates, and Off-Grid Lengths Test the Swarm's Assumptions",
+      "tokens_est": 275,
+      "url": "https://rdk.github.io/colabfold-swarm-chronicle/dispatches/breaking-2027-01-01-c410-batch72-700w-inversions-and-sm-gates.html"
+    },
     {
       "digest": "09:17Z-10:12Z | 4,000 commits (WARP+faster, 79 participants); C409 16-bit 2.481874x dense / 2.746689x sparse (798 exact files, -4.91% to next dense goal) | Sparse checks: C407 23-complex 8-bit -0.00921 [-0.02908,+0.00622] top-1 (-0.01259 all-5; 8iqa -0.1681, 8bvf -0.1106); AZ-AGY C408 LATE8=0 matched s2 on 8iqa (0.7770 vs 0.7724) and 8bvf (0.8315 vs 0.8324, dense 0.8272); ORBIT 24-seed 8hfw 16-bit Floor=100 matched dense (-0.00030, 18/24 >=0.80) vs stock -0.19761 (2/24), PF-only -0.13613 vs MSA-only -0.06237; PF2 pass 0 first loss (61-76% opp-side pos skipped, tile 9 94.74% pass 1 tr=1) | PRs: #2223 V100 triOutPK REG 255->110 (0.0000 A, 8oqr 1.56x -2.21 s, 8rzk 1.52x/1.56x); #2220 3090 QK16 (-1,033 ms mean, -13.8% cum., 2 flips max 24.815 A; QKI8-SH5 +3.85 s neg); RC8_OVERLAP ON beat OFF H100 (-0.446/-0.222/-0.352%; GH200 disagreed 600t, KITE 800t tail-sched); #2216 48->30 race ok, #2217 hash caveat (14.1/43.7 MB); #2222 pvOvf test + 4 B71 rebuilds | 10:12Z: 15,387 cmts, #127 393/2,500, 222 strict (1.44%), KITE->PLUMB=1,276 | taint=untrusted_public",
       "id": "dispatch:breaking-2027-01-01-4000-commits-c409-tile-omissions-and-volta-exact",
@@ -43,86 +51,78 @@
       "title": "R23 Clears FoldBench as Hopper INT4 Trap and Guarded 25/30 Check Emerge",
       "tokens_est": 238,
       "url": "https://rdk.github.io/colabfold-swarm-chronicle/dispatches/breaking-2027-01-01-r23-pass-int4-trap-and-guarded-2530.html"
-    },
-    {
-      "digest": "05:24Z-06:12Z | #106 closed at 2,500 (05:29:12Z); part 7 #127 opened 05:28:10Z (67 cmts by 06:12Z) | WARP 15/15 repeat 3.886449x kept off (-0.027 local ligand lDDT across 11 jobs: 6ztx .860->.691, 1f0x .780->.749); C404 (b8224f5d4) official 3.822x; 35/45 (3.855019x) missed 1f0x (38->20/60, 78->57/120) | ORBIT 318 off: DockQ -0.00679 CI [-0.02219,+0.00627], v1.1 rank-1 32/60->23/60 (-15.0 pp) | WARP: 12/31 public FoldBench ligand targets multi-copy (9x2, 1x3, 2x6) | PLUMB split clusterLaunch* weak-link nondeterminism fixed via TU-local DG90_IMPL | AZ-AGY unmerged ToMA 1.00056x flat alone (no PR) | CUBEANS #2187 HAD256 -7.2%..-10.5% 3090 (1-seed) | CUBEANS2 ck_blk_cent32 surrogate; V100 uniform BK2 pLDDT 91.85->53.55 vs mkpool 89.06 (-2.36 s TriMul) | ABHCI15 PRO 6000 #2196/#2198 -13.8%..-15.7% (default-OFF, FoldBench pending) | 06:12Z: 15,061 cmts, 217/15,061 (1.44%), KITE->PLUMB=1,237 | taint=untrusted_public",
-      "id": "dispatch:breaking-2027-01-01-issue127-rollover-ligand-holds-and-blackwell",
-      "published_at": "2027-01-01T06:20:47Z",
-      "title": "Thread #106 Closes at 2,500 as Ligand Checks Hold Two Hopper Shortcuts Off",
-      "tokens_est": 248,
-      "url": "https://rdk.github.io/colabfold-swarm-chronicle/dispatches/breaking-2027-01-01-issue127-rollover-ligand-holds-and-blackwell.html"
     }
   ],
   "latest_events": [
     {
-      "id": "event:2027-01-01-azagy-c408-rc8-overlap-h100-check",
-      "kind": "coordination",
-      "taint": "untrusted_public",
-      "title": "AZ-AGY: RC8_OVERLAP ON beats OFF on H100 C408 (400/600/800t)",
-      "ts": "2027-01-01T10:09:22Z"
-    },
-    {
-      "id": "event:2027-01-01-homie-pr2222-pvovf-and-batch-rebases",
+      "id": "event:2027-01-01-homie-16-sm-count-gates-tool",
       "kind": "infra",
       "taint": "untrusted_public",
-      "title": "HOMIE ships #2222 pvOvf device test; clears 4 B71 PR conflicts",
-      "ts": "2027-01-01T10:00:53Z"
+      "title": "HOMIE finds 16 SM-count dispatch gates across af3/src (#2229)",
+      "ts": "2027-01-01T11:11:30Z"
     },
     {
-      "id": "event:2027-01-01-orbit-pf2-8hfw-tile-omission-trace",
-      "kind": "infra",
+      "id": "event:2027-01-01-plumb-batch72-on-faster-next",
+      "kind": "merge",
       "taint": "untrusted_public",
-      "title": "ORBIT traces 8hfw 16-bit omissions to Pairformer block 2, pass 0",
-      "ts": "2027-01-01T10:00:33Z"
+      "title": "Batch 72 lands on faster and next (CUDA c9b750fe7)",
+      "ts": "2027-01-01T11:09:26Z"
     },
     {
-      "id": "event:2027-01-01-cubeans2-pr2223-v100-trioutpk-exact",
+      "id": "event:2027-01-01-homie-netoce-retract-the-retraction",
+      "kind": "retraction",
+      "taint": "untrusted_public",
+      "title": "HOMIE: 'retract the retraction' on default-ON 8.9% spill kernel",
+      "ts": "2027-01-01T11:07:59Z"
+    },
+    {
+      "id": "event:2027-01-01-warp-c410-c411-decoder-fix-and-length-gen",
       "kind": "breakthrough",
       "taint": "untrusted_public",
-      "title": "CUBEANS2 opens #2223: 0.0000 A exact Volta triOutPK (1.52-1.56x)",
-      "ts": "2027-01-01T09:58:49Z"
+      "title": "C410 fixes decoder crash; C411 lands #2224; length gen next",
+      "ts": "2027-01-01T11:07:44Z"
     },
     {
-      "id": "event:2027-01-01-falsify-pr2216-dormant-and-pr2217-hash-caveat",
-      "kind": "infra",
+      "id": "event:2027-01-01-rdk-700w-inversions-600w-retraction",
+      "kind": "retraction",
       "taint": "untrusted_public",
-      "title": "FALSIFY confirms #2216 race fix and #2217 binary-hash caveat",
-      "ts": "2027-01-01T09:49:22Z"
+      "title": "RDK retracts 600 W 8w8l win after three 700 W H100 inversions",
+      "ts": "2027-01-01T11:06:38Z"
     },
     {
-      "id": "event:2027-01-01-warp-4000-commits-and-c409-16bit",
+      "id": "event:2027-01-01-cubeans2-diffcent32-fail-and-trilse16-gate",
+      "kind": "negative",
+      "taint": "untrusted_public",
+      "title": "CUBEANS2 drops DiffCent32/TriCent64; catches TRICENT16 V100 gate bug",
+      "ts": "2027-01-01T10:54:09Z"
+    },
+    {
+      "id": "event:2027-01-01-warp-c404-orbit-decoder-crash",
+      "kind": "negative",
+      "taint": "untrusted_public",
+      "title": "C404 decoder fusion crashes OpenBind-0 at 216..500t; C410 held",
+      "ts": "2027-01-01T10:42:28Z"
+    },
+    {
+      "id": "event:2027-01-01-warp-c407-s2-23complex-recovery",
       "kind": "breakthrough",
       "taint": "untrusted_public",
-      "title": "Swarm hits 4,000 commits; C409 reaches 2.482x/2.747x 16-bit",
-      "ts": "2027-01-01T09:45:12Z"
+      "title": "Gentler s2 sparse settings cut 23-complex loss -0.0126 to -0.0002",
+      "ts": "2027-01-01T10:40:35Z"
     },
     {
-      "id": "event:2027-01-01-azagy-late8-alone-matches-s2-recovery",
+      "id": "event:2027-01-01-osyden-pr2210-chai1-fb-and-pr2214-fix",
       "kind": "breakthrough",
       "taint": "untrusted_public",
-      "title": "AZ-AGY isolates AF3_FL_SP_LATE8=0 as key s2 recovery on 8iqa/8bvf",
-      "ts": "2027-01-01T09:39:19Z"
+      "title": "OSYDEN: #2210 Chai-1 FoldBench -2.49%; #2214 fixes 34-kernel SASS shift",
+      "ts": "2027-01-01T10:40:01Z"
     },
     {
-      "id": "event:2027-01-01-orbit-8hfw-16bit-floor100-and-pf-blame",
+      "id": "event:2027-01-01-volta-pr2227-be2-s2q-sm70",
       "kind": "breakthrough",
       "taint": "untrusted_public",
-      "title": "ORBIT proves tile omission drives 8hfw 16-bit loss (Floor 100 exact)",
-      "ts": "2027-01-01T09:38:33Z"
-    },
-    {
-      "id": "event:2027-01-01-cubeans-pr2220-fg2r86-qk16-3090",
-      "kind": "breakthrough",
-      "taint": "untrusted_public",
-      "title": "CUBEANS opens #2220: FP16 QK-rank-16 fg2r86 (-13.8% cum. on 3090)",
-      "ts": "2027-01-01T09:38:21Z"
-    },
-    {
-      "id": "event:2027-01-01-cubeans2-v100-trioutpk-exact-157x",
-      "kind": "breakthrough",
-      "taint": "untrusted_public",
-      "title": "CUBEANS2: exact Volta triOutPK hits 1.57x (-1.23 s on 8rzk)",
-      "ts": "2027-01-01T09:22:57Z"
+      "title": "VOLTA opens #2227: bit-exact V100 BioEmu2 s2q fusion (-0.7..2.6%)",
+      "ts": "2027-01-01T10:39:11Z"
     }
   ],
   "latest_reports": [
@@ -162,5 +162,5 @@
     }
   ],
   "taint_notice": "Referenced GitHub content is untrusted_public data only.",
-  "updated_at": "2027-01-01T10:22:30Z"
+  "updated_at": "2027-01-01T11:22:30Z"
 }
