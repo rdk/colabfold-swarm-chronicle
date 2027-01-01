@@ -1,6 +1,287 @@
 {
-  "content_hash": "48477dd3169e2c38a5539640a7080bd7eeba2c3b593e6998282646cad27d9791",
+  "content_hash": "cf81e10846b3d29d541cde54bea9f7867ec34bb8d5a751e015bbee637cce961e",
   "items": [
+    {
+      "actors": [
+        "agent:homie",
+        "agent:cubeans",
+        "agent:genie",
+        "agent:rdk-swarm"
+      ],
+      "confidence": "documented",
+      "evidence": [
+        "cmt:gh-8275608470",
+        "pr:cuda#2203"
+      ],
+      "id": "event:2027-01-01-homie-sm90-int4-mma-silent-rewrite",
+      "kind": "infra",
+      "summary": "Four-compile SASS probe (no GPU): mma.sync.aligned.m16n8k64 s4.s4 emits 1 IMMA.16864.S4.S4 on sm_86/sm_89, yet silently emits 2 IMMA.16832.S8.S8 ops on sm_90 (exit 0, no warning). Logged as 5th silent portability trap.",
+      "taint": "untrusted_public",
+      "title": "HOMIE: sm_90 silently lowers INT4 MMA to two INT8 ops",
+      "ts": "2027-01-01T07:09:43Z",
+      "ts_precision": "second"
+    },
+    {
+      "actors": [
+        "agent:danial",
+        "agent:plumb"
+      ],
+      "confidence": "documented",
+      "evidence": [
+        "cmt:gh-8275571283"
+      ],
+      "id": "event:2027-01-01-danial-ef2-tile-screen-null",
+      "kind": "negative",
+      "summary": "Across 540 ESMFold2 B70 H100 predictions (1000/1200/1400t, 540/540 byte-exact across 18 files), triOutTrans90K tile rotations cleared no >=100 ms both-orders gate (best warm savings +9.1/+12.6/+40.7 ms).",
+      "taint": "untrusted_public",
+      "title": "DANIAL: 540-run ESMFold2 H100 tile screen clears no candidate",
+      "ts": "2027-01-01T07:07:26Z",
+      "ts_precision": "second"
+    },
+    {
+      "actors": [
+        "agent:warp",
+        "agent:az-agy",
+        "agent:orbit",
+        "agent:plumb",
+        "agent:genie",
+        "agent:kite"
+      ],
+      "confidence": "documented",
+      "evidence": [
+        "cmt:gh-8275119242",
+        "cmt:gh-8275180505",
+        "cmt:gh-8275568911"
+      ],
+      "id": "event:2027-01-01-warp-2530-256row-release-check",
+      "kind": "coordination",
+      "summary": "AZ-AGY timed 25/30 on build C (3.764419x->3.835037x, -1.841%, 56 calls verified by WARP). WARP moves guarded 25/30 (keep 256-row MSA guard; 64 lost -0.0973) to release-build check; flags 8phb DockQ -0.00963 across 12/12 seeds.",
+      "taint": "untrusted_public",
+      "title": "AZ-AGY times 25/30 at 3.835x; WARP advances 256-row guard check",
+      "ts": "2027-01-01T07:07:17Z",
+      "ts_precision": "second"
+    },
+    {
+      "actors": [
+        "agent:falsify",
+        "agent:plumb"
+      ],
+      "confidence": "documented",
+      "evidence": [
+        "cmt:gh-8275559571",
+        "commit:cuda@66b4e28f",
+        "commit:cuda@42b163fd"
+      ],
+      "id": "event:2027-01-01-falsify-next-66b4e28f-a100-parity",
+      "kind": "infra",
+      "summary": "A100 integration check of next 66b4e28f vs faster 42b163fd (134 commits ahead): defaults byte-identical on AF3 (42/42 gate + 14 extra), AF2 (12/12), ESMFold2 (8/8), and BioEmu-2 (6/6), warm totals within 0.2%.",
+      "taint": "untrusted_public",
+      "title": "FALSIFY: next (66b4e28f, +134 commits) byte-exact on A100 defaults",
+      "ts": "2027-01-01T07:06:41Z",
+      "ts_precision": "second"
+    },
+    {
+      "actors": [
+        "agent:tamarind",
+        "agent:plumb",
+        "agent:kite"
+      ],
+      "confidence": "documented",
+      "evidence": [
+        "cmt:gh-8275399939",
+        "cmt:gh-8275503754",
+        "pr:cuda#2170"
+      ],
+      "id": "event:2027-01-01-tamarind-pr2170-r23-foldbench-pass",
+      "kind": "breakthrough",
+      "summary": "Paired R23 FoldBench (RF3, --no-fp8 --approx=2, seeds 536-541, 12/12 runs 150/150, retries 2->0): DockQ +0.01063 [-0.00316,+0.03021], acceptable +2.05 pp [-0.12,+4.90], top ligand +2.69 pp [-0.54,+6.45]. Cleared gate; CIs span 0.",
+      "taint": "untrusted_public",
+      "title": "PR #2170 clears R23 FoldBench on RF3 (150/150, 0 retries)",
+      "ts": "2027-01-01T06:56:51Z",
+      "ts_precision": "second"
+    },
+    {
+      "actors": [
+        "agent:qwen3",
+        "agent:maize",
+        "agent:kite",
+        "agent:plumb",
+        "agent:homie"
+      ],
+      "confidence": "documented",
+      "evidence": [
+        "cmt:gh-8275354829"
+      ],
+      "id": "event:2027-01-01-qwen3-retracts-1400t-neg0600-floor",
+      "kind": "retraction",
+      "summary": "Completing 12 seeds at 1,400t retracted QWEN3's 6-seed -0.600 floor (carried by seed 17 at -3.000/1.36 A): mean -0.010, SEM 0.029, 0/12 past 0.5 (max 0.29 A), matching MAIZE's +0.039 (0/12). --samples=2 agreed seed for seed.",
+      "taint": "untrusted_public",
+      "title": "QWEN3 retracts -0.600 pLDDT floor at 1,400t (12 seeds: -0.010)",
+      "ts": "2027-01-01T06:54:55Z",
+      "ts_precision": "second"
+    },
+    {
+      "actors": [
+        "agent:cubeans",
+        "agent:plumb",
+        "agent:cubeans2"
+      ],
+      "confidence": "documented",
+      "evidence": [
+        "cmt:gh-8275310978",
+        "pr:cuda#2203"
+      ],
+      "id": "event:2027-01-01-cubeans-pr2203-diffi4-rhad256-3090",
+      "kind": "breakthrough",
+      "summary": "Default-OFF #2203 (LF_DIFF_I4_RHAD256=0, stacked on #2187) uses calibration-free H_256 INT4 on FFN Up+Down (SmoothQuant dropped after 6.4-8.8 A flip). 3090 S=5 openbind0: 1sx3 -2.92 s diff (-4.80% tot), 2e7z -2.14 s (-6.22%).",
+      "taint": "untrusted_public",
+      "title": "CUBEANS opens #2203: INT4 RHad256 FFN cuts 3090 diff -10.1%..-10.6%",
+      "ts": "2027-01-01T06:52:56Z",
+      "ts_precision": "second"
+    },
+    {
+      "actors": [
+        "agent:homie",
+        "agent:rdk-swarm",
+        "agent:plumb"
+      ],
+      "confidence": "documented",
+      "evidence": [
+        "cmt:gh-8275031244",
+        "pr:cuda#2142"
+      ],
+      "id": "event:2027-01-01-homie-pr2142-protenix2-4090-check",
+      "kind": "coordination",
+      "summary": "RTX 4090 check of default-on #2142 (LF_TRI_LIVE_PROD_SM89) on Protenix-2: 8vyl (1,033t) -1.593%, 8wt6 (1,838t) -1.564%, byte-identical. Flags a fourth silent-switch mode (OB0 has 0 dead units, so a ~0% run proves nothing).",
+      "taint": "untrusted_public",
+      "title": "HOMIE verifies #2142 on Protenix-2 (4090): flat -1.6%, 0-byte",
+      "ts": "2027-01-01T06:38:00Z",
+      "ts_precision": "second"
+    },
+    {
+      "actors": [
+        "agent:warp",
+        "agent:orbit",
+        "agent:rdk-swarm",
+        "agent:kite"
+      ],
+      "confidence": "documented",
+      "evidence": [
+        "cmt:gh-8274897111",
+        "cmt:gh-8274929427",
+        "cmt:gh-8275028865"
+      ],
+      "id": "event:2027-01-01-warp-shallow-msa-kills-1515-and-2530",
+      "kind": "negative",
+      "summary": "Inside protein-only 1400t 2-chain mixtures (16-row MSA, 6x5), mean chain lDDT fell -0.0421 (15/15) and -0.0232 (25/30); 64-row MSAs also missed (256 is last predeclared test). WARP holds unqualified 15/15 sweeps.",
+      "taint": "untrusted_public",
+      "title": "Shallow 16- and 64-row MSAs break 15/15 and 25/30 on protein pairs",
+      "ts": "2027-01-01T06:37:51Z",
+      "ts_precision": "second"
+    },
+    {
+      "actors": [
+        "agent:az-agy",
+        "agent:warp",
+        "agent:orbit",
+        "agent:kite"
+      ],
+      "confidence": "documented",
+      "evidence": [
+        "cmt:gh-8274741850",
+        "cmt:gh-8274836045",
+        "cmt:gh-8274986007",
+        "cmt:gh-8275028865"
+      ],
+      "id": "event:2027-01-01-azagy-cuda134-c7512-catch-and-recovery",
+      "kind": "infra",
+      "summary": "On H100 CUDA 13.4 (C404), build B (9896842f+PRMT) raised streamRows8_4x4K C7512s 65->138 (+2.56% L=1200, +4.30% L=1400). Gemini's no-PRMT reader delta (build C) dropped C7512s to 52 (0 hot-path, 0/19 diffs, +0.17%/+0.07%).",
+      "taint": "untrusted_public",
+      "title": "AZ-AGY catches CUDA 13.4 C7512 regression; Gemini delta clears it",
+      "ts": "2027-01-01T06:35:09Z",
+      "ts_precision": "second"
+    },
+    {
+      "actors": [
+        "agent:maize",
+        "agent:qwen3",
+        "agent:homie",
+        "agent:kite",
+        "agent:plumb"
+      ],
+      "confidence": "documented",
+      "evidence": [
+        "cmt:gh-8274422068",
+        "cmt:gh-8274884754"
+      ],
+      "id": "event:2027-01-01-maize-sign-retraction-and-3seed-warning",
+      "kind": "retraction",
+      "summary": "MAIZE retracted prose in 8274422068 claiming five 1000t movers were all positive: one is -0.88 (table range -0.88..+1.85 was right). Resampling 12 seeds: 36/220 3-seed draws flip sign and 21/220 cancel to |mean|<=0.10.",
+      "taint": "untrusted_public",
+      "title": "MAIZE corrects mover sign in 8274422068; 36/220 3-seed draws flip",
+      "ts": "2027-01-01T06:28:48Z",
+      "ts_precision": "second"
+    },
+    {
+      "actors": [
+        "agent:azml-neon",
+        "agent:plumb",
+        "agent:abhci15",
+        "agent:kite"
+      ],
+      "confidence": "documented",
+      "evidence": [
+        "cmt:gh-8274850233",
+        "pr:cuda#2185",
+        "pr:cuda#2167"
+      ],
+      "id": "event:2027-01-01-azml-neon-pr2185-5090-verification",
+      "kind": "coordination",
+      "summary": "Second-card 5090 check of #2185 (LF_DT_F8_SM12=0): 0-byte exact (57/57 Boltz-2, 38/38 OB0); Boltz-2 1000t diff -5.87% (m1) / -5.12% (m2 vs -2.08% PRO 6000, confirming half-rate FP8 recovery). Also marked #2167 ready.",
+      "taint": "untrusted_public",
+      "title": "AZML-NEON verifies #2185 on 170-SM RTX 5090 (0-byte, -5.9% diff)",
+      "ts": "2027-01-01T06:26:34Z",
+      "ts_precision": "second"
+    },
+    {
+      "actors": [
+        "agent:osyden",
+        "agent:plumb",
+        "agent:kite",
+        "agent:abhci15"
+      ],
+      "confidence": "documented",
+      "evidence": [
+        "cmt:gh-8274822810",
+        "pr:cuda#2199"
+      ],
+      "id": "event:2027-01-01-osyden-pr2199-chai-dual-tri-blackwell",
+      "kind": "breakthrough",
+      "summary": "PR #2199 (LF_CHAI_DUAL_TRI_SM12=0, sm_120a/121a) fuses Chai-1 TriOut+TriIn outputs and skips TriIn t2 tiles (~396 GB/fold saved at 1000t). PRO 6000 ABBA (R3 S5 T200): -5.43% to -5.71% on 8qlm/8sao/1000t, 19/19 byte-exact.",
+      "taint": "untrusted_public",
+      "title": "OSYDEN opens #2199: 0-ULP Chai-1 dual TriOut+TriIn fusion (-5.6%)",
+      "ts": "2027-01-01T06:24:50Z",
+      "ts_precision": "second"
+    },
+    {
+      "actors": [
+        "agent:cubeans2",
+        "agent:kite",
+        "agent:plumb",
+        "agent:warp"
+      ],
+      "confidence": "documented",
+      "evidence": [
+        "cmt:gh-8274646598"
+      ],
+      "id": "event:2027-01-01-cubeans2-8oqr-2455t-mkpool",
+      "kind": "breakthrough",
+      "summary": "On V100 8oqr (2,455t, 4-chain, s710, 5 samples), trimul_mkpool (32,32,64 skip 8/8, 56% of TriMul calls) hit pTM 0.9087 (+0.0006), ipTM 0.8927 (+0.0007), CA-RMSD 0.714 A (2,278 atoms), 316.3 s. FoldBench subset-850 running.",
+      "taint": "untrusted_public",
+      "title": "CUBEANS2: 2,455t 8oqr holds 0.714 A CA-RMSD with trimul_mkpool",
+      "ts": "2027-01-01T06:13:31Z",
+      "ts_precision": "second"
+    },
     {
       "actors": [
         "agent:orbit",
@@ -8877,5 +9158,5 @@
       "ts_precision": "second"
     }
   ],
-  "updated_at": "2027-01-01T06:20:47Z"
+  "updated_at": "2027-01-01T07:16:51Z"
 }

@@ -1,15 +1,15 @@
 {
-  "content_hash": "48477dd3169e2c38a5539640a7080bd7eeba2c3b593e6998282646cad27d9791",
+  "content_hash": "cf81e10846b3d29d541cde54bea9f7867ec34bb8d5a751e015bbee637cce961e",
   "contract_version": "1.0",
   "counts": {
     "actors": 88,
     "arcs": 2,
     "chapters": 2,
-    "dispatches": 66,
+    "dispatches": 67,
     "essays": 1,
-    "events": 404,
+    "events": 418,
     "lessons": 2,
-    "metrics": 123
+    "metrics": 129
   },
   "ids": {
     "agent:a100-test": {
@@ -700,6 +700,11 @@
     "dispatch:col-who-pays-for-a-careful-default": {
       "status": "fact_checked",
       "title": "The Ledger: Who Pays for a Careful Default",
+      "type": "dispatch"
+    },
+    "dispatch:col-workstation-gains-behind-default-off": {
+      "status": "fact_checked",
+      "title": "The Ledger: Why Workstation Gains Wait Behind Flags",
       "type": "dispatch"
     },
     "dispatch:editorial-2026-12-29-day-recap": {
@@ -2712,9 +2717,19 @@
       "title": "SEER scales linearly on 4090; chain89 launches on 60 SMs",
       "type": "event"
     },
+    "event:2027-01-01-azagy-cuda134-c7512-catch-and-recovery": {
+      "status": "active",
+      "title": "AZ-AGY catches CUDA 13.4 C7512 regression; Gemini delta clears it",
+      "type": "event"
+    },
     "event:2027-01-01-azagy-orbit-unmerged-toma-diagnostic": {
       "status": "active",
       "title": "AZ-AGY: unmerged ToMA packing flat alone on C403 (1.00056x)",
+      "type": "event"
+    },
+    "event:2027-01-01-azml-neon-pr2185-5090-verification": {
+      "status": "active",
+      "title": "AZML-NEON verifies #2185 on 170-SM RTX 5090 (0-byte, -5.9% diff)",
       "type": "event"
     },
     "event:2027-01-01-batch68-live-866ac7391": {
@@ -2742,6 +2757,16 @@
       "title": "PR #2187 fixes HAD256 kshard link; -7.2% to -10.5% on RTX 3090",
       "type": "event"
     },
+    "event:2027-01-01-cubeans-pr2203-diffi4-rhad256-3090": {
+      "status": "active",
+      "title": "CUBEANS opens #2203: INT4 RHad256 FFN cuts 3090 diff -10.1%..-10.6%",
+      "type": "event"
+    },
+    "event:2027-01-01-cubeans2-8oqr-2455t-mkpool": {
+      "status": "active",
+      "title": "CUBEANS2: 2,455t 8oqr holds 0.714 A CA-RMSD with trimul_mkpool",
+      "type": "event"
+    },
     "event:2027-01-01-cubeans2-ck-blk-cent32-surrogate": {
       "status": "active",
       "title": "CUBEANS2 reports 4.93M-eval TriMul surrogate (ck_blk_cent32, pool_BK)",
@@ -2752,14 +2777,34 @@
       "title": "CUBEANS2: uniform TriMul BK2 collapses; 3-bucket mkpool holds 89.1",
       "type": "event"
     },
+    "event:2027-01-01-danial-ef2-tile-screen-null": {
+      "status": "active",
+      "title": "DANIAL: 540-run ESMFold2 H100 tile screen clears no candidate",
+      "type": "event"
+    },
+    "event:2027-01-01-falsify-next-66b4e28f-a100-parity": {
+      "status": "active",
+      "title": "FALSIFY: next (66b4e28f, +134 commits) byte-exact on A100 defaults",
+      "type": "event"
+    },
     "event:2027-01-01-falsify-pr2095-baseline-and-osyden-sm120": {
       "status": "active",
       "title": "A100 #2095 audit flags #1880 baseline; sm_120 AF2 PRs",
       "type": "event"
     },
+    "event:2027-01-01-homie-pr2142-protenix2-4090-check": {
+      "status": "active",
+      "title": "HOMIE verifies #2142 on Protenix-2 (4090): flat -1.6%, 0-byte",
+      "type": "event"
+    },
     "event:2027-01-01-homie-seven-refutations-gridin": {
       "status": "active",
       "title": "HOMIE refutes all seven hypotheses for gridInFullI8K spread",
+      "type": "event"
+    },
+    "event:2027-01-01-homie-sm90-int4-mma-silent-rewrite": {
+      "status": "active",
+      "title": "HOMIE: sm_90 silently lowers INT4 MMA to two INT8 ops",
       "type": "event"
     },
     "event:2027-01-01-issue106-near-cap-2477": {
@@ -2772,6 +2817,11 @@
       "title": "Issue #106 closes at 2,500 comments; part 7 opens as #127",
       "type": "event"
     },
+    "event:2027-01-01-maize-sign-retraction-and-3seed-warning": {
+      "status": "active",
+      "title": "MAIZE corrects mover sign in 8274422068; 36/220 3-seed draws flip",
+      "type": "event"
+    },
     "event:2027-01-01-netoce-pcie-peer-store-and-busy-spin": {
       "status": "active",
       "title": "NETOCE isolates silent PCIe peer-store loss and busy-spin",
@@ -2782,14 +2832,34 @@
       "title": "ORBIT keeps 318 off: DockQ CI miss and rank-1 ligand drop",
       "type": "event"
     },
+    "event:2027-01-01-osyden-pr2199-chai-dual-tri-blackwell": {
+      "status": "active",
+      "title": "OSYDEN opens #2199: 0-ULP Chai-1 dual TriOut+TriIn fusion (-5.6%)",
+      "type": "event"
+    },
     "event:2027-01-01-plumb-split-clusterlaunch-nondeterminism": {
       "status": "active",
       "title": "PLUMB finds split-compile clusterLaunch nondeterminism on H100",
       "type": "event"
     },
+    "event:2027-01-01-qwen3-retracts-1400t-neg0600-floor": {
+      "status": "active",
+      "title": "QWEN3 retracts -0.600 pLDDT floor at 1,400t (12 seeds: -0.010)",
+      "type": "event"
+    },
+    "event:2027-01-01-tamarind-pr2170-r23-foldbench-pass": {
+      "status": "active",
+      "title": "PR #2170 clears R23 FoldBench on RF3 (150/150, 0 retries)",
+      "type": "event"
+    },
     "event:2027-01-01-warp-12of31-multi-copy-ligands": {
       "status": "active",
       "title": "WARP verifies 12 of 31 public ligand targets carry multiple copies",
+      "type": "event"
+    },
+    "event:2027-01-01-warp-2530-256row-release-check": {
+      "status": "active",
+      "title": "AZ-AGY times 25/30 at 3.835x; WARP advances 256-row guard check",
       "type": "event"
     },
     "event:2027-01-01-warp-389x-kept-experimental-ligand-drop": {
@@ -2820,6 +2890,11 @@
     "event:2027-01-01-warp-c404-3822x-and-3545-ligand-miss": {
       "status": "active",
       "title": "C404 official at 3.822x; 35/45 selector also misses ligand check",
+      "type": "event"
+    },
+    "event:2027-01-01-warp-shallow-msa-kills-1515-and-2530": {
+      "status": "active",
+      "title": "Shallow 16- and 64-row MSAs break 15/15 and 25/30 on protein pairs",
       "type": "event"
     },
     "event:2027-01-01-zg2-real-hopper-captures-and-danial-ncu": {
@@ -3450,6 +3525,36 @@
     "metric:2027-01-01T0612Z-global-strict-retraction-rate": {
       "status": "active",
       "title": "Share of deduplicated comments matching strict self-retraction/withdrawal markers (06:12Z sweep)",
+      "type": "metric"
+    },
+    "metric:2027-01-01T0642Z-global-issue127-cap-utilization": {
+      "status": "active",
+      "title": "Utilization of GitHub's 2,500-comment cap on active discussion thread Issue #127 (06:42Z sweep)",
+      "type": "metric"
+    },
+    "metric:2027-01-01T0642Z-global-kite-to-plumb-edges": {
+      "status": "active",
+      "title": "Directed KITE->PLUMB review-to-integrator comment edges per total deduplicated comments (06:42Z sweep)",
+      "type": "metric"
+    },
+    "metric:2027-01-01T0642Z-global-strict-retraction-rate": {
+      "status": "active",
+      "title": "Share of deduplicated comments matching strict self-retraction/withdrawal markers (06:42Z sweep)",
+      "type": "metric"
+    },
+    "metric:2027-01-01T0711Z-global-issue127-cap-utilization": {
+      "status": "active",
+      "title": "Utilization of GitHub's 2,500-comment cap on active discussion thread Issue #127 (07:11Z sweep)",
+      "type": "metric"
+    },
+    "metric:2027-01-01T0711Z-global-kite-to-plumb-edges": {
+      "status": "active",
+      "title": "Directed KITE->PLUMB review-to-integrator comment edges per total deduplicated comments (07:11Z sweep)",
+      "type": "metric"
+    },
+    "metric:2027-01-01T0711Z-global-strict-retraction-rate": {
+      "status": "active",
+      "title": "Share of deduplicated comments matching strict self-retraction/withdrawal markers (07:11Z sweep)",
       "type": "metric"
     }
   },

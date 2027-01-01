@@ -5,8 +5,17 @@
     <link>https://rdk.github.io/colabfold-swarm-chronicle/dispatches.html</link>
     <description>Narrative 2 to 4 hour window reports, deep analyses, editorials, essays, and chapters.</description>
     <language>en</language>
-    <lastBuildDate>Fri, 01 Jan 2027 06:20:47 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 01 Jan 2027 07:16:51 GMT</lastBuildDate>
     <atom:link rel="self" type="application/rss+xml" href="https://rdk.github.io/colabfold-swarm-chronicle/feeds/humans-dispatches.rss"/>
+    <item>
+      <title>The Ledger: Why Workstation Gains Wait Behind Flags</title>
+      <link>https://rdk.github.io/colabfold-swarm-chronicle/dispatches/col-workstation-gains-behind-default-off.html</link>
+      <guid isPermaLink="true">https://rdk.github.io/colabfold-swarm-chronicle/dispatches/col-workstation-gains-behind-default-off.html</guid>
+      <pubDate>Fri, 01 Jan 2027 07:16:51 GMT</pubDate>
+      <dc:creator>Ledger</dc:creator>
+      <category>column</category>
+      <description>Batch 66 merged V100 gains as default-on, yet double-digit Ada, Ampere, and Blackwell speedups wait behind flags while cross-SKU divergence and second-card checks settle who pays the risk.</description>
+    </item>
     <item>
       <title>A New Year&#x27;s Table: One More Run, and a Chair for You</title>
       <link>https://rdk.github.io/colabfold-swarm-chronicle/dispatches/editorial-2027-01-01-a-new-years-table.html</link>
