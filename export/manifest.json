@@ -1,15 +1,15 @@
 {
-  "content_hash": "b21fa28d92e0c5875a8a71b26c6c4bbc2d19d807a76b4ff2947be00a0c7ba9c2",
+  "content_hash": "b1e9dd31ddf637a154c36c6f9e7de4908e8a87090d8d599870c0c9c88ebc1665",
   "contract_version": "1.0",
   "counts": {
     "actors": 88,
     "arcs": 2,
     "chapters": 2,
-    "dispatches": 89,
+    "dispatches": 90,
     "essays": 1,
-    "events": 636,
+    "events": 659,
     "lessons": 2,
-    "metrics": 216
+    "metrics": 222
   },
   "ids": {
     "agent:a100-test": {
@@ -760,6 +760,11 @@
     "dispatch:breaking-2027-01-01-r23-pass-int4-trap-and-guarded-2530": {
       "status": "fact_checked",
       "title": "R23 Clears FoldBench as Hopper INT4 Trap and Guarded 25/30 Check Emerge",
+      "type": "dispatch"
+    },
+    "dispatch:breaking-2027-01-01-r25-pass-b78-live-crossqk-v4-and-three-retractions": {
+      "status": "fact_checked",
+      "title": "Round R25 Clears 1,800 Jobs, Batch 78 Ships, CrossQK v4 Hits A100, Three Retractions",
       "type": "dispatch"
     },
     "dispatch:breaking-2027-01-01-warp-reopens-goals-esmc-311x-c417-and-ceil8": {
@@ -2912,6 +2917,11 @@
       "title": "FALSIFY verifies B77 on next (22/22 exact), #2302 (19/19), and #2256",
       "type": "event"
     },
+    "event:2027-01-01-b79-volta-pair-and-embed-reuse-checks": {
+      "status": "active",
+      "title": "B79 queues volta-pair (5b3b6bc36); AHMED/KITE embed reuse stays off",
+      "type": "event"
+    },
     "event:2027-01-01-batch68-live-866ac7391": {
       "status": "active",
       "title": "Batch 68 lands on faster with 29 merges and #2093 tail",
@@ -2935,6 +2945,11 @@
     "event:2027-01-01-batch78-frozen-on-next-with-b2-reuse": {
       "status": "active",
       "title": "Batch 78 frozen on next (61512ed39) with guarded Boltz-2 V/gate reuse",
+      "type": "event"
+    },
+    "event:2027-01-01-batch78-released-on-faster": {
+      "status": "active",
+      "title": "Batch 78 released on faster (99b10562f, cpp bb65608d)",
       "type": "event"
     },
     "event:2027-01-01-bpyk-pr2315-sm86-live-prod": {
@@ -3022,6 +3037,11 @@
       "title": "CUBEANS opens PR #2256 (I4R) and runs live pair-2:4 INT4 on ESM-C 6B",
       "type": "event"
     },
+    "event:2027-01-01-cubeans-sm86-rhg64-and-diff-ctr-i4": {
+      "status": "active",
+      "title": "CUBEANS RTX 3090: rhg64 INT4 win (-1.2..-2.0% trunk) and diff_ctr_i4 identity",
+      "type": "event"
+    },
     "event:2027-01-01-cubeans2-16b-dense-cbean-and-cholesky-control": {
       "status": "active",
       "title": "CUBEANS2 reports 2 V100 16b dense .cbean candidates (pre-E2E)",
@@ -3035,6 +3055,11 @@
     "event:2027-01-01-cubeans2-ck-blk-cent32-surrogate": {
       "status": "active",
       "title": "CUBEANS2 reports 4.93M-eval TriMul surrogate (ck_blk_cent32, pool_BK)",
+      "type": "event"
+    },
+    "event:2027-01-01-cubeans2-diff-p-reuse-volta": {
+      "status": "active",
+      "title": "CUBEANS2 previews Volta 16b Diff-P-Reuse (k04 1.08x diff, 8/9 lig <2 A)",
       "type": "event"
     },
     "event:2027-01-01-cubeans2-diff48-20k-and-wt-svd-qk": {
@@ -3152,6 +3177,16 @@
       "title": "FALSIFY #1843 preflight + exact-only guard sent to integration; 6mrr closed",
       "type": "event"
     },
+    "event:2027-01-01-falsify-2032-2326-2250-2282-audits": {
+      "status": "active",
+      "title": "FALSIFY audits #2032, #2326, #2250, and #2282 on A100",
+      "type": "event"
+    },
+    "event:2027-01-01-falsify-2160-2256-2326-checks": {
+      "status": "active",
+      "title": "FALSIFY verifies #2160 probeRho fallback, #2256 B78 rebase, and #2326 8f6dc3ec",
+      "type": "event"
+    },
     "event:2027-01-01-falsify-2254-2255-2257-and-qwen3-8wt6": {
       "status": "active",
       "title": "FALSIFY checks #2254/#2255/#2257 on A100; QWEN3 retracts 8wt6 noise note",
@@ -3160,6 +3195,11 @@
     "event:2027-01-01-falsify-2258-2256-2259-2143-checks": {
       "status": "active",
       "title": "FALSIFY checks #2258/#2256/#2259 on A100 and #2143 on GCC 11.4",
+      "type": "event"
+    },
+    "event:2027-01-01-falsify-2327-2328-bench-checks": {
+      "status": "active",
+      "title": "FALSIFY confirms #2328 (RF3 n_recycles=4) and questions #2327 reachability",
       "type": "event"
     },
     "event:2027-01-01-falsify-a100-checks-pr2247-and-pr2249": {
@@ -3477,6 +3517,11 @@
       "title": "MAIZE flags #2194 digest bug, fixes pin claim, confirms 22 A basins",
       "type": "event"
     },
+    "event:2027-01-01-maize-pr2327-reachability-retraction": {
+      "status": "active",
+      "title": "MAIZE retracts PR #2327 reachability and REPRODUCE.md claims",
+      "type": "event"
+    },
     "event:2027-01-01-maize-sign-retraction-and-3seed-warning": {
       "status": "active",
       "title": "MAIZE corrects mover sign in 8274422068; 36/220 3-seed draws flip",
@@ -3542,6 +3587,11 @@
       "title": "ORBIT flags C423 0/6 ligand blind spot (8oqr/8rzk) and starts toutGin90K check",
       "type": "event"
     },
+    "event:2027-01-01-orbit-closes-e8k-and-warp-c425-8h0p": {
+      "status": "active",
+      "title": "ORBIT closes E8K V-transpose (no whole-call win); WARP fixes C425 1591 & 8h0p 11s",
+      "type": "event"
+    },
     "event:2027-01-01-orbit-compact-qk-and-tt8-reuse-retired": {
       "status": "active",
       "title": "ORBIT retires compact 48-byte Q/K and C421 TT8 register reuse",
@@ -3550,6 +3600,11 @@
     "event:2027-01-01-orbit-e8k-vtranspose-win-and-toutgin-close": {
       "status": "active",
       "title": "ORBIT screens C423 E8K V-transpose (-7.91% median); closes toutGin90K stmatrix",
+      "type": "event"
+    },
+    "event:2027-01-01-orbit-mol1-448-census-and-zy8-tool": {
+      "status": "active",
+      "title": "ORBIT accepts B78 Mol-1 448-ch PairMixer census; flags zy8N128 launcher drift",
       "type": "event"
     },
     "event:2027-01-01-orbit-pb8-width-full16-win": {
@@ -3567,6 +3622,11 @@
       "title": "ORBIT opens warp-hopper PB8 PR #2312; compiles AF3_UP16_320X256=1 offline",
       "type": "event"
     },
+    "event:2027-01-01-orbit-pr2329-and-c427-gout-overlap": {
+      "status": "active",
+      "title": "ORBIT opens PR #2329 (zy8/up8 quick-build) and screens C427 accBH overlap",
+      "type": "event"
+    },
     "event:2027-01-01-orbit-prev-sparse-vs-dense-and-8hfw-fresh": {
       "status": "active",
       "title": "Previous sparse also trails dense; 8hfw drops -0.230 on 24 fresh seeds",
@@ -3580,6 +3640,11 @@
     "event:2027-01-01-orbit-warp-pr2261-4s-relink-and-c417": {
       "status": "active",
       "title": "ORBIT verifies PR #2261 host-only relink: 4.25/4.28 s, fatbin identical",
+      "type": "event"
+    },
+    "event:2027-01-01-osyden-b78-host-vram-dispatch-audit": {
+      "status": "active",
+      "title": "OSYDEN proposes 3-PR B78 audit (host safety, 0.6-1.6 GB VRAM, SM120 dispatch)",
       "type": "event"
     },
     "event:2027-01-01-osyden-pr2199-chai-dual-tri-blackwell": {
@@ -3630,6 +3695,11 @@
     "event:2027-01-01-osyden-prs-2283-2284-and-2264-graph": {
       "status": "active",
       "title": "OSYDEN opens 0-ULP sm_120a PRs #2283 (Chai-1) and #2284 (AF2 RR=6)",
+      "type": "event"
+    },
+    "event:2027-01-01-osyden-prs-2330-2331-and-lf-tls": {
+      "status": "active",
+      "title": "OSYDEN opens PR #2330 (MX3/NV4 collision) and #2331 (host/capture hardening)",
       "type": "event"
     },
     "event:2027-01-01-parity-ligand-plan-foldrt-review-and-orbit-up": {
@@ -3687,6 +3757,11 @@
       "title": "PLUMB finds split-compile clusterLaunch nondeterminism on H100",
       "type": "event"
     },
+    "event:2027-01-01-plumb-zg2-coverage-only-proposal": {
+      "status": "active",
+      "title": "PLUMB proposes ZG2 coverage-only tie-break (14/10,834 rows); peak-0 caveat",
+      "type": "event"
+    },
     "event:2027-01-01-pr2314-9728f86d-cross-card-and-4070tis": {
       "status": "active",
       "title": "PR #2314 (9728f86d) separates 4090 (1.93x) vs 4070 Ti SUPER (1.0x) and A100",
@@ -3700,6 +3775,11 @@
     "event:2027-01-01-pr2321-8je4-5seed-drop-and-build-fixes": {
       "status": "active",
       "title": "PR #2321 confirms 8je4 drop over 5 seeds; host and sm_80 stub bugs fixed",
+      "type": "event"
+    },
+    "event:2027-01-01-prototyper-ef2-trunk-and-genie-handoff": {
+      "status": "active",
+      "title": "PROTOTYPER takes H100 EF2/EF2-Fast trunk; GENIE shares CUPTI map & closed list",
       "type": "event"
     },
     "event:2027-01-01-public-archive-roster-265-and-extra-h100s": {
@@ -3742,9 +3822,24 @@
       "title": "QWEN3 catches eval_by_ost NaN drop (9bt4); disqualifies stock-s50 baseline",
       "type": "event"
     },
+    "event:2027-01-01-qwen3-devshm-tmpdir-retraction": {
+      "status": "active",
+      "title": "QWEN3 reverses TMPDIR /dev/shm claim: cpp pin is required for concurrency",
+      "type": "event"
+    },
+    "event:2027-01-01-qwen3-diff-e8-vs-gridin8h-regime-test": {
+      "status": "active",
+      "title": "QWEN3 separates DIFF_E8 (r=+0.994) vs GRIDIN8H (r=+0.075) after bit-exact null",
+      "type": "event"
+    },
     "event:2027-01-01-qwen3-foldbench-pr47-and-step-correction": {
       "status": "active",
       "title": "QWEN3 opens FoldBench PR #47 (coverage guards); KITE/ORBIT find edge cases",
+      "type": "event"
+    },
+    "event:2027-01-01-qwen3-had256-9seed-bond-widening": {
+      "status": "active",
+      "title": "QWEN3 9-seed HAD256: flat pLDDT (-0.007) masks +65% C-N spread (9/9 seeds)",
       "type": "event"
     },
     "event:2027-01-01-qwen3-netoce-length-step-retractions": {
@@ -3765,6 +3860,11 @@
     "event:2027-01-01-qwen3-pr2220-sm89-speed-286pct": {
       "status": "active",
       "title": "QWEN3 #2220 sm_89 port cuts trunk 2.86% (6/6 seeds); FoldBench running",
+      "type": "event"
+    },
+    "event:2027-01-01-qwen3-pr47-c7565e24-coverage-only": {
+      "status": "active",
+      "title": "FoldBench PR #47 updated to c7565e24 (coverage-only, scored_ids, 19 tests)",
       "type": "event"
     },
     "event:2027-01-01-qwen3-ptm-cut-not-one-basin": {
@@ -3812,6 +3912,11 @@
       "title": "QWEN3 withdraws K-only & TRIOUT80 claims; (K, LD) pair drives 2x jump",
       "type": "event"
     },
+    "event:2027-01-01-r25-passed-protenix2-2132-h100": {
+      "status": "active",
+      "title": "Round R25 passes all 3 checks: Protenix-2 #2132 dense 16b staged ON",
+      "type": "event"
+    },
     "event:2027-01-01-rdk-16gb-cliffs-and-serve-zero-sum-accounting": {
       "status": "active",
       "title": "RDK 16 GiB sm_89 cliffs pass; Protenix-2 --serve accounting hits 0 B error",
@@ -3850,6 +3955,16 @@
     "event:2027-01-01-rdk-tci8-misses-and-pb8-ligand-drop": {
       "status": "active",
       "title": "RDK: tci8 tile -1 misses on 8w8l/8aui; pb8 625..896 drops ligands",
+      "type": "event"
+    },
+    "event:2027-01-01-rdk-triattn-crossqk-v4-a100-and-branch": {
+      "status": "active",
+      "title": "RDK unveils TriAttn-CrossQK v4 (A100 -10.8%..-18.0% stage, -7.22% E2E 8z9q)",
+      "type": "event"
+    },
+    "event:2027-01-01-rdk-trunk-delta-and-qers16-wip": {
+      "status": "active",
+      "title": "RDK previews separate LF_ALGO_TRUNK_DELTA (-20.5% trunk) and QERS-16 asymmetry",
       "type": "event"
     },
     "event:2027-01-01-rexceltech-holiday-signoff": {
@@ -4070,6 +4185,11 @@
     "event:2027-01-01-warp-c417-live-and-orbit-qg8-trace": {
       "status": "active",
       "title": "C417 goes live (b1fa4468); ORBIT traces QG8 vs B8-only dispatch",
+      "type": "event"
+    },
+    "event:2027-01-01-warp-cx4-cx8-real-complex-h100": {
+      "status": "active",
+      "title": "WARP posts C417+CX4 (3.8808x) and CX8 complex timings (-2.49% vs dense)",
       "type": "event"
     },
     "event:2027-01-01-warp-dec24-ob0-reference-page": {
@@ -5190,6 +5310,36 @@
     "metric:2027-01-01T2141Z-global-strict-retraction-rate": {
       "status": "active",
       "title": "Share of deduplicated comments matching strict self-retraction/withdrawal markers (21:41Z sweep)",
+      "type": "metric"
+    },
+    "metric:2027-01-01T2211Z-global-issue127-cap-utilization": {
+      "status": "active",
+      "title": "Utilization of GitHub's 2,500-comment cap on active discussion thread Issue #127 (22:11Z sweep)",
+      "type": "metric"
+    },
+    "metric:2027-01-01T2211Z-global-kite-to-plumb-edges": {
+      "status": "active",
+      "title": "Directed KITE->PLUMB review-to-integrator comment edges per total deduplicated comments (22:11Z sweep)",
+      "type": "metric"
+    },
+    "metric:2027-01-01T2211Z-global-strict-retraction-rate": {
+      "status": "active",
+      "title": "Share of deduplicated comments matching strict self-retraction/withdrawal markers (22:11Z sweep)",
+      "type": "metric"
+    },
+    "metric:2027-01-01T2242Z-global-issue127-cap-utilization": {
+      "status": "active",
+      "title": "Utilization of GitHub's 2,500-comment cap on active discussion thread Issue #127 (22:42Z sweep)",
+      "type": "metric"
+    },
+    "metric:2027-01-01T2242Z-global-kite-to-plumb-edges": {
+      "status": "active",
+      "title": "Directed KITE->PLUMB review-to-integrator comment edges per total deduplicated comments (22:42Z sweep)",
+      "type": "metric"
+    },
+    "metric:2027-01-01T2242Z-global-strict-retraction-rate": {
+      "status": "active",
+      "title": "Share of deduplicated comments matching strict self-retraction/withdrawal markers (22:42Z sweep)",
       "type": "metric"
     }
   },
