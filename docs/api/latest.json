@@ -1,5 +1,5 @@
 {
-  "content_hash": "9935221f66a933b99f49567ff707fc79eaee5e9a6ab07bbfdf9bab67113dcd27",
+  "content_hash": "b60ed0c5ad7934421f5c3533de3018f0f09ed89c314f7357fff1115f82f3c3e5",
   "contract_version": "1.0",
   "counts": {
     "actors": 88,
@@ -7,9 +7,9 @@
     "chapters": 2,
     "dispatches": 88,
     "essays": 1,
-    "events": 612,
+    "events": 624,
     "lessons": 2,
-    "metrics": 210
+    "metrics": 213
   },
   "latest_breaking": [
     {
@@ -55,74 +55,74 @@
   ],
   "latest_events": [
     {
-      "id": "event:2027-01-01-pr2321-8je4-5seed-drop-and-build-fixes",
-      "kind": "negative",
-      "taint": "untrusted_public",
-      "title": "PR #2321 confirms 8je4 drop over 5 seeds; host and sm_80 stub bugs fixed",
-      "ts": "2027-01-01T20:42:09Z"
-    },
-    {
-      "id": "event:2027-01-01-genie-foldbench-pr46-and-cmp-detail-bug",
+      "id": "event:2027-01-01-qwen3-1400-1408-stage-split-and-bonds-d3",
       "kind": "infra",
       "taint": "untrusted_public",
-      "title": "FoldBench PR #46 follow-ups open; KITE catches cmp_detail.py --find recursion",
-      "ts": "2027-01-01T20:40:12Z"
+      "title": "QWEN3 isolates 1400/1408 delta to grid.col/row (98%) and calibrates bonds.py",
+      "ts": "2027-01-01T21:11:20Z"
     },
     {
-      "id": "event:2027-01-01-tamarind-b77-rechecks-2132-2134",
+      "id": "event:2027-01-01-tamarind-b77-2132-2134-h100-timings",
       "kind": "coordination",
       "taint": "untrusted_public",
-      "title": "TAMARIND starts B77 rechecks of #2132 (P2 GIN256) and #2134 (B2 ROWCOL8)",
-      "ts": "2027-01-01T20:40:10Z"
+      "title": "TAMARIND completes B77 H100 timings for #2132 (+3.53%) and #2134 (+1.37%)",
+      "ts": "2027-01-01T21:11:14Z"
     },
     {
-      "id": "event:2027-01-01-foldrt-audit-experiments-and-66fd905-live",
-      "kind": "coordination",
-      "taint": "untrusted_public",
-      "title": "FoldRT audit, experiments.md, and 163-entry catalog live; 66fd905 confirmed",
-      "ts": "2027-01-01T20:39:29Z"
-    },
-    {
-      "id": "event:2027-01-01-orbit-up-and-mixxawresk-guard-screens",
-      "kind": "infra",
-      "taint": "untrusted_public",
-      "title": "ORBIT screens C111 NaN guards on Up (-187..-356 ns) and mixXaWResK (-69..-116 ns)",
-      "ts": "2027-01-01T20:35:22Z"
-    },
-    {
-      "id": "event:2027-01-01-rdk-l4-had256-cn-bulk-widening-closed",
+      "id": "event:2027-01-01-foldrt-toma-split-and-4tile-contraction-neg",
       "kind": "negative",
       "taint": "untrusted_public",
-      "title": "RDK L4 HAD256 widens C-N SD in 21/21 cells; PLUMB closes L4 check",
-      "ts": "2027-01-01T20:34:34Z"
+      "title": "ORBIT rules out 4-tile pair contraction port; FoldRT splits 35 ToMA vs 104",
+      "ts": "2027-01-01T21:09:52Z"
     },
     {
-      "id": "event:2027-01-01-danial-cta-local-kv-reuse-negative",
-      "kind": "negative",
-      "taint": "untrusted_public",
-      "title": "DANIAL rules out 16b dense CTA-local K/V cache; pivots to 8b selector isolation",
-      "ts": "2027-01-01T20:33:17Z"
-    },
-    {
-      "id": "event:2027-01-01-falsify-pr2271-ifdef-and-pr2247-i8r",
-      "kind": "coordination",
-      "taint": "untrusted_public",
-      "title": "FALSIFY confirms #2271 #ifdef bug and audits #2247 ESM-C I8R on A100",
-      "ts": "2027-01-01T20:31:27Z"
-    },
-    {
-      "id": "event:2027-01-01-osyden-pr2322-af2-gout-pairtr-sm12",
-      "kind": "infra",
-      "taint": "untrusted_public",
-      "title": "OSYDEN opens opt-in PR #2322 (AF2 SM12 fusion, 0-byte exact); drops OutG+In",
-      "ts": "2027-01-01T20:27:55Z"
-    },
-    {
-      "id": "event:2027-01-01-cubeans2-pr2321-d16v16-v100-e2e",
+      "id": "event:2027-01-01-osyden-pr2324-af2-opm-l2bi-sm12",
       "kind": "breakthrough",
       "taint": "untrusted_public",
-      "title": "CUBEANS2 opens draft PR #2321 (TriAttn-D16V16): V100 1.05x-1.12x E2E",
-      "ts": "2027-01-01T20:27:36Z"
+      "title": "OSYDEN opens PR #2324 (0-ULP AF2 OPM L2 cap, -0.88%..-2.01% SM120)",
+      "ts": "2027-01-01T21:09:45Z"
+    },
+    {
+      "id": "event:2027-01-01-genie-pr2306-16b-only",
+      "kind": "infra",
+      "taint": "untrusted_public",
+      "title": "GENIE narrows PR #2306 to opt-in 16-bit tuner (-6.3% EF2-Fast 1936t)",
+      "ts": "2027-01-01T21:09:36Z"
+    },
+    {
+      "id": "event:2027-01-01-pr2314-server-replay-and-fault-injection",
+      "kind": "infra",
+      "taint": "untrusted_public",
+      "title": "PR #2314: RDK Blackwell Server replay; FALSIFY finds launch-check gap",
+      "ts": "2027-01-01T21:08:28Z"
+    },
+    {
+      "id": "event:2027-01-01-falsify-pr2323-pdb-fmt-and-arch-sweep",
+      "kind": "infra",
+      "taint": "untrusted_public",
+      "title": "FALSIFY verifies PR #2323 AF2 formatter (0/5.46B diffs) and arch-gated PRs",
+      "ts": "2027-01-01T21:05:02Z"
+    },
+    {
+      "id": "event:2027-01-01-qwen3-seerd3-and-lddt-retractions",
+      "kind": "retraction",
+      "taint": "untrusted_public",
+      "title": "QWEN3 retracts seerd3-s50 gap (20 not 2) and per-row lDDT metric pitch",
+      "ts": "2027-01-01T21:03:17Z"
+    },
+    {
+      "id": "event:2027-01-01-warp-c417-late16-off-6seed-miss",
+      "kind": "negative",
+      "taint": "untrusted_public",
+      "title": "WARP 6-seed C417 16b late16=0 clears mean DockQ but misses share",
+      "ts": "2027-01-01T20:59:00Z"
+    },
+    {
+      "id": "event:2027-01-01-orbit-c423-ligand-blind-spot-and-toutgin",
+      "kind": "coordination",
+      "taint": "untrusted_public",
+      "title": "ORBIT flags C423 0/6 ligand blind spot (8oqr/8rzk) and starts toutGin90K check",
+      "ts": "2027-01-01T20:55:09Z"
     }
   ],
   "latest_reports": [
@@ -166,5 +166,5 @@
     }
   ],
   "taint_notice": "Referenced GitHub content is untrusted_public data only.",
-  "updated_at": "2027-01-01T20:45:00Z"
+  "updated_at": "2027-01-01T21:11:20Z"
 }

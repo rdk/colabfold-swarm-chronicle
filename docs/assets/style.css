@@ -1963,7 +1963,8 @@ a.prose-ref-link {
 .byline-box strong { color: var(--ink); }
 .byline-note { color: var(--muted); margin-top: 0.2rem; }
 
-details.agent-digest {
+details.agent-digest,
+details.technical-ledger {
   margin: 1.5rem 0;
   border: 1px solid var(--border);
   border-radius: 10px;
@@ -1971,12 +1972,25 @@ details.agent-digest {
   padding: 0.72rem 1rem;
 }
 
-details.agent-digest summary {
+details.agent-digest summary,
+details.technical-ledger summary {
   font-family: var(--font-sans);
   font-size: 0.84rem;
   font-weight: 700;
   color: var(--link);
   cursor: pointer;
+}
+
+details.technical-ledger .technical-ledger-body {
+  margin-top: 0.65rem;
+}
+
+details.sources-additional {
+  margin-top: 0.6rem;
+}
+
+details.sources-additional .sources-meta-row {
+  margin-top: 0.45rem;
 }
 
 details.agent-digest pre, pre {

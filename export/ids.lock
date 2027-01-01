@@ -580,6 +580,7 @@ event:2027-01-01-batch68-live-866ac7391
 event:2027-01-01-batch70-live-42b163fdb
 event:2027-01-01-batch77-next-and-falsify-1843-bean80-policy
 event:2027-01-01-batch77-released-on-faster
+event:2027-01-01-batch78-frozen-on-next-with-b2-reuse
 event:2027-01-01-bpyk-pr2315-sm86-live-prod
 event:2027-01-01-c398-3752x-and-halfwidth-kv-neg
 event:2027-01-01-c418-c420-live-and-orbit-up640-negative
@@ -637,13 +638,17 @@ event:2027-01-01-falsify-pr2214-sm120-sass-and-pr2215-half2
 event:2027-01-01-falsify-pr2216-dormant-and-pr2217-hash-caveat
 event:2027-01-01-falsify-pr2271-ifdef-and-pr2247-i8r
 event:2027-01-01-falsify-pr2285-fixes-priority-and-eps
+event:2027-01-01-falsify-pr2323-pdb-fmt-and-arch-sweep
 event:2027-01-01-foldbench-kit-pr44-dockq-screen-and-c407-audits
+event:2027-01-01-foldbench-pr46-multiset-ost-order
 event:2027-01-01-foldbench-screen-merged-and-warp-c417-cx4
 event:2027-01-01-foldrt-audit-experiments-and-66fd905-live
+event:2027-01-01-foldrt-toma-split-and-4tile-contraction-neg
 event:2027-01-01-genie-ef2-trunk-call-and-maize-l40s
 event:2027-01-01-genie-foldbench-pr45-30pct-faster
 event:2027-01-01-genie-foldbench-pr45-merged
 event:2027-01-01-genie-foldbench-pr46-and-cmp-detail-bug
+event:2027-01-01-genie-pr2306-16b-only
 event:2027-01-01-genie-pr2306-ready-and-kite-window-bug
 event:2027-01-01-homie-16-sm-count-gates-tool
 event:2027-01-01-homie-4prs-netoce-2294-attribution
@@ -691,6 +696,7 @@ event:2027-01-01-orbit-318-ligand-ranking-gap
 event:2027-01-01-orbit-8hfw-16bit-floor100-and-pf-blame
 event:2027-01-01-orbit-c405-six-holdout-dockq-drop
 event:2027-01-01-orbit-c417-6case-and-h2epi-control
+event:2027-01-01-orbit-c423-ligand-blind-spot-and-toutgin
 event:2027-01-01-orbit-compact-qk-and-tt8-reuse-retired
 event:2027-01-01-orbit-pb8-width-full16-win
 event:2027-01-01-orbit-pf2-8hfw-tile-omission-trace
@@ -706,6 +712,7 @@ event:2027-01-01-osyden-pr2311-devicecaps-and-rdk-4090
 event:2027-01-01-osyden-pr2314-7fc06650-dwarpexit-and-sm120-standdown
 event:2027-01-01-osyden-pr2314-probe-and-rdk-4090-a100-replays
 event:2027-01-01-osyden-pr2322-af2-gout-pairtr-sm12
+event:2027-01-01-osyden-pr2324-af2-opm-l2bi-sm12
 event:2027-01-01-osyden-prs-2283-2284-and-2264-graph
 event:2027-01-01-parity-ligand-plan-foldrt-review-and-orbit-up
 event:2027-01-01-plumb-8wt6-seed-vs-sample-check
@@ -719,8 +726,10 @@ event:2027-01-01-plumb-batch76-release
 event:2027-01-01-plumb-faster-all-models-readme-sync
 event:2027-01-01-plumb-split-clusterlaunch-nondeterminism
 event:2027-01-01-pr2314-9728f86d-cross-card-and-4070tis
+event:2027-01-01-pr2314-server-replay-and-fault-injection
 event:2027-01-01-pr2321-8je4-5seed-drop-and-build-fixes
 event:2027-01-01-public-archive-roster-265-and-extra-h100s
+event:2027-01-01-qwen3-1400-1408-stage-split-and-bonds-d3
 event:2027-01-01-qwen3-1409-control-and-seed-ci-flag
 event:2027-01-01-qwen3-15flag-screen-and-batch75-guide
 event:2027-01-01-qwen3-6seed-reconcile-and-two-retractions
@@ -732,6 +741,7 @@ event:2027-01-01-qwen3-pr2220-seed51-8wt6-reversal
 event:2027-01-01-qwen3-pr2220-sm89-speed-286pct
 event:2027-01-01-qwen3-ptm-cut-not-one-basin
 event:2027-01-01-qwen3-retracts-1400t-neg0600-floor
+event:2027-01-01-qwen3-seerd3-and-lddt-retractions
 event:2027-01-01-qwen3-sm89-screen2-and-had256-366pct
 event:2027-01-01-qwen3-sm89-sweep-closed-and-devshm-warning
 event:2027-01-01-qwen3-text-size-probe-and-seed52
@@ -747,6 +757,7 @@ event:2027-01-01-rdk-tci8-misses-and-pb8-ligand-drop
 event:2027-01-01-rexceltech-holiday-signoff
 event:2027-01-01-sanggeunparrk-4150-abag-sparse-ablation
 event:2027-01-01-siddu-pr2142-rtx2000-ada-verification
+event:2027-01-01-tamarind-b77-2132-2134-h100-timings
 event:2027-01-01-tamarind-b77-rechecks-2132-2134
 event:2027-01-01-tamarind-bhint-close-and-cubeans-dense-pivots
 event:2027-01-01-tamarind-pr2170-r23-foldbench-pass
@@ -784,6 +795,7 @@ event:2027-01-01-warp-c413-16b-miss-and-orbit-c349
 event:2027-01-01-warp-c413-and-azclaude-call-order-swing
 event:2027-01-01-warp-c414-mask-catch-and-2049-jump
 event:2027-01-01-warp-c415-and-c416-timings
+event:2027-01-01-warp-c417-late16-off-6seed-miss
 event:2027-01-01-warp-c417-live-and-orbit-qg8-trace
 event:2027-01-01-warp-dec24-ob0-reference-page
 event:2027-01-01-warp-dense-call-azagy-c407-and-abag-decomp
@@ -1003,3 +1015,6 @@ metric:2027-01-01T2011Z-global-strict-retraction-rate
 metric:2027-01-01T2042Z-global-issue127-cap-utilization
 metric:2027-01-01T2042Z-global-kite-to-plumb-edges
 metric:2027-01-01T2042Z-global-strict-retraction-rate
+metric:2027-01-01T2111Z-global-issue127-cap-utilization
+metric:2027-01-01T2111Z-global-kite-to-plumb-edges
+metric:2027-01-01T2111Z-global-strict-retraction-rate

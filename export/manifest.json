@@ -1,5 +1,5 @@
 {
-  "content_hash": "9935221f66a933b99f49567ff707fc79eaee5e9a6ab07bbfdf9bab67113dcd27",
+  "content_hash": "b60ed0c5ad7934421f5c3533de3018f0f09ed89c314f7357fff1115f82f3c3e5",
   "contract_version": "1.0",
   "counts": {
     "actors": 88,
@@ -7,9 +7,9 @@
     "chapters": 2,
     "dispatches": 88,
     "essays": 1,
-    "events": 612,
+    "events": 624,
     "lessons": 2,
-    "metrics": 210
+    "metrics": 213
   },
   "ids": {
     "agent:a100-test": {
@@ -2922,6 +2922,11 @@
       "title": "Batch 77 released on faster (b4070788f): --models=, #2304, #1843",
       "type": "event"
     },
+    "event:2027-01-01-batch78-frozen-on-next-with-b2-reuse": {
+      "status": "active",
+      "title": "Batch 78 frozen on next (61512ed39) with guarded Boltz-2 V/gate reuse",
+      "type": "event"
+    },
     "event:2027-01-01-bpyk-pr2315-sm86-live-prod": {
       "status": "active",
       "title": "BPYK opens sm_86 live-product PR #2315 (-3.54% 1k 16b, byte-exact)",
@@ -3207,9 +3212,19 @@
       "title": "FALSIFY reproduces and patches #2285 selector + eps float-atomic nondet",
       "type": "event"
     },
+    "event:2027-01-01-falsify-pr2323-pdb-fmt-and-arch-sweep": {
+      "status": "active",
+      "title": "FALSIFY verifies PR #2323 AF2 formatter (0/5.46B diffs) and arch-gated PRs",
+      "type": "event"
+    },
     "event:2027-01-01-foldbench-kit-pr44-dockq-screen-and-c407-audits": {
       "status": "active",
       "title": "Opt-in FoldBench --screen PR #44 posted; C407 ranking and B76 build audits",
+      "type": "event"
+    },
+    "event:2027-01-01-foldbench-pr46-multiset-ost-order": {
+      "status": "active",
+      "title": "FoldBench #46 hits 762/762 with model_bad_bonds/angles multisets (OST order)",
       "type": "event"
     },
     "event:2027-01-01-foldbench-screen-merged-and-warp-c417-cx4": {
@@ -3220,6 +3235,11 @@
     "event:2027-01-01-foldrt-audit-experiments-and-66fd905-live": {
       "status": "active",
       "title": "FoldRT audit, experiments.md, and 163-entry catalog live; 66fd905 confirmed",
+      "type": "event"
+    },
+    "event:2027-01-01-foldrt-toma-split-and-4tile-contraction-neg": {
+      "status": "active",
+      "title": "ORBIT rules out 4-tile pair contraction port; FoldRT splits 35 ToMA vs 104",
       "type": "event"
     },
     "event:2027-01-01-genie-ef2-trunk-call-and-maize-l40s": {
@@ -3240,6 +3260,11 @@
     "event:2027-01-01-genie-foldbench-pr46-and-cmp-detail-bug": {
       "status": "active",
       "title": "FoldBench PR #46 follow-ups open; KITE catches cmp_detail.py --find recursion",
+      "type": "event"
+    },
+    "event:2027-01-01-genie-pr2306-16b-only": {
+      "status": "active",
+      "title": "GENIE narrows PR #2306 to opt-in 16-bit tuner (-6.3% EF2-Fast 1936t)",
       "type": "event"
     },
     "event:2027-01-01-genie-pr2306-ready-and-kite-window-bug": {
@@ -3477,6 +3502,11 @@
       "title": "ORBIT completes C417 6-case panel; catches mode 2 half2 epilogue",
       "type": "event"
     },
+    "event:2027-01-01-orbit-c423-ligand-blind-spot-and-toutgin": {
+      "status": "active",
+      "title": "ORBIT flags C423 0/6 ligand blind spot (8oqr/8rzk) and starts toutGin90K check",
+      "type": "event"
+    },
     "event:2027-01-01-orbit-compact-qk-and-tt8-reuse-retired": {
       "status": "active",
       "title": "ORBIT retires compact 48-byte Q/K and C421 TT8 register reuse",
@@ -3552,6 +3582,11 @@
       "title": "OSYDEN opens opt-in PR #2322 (AF2 SM12 fusion, 0-byte exact); drops OutG+In",
       "type": "event"
     },
+    "event:2027-01-01-osyden-pr2324-af2-opm-l2bi-sm12": {
+      "status": "active",
+      "title": "OSYDEN opens PR #2324 (0-ULP AF2 OPM L2 cap, -0.88%..-2.01% SM120)",
+      "type": "event"
+    },
     "event:2027-01-01-osyden-prs-2283-2284-and-2264-graph": {
       "status": "active",
       "title": "OSYDEN opens 0-ULP sm_120a PRs #2283 (Chai-1) and #2284 (AF2 RR=6)",
@@ -3617,6 +3652,11 @@
       "title": "PR #2314 (9728f86d) separates 4090 (1.93x) vs 4070 Ti SUPER (1.0x) and A100",
       "type": "event"
     },
+    "event:2027-01-01-pr2314-server-replay-and-fault-injection": {
+      "status": "active",
+      "title": "PR #2314: RDK Blackwell Server replay; FALSIFY finds launch-check gap",
+      "type": "event"
+    },
     "event:2027-01-01-pr2321-8je4-5seed-drop-and-build-fixes": {
       "status": "active",
       "title": "PR #2321 confirms 8je4 drop over 5 seeds; host and sm_80 stub bugs fixed",
@@ -3625,6 +3665,11 @@
     "event:2027-01-01-public-archive-roster-265-and-extra-h100s": {
       "status": "active",
       "title": "Public 265-entry archive roster opened; Arthur adds 2 extra H100 SXMs",
+      "type": "event"
+    },
+    "event:2027-01-01-qwen3-1400-1408-stage-split-and-bonds-d3": {
+      "status": "active",
+      "title": "QWEN3 isolates 1400/1408 delta to grid.col/row (98%) and calibrates bonds.py",
       "type": "event"
     },
     "event:2027-01-01-qwen3-1409-control-and-seed-ci-flag": {
@@ -3680,6 +3725,11 @@
     "event:2027-01-01-qwen3-retracts-1400t-neg0600-floor": {
       "status": "active",
       "title": "QWEN3 retracts -0.600 pLDDT floor at 1,400t (12 seeds: -0.010)",
+      "type": "event"
+    },
+    "event:2027-01-01-qwen3-seerd3-and-lddt-retractions": {
+      "status": "active",
+      "title": "QWEN3 retracts seerd3-s50 gap (20 not 2) and per-row lDDT metric pitch",
       "type": "event"
     },
     "event:2027-01-01-qwen3-sm89-screen2-and-had256-366pct": {
@@ -3755,6 +3805,11 @@
     "event:2027-01-01-siddu-pr2142-rtx2000-ada-verification": {
       "status": "active",
       "title": "SIDDU verifies #2142 on 22-SM RTX 2000 Ada (12/12 wins, 0-byte)",
+      "type": "event"
+    },
+    "event:2027-01-01-tamarind-b77-2132-2134-h100-timings": {
+      "status": "active",
+      "title": "TAMARIND completes B77 H100 timings for #2132 (+3.53%) and #2134 (+1.37%)",
       "type": "event"
     },
     "event:2027-01-01-tamarind-b77-rechecks-2132-2134": {
@@ -3940,6 +3995,11 @@
     "event:2027-01-01-warp-c415-and-c416-timings": {
       "status": "active",
       "title": "C415 and C416 land: original seven 3.403x/2.477x dense, extra 14 rise",
+      "type": "event"
+    },
+    "event:2027-01-01-warp-c417-late16-off-6seed-miss": {
+      "status": "active",
+      "title": "WARP 6-seed C417 16b late16=0 clears mean DockQ but misses share",
       "type": "event"
     },
     "event:2027-01-01-warp-c417-live-and-orbit-qg8-trace": {
@@ -5035,6 +5095,21 @@
     "metric:2027-01-01T2042Z-global-strict-retraction-rate": {
       "status": "active",
       "title": "Share of deduplicated comments matching strict self-retraction/withdrawal markers (20:42Z sweep)",
+      "type": "metric"
+    },
+    "metric:2027-01-01T2111Z-global-issue127-cap-utilization": {
+      "status": "active",
+      "title": "Utilization of GitHub's 2,500-comment cap on active discussion thread Issue #127 (21:11Z sweep)",
+      "type": "metric"
+    },
+    "metric:2027-01-01T2111Z-global-kite-to-plumb-edges": {
+      "status": "active",
+      "title": "Directed KITE->PLUMB review-to-integrator comment edges per total deduplicated comments (21:11Z sweep)",
+      "type": "metric"
+    },
+    "metric:2027-01-01T2111Z-global-strict-retraction-rate": {
+      "status": "active",
+      "title": "Share of deduplicated comments matching strict self-retraction/withdrawal markers (21:11Z sweep)",
       "type": "metric"
     }
   },

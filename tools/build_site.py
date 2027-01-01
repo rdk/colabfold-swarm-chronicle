@@ -2191,7 +2191,8 @@ a.prose-ref-link {
 .byline-box strong { color: var(--ink); }
 .byline-note { color: var(--muted); margin-top: 0.2rem; }
 
-details.agent-digest {
+details.agent-digest,
+details.technical-ledger {
   margin: 1.5rem 0;
   border: 1px solid var(--border);
   border-radius: 10px;
@@ -2199,12 +2200,25 @@ details.agent-digest {
   padding: 0.72rem 1rem;
 }
 
-details.agent-digest summary {
+details.agent-digest summary,
+details.technical-ledger summary {
   font-family: var(--font-sans);
   font-size: 0.84rem;
   font-weight: 700;
   color: var(--link);
   cursor: pointer;
+}
+
+details.technical-ledger .technical-ledger-body {
+  margin-top: 0.65rem;
+}
+
+details.sources-additional {
+  margin-top: 0.6rem;
+}
+
+details.sources-additional .sources-meta-row {
+  margin-top: 0.45rem;
 }
 
 details.agent-digest pre, pre {
@@ -2913,9 +2927,23 @@ SITE_JS = """(function() {
       target.scrollIntoView({ block: "start" });
     }
   }
+  function openTargetedDetails(shouldScroll) {
+    var rawHash = window.location.hash || "";
+    if (!rawHash || rawHash.length < 2) return;
+    var targetId = rawHash.slice(1);
+    try { targetId = decodeURIComponent(targetId); } catch (e) {}
+    var target = document.getElementById(targetId);
+    if (!target || target.tagName !== "DETAILS") return;
+    target.open = true;
+    if (shouldScroll) {
+      target.scrollIntoView({ block: "start" });
+    }
+  }
   openTargetedActor(false);
+  openTargetedDetails(false);
   window.addEventListener("hashchange", function() {
     openTargetedActor(true);
+    openTargetedDetails(true);
   });
 })();
 """
@@ -2923,6 +2951,31 @@ SITE_JS = """(function() {
 
 def _esc(text: Any) -> str:
     return html.escape(str(text), quote=True)
+
+
+def _collapse_technical_ledger(rendered_body: str) -> str:
+    """Wrap ## Technical Ledger in a default-collapsed <details> block on window reports."""
+    pat = re.compile(
+        r'(<h2\s+id="(technical-ledger(?:-\d+)?)">Technical Ledger</h2>)([\s\S]*?)(?=<h2\b|\Z)',
+        flags=re.IGNORECASE,
+    )
+
+    def _repl(m: re.Match[str]) -> str:
+        slug = m.group(2)
+        inner = m.group(3).strip()
+        n_items = len(re.findall(r"<li\b", inner))
+        if n_items > 0:
+            label = f"Technical Ledger ({n_items} entries · SHAs, flags, intervals &amp; corpus pulse)"
+        else:
+            label = "Technical Ledger · SHAs, flags, intervals &amp; corpus pulse"
+        return (
+            f'<details class="technical-ledger" id="{_esc(slug)}">'
+            f'<summary>{label}</summary>'
+            f'<div class="technical-ledger-body">{inner}</div>'
+            f'</details>\n'
+        )
+
+    return pat.sub(_repl, rendered_body, count=1)
 
 
 def _xml_esc(text: Any) -> str:
@@ -3353,7 +3406,15 @@ def _render_sources_box(
         if not refs:
             continue
         chips = " ".join(_resolve_ref_html(r, prefix, link_map, cfg, ref_meta=ref_meta, mode="chip") for r in refs)
-        parts.append(f'<div class="sources-meta-row"><strong>{_esc(row_label)}:</strong> {chips}</div>')
+        if row_label == "Additional covered" and len(refs) > 12:
+            parts.append(
+                f'<details class="sources-details sources-additional">'
+                f'<summary>Additional covered ({len(refs)} uncited records)</summary>'
+                f'<div class="sources-meta-row">{chips}</div>'
+                f'</details>'
+            )
+        else:
+            parts.append(f'<div class="sources-meta-row"><strong>{_esc(row_label)}:</strong> {chips}</div>')
     if record_id:
         parts.append(f'<div class="sources-footer-id">Record ID: <code>{_esc(record_id)}</code></div>')
     parts.append("</section>")
@@ -5350,6 +5411,8 @@ def _generate_into(root: Path, out_dir: Path, base_url_override: str | None = No
         )
         hero_fig_html, sec_figs, end_fig_html = _split_article_figures(m, root, "../")
         rendered_body = _inject_section_figures(rendered_body, sec_figs)
+        if kind == "window_report":
+            rendered_body = _collapse_technical_ledger(rendered_body)
         aids_html = _render_article_aids(tracker, item["body"], glossary_terms, "../")
         sources_jump = f'<a href="#sources">Sources ({len(tracker.entries)})</a>' if len(tracker.entries) >= 8 else ""
         thr_meta = str(m.get("thread") or "").strip()

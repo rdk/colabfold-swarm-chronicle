@@ -50,6 +50,132 @@ CONFIDENCE = {"documented", "inferred", "contested"}
 TAINT = {"internal", "untrusted_public"}
 DOC_STATUS = {"draft", "fact_checked", "published_local"}
 DISPATCH_KINDS = {"breaking", "window_report", "deep_analysis", "column", "editorial", "interview"}
+
+_WIN_CITE_RE = re.compile(r"\[\[[a-z0-9_-]+:[^\]]+\]\]")
+_WIN_MD_LINK_RE = re.compile(r"\[([^\]]+)\]\([^)]+\)")
+_WIN_INLINE_CODE_RE = re.compile(r"`[^`]*`")
+_WIN_LEDGER_HDR_RE = re.compile(r"^##\s+Technical Ledger\b", flags=re.IGNORECASE)
+_WIN_H2_RE = re.compile(r"^##\s+")
+_WIN_LIST_RE = re.compile(r"^(?:[-*]|\d+\.)\s+")
+
+
+def _lint_window_report_readability(body: str, rel: str) -> list[str]:
+    """Return advisory readability warnings for window_report narrative prose."""
+    paras: list[str] = []
+    cur: list[str] = []
+    in_fence = False
+    in_ledger = False
+
+    def _flush() -> None:
+        if cur:
+            paras.append(" ".join(cur))
+            cur.clear()
+
+    for raw in body.splitlines():
+        s = raw.strip()
+        if s.startswith("```"):
+            _flush()
+            in_fence = not in_fence
+            continue
+        if in_fence:
+            continue
+        if _WIN_LEDGER_HDR_RE.match(s):
+            _flush()
+            in_ledger = True
+            continue
+        if in_ledger:
+            if _WIN_H2_RE.match(s):
+                in_ledger = False
+            else:
+                continue
+        if (
+            not s
+            or s.startswith("#")
+            or s.startswith("|")
+            or s.startswith(">")
+            or s == "---"
+            or _WIN_LIST_RE.match(s)
+        ):
+            _flush()
+            continue
+        cur.append(s)
+    _flush()
+
+    if not paras:
+        return []
+
+    total_words = 0
+    total_cites = 0
+    total_nums = 0
+    total_paren_words = 0
+    max_para_words = 0
+    max_cites_para = 0
+    max_paren_groups = 0
+    max_paren_depth = 0
+
+    for p in paras:
+        cites = len(_WIN_CITE_RE.findall(p))
+        cleaned = _WIN_CITE_RE.sub(" ", p)
+        cleaned = _WIN_MD_LINK_RE.sub(r"\1", cleaned)
+        words = cleaned.split()
+        wc = len(words)
+        nums = sum(1 for w in words if any(ch.isdigit() for ch in w))
+        total_words += wc
+        total_cites += cites
+        total_nums += nums
+        if wc > max_para_words:
+            max_para_words = wc
+        if cites > max_cites_para:
+            max_cites_para = cites
+
+        no_code = _WIN_INLINE_CODE_RE.sub(" ", cleaned)
+        depth = 0
+        groups = 0
+        p_chars: list[str] = []
+        for ch in no_code:
+            if ch == "(":
+                if depth == 0:
+                    groups += 1
+                    p_chars.append(" ")
+                depth += 1
+                if depth > max_paren_depth:
+                    max_paren_depth = depth
+            elif ch == ")" and depth > 0:
+                depth -= 1
+                if depth == 0:
+                    p_chars.append(" ")
+            elif depth > 0:
+                p_chars.append(ch)
+        if groups > max_paren_groups:
+            max_paren_groups = groups
+        total_paren_words += len("".join(p_chars).split())
+
+    if total_words == 0:
+        return []
+
+    cites_per_100 = (total_cites / total_words) * 100.0
+    nums_per_100 = (total_nums / total_words) * 100.0
+    paren_pct = (total_paren_words / total_words) * 100.0
+
+    out: list[str] = []
+    if total_words > 1200:
+        out.append(f"lint readability {rel}: prose_words {total_words} > 1200")
+    if max_para_words > 150:
+        out.append(f"lint readability {rel}: max_paragraph_words {max_para_words} > 150")
+    if max_cites_para > 7:
+        out.append(f"lint readability {rel}: max_cites_per_para {max_cites_para} > 7")
+    if total_words >= 100:
+        if cites_per_100 > 6.0:
+            out.append(f"lint readability {rel}: cites_per_100_words {cites_per_100:.2f} > 6.0")
+        if nums_per_100 > 28.0:
+            out.append(f"lint readability {rel}: numbers_per_100_words {nums_per_100:.2f} > 28.0")
+        if paren_pct > 20.0:
+            out.append(f"lint readability {rel}: paren_word_pct {paren_pct:.2f}% > 20.0%")
+    if max_paren_groups > 4:
+        out.append(f"lint readability {rel}: max_paren_groups_per_para {max_paren_groups} > 4")
+    if max_paren_depth > 1:
+        out.append(f"lint readability {rel}: max_paren_depth {max_paren_depth} > 1")
+    return out
 INTERVIEW_EVIDENCE_LABELS = {"verified", "self_reported", "unresolved"}
 INTERVIEW_SOURCE_BASES = {"contemporaneous", "retrospective"}
 INTERVIEW_FORMATS = {"solo", "roundtable"}
@@ -799,6 +925,9 @@ def validate_repo(
                         has_reason = isinstance(item["meta"].get("no_figure_reason"), str) and bool(item["meta"]["no_figure_reason"].strip())
                         if not has_fig and not has_reason:
                             warn(f"lint {rel}: {dkind} has no figures[] (add chart/illustration or no_figure_reason)")
+                    if dkind == "window_report":
+                        for rwarn in _lint_window_report_readability(body, rel):
+                            warn(rwarn)
         traj_path = root / "ledger" / "metrics" / "warp_trajectory.json"
         if traj_path.is_file():
             try:

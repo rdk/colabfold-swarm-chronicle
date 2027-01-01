@@ -243,8 +243,22 @@
       target.scrollIntoView({ block: "start" });
     }
   }
+  function openTargetedDetails(shouldScroll) {
+    var rawHash = window.location.hash || "";
+    if (!rawHash || rawHash.length < 2) return;
+    var targetId = rawHash.slice(1);
+    try { targetId = decodeURIComponent(targetId); } catch (e) {}
+    var target = document.getElementById(targetId);
+    if (!target || target.tagName !== "DETAILS") return;
+    target.open = true;
+    if (shouldScroll) {
+      target.scrollIntoView({ block: "start" });
+    }
+  }
   openTargetedActor(false);
+  openTargetedDetails(false);
   window.addEventListener("hashchange", function() {
     openTargetedActor(true);
+    openTargetedDetails(true);
   });
 })();

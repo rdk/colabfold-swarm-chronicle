@@ -2191,5 +2191,30 @@ class SiteAndDispatchTests(unittest.TestCase):
         self.assertIn("4.250x", wt_svg)
 
 
+    def test_window_report_collapses_technical_ledger_and_additional_covered(self) -> None:
+        from build_site import CiteTracker, _collapse_technical_ledger, _render_sources_box
+
+        sample_html = (
+            '<h2 id="lead-story">Lead Story</h2>\n<p>Readable prose.</p>\n'
+            '<h2 id="technical-ledger">Technical Ledger</h2>\n'
+            '<ul><li>Commit abc1234</li><li>Pulse: 100 comments</li></ul>\n'
+        )
+        collapsed = _collapse_technical_ledger(sample_html)
+        self.assertIn('<details class="technical-ledger" id="technical-ledger">', collapsed)
+        self.assertIn("Technical Ledger (2 entries · SHAs, flags, intervals &amp; corpus pulse)", collapsed)
+        self.assertNotIn(" open>", collapsed)
+        self.assertIn('<h2 id="lead-story">Lead Story</h2>', collapsed)
+
+        # Additional covered stays inline at <= 12 and collapses at > 12
+        tracker = CiteTracker()
+        refs_12 = [f"event:2027-01-01-e{i}" for i in range(12)]
+        refs_13 = [f"event:2027-01-01-e{i}" for i in range(13)]
+        html_12 = _render_sources_box(tracker, "../", {}, {}, {}, [("Additional covered", refs_12)])
+        html_13 = _render_sources_box(tracker, "../", {}, {}, {}, [("Additional covered", refs_13)])
+        self.assertNotIn("sources-additional", html_12)
+        self.assertIn('<details class="sources-details sources-additional">', html_13)
+        self.assertIn("Additional covered (13 uncited records)", html_13)
+
+
 if __name__ == "__main__":
     unittest.main()

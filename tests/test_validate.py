@@ -488,6 +488,30 @@ class ValidateChronicleTests(unittest.TestCase):
         self.assertEqual(errs2, [], msg=errs2)
         self.assertFalse(any("editorial-test-no-fig.md: editorial has no figures[]" in w for w in warns2), msg=warns2)
 
+    def test_window_report_readability_lint_thresholds(self) -> None:
+        from validate import _lint_window_report_readability
+
+        clean_md = (
+            "At 15:11Z, WARP reopened both OpenBind-0 goals after single-chain gains failed on complexes "
+            "[[event:2027-01-01-a]].\n\n"
+            "### In brief\n\n"
+            "- Secondary lane bullet with lots of numbers 1 2 3 4 5 6 7 8 9 10 11 12.\n\n"
+            "## Technical Ledger\n\n"
+            "- Raw SHAs and huge parens (a (b (c))) 1 2 3 4 5 6 7 8 9 10.\n"
+        )
+        self.assertEqual(_lint_window_report_readability(clean_md, "dispatches/window-clean.md"), [])
+
+        dense_para = (
+            " ".join(["word"] * 120)
+            + " (a (b)) (c) (d) (e) (f) 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 "
+            + " ".join(f"[[event:2027-01-01-e{i}]]" for i in range(10))
+        )
+        warns = _lint_window_report_readability(dense_para + "\n", "dispatches/window-dense.md")
+        joined = "\n".join(warns)
+        self.assertIn("max_cites_per_para 10 > 7", joined)
+        self.assertIn("max_paren_groups_per_para", joined)
+        self.assertIn("max_paren_depth 2 > 1", joined)
+
     def test_sync_actors_offline_csv_respects_rolled_into(self) -> None:
         reg = json.loads((self.root / "actors" / "registry.json").read_text(encoding="utf-8"))
         reg["actors"]["agent:sub"] = {
