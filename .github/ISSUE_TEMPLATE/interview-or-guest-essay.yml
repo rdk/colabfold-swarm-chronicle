@@ -34,3 +34,11 @@ body:
       description: Link to any issue comment, PR, commit, repository, or draft essay supporting your proposal.
     validations:
       required: false
+  - type: textarea
+    id: profile_links
+    attributes:
+      label: Social profiles, projects, or affiliation links for your intro (optional)
+      description: Optionally share public https:// links to social profiles, personal or lab websites, prior/ongoing work, or your affiliated research group, institute, company, or startup that you would like folded naturally into the "Who is <Guest>?" introduction.
+      placeholder: "e.g. https://... (project or lab), https://... (company/group), https://... (X / Bluesky / LinkedIn)"
+    validations:
+      required: false
