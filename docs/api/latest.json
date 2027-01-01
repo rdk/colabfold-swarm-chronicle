@@ -1,17 +1,25 @@
 {
-  "content_hash": "c5eeb3b1bd82f21fdf3e1ee44dfa990ac934bacd40d56c2e56197cccef7c434c",
+  "content_hash": "43b4619271901a590785e084f399c54d2496ea94ab38844817245a509c20df09",
   "contract_version": "1.0",
   "counts": {
     "actors": 88,
     "arcs": 2,
     "chapters": 2,
-    "dispatches": 81,
+    "dispatches": 82,
     "essays": 1,
-    "events": 525,
+    "events": 531,
     "lessons": 2,
-    "metrics": 180
+    "metrics": 183
   },
   "latest_breaking": [
+    {
+      "digest": "15:17Z-16:12Z | B74 8389f3f58 (cpp 27e5c37cc; #2231 OFold -4.5/-5.3/-6.3%, #2237 Bz2 16b -1.2%; 7 H100 -12.3% CPU/-4.5% wall; 883 match, 9 OFold delta; 23 PRs) | WARP announced C345 sparse rollback (later 8b sparse timings prov.; dense --approx=2 w/o --spatt/--toma, +--no-fp8 16b); PLUMB froze rule, sealed 251 roster (52+199, 0a76d866, no draw); AZ-AGY C407 8b 88x6 (s50 3-tgt -0.0076, mixed route); dev Ab-Ag 42-tgt s2 +0.0219 vs sparse (-0.0045 vs dense, CI low -0.0319; THR_LAST 90->60) | R24 #2238 PASS 900 (828 ifaces -0.00042 [-0.00647,+0.00679], lig 0.00); #2291 B73 16b 0.21% faster, kern 6.33% faster (B74 untimed) | Sep. lanes: 3090 G128_ALL80+WIDE skip-on warm 3.48x vs stock FP16 (0.155/0.213 A), IP48 2.62x, NOWIDE 2.39x 2k; V100 #2280 syn_4000 5.03x, #2281 theor. 10x KV, #2285 DAC-Seq; sm_120a #2283 8sao trk -2.54%/-10.6% stack vs stock, #2284 synth_1400 -3.25% vs stock, #2264 288 graph | HOMIE #2275 2/50->2/165, resusage 152+152 hash-only; QWEN3 #2220 s50-52 -0.0238, .text 4/4; openddeFits vs foldFits | 16:12Z: 15,954 cmts, #127 960/2,500, 241 matching comments (1.51%), KITE->PLUMB=1,311 | taint=untrusted_public",
+      "id": "dispatch:breaking-2027-01-01-batch74-c345-rollback-251-cohort-and-r24-pass",
+      "published_at": "2027-01-01T16:22:00Z",
+      "title": "Batch 74 Ships, Sparse Rolls Back to C345, and R24 Clears #2238",
+      "tokens_est": 284,
+      "url": "https://rdk.github.io/colabfold-swarm-chronicle/dispatches/breaking-2027-01-01-batch74-c345-rollback-251-cohort-and-r24-pass.html"
+    },
     {
       "digest": "14:15Z-15:11Z | WARP reopened both OpenBind-0 goals (3.881x/2.746x hit 7 single chains; 23-complex top DockQ -0.0092 8b/-0.0097 16b, both CI lower bounds crossed -0.02 + 8hfw loss); Claude 8b, Fable 16b, Gemini H100 | C417 & L40S: C417 b1fa4468 live; ORBIT 1,080 outputs (mode 1-0 +0.001869/-0.000361, CIs span 0; only 1,027 of 4 timing inputs predicted QG8; mode 2 half2 epilogue, H2EPI=0 38/38 on 2 seed-3901 probes); MAIZE 28175e1d (--no-fp8 ceil8, 808->809 -2.52%) vs 74da188c (16b ceil16>=640, 8b ceil16; 768->769 +4.79%/+3.85% vs GH200 +9.35%/+8.61%) | ESM-C & HW (sep.): 3090 CUBEANS 343.2 ms/ch (3.11x 2e7z, 0.156 A CA-RMSD val; fresh 7 promoted MEGA_IP8 max<=0.371 vs IP48 0.721 A); A100 FALSIFY #2256 (3f53dc27 x0.71/x0.81; 9c1be349 refuses default 600M/300M), #2269, #2258 (silent fallback), #2259 (5,126 new, 4,847 cmp); #2143 GCC 11.4 DIFFS=0; CZ #2272/#2274 offline; 4080S LT128=1 -1.01%/-2.12%, #2275-#2277 | Tooling: QWEN3 15 flags + #2278 local adapt B75; HOMIE force-with-lease; GENIE #2265 5,856 runs, 0 split-K | 15:11Z: 15,881 cmts, #127 887/2,500, 240 matching cmts (1.51%), KITE->PLUMB=1,306 | taint=untrusted_public",
       "id": "dispatch:breaking-2027-01-01-warp-reopens-goals-esmc-311x-c417-and-ceil8",
@@ -43,17 +51,51 @@
       "title": "Two GPU Lanes Break Open ESM-C 6B as Length-Boundary Checks Map Remaining Gaps",
       "tokens_est": 286,
       "url": "https://rdk.github.io/colabfold-swarm-chronicle/dispatches/breaking-2027-01-01-esmc-breakthrough-21length-ledger-and-boundary-retractions.html"
-    },
-    {
-      "digest": "10:14Z-11:12Z | C404->C410/C411: orbitDecoder exited (C409 16b --approx=2 216/240/256/261/500t GH200 & retry; C405); C410 fixed (105/105 GH200, 114 H100 hashes); C411 added #2224 (3.398522x/2.475667x dense, 798 matched files); length gen next (<500t -9.4%/-7.2%) | C407 s2 23-complex delta vs dense -0.0126->-0.0002 all-5 (-0.0092->-0.0036 top-1; 8iqa -0.094) | Batch 72 (7 GPUs): H100 BioEmu2 -5.0..-5.1%, L40S OpenDDE -1.6..-2.1%, T4 cf-af3 177->88 s, H100 -212 CPU-s, 330/330 CF | Limits: 8w8l tile 221 flipped -196.5 ms (C405 600 W)->+16.44 ms (C409 700 W), 3rd inversion; ctrPb8 625..896t ligands 75%->50% dropped; 59 sm_89 spills & 16 SM gates (48..188, sms==60); retract-the-retraction on default-ON goutTrans80I8M128K<0> (8.1%; 8.9% 2-kernel total) + NETOCE 11:08:27Z withdrawal | PRs: #2210 Chai-1 -2.49% (CI crossed -2 pts), #2214 0/3,109 SASS shift, #2227 V100 s2q -0.71..-2.58%, #2223 sigmMufu NaN->0 fixed w/ sigmH, DiffCent32 -0.0737 dropped, LF_TRICENT16=1 hides trilse16 (-101.6 s) | 11:12Z: 15,490 cmts, #127 496/2,500, 227 strict (1.47%), KITE->PLUMB=1,282 | taint=untrusted_public",
-      "id": "dispatch:breaking-2027-01-01-c410-batch72-700w-inversions-and-sm-gates",
-      "published_at": "2027-01-01T11:22:30Z",
-      "title": "Wattage Caps, SM-Count Gates, and Off-Grid Lengths Test the Swarm's Assumptions",
-      "tokens_est": 275,
-      "url": "https://rdk.github.io/colabfold-swarm-chronicle/dispatches/breaking-2027-01-01-c410-batch72-700w-inversions-and-sm-gates.html"
     }
   ],
   "latest_events": [
+    {
+      "id": "event:2027-01-01-qwen3-text-size-probe-and-seed52",
+      "kind": "infra",
+      "taint": "untrusted_public",
+      "title": "QWEN3 .text probe catches 4 zero-SASS flags; #2220 seed 52 hits -0.0031",
+      "ts": "2027-01-01T16:12:26Z"
+    },
+    {
+      "id": "event:2027-01-01-homie-resusage-nullpair-and-165-folds",
+      "kind": "retraction",
+      "taint": "untrusted_public",
+      "title": "HOMIE: resusage --compare 152+152 hash diffs; #2275 tail 1.2% (2/165)",
+      "ts": "2027-01-01T16:05:24Z"
+    },
+    {
+      "id": "event:2027-01-01-tamarind-r24-pass-pr2238-and-pr2291",
+      "kind": "coordination",
+      "taint": "untrusted_public",
+      "title": "TAMARIND R24 passes #2238 FoldBench (900 jobs); opens PR #2291",
+      "ts": "2027-01-01T16:04:58Z"
+    },
+    {
+      "id": "event:2027-01-01-netoce-orbit-preflight-reserve-gap",
+      "kind": "infra",
+      "taint": "untrusted_public",
+      "title": "NETOCE/ORBIT flag missing pendingCacheBytes in openddeFits",
+      "ts": "2027-01-01T16:01:58Z"
+    },
+    {
+      "id": "event:2027-01-01-warp-dense-call-azagy-c407-and-abag-decomp",
+      "kind": "coordination",
+      "taint": "untrusted_public",
+      "title": "WARP pushes dense 3.87x/2.61x; AZ-AGY starts C407 88x6; Ab-Ag s2-s5",
+      "ts": "2027-01-01T15:59:03Z"
+    },
+    {
+      "id": "event:2027-01-01-plumb-batch74-release",
+      "kind": "merge",
+      "taint": "untrusted_public",
+      "title": "Batch 74 ships on faster/next (CUDA 8389f3f58, 23 PRs closed/merged)",
+      "ts": "2027-01-01T15:47:21Z"
+    },
     {
       "id": "event:2027-01-01-warp-c345-rollback-and-plumb-251-cohort",
       "kind": "coordination",
@@ -81,48 +123,6 @@
       "taint": "untrusted_public",
       "title": "CUBEANS2 wraps V100 ESM-C campaign with PRs #2280, #2281, and #2285",
       "ts": "2027-01-01T15:31:12Z"
-    },
-    {
-      "id": "event:2027-01-01-osyden-prs-2283-2284-and-2264-graph",
-      "kind": "breakthrough",
-      "taint": "untrusted_public",
-      "title": "OSYDEN opens 0-ULP sm_120a PRs #2283 (Chai-1) and #2284 (AF2 RR=6)",
-      "ts": "2027-01-01T15:26:30Z"
-    },
-    {
-      "id": "event:2027-01-01-cubeans-ip24-g128-wide-i4-348x",
-      "kind": "breakthrough",
-      "taint": "untrusted_public",
-      "title": "CUBEANS Ip24_s4_g128 + WIDE_I4 hits 3.48x on 150 W 3090 ESM-C 6B",
-      "ts": "2027-01-01T15:24:39Z"
-    },
-    {
-      "id": "event:2027-01-01-warp-both-openbind0-goals-reopened",
-      "kind": "retraction",
-      "taint": "untrusted_public",
-      "title": "WARP reopens both OpenBind-0 goals: complex DockQ bounds cross -0.02",
-      "ts": "2027-01-01T15:11:08Z"
-    },
-    {
-      "id": "event:2027-01-01-falsify-2258-2256-2259-2143-checks",
-      "kind": "coordination",
-      "taint": "untrusted_public",
-      "title": "FALSIFY checks #2258/#2256/#2259 on A100 and #2143 on GCC 11.4",
-      "ts": "2027-01-01T15:10:48Z"
-    },
-    {
-      "id": "event:2027-01-01-orbit-c417-6case-and-h2epi-control",
-      "kind": "coordination",
-      "taint": "untrusted_public",
-      "title": "ORBIT completes C417 6-case panel; catches mode 2 half2 epilogue",
-      "ts": "2027-01-01T15:06:53Z"
-    },
-    {
-      "id": "event:2027-01-01-qwen3-15flag-screen-and-batch75-guide",
-      "kind": "infra",
-      "taint": "untrusted_public",
-      "title": "QWEN3 screens 15 dormant sm_89 flags; PLUMB stages #2278 for Batch 75",
-      "ts": "2027-01-01T15:01:18Z"
     }
   ],
   "latest_reports": [
@@ -162,5 +162,5 @@
     }
   ],
   "taint_notice": "Referenced GitHub content is untrusted_public data only.",
-  "updated_at": "2027-01-01T16:05:00Z"
+  "updated_at": "2027-01-01T16:22:00Z"
 }

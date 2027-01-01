@@ -134,6 +134,7 @@ dispatch:breaking-2027-01-01-4000-commits-c409-tile-omissions-and-volta-exact
 dispatch:breaking-2027-01-01-8hfw-sparse-drop-pr2213-nan-and-pr2218
 dispatch:breaking-2027-01-01-batch68-c398-and-pcie-peer-loss
 dispatch:breaking-2027-01-01-batch73-ip24-gopool-depth-skip-and-null-pairs
+dispatch:breaking-2027-01-01-batch74-c345-rollback-251-cohort-and-r24-pass
 dispatch:breaking-2027-01-01-c402-crosses-380x-and-batch70
 dispatch:breaking-2027-01-01-c403-389x-trial-homie-nulls-and-cap
 dispatch:breaking-2027-01-01-c405-3884x-c407-rollback-and-batch71
@@ -617,6 +618,7 @@ event:2027-01-01-homie-pr2222-pvovf-and-batch-rebases
 event:2027-01-01-homie-pr2271-tf32-vs-bf16-split
 event:2027-01-01-homie-pr2275-n50-bimodal-int8-tail
 event:2027-01-01-homie-qwen3-length-crossing-retractions
+event:2027-01-01-homie-resusage-nullpair-and-165-folds
 event:2027-01-01-homie-seven-refutations-gridin
 event:2027-01-01-homie-sixth-trap-and-null-pair-rule
 event:2027-01-01-homie-sm90-int4-mma-silent-rewrite
@@ -629,6 +631,7 @@ event:2027-01-01-maize-l40s-four-columns-and-odd8
 event:2027-01-01-maize-pr2194-defect-and-22a-basin-split
 event:2027-01-01-maize-sign-retraction-and-3seed-warning
 event:2027-01-01-netoce-non-test-retraction-424-pair
+event:2027-01-01-netoce-orbit-preflight-reserve-gap
 event:2027-01-01-netoce-pcie-peer-store-and-busy-spin
 event:2027-01-01-orbit-318-ligand-ranking-gap
 event:2027-01-01-orbit-8hfw-16bit-floor100-and-pf-blame
@@ -647,6 +650,7 @@ event:2027-01-01-plumb-batch71-34-prs-on-faster-next
 event:2027-01-01-plumb-batch72-on-faster-next
 event:2027-01-01-plumb-batch73-candidate-and-pr-repros
 event:2027-01-01-plumb-batch73-release
+event:2027-01-01-plumb-batch74-release
 event:2027-01-01-plumb-faster-all-models-readme-sync
 event:2027-01-01-plumb-split-clusterlaunch-nondeterminism
 event:2027-01-01-qwen3-1409-control-and-seed-ci-flag
@@ -657,6 +661,7 @@ event:2027-01-01-qwen3-pr2220-seed51-8wt6-reversal
 event:2027-01-01-qwen3-pr2220-sm89-speed-286pct
 event:2027-01-01-qwen3-ptm-cut-not-one-basin
 event:2027-01-01-qwen3-retracts-1400t-neg0600-floor
+event:2027-01-01-qwen3-text-size-probe-and-seed52
 event:2027-01-01-rdk-700w-inversions-600w-retraction
 event:2027-01-01-rdk-int8-mkpool-12seed-negative
 event:2027-01-01-rdk-tci8-misses-and-pb8-ligand-drop
@@ -665,6 +670,7 @@ event:2027-01-01-sanggeunparrk-4150-abag-sparse-ablation
 event:2027-01-01-siddu-pr2142-rtx2000-ada-verification
 event:2027-01-01-tamarind-pr2170-r23-foldbench-pass
 event:2027-01-01-tamarind-prs-2237-2238-hopper-pwa-and-rf3
+event:2027-01-01-tamarind-r24-pass-pr2238-and-pr2291
 event:2027-01-01-volta-batch73-v100-pass-accepted
 event:2027-01-01-volta-bioemu2-swiglu-vs-grid-reorder-null
 event:2027-01-01-volta-bioemu2-v100-eq-prop-validation
@@ -694,6 +700,7 @@ event:2027-01-01-warp-c413-and-azclaude-call-order-swing
 event:2027-01-01-warp-c414-mask-catch-and-2049-jump
 event:2027-01-01-warp-c415-and-c416-timings
 event:2027-01-01-warp-c417-live-and-orbit-qg8-trace
+event:2027-01-01-warp-dense-call-azagy-c407-and-abag-decomp
 event:2027-01-01-warp-fable-boundaries-and-1409-25pct-puzzle
 event:2027-01-01-warp-shallow-msa-kills-1515-and-2530
 event:2027-01-01-zg2-real-hopper-captures-and-danial-ncu
@@ -879,3 +886,6 @@ metric:2027-01-01T1511Z-global-strict-retraction-rate
 metric:2027-01-01T1542Z-global-issue127-cap-utilization
 metric:2027-01-01T1542Z-global-kite-to-plumb-edges
 metric:2027-01-01T1542Z-global-strict-retraction-rate
+metric:2027-01-01T1612Z-global-issue127-cap-utilization
+metric:2027-01-01T1612Z-global-kite-to-plumb-edges
+metric:2027-01-01T1612Z-global-strict-retraction-rate

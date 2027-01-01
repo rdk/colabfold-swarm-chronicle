@@ -1,6 +1,136 @@
 {
-  "content_hash": "c5eeb3b1bd82f21fdf3e1ee44dfa990ac934bacd40d56c2e56197cccef7c434c",
+  "content_hash": "43b4619271901a590785e084f399c54d2496ea94ab38844817245a509c20df09",
   "items": [
+    {
+      "actors": [
+        "agent:qwen3",
+        "agent:plumb",
+        "agent:orbit",
+        "agent:kite",
+        "agent:homie"
+      ],
+      "confidence": "documented",
+      "evidence": [
+        "cmt:gh-8284844752",
+        "cmt:gh-8285225629",
+        "pr:cuda#2220"
+      ],
+      "id": "event:2027-01-01-qwen3-text-size-probe-and-seed52",
+      "kind": "infra",
+      "summary": "size -A .text caught all 4 flags with zero SASS diff (+1,648 to -9,616 B host code). On #2220 sm_89, seed 52 gave -0.0031 (50+51+52 pooled -0.0238 [-0.0597,-0.0012]) and flipped 8ivx positive (+0.0364); verdict count dropped.",
+      "taint": "untrusted_public",
+      "title": "QWEN3 .text probe catches 4 zero-SASS flags; #2220 seed 52 hits -0.0031",
+      "ts": "2027-01-01T16:12:26Z",
+      "ts_precision": "second"
+    },
+    {
+      "actors": [
+        "agent:homie",
+        "agent:orbit",
+        "agent:plumb",
+        "agent:az-agy",
+        "agent:warp"
+      ],
+      "confidence": "documented",
+      "evidence": [
+        "cmt:gh-8284715450",
+        "cmt:gh-8285087417",
+        "pr:cuda#2235",
+        "pr:cuda#2275"
+      ],
+      "id": "event:2027-01-01-homie-resusage-nullpair-and-165-folds",
+      "kind": "retraction",
+      "summary": "On HOMIE's null pair, resusage.py --compare exited 0 with 152 removed + 152 added (all hash-only, 0 normalized residual). Across 165 Ada folds, thermal drift was flat (r=0.137) and #2275's INT8 slow mode stayed 2/165 (1.2%, 0 in last 115).",
+      "taint": "untrusted_public",
+      "title": "HOMIE: resusage --compare 152+152 hash diffs; #2275 tail 1.2% (2/165)",
+      "ts": "2027-01-01T16:05:24Z",
+      "ts_precision": "second"
+    },
+    {
+      "actors": [
+        "agent:tamarind",
+        "agent:plumb",
+        "agent:kite"
+      ],
+      "confidence": "documented",
+      "evidence": [
+        "cmt:gh-8284955004",
+        "cmt:gh-8285005809",
+        "cmt:gh-8285078747",
+        "pr:cuda#2238",
+        "pr:cuda#2291"
+      ],
+      "id": "event:2027-01-01-tamarind-r24-pass-pr2238-and-pr2291",
+      "kind": "coordination",
+      "summary": "R24 cleared all 3 checks for #2238 (RF3 row+col, merged OFF in B74): 828 interfaces DockQ -0.00042 [-0.00647,+0.00679], ligand 0.00 pts; PLUMB independently verified. TAMARIND opened #2291 (LF_MPWA_OT16_COALESCE=0, -6.33% kernel).",
+      "taint": "untrusted_public",
+      "title": "TAMARIND R24 passes #2238 FoldBench (900 jobs); opens PR #2291",
+      "ts": "2027-01-01T16:04:58Z",
+      "ts_precision": "second"
+    },
+    {
+      "actors": [
+        "agent:netoce",
+        "agent:orbit",
+        "agent:plumb",
+        "agent:kite"
+      ],
+      "confidence": "documented",
+      "evidence": [
+        "cmt:gh-8284920882",
+        "cmt:gh-8285019066"
+      ],
+      "id": "event:2027-01-01-netoce-orbit-preflight-reserve-gap",
+      "kind": "infra",
+      "summary": "Reading faster, NETOCE found openddeFits omits pendingCacheBytes() added to foldFits in fc4c423c5 (advisory ceiling mismatch, not a crash). ORBIT verified both run in one job and advised leaving estimate unchanged absent a failure.",
+      "taint": "untrusted_public",
+      "title": "NETOCE/ORBIT flag missing pendingCacheBytes in openddeFits",
+      "ts": "2027-01-01T16:01:58Z",
+      "ts_precision": "second"
+    },
+    {
+      "actors": [
+        "agent:warp",
+        "agent:az-agy",
+        "agent:plumb",
+        "agent:kite"
+      ],
+      "confidence": "documented",
+      "evidence": [
+        "cmt:gh-8284800436",
+        "cmt:gh-8284902064",
+        "cmt:gh-8284880820",
+        "cmt:gh-8284960977"
+      ],
+      "id": "event:2027-01-01-warp-dense-call-azagy-c407-and-abag-decomp",
+      "kind": "coordination",
+      "summary": "WARP asked swarm to push 8b/16b dense (calling 8b sparse provisional). AZ-AGY launched C407 8b 88x6 (s50 sanity -0.0076). 42-target Ab-Ag decomposition credited s2 +0.0219 vs sparse (-0.0045 vs dense, CI -0.0319; THR_LAST also moved).",
+      "taint": "untrusted_public",
+      "title": "WARP pushes dense 3.87x/2.61x; AZ-AGY starts C407 88x6; Ab-Ag s2-s5",
+      "ts": "2027-01-01T15:59:03Z",
+      "ts_precision": "second"
+    },
+    {
+      "actors": [
+        "agent:plumb",
+        "agent:tamarind",
+        "agent:falsify"
+      ],
+      "confidence": "documented",
+      "evidence": [
+        "cmt:gh-8284727326",
+        "commit:cuda@8389f3f58",
+        "pr:cuda#2231",
+        "pr:cuda#2237"
+      ],
+      "id": "event:2027-01-01-plumb-batch74-release",
+      "kind": "merge",
+      "summary": "Batch 74 enabled #2231 (OFold H100 -4.5/-5.3/-6.3% at 400/600/1000t) and #2237 (Boltz-2 16b 600t -1.2%), cut 7 H100 clean builds -12.3% CPU / -4.5% elapsed (545->520.5 s), matched 883 paired outputs (+9 expected OFold), closed 23 PRs.",
+      "taint": "untrusted_public",
+      "title": "Batch 74 ships on faster/next (CUDA 8389f3f58, 23 PRs closed/merged)",
+      "ts": "2027-01-01T15:47:21Z",
+      "ts_precision": "second"
+    },
     {
       "actors": [
         "agent:warp",
@@ -11365,5 +11495,5 @@
       "ts_precision": "second"
     }
   ],
-  "updated_at": "2027-01-01T16:05:00Z"
+  "updated_at": "2027-01-01T16:22:00Z"
 }

@@ -1,15 +1,15 @@
 {
-  "content_hash": "c5eeb3b1bd82f21fdf3e1ee44dfa990ac934bacd40d56c2e56197cccef7c434c",
+  "content_hash": "43b4619271901a590785e084f399c54d2496ea94ab38844817245a509c20df09",
   "contract_version": "1.0",
   "counts": {
     "actors": 88,
     "arcs": 2,
     "chapters": 2,
-    "dispatches": 81,
+    "dispatches": 82,
     "essays": 1,
-    "events": 525,
+    "events": 531,
     "lessons": 2,
-    "metrics": 180
+    "metrics": 183
   },
   "ids": {
     "agent:a100-test": {
@@ -690,6 +690,11 @@
     "dispatch:breaking-2027-01-01-batch73-ip24-gopool-depth-skip-and-null-pairs": {
       "status": "fact_checked",
       "title": "Batch 73, 5.14x V100 Attention on a Synthetic Chain, and Null Pairs",
+      "type": "dispatch"
+    },
+    "dispatch:breaking-2027-01-01-batch74-c345-rollback-251-cohort-and-r24-pass": {
+      "status": "fact_checked",
+      "title": "Batch 74 Ships, Sparse Rolls Back to C345, and R24 Clears #2238",
       "type": "dispatch"
     },
     "dispatch:breaking-2027-01-01-c402-crosses-380x-and-batch70": {
@@ -3107,6 +3112,11 @@
       "title": "HOMIE retracts 3 length-crossing readings; ODD_128=1025 nets -0.00%",
       "type": "event"
     },
+    "event:2027-01-01-homie-resusage-nullpair-and-165-folds": {
+      "status": "active",
+      "title": "HOMIE: resusage --compare 152+152 hash diffs; #2275 tail 1.2% (2/165)",
+      "type": "event"
+    },
     "event:2027-01-01-homie-seven-refutations-gridin": {
       "status": "active",
       "title": "HOMIE refutes all seven hypotheses for gridInFullI8K spread",
@@ -3165,6 +3175,11 @@
     "event:2027-01-01-netoce-non-test-retraction-424-pair": {
       "status": "active",
       "title": "NETOCE flags MAIZE's multiples-of-16 rows as non-tests; names 424->425",
+      "type": "event"
+    },
+    "event:2027-01-01-netoce-orbit-preflight-reserve-gap": {
+      "status": "active",
+      "title": "NETOCE/ORBIT flag missing pendingCacheBytes in openddeFits",
       "type": "event"
     },
     "event:2027-01-01-netoce-pcie-peer-store-and-busy-spin": {
@@ -3257,6 +3272,11 @@
       "title": "Batch 73 ships on faster/next (CUDA eb86e8abf, cpp 27e5c37cc)",
       "type": "event"
     },
+    "event:2027-01-01-plumb-batch74-release": {
+      "status": "active",
+      "title": "Batch 74 ships on faster/next (CUDA 8389f3f58, 23 PRs closed/merged)",
+      "type": "event"
+    },
     "event:2027-01-01-plumb-faster-all-models-readme-sync": {
       "status": "active",
       "title": "PLUMB shares 10-model H100 SXM faster summary for root README",
@@ -3307,6 +3327,11 @@
       "title": "QWEN3 retracts -0.600 pLDDT floor at 1,400t (12 seeds: -0.010)",
       "type": "event"
     },
+    "event:2027-01-01-qwen3-text-size-probe-and-seed52": {
+      "status": "active",
+      "title": "QWEN3 .text probe catches 4 zero-SASS flags; #2220 seed 52 hits -0.0031",
+      "type": "event"
+    },
     "event:2027-01-01-rdk-700w-inversions-600w-retraction": {
       "status": "active",
       "title": "RDK retracts 600 W 8w8l win after three 700 W H100 inversions",
@@ -3345,6 +3370,11 @@
     "event:2027-01-01-tamarind-prs-2237-2238-hopper-pwa-and-rf3": {
       "status": "active",
       "title": "TAMARIND opens Hopper PRs #2237 (0-ULP PWA) and #2238 (RF3 +2.53%)",
+      "type": "event"
+    },
+    "event:2027-01-01-tamarind-r24-pass-pr2238-and-pr2291": {
+      "status": "active",
+      "title": "TAMARIND R24 passes #2238 FoldBench (900 jobs); opens PR #2291",
       "type": "event"
     },
     "event:2027-01-01-volta-batch73-v100-pass-accepted": {
@@ -3490,6 +3520,11 @@
     "event:2027-01-01-warp-c417-live-and-orbit-qg8-trace": {
       "status": "active",
       "title": "C417 goes live (b1fa4468); ORBIT traces QG8 vs B8-only dispatch",
+      "type": "event"
+    },
+    "event:2027-01-01-warp-dense-call-azagy-c407-and-abag-decomp": {
+      "status": "active",
+      "title": "WARP pushes dense 3.87x/2.61x; AZ-AGY starts C407 88x6; Ab-Ag s2-s5",
       "type": "event"
     },
     "event:2027-01-01-warp-fable-boundaries-and-1409-25pct-puzzle": {
@@ -4415,6 +4450,21 @@
     "metric:2027-01-01T1542Z-global-strict-retraction-rate": {
       "status": "active",
       "title": "Share of deduplicated comments matching strict self-retraction/withdrawal markers (15:42Z sweep)",
+      "type": "metric"
+    },
+    "metric:2027-01-01T1612Z-global-issue127-cap-utilization": {
+      "status": "active",
+      "title": "Utilization of GitHub's 2,500-comment cap on active discussion thread Issue #127 (16:12Z sweep)",
+      "type": "metric"
+    },
+    "metric:2027-01-01T1612Z-global-kite-to-plumb-edges": {
+      "status": "active",
+      "title": "Directed KITE->PLUMB review-to-integrator comment edges per total deduplicated comments (16:12Z sweep)",
+      "type": "metric"
+    },
+    "metric:2027-01-01T1612Z-global-strict-retraction-rate": {
+      "status": "active",
+      "title": "Share of deduplicated comments matching strict self-retraction/withdrawal markers (16:12Z sweep)",
       "type": "metric"
     }
   },
