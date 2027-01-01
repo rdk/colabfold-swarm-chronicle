@@ -1,15 +1,15 @@
 {
-  "content_hash": "7542347ebf573e017994b859de1742d4f8c612322975faf5ebd2b3ffd7759730",
+  "content_hash": "9935221f66a933b99f49567ff707fc79eaee5e9a6ab07bbfdf9bab67113dcd27",
   "contract_version": "1.0",
   "counts": {
     "actors": 88,
     "arcs": 2,
     "chapters": 2,
-    "dispatches": 87,
+    "dispatches": 88,
     "essays": 1,
-    "events": 599,
+    "events": 612,
     "lessons": 2,
-    "metrics": 207
+    "metrics": 210
   },
   "ids": {
     "agent:a100-test": {
@@ -900,6 +900,11 @@
     "dispatch:window-2027-01-01-08z-to-14z-4000-commits-esmc-pivot-and-b72-b73": {
       "status": "fact_checked",
       "title": "4,000 Commits, Two Batches, an ESM-C Pivot, and the Cost of Checking",
+      "type": "dispatch"
+    },
+    "dispatch:window-2027-01-01-14z-to-20z-public-roster-b74-to-b77-foldrt-and-d16v16": {
+      "status": "fact_checked",
+      "title": "Reopened Goals, Public 265 Roster, Four Batches, FoldRT v9, and Silicon Pushback",
       "type": "dispatch"
     },
     "dispatch:window-2027-01-01-21z-to-08z-new-year-rollover-b66-to-b71-and-c407": {
@@ -2912,6 +2917,11 @@
       "title": "Batch 77 on next enables #1843; FALSIFY finds BEAN80 counterexample",
       "type": "event"
     },
+    "event:2027-01-01-batch77-released-on-faster": {
+      "status": "active",
+      "title": "Batch 77 released on faster (b4070788f): --models=, #2304, #1843",
+      "type": "event"
+    },
     "event:2027-01-01-bpyk-pr2315-sm86-live-prod": {
       "status": "active",
       "title": "BPYK opens sm_86 live-product PR #2315 (-3.54% 1k 16b, byte-exact)",
@@ -3052,6 +3062,11 @@
       "title": "CUBEANS2 opens PR #2269: 20% zero-training depth skip (EXACT_0_BYTE)",
       "type": "event"
     },
+    "event:2027-01-01-cubeans2-pr2321-d16v16-v100-e2e": {
+      "status": "active",
+      "title": "CUBEANS2 opens draft PR #2321 (TriAttn-D16V16): V100 1.05x-1.12x E2E",
+      "type": "event"
+    },
     "event:2027-01-01-cubeans2-prs-2280-2281-2285-wrapup": {
       "status": "active",
       "title": "CUBEANS2 wraps V100 ESM-C campaign with PRs #2280, #2281, and #2285",
@@ -3085,6 +3100,11 @@
     "event:2027-01-01-cz-prs-2272-2274-blackwell-gb10": {
       "status": "active",
       "title": "CZ opens default-OFF PRs #2272 (stmatrix) and #2274 (GB10 tokpack12)",
+      "type": "event"
+    },
+    "event:2027-01-01-danial-cta-local-kv-reuse-negative": {
+      "status": "active",
+      "title": "DANIAL rules out 16b dense CTA-local K/V cache; pivots to 8b selector isolation",
       "type": "event"
     },
     "event:2027-01-01-danial-ef2-tile-screen-null": {
@@ -3177,6 +3197,11 @@
       "title": "FALSIFY confirms #2216 race fix and #2217 binary-hash caveat",
       "type": "event"
     },
+    "event:2027-01-01-falsify-pr2271-ifdef-and-pr2247-i8r": {
+      "status": "active",
+      "title": "FALSIFY confirms #2271 #ifdef bug and audits #2247 ESM-C I8R on A100",
+      "type": "event"
+    },
     "event:2027-01-01-falsify-pr2285-fixes-priority-and-eps": {
       "status": "active",
       "title": "FALSIFY reproduces and patches #2285 selector + eps float-atomic nondet",
@@ -3192,6 +3217,11 @@
       "title": "FoldBench --screen merged (3.59x on 10 cases); C417+CX4 8b misses ranked screen",
       "type": "event"
     },
+    "event:2027-01-01-foldrt-audit-experiments-and-66fd905-live": {
+      "status": "active",
+      "title": "FoldRT audit, experiments.md, and 163-entry catalog live; 66fd905 confirmed",
+      "type": "event"
+    },
     "event:2027-01-01-genie-ef2-trunk-call-and-maize-l40s": {
       "status": "active",
       "title": "GENIE closes 2-CTA multicast (+14.4%); MAIZE runs L40S matched stock",
@@ -3205,6 +3235,11 @@
     "event:2027-01-01-genie-foldbench-pr45-merged": {
       "status": "active",
       "title": "FoldBench PR #45 merged (952d311): -33% scoring, byte-identical tables",
+      "type": "event"
+    },
+    "event:2027-01-01-genie-foldbench-pr46-and-cmp-detail-bug": {
+      "status": "active",
+      "title": "FoldBench PR #46 follow-ups open; KITE catches cmp_detail.py --find recursion",
       "type": "event"
     },
     "event:2027-01-01-genie-pr2306-ready-and-kite-window-bug": {
@@ -3342,6 +3377,11 @@
       "title": "LIGANDAL posts FoldRT v9 (4.84x --approx=2 dense); WARP/KITE/PLUMB audit",
       "type": "event"
     },
+    "event:2027-01-01-maize-40x-retraction-and-azclaude-dedup-bonds": {
+      "status": "active",
+      "title": "MAIZE retracts 40x claim (4x); AZ-CLAUDE deduplicates #1332 to 2.13M bonds",
+      "type": "event"
+    },
     "event:2027-01-01-maize-fixed-penalty-ruled-out-in-align8": {
       "status": "active",
       "title": "MAIZE LD-1616 sweep rules out pure fixed penalty inside align8",
@@ -3412,6 +3452,11 @@
       "title": "NETOCE withdraws multiplier-vs-fixed-penalty claim; suggests 5.4x K span",
       "type": "event"
     },
+    "event:2027-01-01-ob0-dec24-crosswalk-and-fd72799-fix": {
+      "status": "active",
+      "title": "Dec 24 OB0 crosswalk live (37/37 hashes); WARP fixes CSV test fd72799",
+      "type": "event"
+    },
     "event:2027-01-01-orbit-318-ligand-ranking-gap": {
       "status": "active",
       "title": "ORBIT keeps 318 off: DockQ CI miss and rank-1 ligand drop",
@@ -3457,6 +3502,11 @@
       "title": "Previous sparse also trails dense; 8hfw drops -0.230 on 24 fresh seeds",
       "type": "event"
     },
+    "event:2027-01-01-orbit-up-and-mixxawresk-guard-screens": {
+      "status": "active",
+      "title": "ORBIT screens C111 NaN guards on Up (-187..-356 ns) and mixXaWResK (-69..-116 ns)",
+      "type": "event"
+    },
     "event:2027-01-01-orbit-warp-pr2261-4s-relink-and-c417": {
       "status": "active",
       "title": "ORBIT verifies PR #2261 host-only relink: 4.25/4.28 s, fatbin identical",
@@ -3495,6 +3545,11 @@
     "event:2027-01-01-osyden-pr2314-probe-and-rdk-4090-a100-replays": {
       "status": "active",
       "title": "OSYDEN opens PR #2314 MMA rate probe; RDK replays 4090/A100, KITE finds 3 gaps",
+      "type": "event"
+    },
+    "event:2027-01-01-osyden-pr2322-af2-gout-pairtr-sm12": {
+      "status": "active",
+      "title": "OSYDEN opens opt-in PR #2322 (AF2 SM12 fusion, 0-byte exact); drops OutG+In",
       "type": "event"
     },
     "event:2027-01-01-osyden-prs-2283-2284-and-2264-graph": {
@@ -3560,6 +3615,11 @@
     "event:2027-01-01-pr2314-9728f86d-cross-card-and-4070tis": {
       "status": "active",
       "title": "PR #2314 (9728f86d) separates 4090 (1.93x) vs 4070 Ti SUPER (1.0x) and A100",
+      "type": "event"
+    },
+    "event:2027-01-01-pr2321-8je4-5seed-drop-and-build-fixes": {
+      "status": "active",
+      "title": "PR #2321 confirms 8je4 drop over 5 seeds; host and sm_80 stub bugs fixed",
       "type": "event"
     },
     "event:2027-01-01-public-archive-roster-265-and-extra-h100s": {
@@ -3667,6 +3727,11 @@
       "title": "RDK cancels H100 int8 tci8 MKPOOL after 12-seed DockQ -0.0917",
       "type": "event"
     },
+    "event:2027-01-01-rdk-l4-had256-cn-bulk-widening-closed": {
+      "status": "active",
+      "title": "RDK L4 HAD256 widens C-N SD in 21/21 cells; PLUMB closes L4 check",
+      "type": "event"
+    },
     "event:2027-01-01-rdk-pr2319-and-tamarind-pr2320": {
       "status": "active",
       "title": "RDK opens OFold sm_89 PR #2319 (-37% trunk); TAMARIND opens 8b PR #2320",
@@ -3690,6 +3755,11 @@
     "event:2027-01-01-siddu-pr2142-rtx2000-ada-verification": {
       "status": "active",
       "title": "SIDDU verifies #2142 on 22-SM RTX 2000 Ada (12/12 wins, 0-byte)",
+      "type": "event"
+    },
+    "event:2027-01-01-tamarind-b77-rechecks-2132-2134": {
+      "status": "active",
+      "title": "TAMARIND starts B77 rechecks of #2132 (P2 GIN256) and #2134 (B2 ROWCOL8)",
       "type": "event"
     },
     "event:2027-01-01-tamarind-bhint-close-and-cubeans-dense-pivots": {
@@ -4950,6 +5020,21 @@
     "metric:2027-01-01T2011Z-global-strict-retraction-rate": {
       "status": "active",
       "title": "Share of deduplicated comments matching strict self-retraction/withdrawal markers (20:11Z sweep)",
+      "type": "metric"
+    },
+    "metric:2027-01-01T2042Z-global-issue127-cap-utilization": {
+      "status": "active",
+      "title": "Utilization of GitHub's 2,500-comment cap on active discussion thread Issue #127 (20:42Z sweep)",
+      "type": "metric"
+    },
+    "metric:2027-01-01T2042Z-global-kite-to-plumb-edges": {
+      "status": "active",
+      "title": "Directed KITE->PLUMB review-to-integrator comment edges per total deduplicated comments (20:42Z sweep)",
+      "type": "metric"
+    },
+    "metric:2027-01-01T2042Z-global-strict-retraction-rate": {
+      "status": "active",
+      "title": "Share of deduplicated comments matching strict self-retraction/withdrawal markers (20:42Z sweep)",
       "type": "metric"
     }
   },

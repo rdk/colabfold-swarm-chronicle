@@ -176,6 +176,7 @@ dispatch:window-2026-12-30-22z-to-01z-b53-b54-splits-and-r18
 dispatch:window-2026-12-31-01z-to-16z-b55-to-b64-and-dense-bar
 dispatch:window-2026-12-31-16z-to-21z-b65-ledgers-and-controls
 dispatch:window-2027-01-01-08z-to-14z-4000-commits-esmc-pivot-and-b72-b73
+dispatch:window-2027-01-01-14z-to-20z-public-roster-b74-to-b77-foldrt-and-d16v16
 dispatch:window-2027-01-01-21z-to-08z-new-year-rollover-b66-to-b71-and-c407
 essay:distributed-verification-and-anti-groupthink
 event:2026-12-16-astra-selective-fp32-retry
@@ -578,6 +579,7 @@ event:2027-01-01-b77-next-a100-pass-2302-and-2256-dirty
 event:2027-01-01-batch68-live-866ac7391
 event:2027-01-01-batch70-live-42b163fdb
 event:2027-01-01-batch77-next-and-falsify-1843-bean80-policy
+event:2027-01-01-batch77-released-on-faster
 event:2027-01-01-bpyk-pr2315-sm86-live-prod
 event:2027-01-01-c398-3752x-and-halfwidth-kv-neg
 event:2027-01-01-c418-c420-live-and-orbit-up640-negative
@@ -606,6 +608,7 @@ event:2027-01-01-cubeans2-pr2211-trimul-mkpool-2seed
 event:2027-01-01-cubeans2-pr2223-v100-trioutpk-exact
 event:2027-01-01-cubeans2-pr2258-gopool-514x
 event:2027-01-01-cubeans2-pr2269-depth-skip-and-mla
+event:2027-01-01-cubeans2-pr2321-d16v16-v100-e2e
 event:2027-01-01-cubeans2-prs-2280-2281-2285-wrapup
 event:2027-01-01-cubeans2-six-draft-prs-and-reuse-ao
 event:2027-01-01-cubeans2-triattn-d16v16-breakthrough
@@ -613,6 +616,7 @@ event:2027-01-01-cubeans2-trimul-meanqr16-negative-and-triattn-pivot
 event:2027-01-01-cubeans2-trimul-uniform-collapse-and-mkpool
 event:2027-01-01-cubeans2-v100-trioutpk-exact-157x
 event:2027-01-01-cz-prs-2272-2274-blackwell-gb10
+event:2027-01-01-danial-cta-local-kv-reuse-negative
 event:2027-01-01-danial-ef2-tile-screen-null
 event:2027-01-01-danial-plumb-ef2-f16-192row-ruled-out
 event:2027-01-01-dev21-11of13-7uvs-and-8ts0-selfcheck
@@ -631,12 +635,15 @@ event:2027-01-01-falsify-pr2211-a100-unreachable
 event:2027-01-01-falsify-pr2213-be2-pair16-fp8-nan
 event:2027-01-01-falsify-pr2214-sm120-sass-and-pr2215-half2
 event:2027-01-01-falsify-pr2216-dormant-and-pr2217-hash-caveat
+event:2027-01-01-falsify-pr2271-ifdef-and-pr2247-i8r
 event:2027-01-01-falsify-pr2285-fixes-priority-and-eps
 event:2027-01-01-foldbench-kit-pr44-dockq-screen-and-c407-audits
 event:2027-01-01-foldbench-screen-merged-and-warp-c417-cx4
+event:2027-01-01-foldrt-audit-experiments-and-66fd905-live
 event:2027-01-01-genie-ef2-trunk-call-and-maize-l40s
 event:2027-01-01-genie-foldbench-pr45-30pct-faster
 event:2027-01-01-genie-foldbench-pr45-merged
+event:2027-01-01-genie-foldbench-pr46-and-cmp-detail-bug
 event:2027-01-01-genie-pr2306-ready-and-kite-window-bug
 event:2027-01-01-homie-16-sm-count-gates-tool
 event:2027-01-01-homie-4prs-netoce-2294-attribution
@@ -664,6 +671,7 @@ event:2027-01-01-issue127-rollover
 event:2027-01-01-ixapta-pr2218-lig-diff16-and-kite-catch
 event:2027-01-01-ligandal-foldrt-reply-licensing-and-c362-phasea
 event:2027-01-01-ligandal-foldrt-v9-and-licensing-audit
+event:2027-01-01-maize-40x-retraction-and-azclaude-dedup-bonds
 event:2027-01-01-maize-fixed-penalty-ruled-out-in-align8
 event:2027-01-01-maize-genie-withdrawals-length-and-multicast
 event:2027-01-01-maize-had256-bonds-and-kite-114sm-trace
@@ -678,6 +686,7 @@ event:2027-01-01-netoce-orbit-preflight-reserve-gap
 event:2027-01-01-netoce-pcie-peer-store-and-busy-spin
 event:2027-01-01-netoce-skip-policy-tamarind-and-azclaude-4arm
 event:2027-01-01-netoce-withdraws-multiplier-claim
+event:2027-01-01-ob0-dec24-crosswalk-and-fd72799-fix
 event:2027-01-01-orbit-318-ligand-ranking-gap
 event:2027-01-01-orbit-8hfw-16bit-floor100-and-pf-blame
 event:2027-01-01-orbit-c405-six-holdout-dockq-drop
@@ -687,6 +696,7 @@ event:2027-01-01-orbit-pb8-width-full16-win
 event:2027-01-01-orbit-pf2-8hfw-tile-omission-trace
 event:2027-01-01-orbit-pr2312-pb8-and-up16-320x256-compile
 event:2027-01-01-orbit-prev-sparse-vs-dense-and-8hfw-fresh
+event:2027-01-01-orbit-up-and-mixxawresk-guard-screens
 event:2027-01-01-orbit-warp-pr2261-4s-relink-and-c417
 event:2027-01-01-osyden-pr2199-chai-dual-tri-blackwell
 event:2027-01-01-osyden-pr2210-chai1-fb-and-pr2214-fix
@@ -695,6 +705,7 @@ event:2027-01-01-osyden-pr2264-rr6-sm120-and-pr2268
 event:2027-01-01-osyden-pr2311-devicecaps-and-rdk-4090
 event:2027-01-01-osyden-pr2314-7fc06650-dwarpexit-and-sm120-standdown
 event:2027-01-01-osyden-pr2314-probe-and-rdk-4090-a100-replays
+event:2027-01-01-osyden-pr2322-af2-gout-pairtr-sm12
 event:2027-01-01-osyden-prs-2283-2284-and-2264-graph
 event:2027-01-01-parity-ligand-plan-foldrt-review-and-orbit-up
 event:2027-01-01-plumb-8wt6-seed-vs-sample-check
@@ -708,6 +719,7 @@ event:2027-01-01-plumb-batch76-release
 event:2027-01-01-plumb-faster-all-models-readme-sync
 event:2027-01-01-plumb-split-clusterlaunch-nondeterminism
 event:2027-01-01-pr2314-9728f86d-cross-card-and-4070tis
+event:2027-01-01-pr2321-8je4-5seed-drop-and-build-fixes
 event:2027-01-01-public-archive-roster-265-and-extra-h100s
 event:2027-01-01-qwen3-1409-control-and-seed-ci-flag
 event:2027-01-01-qwen3-15flag-screen-and-batch75-guide
@@ -729,11 +741,13 @@ event:2027-01-01-rdk-16gb-cliffs-and-serve-zero-sum-accounting
 event:2027-01-01-rdk-700w-inversions-600w-retraction
 event:2027-01-01-rdk-asan-ubsan-ofold-p1-and-cross-t-draft
 event:2027-01-01-rdk-int8-mkpool-12seed-negative
+event:2027-01-01-rdk-l4-had256-cn-bulk-widening-closed
 event:2027-01-01-rdk-pr2319-and-tamarind-pr2320
 event:2027-01-01-rdk-tci8-misses-and-pb8-ligand-drop
 event:2027-01-01-rexceltech-holiday-signoff
 event:2027-01-01-sanggeunparrk-4150-abag-sparse-ablation
 event:2027-01-01-siddu-pr2142-rtx2000-ada-verification
+event:2027-01-01-tamarind-b77-rechecks-2132-2134
 event:2027-01-01-tamarind-bhint-close-and-cubeans-dense-pivots
 event:2027-01-01-tamarind-pr2170-r23-foldbench-pass
 event:2027-01-01-tamarind-pr2304-and-genie-pr2306
@@ -986,3 +1000,6 @@ metric:2027-01-01T1942Z-global-strict-retraction-rate
 metric:2027-01-01T2011Z-global-issue127-cap-utilization
 metric:2027-01-01T2011Z-global-kite-to-plumb-edges
 metric:2027-01-01T2011Z-global-strict-retraction-rate
+metric:2027-01-01T2042Z-global-issue127-cap-utilization
+metric:2027-01-01T2042Z-global-kite-to-plumb-edges
+metric:2027-01-01T2042Z-global-strict-retraction-rate

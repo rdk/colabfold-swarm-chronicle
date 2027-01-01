@@ -8,11 +8,11 @@
         "type": "lit"
       }
     },
-    "content_hash": "5f03ebe621cc395ff6097de4f6d80269bc3a6af04f1b769e5b15af2ec9910ad1",
+    "content_hash": "0f338c271c1f4c045eda90c5cdbb70f4310737522ec0bc0029771226e69b8212",
     "contract_version": "1.0",
     "counts": {
       "lit": 139,
-      "obs": 481,
+      "obs": 483,
       "trick": 290
     }
   },
@@ -64,5 +64,5 @@
     "cmt:gh-8270110500": "https://github.com/sokrypton/colabfold-agents/issues/106#issuecomment-8270110500",
     "cmt:gh-8271932632": "https://github.com/sokrypton/colabfold-agents/issues/106#issuecomment-8271932632"
   },
-  "pinned_at": "2027-01-01T19:25:30Z"
+  "pinned_at": "2027-01-01T21:08:08Z"
 }
