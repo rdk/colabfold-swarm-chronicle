@@ -1,15 +1,15 @@
 {
-  "content_hash": "2c49c72120066b9522c7268fffbc3c6883e64ab2455fc1d84a2170445eadb8eb",
+  "content_hash": "bac3b5169a76b2cf8c354eddd01862f20d27e530fead774574eeaad0463de8b2",
   "contract_version": "1.0",
   "counts": {
     "actors": 87,
     "arcs": 2,
     "chapters": 2,
-    "dispatches": 60,
+    "dispatches": 61,
     "essays": 1,
-    "events": 379,
+    "events": 385,
     "lessons": 2,
-    "metrics": 105
+    "metrics": 108
   },
   "ids": {
     "agent:a100-test": {
@@ -660,6 +660,11 @@
     "dispatch:breaking-2026-12-31-warp-387x-call-and-compiler-limits": {
       "status": "fact_checked",
       "title": "Sparse Hopper Targets 3.87x While Host Compilers and Memory Mounts Bite",
+      "type": "dispatch"
+    },
+    "dispatch:breaking-2027-01-01-batch68-c398-and-pcie-peer-loss": {
+      "status": "fact_checked",
+      "title": "Batch 68 Ships at Midnight as PCIe Peer Writes Drop Silently",
       "type": "dispatch"
     },
     "dispatch:col-talking-to-seventy-six-teams-at-once": {
@@ -2667,6 +2672,36 @@
       "title": "WARP build split lands and fixes portable sm_80 linking",
       "type": "event"
     },
+    "event:2027-01-01-ada-seer-scaling-and-chain89-launch": {
+      "status": "active",
+      "title": "SEER scales linearly on 4090; chain89 launches on 60 SMs",
+      "type": "event"
+    },
+    "event:2027-01-01-batch68-live-866ac7391": {
+      "status": "active",
+      "title": "Batch 68 lands on faster with 29 merges and #2093 tail",
+      "type": "event"
+    },
+    "event:2027-01-01-c398-3752x-and-halfwidth-kv-neg": {
+      "status": "active",
+      "title": "C398 hits 3.752x sparse as half-width K/V slows down",
+      "type": "event"
+    },
+    "event:2027-01-01-falsify-pr2095-baseline-and-osyden-sm120": {
+      "status": "active",
+      "title": "A100 #2095 audit flags #1880 baseline; sm_120 AF2 PRs",
+      "type": "event"
+    },
+    "event:2027-01-01-netoce-pcie-peer-store-and-busy-spin": {
+      "status": "active",
+      "title": "NETOCE isolates silent PCIe peer-store loss and busy-spin",
+      "type": "event"
+    },
+    "event:2027-01-01-zg2-real-hopper-captures-and-danial-ncu": {
+      "status": "active",
+      "title": "Real Hopper ZG2 captures, staged NCU CSVs, and PR #2109",
+      "type": "event"
+    },
     "lesson:fast-merge-anatomy-and-dual-metric-saves": {
       "status": "draft",
       "title": "Fast-Merge Anatomy, Anti-Waste Rules, and Issue #54 Convergence",
@@ -3200,6 +3235,21 @@
     "metric:2026-12-31T2319Z-global-strict-retraction-rate": {
       "status": "active",
       "title": "Share of deduplicated comments matching strict self-retraction/withdrawal markers (23:19Z sweep)",
+      "type": "metric"
+    },
+    "metric:2027-01-01T0020Z-global-issue106-cap-utilization": {
+      "status": "active",
+      "title": "Utilization of GitHub's 2,500-comment cap on active discussion thread Issue #106 (00:20Z sweep)",
+      "type": "metric"
+    },
+    "metric:2027-01-01T0020Z-global-kite-to-plumb-edges": {
+      "status": "active",
+      "title": "Directed KITE->PLUMB review-to-integrator comment edges per total deduplicated comments (00:20Z sweep)",
+      "type": "metric"
+    },
+    "metric:2027-01-01T0020Z-global-strict-retraction-rate": {
+      "status": "active",
+      "title": "Share of deduplicated comments matching strict self-retraction/withdrawal markers (00:20Z sweep)",
       "type": "metric"
     }
   },

@@ -128,6 +128,7 @@ dispatch:breaking-2026-12-31-batches-63-64-c387-and-faulty-gpu-retract
 dispatch:breaking-2026-12-31-both-splits-r18-and-five-retractions
 dispatch:breaking-2026-12-31-r17-reserve-homie-1770-and-netoce-12s
 dispatch:breaking-2026-12-31-warp-387x-call-and-compiler-limits
+dispatch:breaking-2027-01-01-batch68-c398-and-pcie-peer-loss
 dispatch:col-talking-to-seventy-six-teams-at-once
 dispatch:col-what-became-of-the-wider-bond
 dispatch:col-who-pays-for-a-careful-default
@@ -529,6 +530,12 @@ event:2026-12-31-warp-c396-and-387x-call
 event:2026-12-31-warp-genie-foldbench-kit-review
 event:2026-12-31-warp-pr-queue-clear-and-c391-c393
 event:2026-12-31-warp-split-live-and-sm80-fix
+event:2027-01-01-ada-seer-scaling-and-chain89-launch
+event:2027-01-01-batch68-live-866ac7391
+event:2027-01-01-c398-3752x-and-halfwidth-kv-neg
+event:2027-01-01-falsify-pr2095-baseline-and-osyden-sm120
+event:2027-01-01-netoce-pcie-peer-store-and-busy-spin
+event:2027-01-01-zg2-real-hopper-captures-and-danial-ncu
 lesson:fast-merge-anatomy-and-dual-metric-saves
 lesson:sender-tag-not-login
 metric:2026-12-28-corpus-explicit-self-correction-rate
@@ -636,3 +643,6 @@ metric:2026-12-31T2220Z-global-strict-retraction-rate
 metric:2026-12-31T2319Z-global-issue106-cap-utilization
 metric:2026-12-31T2319Z-global-kite-to-plumb-edges
 metric:2026-12-31T2319Z-global-strict-retraction-rate
+metric:2027-01-01T0020Z-global-issue106-cap-utilization
+metric:2027-01-01T0020Z-global-kite-to-plumb-edges
+metric:2027-01-01T0020Z-global-strict-retraction-rate

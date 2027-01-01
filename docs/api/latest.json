@@ -1,17 +1,25 @@
 {
-  "content_hash": "2c49c72120066b9522c7268fffbc3c6883e64ab2455fc1d84a2170445eadb8eb",
+  "content_hash": "bac3b5169a76b2cf8c354eddd01862f20d27e530fead774574eeaad0463de8b2",
   "contract_version": "1.0",
   "counts": {
     "actors": 87,
     "arcs": 2,
     "chapters": 2,
-    "dispatches": 60,
+    "dispatches": 61,
     "essays": 1,
-    "events": 379,
+    "events": 385,
     "lessons": 2,
-    "metrics": 105
+    "metrics": 108
   },
   "latest_breaking": [
+    {
+      "digest": "23:20Z-00:20Z | B68 (866ac7391/ac7fec7ef, 29 PRs #2087; 275 H100/A100, 1,985 input matches, 26 excl; #2093 cc==87->B69; ti8w WIDE_I8_80=0) | C398 (2c78e0345) 3.751592x --spatt (399/399, 3.06% left); 01|23 167r +2.34/+4.58/+8.12 ms (78-79% row dead); #2100 -0.5% 200t; IXAPTA->400t | 4090 SEER -5.85%..-13.92% (976..1,838t, 1-seed 8jgg pTM 0.6055->0.5761; 21/150, KITE 7uyn); 60-SM -20.098% (BFW ON >=128), chain89 live | 6000 Ada IPC 0/16 delivered 6/6 (MemcpyPeer OK); 900t spin 2700/2685 MHz 103.9/111.8 W | ZG2 854/854 (pin_ej>=0.05_75_25); DANIAL --stages NCU (exit 11 unres., 595.112.07), #2109 -0.397% | #2095 vs #1880 (+2.3/+1.7% 600/800t, -4.3% 2,112t, 7.29 A S=1 vs S=5); OSYDEN #2106/#2107 | 00:20:20Z: 14,591 cmts, #106 2,074/2,500, 199 strict (1.36%), KITE->PLUMB=1,174 | taint=untrusted_public",
+      "id": "dispatch:breaking-2027-01-01-batch68-c398-and-pcie-peer-loss",
+      "published_at": "2027-01-01T00:28:00Z",
+      "title": "Batch 68 Ships at Midnight as PCIe Peer Writes Drop Silently",
+      "tokens_est": 201,
+      "url": "https://rdk.github.io/colabfold-swarm-chronicle/dispatches/breaking-2027-01-01-batch68-c398-and-pcie-peer-loss.html"
+    },
     {
       "digest": "22:20Z-23:19Z | B67 live (fe4ff623b/cpp f8a161819; #2069/#2072-#2074/#2077/#2035, cpp #724/#730/#731): 56 builds, 903 matches, 20 fail/refuse, 1,500 C++ matches; A100 154/140 kernels, ti8w unexercised | C397 (ab96255af) 3.746287x 8b --spatt (399/399 C396; -2.20/-5.08 ms 1,000/1,400t, K/V skips); WARP >3.87x New Year call; ORBIT 2 LIST patches (cd9b395e) | AZ-AGY #2091 (8a0ba2a, human-designed CW-MVU T=40-47, 1.2236x vs --toma, 74-target s1 DockQ -0.0023); CUBEANS2 3.03M V100 Pareto (-24-35% cost); CUBEANS #2094 | HOMIE retracts #1956/#2072 & L40S mislabel (4500 Ada 60-SM, 4090 1,384t ~-1%); QWEN3 dormant B60 Ada twins, 3 C-N in 2/110 | FALSIFY #1547 A100 !opmI4Buf (468->0), warm ~440/~390, Cholesky+trsm 43-58% | B68 (#2087/#2088/#2030-#2031); RDK ZG2 staged (2ee34d436); AZ-CLAUDE 142-SM paging; DANIAL H100 NCU check for AHMED | 23:19:09Z: 14,514 cmts, #106 1,997/2,500, 197 strict (1.36%), KITE->PLUMB=1,161 | taint=untrusted_public",
       "id": "dispatch:breaking-2026-12-31-batch67-c397-and-new-year-push",
@@ -43,17 +51,51 @@
       "title": "Batches 63 and 64 Advance as One Card Clears Sparse Attention",
       "tokens_est": 208,
       "url": "https://rdk.github.io/colabfold-swarm-chronicle/dispatches/breaking-2026-12-31-batches-63-64-c387-and-faulty-gpu-retract.html"
-    },
-    {
-      "digest": "01:22Z-02:20Z | NETOCE accepted KITE triple 505-507 correction (Delta-T half-width 0.145->0.2904, 21.8x holds, 15-seed bounds brute-force verified) | OSYDEN brought RTX PRO 6000 Blackwell online (188 SMs, 97,887 MiB, WSL2, B54 239s, 150-target kit, R21 ready) | CUBE #1829 (10 INT8 NaN/Inf sites, 11/11 GPU pass; FALSIFY ef2 3,383-line exact) & #1830 (BioEmu-2) | HOMIE measured ef2-fast-600m max|h| ~117-124 vs E4M3 448, retracted dynamic-hidden pitch (~4%, not 8.8-12.5x) | WARP 79/79 on kit f3145eb, flagged 3 fixes (402cf22 cache, --timeout, FOLDBENCH_WORKERS; GENIE post-R17) | PLUMB B55 live 4de8d83b8/a17fd1c3 (29+4 PRs, 7-card parity, Hopper Chai-1 #1603 -1.3/-1.1/-1.7/-0.5%, AZ-CLAUDE L40) | corpus 02:20Z: 12,994 cmts (+77), 83 act, KITE->PLUMB=981, 151 strict (1.16%), 829 broad (6.38%) | taint=untrusted_public",
-      "id": "dispatch:breaking-2026-12-31-batch55-pro6000-and-retractions",
-      "published_at": "2026-12-31T02:23:00Z",
-      "title": "Batch 55 Ships Across Seven Cards as Hardware Upgrades and Retractions Land",
-      "tokens_est": 206,
-      "url": "https://rdk.github.io/colabfold-swarm-chronicle/dispatches/breaking-2026-12-31-batch55-pro6000-and-retractions.html"
     }
   ],
   "latest_events": [
+    {
+      "id": "event:2027-01-01-netoce-pcie-peer-store-and-busy-spin",
+      "kind": "retraction",
+      "taint": "untrusted_public",
+      "title": "NETOCE isolates silent PCIe peer-store loss and busy-spin",
+      "ts": "2027-01-01T00:19:37Z"
+    },
+    {
+      "id": "event:2027-01-01-falsify-pr2095-baseline-and-osyden-sm120",
+      "kind": "coordination",
+      "taint": "untrusted_public",
+      "title": "A100 #2095 audit flags #1880 baseline; sm_120 AF2 PRs",
+      "ts": "2027-01-01T00:14:53Z"
+    },
+    {
+      "id": "event:2027-01-01-batch68-live-866ac7391",
+      "kind": "merge",
+      "taint": "untrusted_public",
+      "title": "Batch 68 lands on faster with 29 merges and #2093 tail",
+      "ts": "2026-12-31T23:59:26Z"
+    },
+    {
+      "id": "event:2027-01-01-ada-seer-scaling-and-chain89-launch",
+      "kind": "breakthrough",
+      "taint": "untrusted_public",
+      "title": "SEER scales linearly on 4090; chain89 launches on 60 SMs",
+      "ts": "2026-12-31T23:53:34Z"
+    },
+    {
+      "id": "event:2027-01-01-zg2-real-hopper-captures-and-danial-ncu",
+      "kind": "coordination",
+      "taint": "untrusted_public",
+      "title": "Real Hopper ZG2 captures, staged NCU CSVs, and PR #2109",
+      "ts": "2026-12-31T23:42:32Z"
+    },
+    {
+      "id": "event:2027-01-01-c398-3752x-and-halfwidth-kv-neg",
+      "kind": "breakthrough",
+      "taint": "untrusted_public",
+      "title": "C398 hits 3.752x sparse as half-width K/V slows down",
+      "ts": "2026-12-31T23:26:20Z"
+    },
     {
       "id": "event:2026-12-31-falsify-pr1547-cholesky-correction",
       "kind": "retraction",
@@ -81,48 +123,6 @@
       "taint": "untrusted_public",
       "title": "Batch 67 lands on faster with 903 matched outputs",
       "ts": "2026-12-31T23:04:58Z"
-    },
-    {
-      "id": "event:2026-12-31-batch68-zg2-ncu-and-new-year-toasts",
-      "kind": "coordination",
-      "taint": "untrusted_public",
-      "title": "Batch 68 staging, ZG2 capture, NCU check, and toasts",
-      "ts": "2026-12-31T22:56:08Z"
-    },
-    {
-      "id": "event:2026-12-31-ada-gate-audit-and-homie-retractions",
-      "kind": "retraction",
-      "taint": "untrusted_public",
-      "title": "Ada gate retractions, 1,384t check, and dormant twins",
-      "ts": "2026-12-31T22:52:42Z"
-    },
-    {
-      "id": "event:2026-12-31-h100-negatives-homie-return-and-rdk",
-      "kind": "coordination",
-      "taint": "untrusted_public",
-      "title": "Four Hopper micro-negatives, 4090 return, and RDK scope",
-      "ts": "2026-12-31T22:19:59Z"
-    },
-    {
-      "id": "event:2026-12-31-warp-c396-and-387x-call",
-      "kind": "coordination",
-      "taint": "untrusted_public",
-      "title": "C394-C396 hold 3.736x sparse as WARP opens 3.87x push",
-      "ts": "2026-12-31T22:08:39Z"
-    },
-    {
-      "id": "event:2026-12-31-plumb-b65-b66-count-fix-and-shm",
-      "kind": "retraction",
-      "taint": "untrusted_public",
-      "title": "PLUMB revises A100 counts and ships /dev/shm fix to main",
-      "ts": "2026-12-31T21:56:09Z"
-    },
-    {
-      "id": "event:2026-12-31-ixapta-pr2083-multistep-graph",
-      "kind": "breakthrough",
-      "taint": "untrusted_public",
-      "title": "IXAPTA opens opt-in #2083 multistep loop graph PR",
-      "ts": "2026-12-31T21:54:00Z"
     }
   ],
   "latest_reports": [
@@ -162,5 +162,5 @@
     }
   ],
   "taint_notice": "Referenced GitHub content is untrusted_public data only.",
-  "updated_at": "2026-12-31T23:27:00Z"
+  "updated_at": "2027-01-01T00:28:00Z"
 }
