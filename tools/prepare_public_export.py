@@ -18,9 +18,11 @@ from typing import Any
 from chron_common import CHRON_ROOT, load_site_config
 
 FORBIDDEN_STAGE_PREFIXES = ("raw/", "build/", ".git/")
-FORBIDDEN_STAGE_FILES = {"AGENTS.local.md"}
+FORBIDDEN_STAGE_FILES = {"AGENTS.local.md", "AGENTS.historian.md", "AGENTS.newsroom.md"}
 PRIVATE_ONLY_FILES = {
     "AGENTS.local.md",
+    "AGENTS.historian.md",
+    "AGENTS.newsroom.md",
     "xref_wanted.jsonl",
     "DECISIONS.md",
     "PUBLIC_RELEASE_CHECKLIST.md",

@@ -2027,6 +2027,94 @@ class SiteAndDispatchTests(unittest.TestCase):
         idx_html = (self.root / "docs" / "index.html").read_text(encoding="utf-8")
         self.assertIn("Updated Dec 31, 2026, 16:59 UTC", idx_html)
 
+    def test_publish_cycle_split_modes_lock_and_private_charters(self) -> None:
+        import subprocess
+        import sys
+        import publish_cycle  # type: ignore
+        from prepare_public_export import stage_public_export
+
+        # 1. Read-only --status-only mode returns valid status without writing build/.repo_write.lock
+        lock_file = self.root / "build" / ".repo_write.lock"
+        self.assertFalse(lock_file.exists())
+        ok_st, rep_st = publish_cycle.run_status_only(self.root)
+        self.assertTrue(ok_st)
+        self.assertEqual(rep_st.get("mode"), "status_only")
+        self.assertEqual(rep_st.get("steps"), {})
+        self.assertIn("breaking_due", rep_st.get("status", {}))
+        self.assertFalse(lock_file.exists())
+
+        # 2. Cross-process POSIX flock exclusion blocks second acquirer with TimeoutError
+        lock_file.parent.mkdir(parents=True, exist_ok=True)
+        holder = subprocess.Popen(
+            [
+                sys.executable,
+                "-c",
+                (
+                    "import fcntl, sys, time; "
+                    "f = open(sys.argv[1], 'a+'); "
+                    "fcntl.flock(f.fileno(), fcntl.LOCK_EX); "
+                    "print('HELD', flush=True); "
+                    "sys.stdin.readline(); "
+                    "fcntl.flock(f.fileno(), fcntl.LOCK_UN); f.close()"
+                ),
+                str(lock_file),
+            ],
+            stdin=subprocess.PIPE,
+            stdout=subprocess.PIPE,
+            text=True,
+        )
+        try:
+            self.assertEqual(holder.stdout.readline().strip(), "HELD")  # type: ignore[union-attr]
+            with self.assertRaises(TimeoutError):
+                with publish_cycle.repo_write_lock(self.root, timeout_s=0.3):
+                    pass
+        finally:
+            if holder.stdin:
+                holder.stdin.write("release\n")
+                holder.stdin.flush()
+                holder.stdin.close()
+            if holder.stdout:
+                holder.stdout.close()
+            holder.wait(timeout=5)
+
+        # 3. CLI --status-only and --lock-exec exit 0 cleanly once lock is released
+        tools_pc = str(Path(__file__).resolve().parent.parent / "tools" / "publish_cycle.py")
+        cli_st = subprocess.run(
+            [sys.executable, tools_pc, "--root", str(self.root), "--status-only"],
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        self.assertEqual(cli_st.returncode, 0, msg=cli_st.stderr)
+        self.assertEqual(json.loads(cli_st.stdout).get("mode"), "status_only")
+
+        cli_lk = subprocess.run(
+            [
+                sys.executable,
+                tools_pc,
+                "--root",
+                str(self.root),
+                "--lock-exec",
+                "--",
+                sys.executable,
+                "-c",
+                "print('LOCKED_OK')",
+            ],
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        self.assertEqual(cli_lk.returncode, 0, msg=cli_lk.stderr)
+        self.assertIn("LOCKED_OK", cli_lk.stdout)
+
+        # 4. Private role charters excluded from public staging
+        for cname in ("AGENTS.historian.md", "AGENTS.newsroom.md"):
+            (self.root / cname).write_text("# private charter\n", encoding="utf-8")
+        stage = self.root / "build" / "stage-charters"
+        stage_public_export(self.root, stage, public_only=True, sync_git=False)
+        for cname in ("AGENTS.historian.md", "AGENTS.newsroom.md"):
+            self.assertFalse((stage / cname).exists(), msg=f"{cname} leaked into public stage")
+
 
 if __name__ == "__main__":
     unittest.main()

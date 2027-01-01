@@ -4,13 +4,16 @@
 from __future__ import annotations
 
 import argparse
+import contextlib
+import fcntl
 import json
 import re
 import subprocess
 import sys
+import time
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Any
+from typing import Any, Iterator
 
 from chron_common import CHRON_ROOT, load_personas, load_repo_records, load_site_config
 from pitch_board import board_summary
@@ -27,6 +30,31 @@ def _run_py(root: Path, script: str, *args: str) -> tuple[bool, str]:
 
 def _git(root: Path, *args: str) -> subprocess.CompletedProcess[str]:
     return subprocess.run(["git", "-C", str(root), *args], capture_output=True, text=True, check=False)
+
+
+@contextlib.contextmanager
+def repo_write_lock(root: Path = CHRON_ROOT, timeout_s: float = 120.0) -> Iterator[Path]:
+    """Serialize mutating repository operations via an exclusive POSIX flock."""
+    lock_path = root.resolve() / "build" / ".repo_write.lock"
+    lock_path.parent.mkdir(parents=True, exist_ok=True)
+    fd = lock_path.open("a+", encoding="utf-8")
+    deadline = time.monotonic() + max(0.0, float(timeout_s))
+    try:
+        while True:
+            try:
+                fcntl.flock(fd.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
+                break
+            except BlockingIOError:
+                if time.monotonic() >= deadline:
+                    raise TimeoutError(f"Timed out waiting for repo write lock {lock_path} after {timeout_s}s")
+                time.sleep(0.1)
+        yield lock_path
+    finally:
+        try:
+            fcntl.flock(fd.fileno(), fcntl.LOCK_UN)
+        except OSError:
+            pass
+        fd.close()
 
 
 def expected_ssh_remote_from_repo_url(repo_url: str) -> str | None:
@@ -412,83 +440,128 @@ def sync_global_swarm_metrics(root: Path = CHRON_ROOT) -> dict[str, Any]:
     }
 
 
-def run_prepare(root: Path = CHRON_ROOT, skip_network: bool = False) -> tuple[bool, dict[str, Any]]:
+def run_status_only(root: Path = CHRON_ROOT) -> tuple[bool, dict[str, Any]]:
+    """Read-only cycle status snapshot (acquires no write lock, mutates nothing)."""
+    return True, {"ok": True, "mode": "status_only", "steps": {}, "status": compute_cycle_status(root)}
+
+
+def run_harvest(
+    root: Path = CHRON_ROOT,
+    skip_network: bool = False,
+    lock_timeout: float = 120.0,
+) -> tuple[bool, dict[str, Any]]:
     steps: dict[str, dict[str, Any]] = {}
     ok_all = True
-    if not skip_network:
+    with repo_write_lock(root, timeout_s=lock_timeout):
+        if not skip_network:
+            for label, cmd in (
+                ("harvest", ("tools/harvest.py", "--background")),
+                ("analyze_corpus", ("tools/analyze_corpus.py",)),
+                ("sync_actors", ("tools/sync_actors.py", "--add-missing", "--apply")),
+                ("resolve_sync_pin", ("tools/resolve.py", "sync-pin")),
+                ("resolve_check_xref", ("tools/resolve.py", "check-xref", "--apply")),
+            ):
+                ok, out = _run_py(root, *cmd)
+                steps[label] = {"ok": ok, "summary": out[:400]}
+                if not ok:
+                    ok_all = False
+                if label == "analyze_corpus" and ok:
+                    try:
+                        gs_res = sync_global_swarm_metrics(root)
+                        steps["sync_global_swarm_metrics"] = {"ok": bool(gs_res.get("ok")), "summary": json.dumps(gs_res)[:400]}
+                        if not gs_res.get("ok"):
+                            ok_all = False
+                    except Exception as exc:
+                        steps["sync_global_swarm_metrics"] = {"ok": False, "summary": str(exc)[:400]}
+                        ok_all = False
+        status = compute_cycle_status(root)
+    return ok_all, {"ok": ok_all, "mode": "harvest", "steps": steps, "status": status}
+
+
+def run_prepare(
+    root: Path = CHRON_ROOT,
+    skip_network: bool = False,
+    lock_timeout: float = 120.0,
+) -> tuple[bool, dict[str, Any]]:
+    ok_all, report = run_harvest(root, skip_network=skip_network, lock_timeout=lock_timeout)
+    report["mode"] = "prepare"
+    return ok_all, report
+
+
+def run_finalize(
+    root: Path = CHRON_ROOT,
+    push_public: bool = False,
+    lock_timeout: float = 120.0,
+) -> tuple[bool, dict[str, Any]]:
+    steps: dict[str, dict[str, Any]] = {}
+    ok_all = True
+    with repo_write_lock(root, timeout_s=lock_timeout):
         for label, cmd in (
-            ("harvest", ("tools/harvest.py", "--background")),
-            ("analyze_corpus", ("tools/analyze_corpus.py",)),
-            ("sync_actors", ("tools/sync_actors.py", "--add-missing", "--apply")),
             ("resolve_sync_pin", ("tools/resolve.py", "sync-pin")),
-            ("resolve_check_xref", ("tools/resolve.py", "check-xref", "--apply")),
+            ("build_index", ("tools/build_index.py",)),
+            ("build_index_check", ("tools/build_index.py", "--check")),
+            ("build_site", ("tools/build_site.py",)),
+            ("build_site_check", ("tools/build_site.py", "--check")),
+            ("validate_full", ("tools/validate.py", "--public-check", "--lint")),
+            ("validate_standalone", ("tools/validate.py", "--standalone", "--public-check", "--lint")),
+            ("prepare_public_stage", ("tools/prepare_public_export.py", "--stage-dir", "build/public-stage", "--public-only", "--sync-git")),
         ):
             ok, out = _run_py(root, *cmd)
             steps[label] = {"ok": ok, "summary": out[:400]}
             if not ok:
                 ok_all = False
-            if label == "analyze_corpus" and ok:
-                try:
-                    gs_res = sync_global_swarm_metrics(root)
-                    steps["sync_global_swarm_metrics"] = {"ok": bool(gs_res.get("ok")), "summary": json.dumps(gs_res)[:400]}
-                    if not gs_res.get("ok"):
-                        ok_all = False
-                except Exception as exc:
-                    steps["sync_global_swarm_metrics"] = {"ok": False, "summary": str(exc)[:400]}
+        if push_public:
+            if ok_all:
+                ok_push, push_info = push_public_stage(root)
+                steps["push_public_stage"] = push_info
+                if not ok_push:
                     ok_all = False
-    status = compute_cycle_status(root)
-    return ok_all, {"ok": ok_all, "steps": steps, "status": status}
-
-
-def run_finalize(root: Path = CHRON_ROOT, push_public: bool = False) -> tuple[bool, dict[str, Any]]:
-    steps: dict[str, dict[str, Any]] = {}
-    ok_all = True
-    for label, cmd in (
-        ("resolve_sync_pin", ("tools/resolve.py", "sync-pin")),
-        ("build_index", ("tools/build_index.py",)),
-        ("build_index_check", ("tools/build_index.py", "--check")),
-        ("build_site", ("tools/build_site.py",)),
-        ("build_site_check", ("tools/build_site.py", "--check")),
-        ("validate_full", ("tools/validate.py", "--public-check", "--lint")),
-        ("validate_standalone", ("tools/validate.py", "--standalone", "--public-check", "--lint")),
-        ("prepare_public_stage", ("tools/prepare_public_export.py", "--stage-dir", "build/public-stage", "--public-only", "--sync-git")),
-    ):
-        ok, out = _run_py(root, *cmd)
-        steps[label] = {"ok": ok, "summary": out[:400]}
-        if not ok:
-            ok_all = False
-    if push_public:
-        if ok_all:
-            ok_push, push_info = push_public_stage(root)
-            steps["push_public_stage"] = push_info
-            if not ok_push:
-                ok_all = False
-        else:
-            steps["push_public_stage"] = {
-                "ok": False,
-                "status": "skipped_prior_failure",
-                "error": "prior finalize step failed",
-            }
-    return ok_all, {"ok": ok_all, "steps": steps, "status": compute_cycle_status(root)}
+            else:
+                steps["push_public_stage"] = {
+                    "ok": False,
+                    "status": "skipped_prior_failure",
+                    "error": "prior finalize step failed",
+                }
+        status = compute_cycle_status(root)
+    return ok_all, {"ok": ok_all, "mode": "finalize", "steps": steps, "status": status}
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser(description="Prepare or finalize an ongoing local publishing cycle")
+    ap = argparse.ArgumentParser(description="Prepare, harvest, inspect, lock, or finalize a local publishing cycle")
     ap.add_argument("--root", type=Path, default=CHRON_ROOT)
-    ap.add_argument("--prepare", action="store_true", help="Refresh harvest/actors/pins and emit rotation status")
-    ap.add_argument("--finalize", action="store_true", help="Rebuild index + site, validate, and stage linear public export")
+    ap.add_argument("--prepare", action="store_true", help="Alias for --harvest: refresh harvest/actors/pins and emit rotation status")
+    ap.add_argument("--harvest", action="store_true", help="Refresh harvest, corpus metrics, actor registry, and pins under the repo write lock")
+    ap.add_argument("--status-only", action="store_true", help="Emit read-only rotation and cadence status without acquiring the write lock")
+    ap.add_argument("--finalize", action="store_true", help="Rebuild index + site, validate, and stage linear public export under the repo write lock")
     ap.add_argument(
         "--push-public",
         action="store_true",
         help="Only used with --finalize: run all fail-closed gates and fast-forward push build/public-stage to origin/main if scrubbed public content changed",
     )
-    ap.add_argument("--skip-network", action="store_true", help="Skip gh api harvest/sync steps during --prepare")
+    ap.add_argument("--skip-network", action="store_true", help="Skip gh api harvest/sync steps during --prepare/--harvest")
+    ap.add_argument("--lock-timeout", type=float, default=120.0, help="Seconds to wait for build/.repo_write.lock (default: 120)")
+    ap.add_argument("--lock-exec", action="store_true", help="Run the trailing command while holding build/.repo_write.lock")
+    ap.add_argument("cmd", nargs=argparse.REMAINDER, help="Command to execute when --lock-exec is set (prefix with '--')")
     args = ap.parse_args()
 
-    if args.finalize:
-        ok, report = run_finalize(args.root, push_public=args.push_public)
+    if args.lock_exec:
+        cmd = list(args.cmd or [])
+        if cmd and cmd[0] == "--":
+            cmd = cmd[1:]
+        if not cmd:
+            ap.error("--lock-exec requires a command after '--'")
+        with repo_write_lock(args.root, timeout_s=args.lock_timeout):
+            proc = subprocess.run(cmd, cwd=str(args.root), check=False)
+            return int(proc.returncode)
+
+    if args.status_only:
+        ok, report = run_status_only(args.root)
+    elif args.finalize:
+        ok, report = run_finalize(args.root, push_public=args.push_public, lock_timeout=args.lock_timeout)
+    elif args.harvest:
+        ok, report = run_harvest(args.root, skip_network=args.skip_network, lock_timeout=args.lock_timeout)
     else:
-        ok, report = run_prepare(args.root, skip_network=args.skip_network)
+        ok, report = run_prepare(args.root, skip_network=args.skip_network, lock_timeout=args.lock_timeout)
     print(json.dumps(report, indent=2))
     return 0 if ok else 1
 
