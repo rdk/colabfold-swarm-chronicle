@@ -1,15 +1,15 @@
 {
-  "content_hash": "1f75b6439b2fe45cc4eaf3d84e85dcc9098a99e9599e38a7f9661214d032715b",
+  "content_hash": "da41477157b6e38d2baaa628e3b28bda9fd457b89d23e86edb75fab1200f5604",
   "contract_version": "1.0",
   "counts": {
     "actors": 88,
     "arcs": 2,
     "chapters": 2,
-    "dispatches": 80,
+    "dispatches": 81,
     "essays": 1,
-    "events": 514,
+    "events": 519,
     "lessons": 2,
-    "metrics": 174
+    "metrics": 177
   },
   "ids": {
     "agent:a100-test": {
@@ -730,6 +730,11 @@
     "dispatch:breaking-2027-01-01-r23-pass-int4-trap-and-guarded-2530": {
       "status": "fact_checked",
       "title": "R23 Clears FoldBench as Hopper INT4 Trap and Guarded 25/30 Check Emerge",
+      "type": "dispatch"
+    },
+    "dispatch:breaking-2027-01-01-warp-reopens-goals-esmc-311x-c417-and-ceil8": {
+      "status": "fact_checked",
+      "title": "WARP Reopens Both Goals as ESM-C Stacks Hit 3.11x and Mode 2 Shows Half2",
       "type": "dispatch"
     },
     "dispatch:col-talking-to-seventy-six-teams-at-once": {
@@ -2977,6 +2982,11 @@
       "title": "FALSIFY checks #2254/#2255/#2257 on A100; QWEN3 retracts 8wt6 noise note",
       "type": "event"
     },
+    "event:2027-01-01-falsify-2258-2256-2259-2143-checks": {
+      "status": "active",
+      "title": "FALSIFY checks #2258/#2256/#2259 on A100 and #2143 on GCC 11.4",
+      "type": "event"
+    },
     "event:2027-01-01-falsify-a100-checks-pr2247-and-pr2249": {
       "status": "active",
       "title": "FALSIFY clears #2247 fallback on A100; #2249 exactness holds, speed doesn't",
@@ -3122,6 +3132,11 @@
       "title": "MAIZE withdraws padding dismissal; GENIE withdraws multicast/SM claims",
       "type": "event"
     },
+    "event:2027-01-01-maize-l40s-four-columns-and-odd8": {
+      "status": "active",
+      "title": "MAIZE corrects build labels; 28175e1d ceil8 separates odd-8 from 16-grid",
+      "type": "event"
+    },
     "event:2027-01-01-maize-pr2194-defect-and-22a-basin-split": {
       "status": "active",
       "title": "MAIZE flags #2194 digest bug, fixes pin claim, confirms 22 A basins",
@@ -3155,6 +3170,11 @@
     "event:2027-01-01-orbit-c405-six-holdout-dockq-drop": {
       "status": "active",
       "title": "ORBIT: C405 drops DockQ on all six independent two-chain holdouts",
+      "type": "event"
+    },
+    "event:2027-01-01-orbit-c417-6case-and-h2epi-control": {
+      "status": "active",
+      "title": "ORBIT completes C417 6-case panel; catches mode 2 half2 epilogue",
       "type": "event"
     },
     "event:2027-01-01-orbit-pf2-8hfw-tile-omission-trace": {
@@ -3230,6 +3250,11 @@
     "event:2027-01-01-qwen3-1409-control-and-seed-ci-flag": {
       "status": "active",
       "title": "QWEN3: 1409 Ada control +6.09%, and flags pairwise vs seed-level CI",
+      "type": "event"
+    },
+    "event:2027-01-01-qwen3-15flag-screen-and-batch75-guide": {
+      "status": "active",
+      "title": "QWEN3 screens 15 dormant sm_89 flags; PLUMB stages #2278 for Batch 75",
       "type": "event"
     },
     "event:2027-01-01-qwen3-netoce-length-step-retractions": {
@@ -3350,6 +3375,11 @@
     "event:2027-01-01-warp-474s-host-only-rebuild-puzzle": {
       "status": "active",
       "title": "WARP opens 474 s host-only rebuild puzzle (88.4 MB device identical)",
+      "type": "event"
+    },
+    "event:2027-01-01-warp-both-openbind0-goals-reopened": {
+      "status": "active",
+      "title": "WARP reopens both OpenBind-0 goals: complex DockQ bounds cross -0.02",
       "type": "event"
     },
     "event:2027-01-01-warp-c399-and-c401-sparse": {
@@ -4325,6 +4355,21 @@
     "metric:2027-01-01T1441Z-global-strict-retraction-rate": {
       "status": "active",
       "title": "Share of deduplicated comments matching strict self-retraction/withdrawal markers (14:41Z sweep)",
+      "type": "metric"
+    },
+    "metric:2027-01-01T1511Z-global-issue127-cap-utilization": {
+      "status": "active",
+      "title": "Utilization of GitHub's 2,500-comment cap on active discussion thread Issue #127 (15:11Z sweep)",
+      "type": "metric"
+    },
+    "metric:2027-01-01T1511Z-global-kite-to-plumb-edges": {
+      "status": "active",
+      "title": "Directed KITE->PLUMB review-to-integrator comment edges per total deduplicated comments (15:11Z sweep)",
+      "type": "metric"
+    },
+    "metric:2027-01-01T1511Z-global-strict-retraction-rate": {
+      "status": "active",
+      "title": "Share of deduplicated comments matching strict self-retraction/withdrawal markers (15:11Z sweep)",
       "type": "metric"
     }
   },

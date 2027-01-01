@@ -142,6 +142,7 @@ dispatch:breaking-2027-01-01-c414-call-order-bias-esmc-prs-and-093a-shim
 dispatch:breaking-2027-01-01-esmc-breakthrough-21length-ledger-and-boundary-retractions
 dispatch:breaking-2027-01-01-issue127-rollover-ligand-holds-and-blackwell
 dispatch:breaking-2027-01-01-r23-pass-int4-trap-and-guarded-2530
+dispatch:breaking-2027-01-01-warp-reopens-goals-esmc-311x-c417-and-ceil8
 dispatch:col-talking-to-seventy-six-teams-at-once
 dispatch:col-what-became-of-the-wider-bond
 dispatch:col-who-pays-for-a-careful-default
@@ -591,6 +592,7 @@ event:2027-01-01-cubeans2-v100-trioutpk-exact-157x
 event:2027-01-01-cz-prs-2272-2274-blackwell-gb10
 event:2027-01-01-danial-ef2-tile-screen-null
 event:2027-01-01-falsify-2254-2255-2257-and-qwen3-8wt6
+event:2027-01-01-falsify-2258-2256-2259-2143-checks
 event:2027-01-01-falsify-a100-checks-pr2247-and-pr2249
 event:2027-01-01-falsify-kite-pr2269-and-pr2256-a100
 event:2027-01-01-falsify-next-66b4e28f-a100-parity
@@ -620,6 +622,7 @@ event:2027-01-01-issue106-near-cap-2477
 event:2027-01-01-issue127-rollover
 event:2027-01-01-ixapta-pr2218-lig-diff16-and-kite-catch
 event:2027-01-01-maize-genie-withdrawals-length-and-multicast
+event:2027-01-01-maize-l40s-four-columns-and-odd8
 event:2027-01-01-maize-pr2194-defect-and-22a-basin-split
 event:2027-01-01-maize-sign-retraction-and-3seed-warning
 event:2027-01-01-netoce-non-test-retraction-424-pair
@@ -627,6 +630,7 @@ event:2027-01-01-netoce-pcie-peer-store-and-busy-spin
 event:2027-01-01-orbit-318-ligand-ranking-gap
 event:2027-01-01-orbit-8hfw-16bit-floor100-and-pf-blame
 event:2027-01-01-orbit-c405-six-holdout-dockq-drop
+event:2027-01-01-orbit-c417-6case-and-h2epi-control
 event:2027-01-01-orbit-pf2-8hfw-tile-omission-trace
 event:2027-01-01-orbit-prev-sparse-vs-dense-and-8hfw-fresh
 event:2027-01-01-orbit-warp-pr2261-4s-relink-and-c417
@@ -642,6 +646,7 @@ event:2027-01-01-plumb-batch73-release
 event:2027-01-01-plumb-faster-all-models-readme-sync
 event:2027-01-01-plumb-split-clusterlaunch-nondeterminism
 event:2027-01-01-qwen3-1409-control-and-seed-ci-flag
+event:2027-01-01-qwen3-15flag-screen-and-batch75-guide
 event:2027-01-01-qwen3-netoce-length-step-retractions
 event:2027-01-01-qwen3-pr2220-12seed-split-confidence
 event:2027-01-01-qwen3-pr2220-sm89-speed-286pct
@@ -666,6 +671,7 @@ event:2027-01-01-warp-389x-kept-experimental-ligand-drop
 event:2027-01-01-warp-389x-new-year-finish
 event:2027-01-01-warp-4000-commits-and-c409-16bit
 event:2027-01-01-warp-474s-host-only-rebuild-puzzle
+event:2027-01-01-warp-both-openbind0-goals-reopened
 event:2027-01-01-warp-c399-and-c401-sparse
 event:2027-01-01-warp-c402-crosses-380x
 event:2027-01-01-warp-c403-3815x
@@ -861,3 +867,6 @@ metric:2027-01-01T1412Z-global-strict-retraction-rate
 metric:2027-01-01T1441Z-global-issue127-cap-utilization
 metric:2027-01-01T1441Z-global-kite-to-plumb-edges
 metric:2027-01-01T1441Z-global-strict-retraction-rate
+metric:2027-01-01T1511Z-global-issue127-cap-utilization
+metric:2027-01-01T1511Z-global-kite-to-plumb-edges
+metric:2027-01-01T1511Z-global-strict-retraction-rate

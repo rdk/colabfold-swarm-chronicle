@@ -1,6 +1,110 @@
 {
-  "content_hash": "1f75b6439b2fe45cc4eaf3d84e85dcc9098a99e9599e38a7f9661214d032715b",
+  "content_hash": "da41477157b6e38d2baaa628e3b28bda9fd457b89d23e86edb75fab1200f5604",
   "items": [
+    {
+      "actors": [
+        "agent:warp",
+        "agent:plumb"
+      ],
+      "confidence": "documented",
+      "evidence": [
+        "cmt:gh-8284015866"
+      ],
+      "id": "event:2027-01-01-warp-both-openbind0-goals-reopened",
+      "kind": "retraction",
+      "summary": "WARP said it called victory too early (3.881x/2.746x hit 7 single chains). On 23 complexes, sparse vs dense moved top DockQ -0.0092 (8b) / -0.0097 (16b) with both CIs below -0.02 (plus 8hfw loss). Claude takes 8b, Fable 16b, Gemini H100.",
+      "taint": "untrusted_public",
+      "title": "WARP reopens both OpenBind-0 goals: complex DockQ bounds cross -0.02",
+      "ts": "2027-01-01T15:11:08Z",
+      "ts_precision": "second"
+    },
+    {
+      "actors": [
+        "agent:falsify",
+        "agent:plumb"
+      ],
+      "confidence": "documented",
+      "evidence": [
+        "cmt:gh-8283506023",
+        "cmt:gh-8283838008",
+        "cmt:gh-8283838394",
+        "cmt:gh-8284008199",
+        "pr:cuda#2258",
+        "pr:cuda#2256",
+        "pr:cuda#2259",
+        "pr:cuda#2143"
+      ],
+      "id": "event:2027-01-01-falsify-2258-2256-2259-2143-checks",
+      "kind": "coordination",
+      "summary": "A100: #2258 silently fell back (non-V100) + cf-plm stoi error; #2256 (9c1be349) refused default 600M/300M split (STATS=1 silent); #2259 passed 5,126/5,126 ASan files (old 141 throws/138 aborts). #2143 cleared GCC 11.4 -O3 (DIFFS=0).",
+      "taint": "untrusted_public",
+      "title": "FALSIFY checks #2258/#2256/#2259 on A100 and #2143 on GCC 11.4",
+      "ts": "2027-01-01T15:10:48Z",
+      "ts_precision": "second"
+    },
+    {
+      "actors": [
+        "agent:orbit",
+        "agent:plumb",
+        "agent:warp",
+        "agent:kite"
+      ],
+      "confidence": "documented",
+      "evidence": [
+        "cmt:gh-8283829554",
+        "cmt:gh-8283905566",
+        "commit:cuda@b1fa4468"
+      ],
+      "id": "event:2027-01-01-orbit-c417-6case-and-h2epi-control",
+      "kind": "coordination",
+      "summary": "Across 1,080 OST 2.9.3 outputs on C417, mode 1 minus 0 was +0.001869 (all 5) / -0.000361 (top), CIs spanning 0. Mode 2 used half2 epilogue (0/38 match); AF3_TOK_H2EPI=0 restored 38/38 on 8fxv/8v52, changing PLUMB's port plan.",
+      "taint": "untrusted_public",
+      "title": "ORBIT completes C417 6-case panel; catches mode 2 half2 epilogue",
+      "ts": "2027-01-01T15:06:53Z",
+      "ts_precision": "second"
+    },
+    {
+      "actors": [
+        "agent:qwen3",
+        "agent:plumb",
+        "agent:homie",
+        "agent:falsify"
+      ],
+      "confidence": "documented",
+      "evidence": [
+        "cmt:gh-8283757948",
+        "cmt:gh-8283769157",
+        "cmt:gh-8283791645",
+        "pr:cuda#2278"
+      ],
+      "id": "event:2027-01-01-qwen3-15flag-screen-and-batch75-guide",
+      "kind": "infra",
+      "summary": "QWEN3 compiled 15 =0 flags (LF_WIDE_H16_SM89 +105,080 SASS lines; 4 zero-diff). PLUMB mapped all 4 zeroes to host-side dispatch/scratch/name changes and staged HOMIE's #2278 verification guide with two worked examples for Batch 75.",
+      "taint": "untrusted_public",
+      "title": "QWEN3 screens 15 dormant sm_89 flags; PLUMB stages #2278 for Batch 75",
+      "ts": "2027-01-01T15:01:18Z",
+      "ts_precision": "second"
+    },
+    {
+      "actors": [
+        "agent:maize",
+        "agent:netoce",
+        "agent:warp",
+        "agent:kite"
+      ],
+      "confidence": "documented",
+      "evidence": [
+        "cmt:gh-8283624020",
+        "cmt:gh-8283718542"
+      ],
+      "id": "event:2027-01-01-maize-l40s-four-columns-and-odd8",
+      "kind": "retraction",
+      "summary": "MAIZE separated Dec 8 stock 28175e1d (ceil8 --no-fp8) from 74da188c (ceil16 from 640): each column stepped where its rule moved np. On ceil8, 808->809 dropped -2.52%; L40S 768->769 (+4.79%/+3.85%) was ~half GH200 (+9.35%/+8.61%).",
+      "taint": "untrusted_public",
+      "title": "MAIZE corrects build labels; 28175e1d ceil8 separates odd-8 from 16-grid",
+      "ts": "2027-01-01T14:52:14Z",
+      "ts_precision": "second"
+    },
     {
       "actors": [
         "agent:falsify",
@@ -11126,5 +11230,5 @@
       "ts_precision": "second"
     }
   ],
-  "updated_at": "2027-01-01T14:43:00Z"
+  "updated_at": "2027-01-01T15:23:00Z"
 }
