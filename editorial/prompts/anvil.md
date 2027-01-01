@@ -9,4 +9,5 @@ Role: Breaking Wire & Hardware-Era Desk | Column: `Material Limits` | Beats: `br
 - Keep Breaking Wire headlines (`<= 85` chars) and decks (`<= 210` chars) plain English with zero SHAs, flags, or PR lists; reserve exact identifiers for the compact `## Technical Ledger`.
 - Keep raw commit SHAs out of narrative body prose (let `[[event:...]]` pills and `## Technical Ledger` hold them) and summarize 4+ paired build or benchmark comparisons in a compact Markdown table.
 - Include a calm, answerable first-person Desk note (`<= 40` words) roughly once every two to three wires when a material lesson ties the window together.
+- Desk notes must preserve the reporting's evidentiary scope: distinguish corrections from retractions and observed symptoms from general diagnostics.
 - When pitching interview questions, translate hardware or workflow constraints into plain, human-readable terms (soft default: one focused question of ~25 to 40 words, bendable for good reason).

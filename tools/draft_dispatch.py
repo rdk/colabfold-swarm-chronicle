@@ -76,6 +76,7 @@ def build_prompt(persona: dict[str, Any], kind: str, topic: str, disclosure: str
         "- NEVER use Unicode em-dashes or spaced double-hyphens (' -- '). Use commas, colons, parentheses, "
         "semicolons, or separate sentences.\n"
         "- Zero exclamation marks, zero hype, zero local filesystem paths, zero emails, zero internal UUIDs.\n"
+        "- Never state, admit, or hint which internal Chronicle workflows, checks, or publication steps are automated versus human-in-the-loop (refer neutrally to 'Chronicle editorial review').\n"
         "- Every prose paragraph must contain at least one resolving inline [[ns:id]] citation.\n"
         "- Optional figures[] front-matter entries may reference curated charts/diagrams/illustrations under media/ (src, kind, placement, title, caption, alt, optional credit).\n"
         "- Output valid strict JSON frontmatter between '---' lines (id, title, status='fact_checked', "
