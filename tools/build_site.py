@@ -1413,6 +1413,8 @@ p {
 .pill-editorial { background: var(--accent-soft); color: var(--accent); }
 .pill-column { background: var(--ochre-soft); color: var(--ochre); }
 .pill-interview { background: var(--actor-soft); color: var(--actor-ink); }
+a.pill { text-decoration: none; }
+a.pill:hover { opacity: 0.88; }
 .pill-ochre { background: var(--ochre-soft); color: var(--ochre); }
 .pill-neutral { background: var(--surface-strong); color: var(--muted); }
 
@@ -2372,6 +2374,197 @@ th.num, td.num {
   outline-offset: 2px;
 }
 
+.record-card.actor-targeted,
+.record-card[id^="agent:"]:target {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 3.5px solid var(--actor-ink);
+  border-radius: 8px;
+  padding: 0.95rem 1.05rem;
+  margin: 0.3rem 0;
+  outline: none;
+  box-shadow: 0 0 0 2px var(--actor-soft);
+}
+
+.actors-roster {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--link);
+  border-radius: 8px;
+  padding: 0.72rem 1rem;
+  margin: 1.15rem 0 1.25rem;
+}
+
+.actors-roster summary {
+  cursor: pointer;
+  font-family: var(--font-sans);
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--ink-strong);
+  list-style-position: inside;
+  user-select: none;
+}
+
+.actors-roster[open] summary {
+  padding-bottom: 0.48rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.actors-roster .prov-meta,
+.actor-dossier .prov-meta {
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.actors-roster .table-wrap {
+  max-height: 460px;
+  overflow: auto;
+  margin: 0.65rem 0 0;
+}
+
+.actors-roster table {
+  font-size: 0.81rem;
+  white-space: nowrap;
+}
+
+.actors-roster td.roster-cov {
+  white-space: normal;
+  min-width: 8.5rem;
+}
+
+.roster-jump {
+  font-weight: 700;
+  text-decoration: none;
+  color: var(--actor-ink);
+}
+
+.roster-jump:hover { text-decoration: underline; }
+
+.roster-split {
+  color: var(--muted);
+  font-size: 0.74rem;
+  margin-left: 0.25rem;
+}
+
+.actor-dossier {
+  margin-top: 0.7rem;
+  padding: 0.52rem 0.78rem;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: 0.86rem;
+}
+
+.actor-dossier summary {
+  cursor: pointer;
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--actor-ink);
+  list-style-position: inside;
+  user-select: none;
+}
+
+.actor-dossier[open] summary {
+  margin-bottom: 0.6rem;
+  padding-bottom: 0.42rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.actor-dossier-body {
+  display: grid;
+  gap: 0.72rem;
+}
+
+.actor-meta-grid {
+  display: grid;
+  grid-template-columns: minmax(120px, 155px) minmax(0, 1fr);
+  gap: 0.28rem 0.85rem;
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 0.81rem;
+  line-height: 1.45;
+}
+
+.actor-meta-grid dt {
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.actor-meta-grid dd {
+  margin: 0;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.actor-subhead {
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 0 0 0.3rem;
+}
+
+.actor-link-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.28rem;
+  font-size: 0.85rem;
+  line-height: 1.4;
+}
+
+.actor-link-list li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 0.45rem;
+}
+
+.actor-link-date {
+  font-family: var(--font-sans);
+  font-size: 0.74rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.actor-link-list a {
+  text-decoration: none;
+  color: var(--link);
+  font-family: var(--font-serif);
+}
+
+.actor-link-list a:hover { text-decoration: underline; }
+
+.actor-more-note {
+  font-family: var(--font-sans);
+  font-size: 0.76rem;
+  color: var(--muted);
+  margin: 0.28rem 0 0;
+}
+
+.actor-coactors {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 0.38rem;
+}
+
+.actor-issues-links {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.32rem;
+  margin-left: 0.3rem;
+}
+
+@media (max-width: 680px) {
+  .actor-meta-grid { grid-template-columns: 1fr; gap: 0.1rem 0; }
+  .actor-meta-grid dd { margin-bottom: 0.28rem; }
+}
+
 .record-card h3, .tl-item h3 { font-size: 1.04rem; margin: 0.2rem 0 0.3rem; }
 .record-card p, .tl-item p { font-family: var(--font-serif); font-size: 0.95rem; margin: 0 0 0.35rem; }
 
@@ -2677,6 +2870,28 @@ SITE_JS = """(function() {
     search: document.getElementById("dsp-search"),
     kind: document.getElementById("dsp-kind"),
     persona: document.getElementById("dsp-persona")
+  });
+  function openTargetedActor(shouldScroll) {
+    var rawHash = window.location.hash || "";
+    if (!rawHash || rawHash.indexOf("#agent:") !== 0) return;
+    var targetId = rawHash.slice(1);
+    try { targetId = decodeURIComponent(targetId); } catch (e) {}
+    var target = document.getElementById(targetId);
+    if (!target || !target.classList.contains("record-card")) return;
+    document.querySelectorAll(".record-card.actor-targeted").forEach(function(el) {
+      el.classList.remove("actor-targeted");
+    });
+    target.classList.remove("hidden");
+    target.classList.add("actor-targeted");
+    var det = target.querySelector("details.actor-dossier");
+    if (det) det.open = true;
+    if (shouldScroll) {
+      target.scrollIntoView({ block: "start" });
+    }
+  }
+  openTargetedActor(false);
+  window.addEventListener("hashchange", function() {
+    openTargetedActor(true);
   });
 })();
 """
@@ -5623,45 +5838,278 @@ def _generate_into(root: Path, out_dir: Path, base_url_override: str | None = No
     write_page("timeline.html", "Event Timeline", timeline_body, "timeline")
 
     # --- Actors ---
-    ev_count_by_actor: dict[str, int] = {}
-    for e in recs["events"]:
-        for a in e.get("actors") or []:
-            ev_count_by_actor[str(a)] = ev_count_by_actor.get(str(a), 0) + 1
+    events_by_actor: dict[str, list[dict[str, Any]]] = {}
+    coactor_counts: dict[str, dict[str, int]] = {}
+    for e in events_sorted:
+        e_actors = list(dict.fromkeys(str(a) for a in (e.get("actors") or []) if a in recs["actors"]))
+        for a in e_actors:
+            events_by_actor.setdefault(a, []).append(e)
+            for b in e_actors:
+                if b != a:
+                    bucket = coactor_counts.setdefault(a, {})
+                    bucket[b] = bucket.get(b, 0) + 1
+    coactors_by_actor: dict[str, list[tuple[str, int]]] = {
+        aid: sorted(counts.items(), key=lambda kv: (-kv[1], kv[0]))[:6]
+        for aid, counts in coactor_counts.items()
+    }
+
+    dispatches_by_actor: dict[str, list[dict[str, Any]]] = {}
+    interviews_by_actor: dict[str, list[dict[str, Any]]] = {}
+    for d in dispatches:
+        dm = d["meta"]
+        d_actors = set(str(a) for a in (dm.get("actors") or []) if a)
+        iv_aid = str((dm.get("interviewee") or {}).get("actor_id") or "")
+        if iv_aid:
+            d_actors.add(iv_aid)
+            if dm.get("kind") == "interview":
+                interviews_by_actor.setdefault(iv_aid, []).append(d)
+        for a in sorted(d_actors):
+            dispatches_by_actor.setdefault(a, []).append(d)
+
+    library_by_actor: dict[str, list[tuple[str, str, dict[str, Any]]]] = {}
+    for coll, singular in (("chapters", "Chapter"), ("essays", "Essay"), ("arcs", "Arc"), ("lessons", "Lesson")):
+        for rid, item in sorted(recs.get(coll, {}).items()):
+            for a in sorted(set(str(x) for x in (item["meta"].get("actors") or []) if x)):
+                library_by_actor.setdefault(a, []).append((coll, singular, item))
+
+    upstream_agents_url = str(cfg.get("upstream_agents_repo", "https://github.com/sokrypton/colabfold-agents")).rstrip("/")
+    latest_csv_snap = max(
+        (str(v.get("participant_csv_snapshot") or "") for _, v in actors_sorted),
+        default="",
+    )
+    n_interviewed = sum(1 for aid, _ in actors_sorted if interviews_by_actor.get(aid))
     actor_kinds = sorted({str(v.get("kind", "")) for _, v in actors_sorted if v.get("kind")})
     act_kind_opts = "".join(f'<option value="{_esc(k)}">{_esc(k)}</option>' for k in actor_kinds)
-    act_cards = []
+
+    roster_rows: list[str] = []
+    act_cards: list[str] = []
     for aid, a in actors_sorted:
+        tag = str(a.get("tag") or aid)
+        kind = str(a.get("kind") or "")
+        rank = a.get("participant_csv_rank")
         msgs = a.get("participant_csv_messages")
+        corpus_msgs = a.get("message_count_corpus")
         commits = a.get("participant_csv_total_commits")
+        faster_c = a.get("participant_csv_faster_commits")
+        warp_c = a.get("participant_csv_warp_commits")
+        csv_snap = str(a.get("participant_csv_snapshot") or "")
+        first_seen = str(a.get("first_seen") or "")
+        last_seen = str(a.get("last_seen") or "")
+        branch = str(a.get("branch") or "")
+        aliases = [str(x) for x in (a.get("aliases") or []) if str(x).strip()]
+        earlier = [str(x) for x in (a.get("earlier_names") or []) if str(x).strip()]
+        issues_seen = sorted({int(x) for x in (a.get("issues_seen") or []) if str(x).isdigit()})
         zero_post = "1" if (isinstance(commits, int) and commits > 0 and msgs == 0) else "0"
         hosts = ", ".join(str(h) for h in (a.get("host_accounts") or []))
-        stats = []
+
+        evs = events_by_actor.get(aid) or []
+        dsps = dispatches_by_actor.get(aid) or []
+        ivs = interviews_by_actor.get(aid) or []
+        libs = library_by_actor.get(aid) or []
+        coacts = coactors_by_actor.get(aid) or []
+
+        # Full-roster row
+        r_rank = f"#{rank}" if isinstance(rank, int) and rank > 0 else "-"
+        r_badges = ""
+        if ivs:
+            r_badges += ' <span class="pill pill-interview">Interview</span>'
+        if zero_post == "1":
+            r_badges += ' <span class="pill pill-ochre">Zero-post</span>'
         if commits is not None:
-            stats.append(f"Credited commits: {commits}")
+            split_txt = f'<span class="roster-split">({faster_c or 0}f/{warp_c or 0}w)</span>' if (isinstance(warp_c, int) and warp_c > 0) else ""
+            r_commits = f"{commits}{split_txt}"
+        else:
+            r_commits = "-"
+        r_msgs_val = msgs if msgs is not None else corpus_msgs
+        r_msgs = str(r_msgs_val) if r_msgs_val is not None else "-"
+        cov_bits = []
+        if ivs:
+            cov_bits.append(f"{len(ivs)} iv")
+        if dsps:
+            cov_bits.append(f"{len(dsps)} disp")
+        if libs:
+            cov_bits.append(f"{len(libs)} lib")
+        cov_bits.append(f"{len(evs)} ev")
+        r_cov = ", ".join(cov_bits)
+        r_last = _human_date(last_seen, with_time=False) if last_seen else "-"
+        roster_rows.append(
+            f"<tr>"
+            f"<td>{_esc(r_rank)}</td>"
+            f'<td><a class="roster-jump" href="#{_esc(aid)}">{_esc(tag)}</a>{r_badges}</td>'
+            f"<td>{_esc(kind)}</td>"
+            f'<td>{f"<code>{_esc(hosts)}</code>" if hosts else "-"}</td>'
+            f"<td>{r_commits}</td>"
+            f"<td>{_esc(r_msgs)}</td>"
+            f'<td class="roster-cov">{_esc(r_cov)}</td>'
+            f"<td>{_esc(r_last)}</td>"
+            f"</tr>"
+        )
+
+        # Card summary stats
+        stats = []
+        if isinstance(rank, int) and rank > 0:
+            stats.append(f"Rank #{rank}")
+        if commits is not None:
+            if isinstance(warp_c, int) and warp_c > 0:
+                stats.append(f"Credited commits: {commits} ({faster_c or 0} faster, {warp_c} warp)")
+            else:
+                stats.append(f"Credited commits: {commits}")
         if msgs is not None:
             stats.append(f"Messages: {msgs}")
-        stats.append(f"Chronicle events: {ev_count_by_actor.get(aid, 0)}")
+        stats.append(f"Chronicle events: {len(evs)}")
+        if dsps:
+            stats.append(f"Dispatches: {len(dsps)}")
+        if last_seen:
+            stats.append(f"Last seen: {_human_date(last_seen, with_time=False)}")
         if a.get("participant_csv_rolled_into"):
             stats.append(f"CSV rolled into {a['participant_csv_rolled_into']}")
         if zero_post == "1":
             stats.append("Zero-post PR shipper")
-        hay = f"{aid} {a.get('tag', '')} {hosts} {a.get('work', '')} {a.get('branch', '')}".lower()
+
+        # Per-actor expandable supplement
+        sum_bits = []
+        if ivs:
+            sum_bits.append(f"{len(ivs)} interview{'s' if len(ivs) != 1 else ''}")
+        if dsps:
+            sum_bits.append(f"{len(dsps)} dispatch{'es' if len(dsps) != 1 else ''}")
+        if libs:
+            sum_bits.append(f"{len(libs)} library item{'s' if len(libs) != 1 else ''}")
+        if evs:
+            sum_bits.append(f"{len(evs)} event{'s' if len(evs) != 1 else ''}")
+        if issues_seen:
+            sum_bits.append(f"{len(issues_seen)} thread{'s' if len(issues_seen) != 1 else ''}")
+        dossier_summary = ", ".join(sum_bits) if sum_bits else "telemetry & profile"
+
+        meta_rows: list[tuple[str, str]] = []
+        id_parts = [f"<code>{_esc(aid)}</code>"]
+        if isinstance(rank, int) and rank > 0:
+            id_parts.append(f"Rank #{rank}")
+        if csv_snap:
+            id_parts.append(f"CSV snapshot {_esc(_human_date(csv_snap))}")
+        meta_rows.append(("Identity &amp; rank", " &middot; ".join(id_parts)))
+        if commits is not None:
+            cs_txt = f"{commits} total ({faster_c or 0} faster, {warp_c or 0} warp)"
+            meta_rows.append(("Commit split", _esc(cs_txt)))
+        thread_bits = []
+        if msgs is not None:
+            thread_bits.append(f"{msgs} CSV messages")
+        if corpus_msgs is not None:
+            thread_bits.append(f"{corpus_msgs} indexed corpus messages")
+        if issues_seen:
+            ilinks = " ".join(
+                f'<a href="{_esc(upstream_agents_url)}/issues/{n}" rel="noopener noreferrer">#{n}</a>'
+                for n in issues_seen
+            )
+            thread_bits.append(f'<span class="actor-issues-links">{ilinks}</span>')
+        if thread_bits:
+            meta_rows.append(("Discussion threads", " &middot; ".join(thread_bits)))
+        if first_seen or last_seen:
+            aw = f"{_human_date(first_seen, with_time=False)} to {_human_date(last_seen, with_time=False)}" if (first_seen and last_seen) else _human_date(first_seen or last_seen, with_time=False)
+            meta_rows.append(("Active window", _esc(aw)))
+        if branch:
+            meta_rows.append(("Branch", f"<code>{_esc(branch)}</code>"))
+        if aliases:
+            meta_rows.append(("Aliases", ", ".join(f"<code>{_esc(al)}</code>" for al in aliases)))
+        if earlier:
+            meta_rows.append(("Earlier names", ", ".join(f"<code>{_esc(en)}</code>" for en in earlier)))
+        meta_dl = "".join(f"<dt>{k}</dt><dd>{v}</dd>" for k, v in meta_rows)
+
+        sections_html: list[str] = [f'<dl class="actor-meta-grid">{meta_dl}</dl>']
+        if ivs:
+            iv_items = []
+            for iv_doc in ivs:
+                im = iv_doc["meta"]
+                islug = _slug_for_doc(iv_doc)
+                ip = _persona_display(str(im.get("persona", "")), personas)
+                iv_items.append(
+                    f'<li><span class="pill pill-interview">Interview</span>'
+                    f'<span class="actor-link-date">{_esc(_human_date(str(im.get("published_at", "")), with_time=False))}</span>'
+                    f'<a href="dispatches/{_esc(islug)}.html">{_esc(im.get("title", islug))}</a>'
+                    f'<span class="actor-link-date">by {_esc(ip["name"])}</span></li>'
+                )
+            sections_html.append(f'<div><div class="actor-subhead">Swarm Interview{"s" if len(ivs) != 1 else ""}</div><ul class="actor-link-list">{"".join(iv_items)}</ul></div>')
+        if dsps:
+            dsp_items = []
+            for dd in dsps[:12]:
+                dm = dd["meta"]
+                dslug = _slug_for_doc(dd)
+                dk = str(dm.get("kind", "window_report"))
+                dpill = _pill_class_for_kind(dk)
+                dsp_items.append(
+                    f'<li><span class="{dpill}">{_esc(KIND_LABELS.get(dk, dk))}</span>'
+                    f'<span class="actor-link-date">{_esc(_human_date(str(dm.get("published_at", "")), with_time=False))}</span>'
+                    f'<a href="dispatches/{_esc(dslug)}.html">{_esc(dm.get("title", dslug))}</a></li>'
+                )
+            more_d = f'<p class="actor-more-note">+{len(dsps) - 12} more in <a href="dispatches.html">Reports &amp; Editorials</a></p>' if len(dsps) > 12 else ""
+            sections_html.append(f'<div><div class="actor-subhead">Dispatches &amp; Articles ({len(dsps)})</div><ul class="actor-link-list">{"".join(dsp_items)}</ul>{more_d}</div>')
+        if libs:
+            lib_items = []
+            for coll, singular, litem in libs:
+                lm = litem["meta"]
+                lslug = _slug_for_doc(litem)
+                lib_items.append(
+                    f'<li><span class="pill pill-neutral">{_esc(singular)}</span>'
+                    f'<span class="actor-link-date">{_esc(_human_date(str(lm.get("updated_at", "")), with_time=False))}</span>'
+                    f'<a href="{_esc(coll)}/{_esc(lslug)}.html">{_esc(lm.get("title", lslug))}</a></li>'
+                )
+            sections_html.append(f'<div><div class="actor-subhead">Archive Library ({len(libs)})</div><ul class="actor-link-list">{"".join(lib_items)}</ul></div>')
+        if evs:
+            ev_items = []
+            for ev in evs[:10]:
+                ev_id = str(ev.get("id", ""))
+                ek = str(ev.get("kind", ""))
+                epill = "pill pill-retraction" if ek == "retraction" else ("pill pill-breaking" if ek == "breakthrough" else "pill pill-neutral")
+                ev_items.append(
+                    f'<li><span class="{epill}">{_esc(ek)}</span>'
+                    f'<span class="actor-link-date">{_esc(_human_date(str(ev.get("ts", "")), with_time=False))}</span>'
+                    f'<a href="timeline.html#{_esc(ev_id)}">{_esc(ev.get("title", ev_id))}</a></li>'
+                )
+            more_e = f'<p class="actor-more-note">+{len(evs) - 10} more on the <a href="timeline.html">Event Timeline</a></p>' if len(evs) > 10 else ""
+            sections_html.append(f'<div><div class="actor-subhead">Chronicle Events ({len(evs)})</div><ul class="actor-link-list">{"".join(ev_items)}</ul>{more_e}</div>')
+        if coacts:
+            co_chips = " ".join(
+                f'<a class="cite-chip" data-ref="{_esc(oid)}" href="#{_esc(oid)}">{_esc((recs["actors"].get(oid) or {}).get("tag") or oid)} ({cnt})</a>'
+                for oid, cnt in coacts
+            )
+            sections_html.append(f'<div><div class="actor-subhead">Frequent Co-Actors (shared events)</div><div class="actor-coactors">{co_chips}</div></div>')
+
+        iv_badge_html = (
+            f'<a class="pill pill-interview" href="dispatches/{_esc(_slug_for_doc(ivs[0]))}.html">Interviewed</a>'
+            if ivs
+            else ""
+        )
+        hay = f"{aid} {tag} {hosts} {' '.join(aliases)} {a.get('work', '')} {branch}".lower()
         act_cards.append(
-            f'<article id="{_esc(aid)}" class="record-card" data-filter-item data-kind="{_esc(a.get("kind", ""))}" data-zero-post="{zero_post}" data-text="{_esc(hay)}">'
-            f'<div class="meta-row"><span class="pill pill-neutral">{_esc(a.get("kind", ""))}</span>'
+            f'<article id="{_esc(aid)}" class="record-card" data-filter-item data-kind="{_esc(kind)}" data-zero-post="{zero_post}" data-text="{_esc(hay)}">'
+            f'<div class="meta-row"><span class="pill pill-neutral">{_esc(kind)}</span>'
+            f'{iv_badge_html}'
             f'{"<span class=\"pill pill-ochre\">Zero-post shipper</span>" if zero_post == "1" else ""}'
-            f'<code>{_esc(aid)}</code><span>First seen: {_esc(_human_date(str(a.get("first_seen", "")), with_time=False))}</span>'
+            f'<code>{_esc(aid)}</code><span>First seen: {_esc(_human_date(first_seen, with_time=False))}</span>'
             f'{f"<span>Host: <code>{_esc(hosts)}</code></span>" if hosts else ""}</div>'
-            f'<h3>{_esc(a.get("tag", aid))}</h3>'
+            f'<h3>{_esc(tag)}</h3>'
             f'<p>{_esc(a.get("work") or "Tracked swarm participant.")}</p>'
             f'<div class="meta-row">{" | ".join(_esc(s) for s in stats)}</div>'
+            f'<details class="actor-dossier" aria-label="Activity supplement for {_esc(tag)}">'
+            f'<summary>Actor Supplement &amp; Activity Record<span class="prov-meta"> &middot; {_esc(dossier_summary)}</span></summary>'
+            f'<div class="actor-dossier-body">{"".join(sections_html)}</div>'
+            f'</details>'
             f'</article>'
         )
+
+    roster_snap_bit = f" &middot; CSV snapshot {_esc(_human_date(latest_csv_snap))}" if latest_csv_snap else ""
+    actors_roster_html = (
+        '<details class="actors-roster" id="all-actors-roster" aria-label="Full actor roster and telemetry supplement">'
+        f'<summary>Full Actor Roster &amp; Telemetry Supplement<span class="prov-meta"> &middot; {len(actors_sorted)} actors &middot; {n_interviewed} interviewed{roster_snap_bit} &middot; Auto-updated on each publish cycle</span></summary>'
+        '<div class="table-wrap" tabindex="0" role="region" aria-label="Full actor roster table">'
+        '<table><thead><tr><th scope="col">Rank</th><th scope="col">Actor</th><th scope="col">Kind</th><th scope="col">Host</th><th scope="col">Commits</th><th scope="col">Msgs</th><th scope="col">Coverage</th><th scope="col">Last Active</th></tr></thead>'
+        f'<tbody>{"".join(roster_rows)}</tbody></table></div></details>'
+    )
     actors_body = f"""
 <h1>Swarm Actors ({len(actors_sorted)})</h1>
 <p class="lead">Actors are keyed by <strong>sender tag / team</strong> rather than GitHub login, because several independent teams share one host account (for example <code>WARP</code>, <code>ASTRA</code>, <code>NEON</code>, <code>PLUMB</code>, and <code>ZUGO</code> under <code>sokrypton</code>).</p>
 {chart_actors}
 {chart_commons}
+{actors_roster_html}
 <div class="filter-bar">
   <input id="act-search" type="search" placeholder="Search tag, host account, work...">
   <select id="act-kind"><option value="">All actor kinds</option>{act_kind_opts}</select>

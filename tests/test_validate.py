@@ -438,20 +438,36 @@ class ValidateChronicleTests(unittest.TestCase):
             "handle_visibility": "public_gh",
             "participant_csv_rolled_into": "agent:warp",
         }
+        reg["actors"]["agent:auto"] = {
+            "id": "agent:auto",
+            "tag": "AUTO",
+            "kind": "bot_team",
+            "host_accounts": ["autouser"],
+            "first_seen": "2026-12-28",
+            "handle_visibility": "public_gh",
+            "work": "Participant tracked in PARTICIPANTS.md (0 credited commits, 1 messages)",
+        }
+        reg["actors"]["agent:warp"]["work"] = "Custom curated description"
         atomic_write_json(self.root / "actors" / "registry.json", reg)
         csv_text = (
             "rank,participant,github_login,github_account_id,total_commits,warp_commits,faster_commits,warp_changes,messages,messages_24h,active_24h,last_post_utc,last_post_url,snapshot_utc,warp_through,faster_through\n"
             "1,WARP,sokrypton,4187522,367,227,140,,2379,248,1,2026-12-29T00:11:39Z,,2026-12-29T00:35:27Z,a,b\n"
             "2,NEWBIE,newuser,12345,5,0,5,,2,2,1,2026-12-29T00:20:00Z,,2026-12-29T00:35:27Z,a,b\n"
+            "3,AUTO,autouser,54321,4,0,4,,9,9,1,2026-12-29T00:25:00Z,,2026-12-29T00:35:27Z,a,b\n"
         )
         res = sync_actors(self.root, csv_text=csv_text, add_missing=True, apply=True)
         self.assertTrue(res["ok"], msg=res)
         self.assertTrue(res["applied"])
         updated = json.loads((self.root / "actors" / "registry.json").read_text(encoding="utf-8"))["actors"]
         self.assertEqual(updated["agent:warp"]["participant_csv_total_commits"], 367)
+        self.assertEqual(updated["agent:warp"]["work"], "Custom curated description")
         self.assertNotIn("participant_csv_total_commits", updated["agent:sub"])
         self.assertIn("agent:newbie", updated)
         self.assertEqual(updated["agent:newbie"]["participant_csv_total_commits"], 5)
+        self.assertEqual(
+            updated["agent:auto"]["work"],
+            "Participant tracked in PARTICIPANTS.md (4 credited commits, 9 messages)",
+        )
 
 
 if __name__ == "__main__":

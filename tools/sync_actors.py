@@ -16,6 +16,7 @@ from typing import Any
 from chron_common import CHRON_ROOT, atomic_write_json, load_jsonl, loads_strict_json, parse_routing_header
 
 REPO = "sokrypton/colabfold-agents"
+_AUTO_WORK_RE = re.compile(r"^Participant tracked in PARTICIPANTS\.md \(\d+ credited commits?, \d+ messages?\)$")
 
 
 def _slugify(name: str) -> str:
@@ -162,6 +163,10 @@ def sync_actors(
             a["participant_csv_snapshot"] = str(row.get("snapshot_utc") or "")
             if gid and a.get("github_account_id") is None:
                 a["github_account_id"] = int(gid) if gid.isdigit() else gid
+            if _AUTO_WORK_RE.match(str(a.get("work") or "")):
+                tot = _int_or_zero(row.get("total_commits"))
+                msgs = _int_or_zero(row.get("messages"))
+                a["work"] = f"Participant tracked in PARTICIPANTS.md ({tot} credited commits, {msgs} messages)"
             updated_csv.append(matched_aid)
         elif add_missing:
             aid = f"agent:{_slugify(pname)}"

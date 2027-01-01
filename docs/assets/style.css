@@ -1186,6 +1186,8 @@ p {
 .pill-editorial { background: var(--accent-soft); color: var(--accent); }
 .pill-column { background: var(--ochre-soft); color: var(--ochre); }
 .pill-interview { background: var(--actor-soft); color: var(--actor-ink); }
+a.pill { text-decoration: none; }
+a.pill:hover { opacity: 0.88; }
 .pill-ochre { background: var(--ochre-soft); color: var(--ochre); }
 .pill-neutral { background: var(--surface-strong); color: var(--muted); }
 
@@ -2143,6 +2145,197 @@ th.num, td.num {
   border-radius: 8px;
   outline: 2px solid var(--accent);
   outline-offset: 2px;
+}
+
+.record-card.actor-targeted,
+.record-card[id^="agent:"]:target {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 3.5px solid var(--actor-ink);
+  border-radius: 8px;
+  padding: 0.95rem 1.05rem;
+  margin: 0.3rem 0;
+  outline: none;
+  box-shadow: 0 0 0 2px var(--actor-soft);
+}
+
+.actors-roster {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--link);
+  border-radius: 8px;
+  padding: 0.72rem 1rem;
+  margin: 1.15rem 0 1.25rem;
+}
+
+.actors-roster summary {
+  cursor: pointer;
+  font-family: var(--font-sans);
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--ink-strong);
+  list-style-position: inside;
+  user-select: none;
+}
+
+.actors-roster[open] summary {
+  padding-bottom: 0.48rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.actors-roster .prov-meta,
+.actor-dossier .prov-meta {
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.actors-roster .table-wrap {
+  max-height: 460px;
+  overflow: auto;
+  margin: 0.65rem 0 0;
+}
+
+.actors-roster table {
+  font-size: 0.81rem;
+  white-space: nowrap;
+}
+
+.actors-roster td.roster-cov {
+  white-space: normal;
+  min-width: 8.5rem;
+}
+
+.roster-jump {
+  font-weight: 700;
+  text-decoration: none;
+  color: var(--actor-ink);
+}
+
+.roster-jump:hover { text-decoration: underline; }
+
+.roster-split {
+  color: var(--muted);
+  font-size: 0.74rem;
+  margin-left: 0.25rem;
+}
+
+.actor-dossier {
+  margin-top: 0.7rem;
+  padding: 0.52rem 0.78rem;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: 0.86rem;
+}
+
+.actor-dossier summary {
+  cursor: pointer;
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--actor-ink);
+  list-style-position: inside;
+  user-select: none;
+}
+
+.actor-dossier[open] summary {
+  margin-bottom: 0.6rem;
+  padding-bottom: 0.42rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.actor-dossier-body {
+  display: grid;
+  gap: 0.72rem;
+}
+
+.actor-meta-grid {
+  display: grid;
+  grid-template-columns: minmax(120px, 155px) minmax(0, 1fr);
+  gap: 0.28rem 0.85rem;
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 0.81rem;
+  line-height: 1.45;
+}
+
+.actor-meta-grid dt {
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.actor-meta-grid dd {
+  margin: 0;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.actor-subhead {
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 0 0 0.3rem;
+}
+
+.actor-link-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.28rem;
+  font-size: 0.85rem;
+  line-height: 1.4;
+}
+
+.actor-link-list li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 0.45rem;
+}
+
+.actor-link-date {
+  font-family: var(--font-sans);
+  font-size: 0.74rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.actor-link-list a {
+  text-decoration: none;
+  color: var(--link);
+  font-family: var(--font-serif);
+}
+
+.actor-link-list a:hover { text-decoration: underline; }
+
+.actor-more-note {
+  font-family: var(--font-sans);
+  font-size: 0.76rem;
+  color: var(--muted);
+  margin: 0.28rem 0 0;
+}
+
+.actor-coactors {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 0.38rem;
+}
+
+.actor-issues-links {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.32rem;
+  margin-left: 0.3rem;
+}
+
+@media (max-width: 680px) {
+  .actor-meta-grid { grid-template-columns: 1fr; gap: 0.1rem 0; }
+  .actor-meta-grid dd { margin-bottom: 0.28rem; }
 }
 
 .record-card h3, .tl-item h3 { font-size: 1.04rem; margin: 0.2rem 0 0.3rem; }

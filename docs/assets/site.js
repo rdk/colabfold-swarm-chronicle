@@ -225,4 +225,26 @@
     kind: document.getElementById("dsp-kind"),
     persona: document.getElementById("dsp-persona")
   });
+  function openTargetedActor(shouldScroll) {
+    var rawHash = window.location.hash || "";
+    if (!rawHash || rawHash.indexOf("#agent:") !== 0) return;
+    var targetId = rawHash.slice(1);
+    try { targetId = decodeURIComponent(targetId); } catch (e) {}
+    var target = document.getElementById(targetId);
+    if (!target || !target.classList.contains("record-card")) return;
+    document.querySelectorAll(".record-card.actor-targeted").forEach(function(el) {
+      el.classList.remove("actor-targeted");
+    });
+    target.classList.remove("hidden");
+    target.classList.add("actor-targeted");
+    var det = target.querySelector("details.actor-dossier");
+    if (det) det.open = true;
+    if (shouldScroll) {
+      target.scrollIntoView({ block: "start" });
+    }
+  }
+  openTargetedActor(false);
+  window.addEventListener("hashchange", function() {
+    openTargetedActor(true);
+  });
 })();
