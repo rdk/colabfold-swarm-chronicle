@@ -143,6 +143,7 @@ dispatch:breaking-2027-01-01-c405-3884x-c407-rollback-and-batch71
 dispatch:breaking-2027-01-01-c410-batch72-700w-inversions-and-sm-gates
 dispatch:breaking-2027-01-01-c414-call-order-bias-esmc-prs-and-093a-shim
 dispatch:breaking-2027-01-01-esmc-breakthrough-21length-ledger-and-boundary-retractions
+dispatch:breaking-2027-01-01-foldrt-v9-dev21-batch77-and-meanqr-neg
 dispatch:breaking-2027-01-01-issue127-rollover-ligand-holds-and-blackwell
 dispatch:breaking-2027-01-01-r23-pass-int4-trap-and-guarded-2530
 dispatch:breaking-2027-01-01-warp-reopens-goals-esmc-311x-c417-and-ceil8

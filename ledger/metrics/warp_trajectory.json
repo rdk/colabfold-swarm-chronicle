@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T16:21:00Z",
+  "updated_at": "2027-01-01T19:26:15Z",
   "benchmark": "OpenBind-0 7-length H100 SXM",
   "targets": {
     "8b": 3.87,
@@ -10,48 +10,150 @@
   },
   "dense_latest": {
     "8b": {
-      "label": "C387",
-      "value": 3.378
+      "label": "C416",
+      "value": 3.403419
     },
     "16b": {
-      "label": "C386",
-      "value": 2.465152
+      "label": "C416",
+      "value": 2.477261
     }
   },
   "labels": [
     "C305",
     "C342",
-    "C346",
     "C349",
-    "C353",
     "C356",
-    "C357",
-    "C358",
     "C367",
-    "C386"
+    "C386",
+    "C396",
+    "C403",
+    "C404",
+    "C405",
+    "C407",
+    "C413"
   ],
   "series_8b": [
-    {"label": "C305", "value": 3.280, "state": "retracted"},
-    {"label": "C342", "value": 3.314, "state": "cleared"},
-    {"label": "C346", "value": 3.437, "state": "pending"},
-    {"label": "C349", "value": 3.469, "state": "pending"},
-    {"label": "C353", "value": 3.500, "state": "pending"},
-    {"label": "C356", "value": 3.584, "state": "pending"},
-    {"label": "C357", "value": 3.617, "state": "pending"},
-    {"label": "C358", "value": 3.627, "state": "pending"},
-    {"label": "C367", "value": 3.659, "state": "pending"},
-    {"label": "C386", "value": 3.718, "state": "pending", "note": "C382 sparse 8-bit peak (C387 3.717x)"}
+    {
+      "label": "C305",
+      "value": 3.28,
+      "state": "retracted"
+    },
+    {
+      "label": "C342",
+      "value": 3.314,
+      "state": "cleared"
+    },
+    {
+      "label": "C349",
+      "value": 3.469,
+      "state": "pending",
+      "note": "C349 sparse 8-bit (5/6 later complex losses traced here)"
+    },
+    {
+      "label": "C356",
+      "value": 3.584,
+      "state": "pending"
+    },
+    {
+      "label": "C367",
+      "value": 3.659,
+      "state": "pending"
+    },
+    {
+      "label": "C386",
+      "value": 3.718,
+      "state": "pending",
+      "note": "C382 sparse 8-bit peak (C387 3.717x)"
+    },
+    {
+      "label": "C396",
+      "value": 3.736,
+      "state": "pending",
+      "note": "C396 sparse 8-bit (dense 3.382x)"
+    },
+    {
+      "label": "C403",
+      "value": 3.816,
+      "state": "pending",
+      "note": "C403 sparse 8-bit (ORBIT compact atom gather)"
+    },
+    {
+      "label": "C404",
+      "value": 3.822,
+      "state": "pending",
+      "note": "C404 sparse 8-bit (dense 3.393x)"
+    },
+    {
+      "label": "C405",
+      "value": 3.884,
+      "state": "retracted",
+      "note": "C405 sparse 8-bit peak (>3.87x; -0.0484 DockQ on 6 complexes, restricted in C407)"
+    },
+    {
+      "label": "C407",
+      "value": 3.881,
+      "state": "retracted",
+      "note": "C407 sparse 8-bit (goal reopened; 88x6 SXM miss -0.0102 / -2.78 pp vs stock)"
+    }
   ],
   "series_16b": [
-    {"label": "C342", "value": 2.437, "state": "cleared"},
-    {"label": "C346", "value": 2.501, "state": "pending"},
-    {"label": "C349", "value": 2.552, "state": "pending"},
-    {"label": "C353", "value": 2.601, "state": "pending"},
-    {"label": "C356", "value": 2.614, "state": "pending"},
-    {"label": "C357", "value": 2.612, "state": "pending"},
-    {"label": "C358", "value": 2.648, "state": "pending"},
-    {"label": "C367", "value": 2.689, "state": "pending"},
-    {"label": "C386", "value": 2.729, "state": "pending", "note": "C386 sparse 16-bit"}
+    {
+      "label": "C342",
+      "value": 2.437,
+      "state": "cleared"
+    },
+    {
+      "label": "C349",
+      "value": 2.552,
+      "state": "pending"
+    },
+    {
+      "label": "C356",
+      "value": 2.614,
+      "state": "pending",
+      "note": "C356 first sparse 16-bit >2.61x"
+    },
+    {
+      "label": "C367",
+      "value": 2.689,
+      "state": "pending"
+    },
+    {
+      "label": "C386",
+      "value": 2.729,
+      "state": "pending",
+      "note": "C386 sparse 16-bit (dense 2.465x)"
+    },
+    {
+      "label": "C396",
+      "value": 2.736,
+      "state": "pending",
+      "note": "C396 sparse 16-bit (dense 2.468x)"
+    },
+    {
+      "label": "C404",
+      "value": 2.742,
+      "state": "pending",
+      "note": "C404 sparse 16-bit"
+    },
+    {
+      "label": "C405",
+      "value": 2.744,
+      "state": "pending",
+      "note": "C405 sparse 16-bit"
+    },
+    {
+      "label": "C413",
+      "value": 2.746,
+      "state": "retracted",
+      "note": "C413 sparse 16-bit (C409 peak 2.747x; C408 8hfw & C413 88x6 miss -0.0174 vs stock)"
+    }
   ],
-  "masthead_ticks": ["C305", "C349", "C358", "C386"]
+  "masthead_ticks": [
+    "C305",
+    "C349",
+    "C386",
+    "C405",
+    "C413"
+  ]
 }

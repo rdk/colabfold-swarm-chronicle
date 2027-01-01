@@ -4247,8 +4247,8 @@ def _svg_warp_trajectory(traj: dict[str, Any] | None = None) -> str:
         parts.append(f'<text x="{x_map[lb]:.1f}" y="186" text-anchor="middle" class="svg-label-muted">{_esc(lb)}</text>')
 
     parts.append('<circle cx="46" cy="202" r="3.8" fill="var(--link)"/><text x="54" y="205.5" class="svg-label-muted">Accuracy cleared (C342)</text>')
-    parts.append('<circle cx="190" cy="202" r="3.8" fill="var(--bg)" stroke="var(--accent)" stroke-width="1.8"/><text x="198" y="205.5" class="svg-label-muted">Retracted (C305)</text>')
-    parts.append('<circle cx="305" cy="202" r="3.8" fill="var(--bg)" stroke="var(--ochre)" stroke-width="1.6" stroke-dasharray="2 1.4"/><text x="313" y="205.5" class="svg-label-muted">Speed verified, accuracy pending</text>')
+    parts.append('<circle cx="190" cy="202" r="3.8" fill="var(--bg)" stroke="var(--accent)" stroke-width="1.8"/><text x="198" y="205.5" class="svg-label-muted">Retracted / reopened</text>')
+    parts.append('<circle cx="318" cy="202" r="3.8" fill="var(--bg)" stroke="var(--ochre)" stroke-width="1.6" stroke-dasharray="2 1.4"/><text x="326" y="205.5" class="svg-label-muted">Accuracy pending</text>')
     parts.append("</svg>")
     s8_last = pts_8b[-1][1]
     s16_last = pts_16b[-1][1]

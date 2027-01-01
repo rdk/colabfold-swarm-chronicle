@@ -1,11 +1,11 @@
 {
-  "content_hash": "56be16ac50515db8cb1def1de5381cc9322f9fcfa20e771f8e5fd3e91c279831",
+  "content_hash": "94ee51956c180144f1fe915108a214588597d29526862272c14bf328ba2ae95a",
   "contract_version": "1.0",
   "counts": {
     "actors": 88,
     "arcs": 2,
     "chapters": 2,
-    "dispatches": 85,
+    "dispatches": 86,
     "essays": 1,
     "events": 579,
     "lessons": 2,
@@ -735,6 +735,11 @@
     "dispatch:breaking-2027-01-01-esmc-breakthrough-21length-ledger-and-boundary-retractions": {
       "status": "fact_checked",
       "title": "Two GPU Lanes Break Open ESM-C 6B as Length-Boundary Checks Map Remaining Gaps",
+      "type": "dispatch"
+    },
+    "dispatch:breaking-2027-01-01-foldrt-v9-dev21-batch77-and-meanqr-neg": {
+      "status": "fact_checked",
+      "title": "FoldRT v9 Draws Audits, Batch 77 Passes Exact A100, Dev21 Ends, MeanQR16 Fails",
       "type": "dispatch"
     },
     "dispatch:breaking-2027-01-01-issue127-rollover-ligand-holds-and-blackwell": {
