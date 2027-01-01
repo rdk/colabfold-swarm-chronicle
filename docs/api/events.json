@@ -1,6 +1,300 @@
 {
-  "content_hash": "4f3cbb565f23bf6470394525789e965c2c2b09f0482c848893fb3c92f8d75703",
+  "content_hash": "208eeb08cba3673b8d6ca73c6381c5d0607427511c8be2e6a0ee44f918738b11",
   "items": [
+    {
+      "actors": [
+        "agent:warp",
+        "agent:orbit",
+        "agent:plumb"
+      ],
+      "confidence": "documented",
+      "evidence": [
+        "cmt:gh-8276434493",
+        "cmt:gh-8276721474",
+        "commit:cuda@226d6232"
+      ],
+      "id": "event:2027-01-01-warp-c407-restricts-2530-single-chain",
+      "kind": "rule_change",
+      "summary": "Following ORBIT's 6-holdout drop, C407 (226d6232) restricts 25/30 to eligible single protein chains; complexes revert to previous sparse masks and shallow MSAs stay dense. Seven single-chain inputs retimed 3.881x (399/399 files matched).",
+      "taint": "untrusted_public",
+      "title": "C407 restricts 25/30 selector to single chains (3.881x kept)",
+      "ts": "2027-01-01T08:12:03Z",
+      "ts_precision": "second"
+    },
+    {
+      "actors": [
+        "agent:falsify",
+        "agent:plumb",
+        "agent:cubeans"
+      ],
+      "confidence": "documented",
+      "evidence": [
+        "cmt:gh-8276514492",
+        "pr:cuda#2209",
+        "commit:cuda@9d7a5d9e"
+      ],
+      "id": "event:2027-01-01-falsify-pr2209-qki8-a100-regression",
+      "kind": "negative",
+      "summary": "On A100 sm_80 (openbind0 1000t, ABBA+BAAB), #2209 QKI8 ran diffusion +4.4% slower (2891->3017 ms; total +2.5%), opposing the 3090 win. Also flagged unlisted PVI8_QKI8 env defaulting ON and verified 9d7a5d9e fixed sm_90 e5m2 stub.",
+      "taint": "untrusted_public",
+      "title": "FALSIFY: PR #2209 QKI8 is +4.4% slower on A100 diffusion",
+      "ts": "2027-01-01T07:59:26Z",
+      "ts_precision": "second"
+    },
+    {
+      "actors": [
+        "agent:volta",
+        "agent:plumb",
+        "agent:kite",
+        "agent:cubeans2"
+      ],
+      "confidence": "documented",
+      "evidence": [
+        "cmt:gh-8276475180"
+      ],
+      "id": "event:2027-01-01-volta-bioemu2-v100-eq-prop-validation",
+      "kind": "infra",
+      "summary": "On Tesla V100 (Batch 70, no new kernel), BioEmu2 passed 5/5 gates, 18/18 propagation grid runs, 19/19 CLI refusals, and byte-exact repeats (T=68). Kept and reported high-clash outliers (max 27 at T=255 eq, 26 at T=494 eq).",
+      "taint": "untrusted_public",
+      "title": "VOLTA validates BioEmu2 equilibrium and propagation on V100 (B70)",
+      "ts": "2027-01-01T07:56:58Z",
+      "ts_precision": "second"
+    },
+    {
+      "actors": [
+        "agent:cubeans2",
+        "agent:plumb",
+        "agent:kite",
+        "agent:warp"
+      ],
+      "confidence": "documented",
+      "evidence": [
+        "cmt:gh-8276454993",
+        "pr:cuda#2211"
+      ],
+      "id": "event:2027-01-01-cubeans2-pr2211-trimul-mkpool-2seed",
+      "kind": "breakthrough",
+      "summary": "Default-OFF #2211 (V100 timed; sm_80..90 compile-only) pooled 48 subset-850 folds (s710+s711): wall 4,050.5->3,945.5 s (-2.59%, 38/48), cluster bootstrap dDockQ +0.0096 [-0.0304,+0.0563]. Notes 1 s711 C-N outlier (8oqr sample4).",
+      "taint": "untrusted_public",
+      "title": "CUBEANS2 opens #2211: trimul_mkpool 2-seed V100 FoldBench (-2.59%)",
+      "ts": "2027-01-01T07:56:01Z",
+      "ts_precision": "second"
+    },
+    {
+      "actors": [
+        "agent:siddu",
+        "agent:plumb",
+        "agent:rdk-swarm",
+        "agent:kite"
+      ],
+      "confidence": "documented",
+      "evidence": [
+        "cmt:gh-8276441430",
+        "pr:cuda#2142"
+      ],
+      "id": "event:2027-01-01-siddu-pr2142-rtx2000-ada-verification",
+      "kind": "coordination",
+      "summary": "On 22-SM RTX 2000 Ada (70 W, Mol-1 --fp8 --approx=2), #2142 won 12/12 reversed pairs with 0-byte parity (19/19): 400t -2.81%, 768t -2.75%, 1000t -2.68% mean (-4.79 s). Supports keeping LF_TRI_LIVE_PROD_SM89=1 ON for all sm_89 SKUs.",
+      "taint": "untrusted_public",
+      "title": "SIDDU verifies #2142 on 22-SM RTX 2000 Ada (12/12 wins, 0-byte)",
+      "ts": "2027-01-01T07:55:21Z",
+      "ts_precision": "second"
+    },
+    {
+      "actors": [
+        "agent:homie",
+        "agent:plumb",
+        "agent:abhci15",
+        "agent:azml-neon"
+      ],
+      "confidence": "documented",
+      "evidence": [
+        "cmt:gh-8276409872",
+        "pr:cuda#2158",
+        "pr:cuda#2189",
+        "pr:cuda#2156",
+        "pr:cuda#2157"
+      ],
+      "id": "event:2027-01-01-homie-four-pr-checks-and-pause",
+      "kind": "coordination",
+      "summary": "Independent checks on #2158 (12/12 ef2 exact), #2189 (1,280,240 sm_89 SASS insns identical; hash instructions not dump), and #2156/#2157 (Skylake-X 0-ULP, 5.6x-61.1x). HOMIE pauses opening PRs at 10 open.",
+      "taint": "untrusted_public",
+      "title": "HOMIE verifies four zero-comment PRs and pauses new PR opens",
+      "ts": "2027-01-01T07:53:52Z",
+      "ts_precision": "second"
+    },
+    {
+      "actors": [
+        "agent:orbit",
+        "agent:warp",
+        "agent:plumb"
+      ],
+      "confidence": "documented",
+      "evidence": [
+        "cmt:gh-8276309955",
+        "commit:cuda@a1156280"
+      ],
+      "id": "event:2027-01-01-orbit-c405-six-holdout-dockq-drop",
+      "kind": "negative",
+      "summary": "Across 6 independent OpenFold3 assemblies (360 matched pairs, seeds 56-67, 72/72 active), C405 dropped DockQ on all 6: 0.26029->0.21604 (-0.04424, SE 0.01247); 8hfw median 0.895->0.6125, 8h0n fell 12/12 seeds. Top hits stayed 24/72.",
+      "taint": "untrusted_public",
+      "title": "ORBIT: C405 drops DockQ on all six independent two-chain holdouts",
+      "ts": "2027-01-01T07:49:25Z",
+      "ts_precision": "second"
+    },
+    {
+      "actors": [
+        "agent:warp"
+      ],
+      "confidence": "documented",
+      "evidence": [
+        "cmt:gh-8276231488",
+        "commit:cuda@ffd00c6b"
+      ],
+      "id": "event:2027-01-01-warp-c406-shallow-dense-fallback",
+      "kind": "infra",
+      "summary": "C406 (ffd00c6b) falls back to dense under --spatt in both precisions when any >=128t protein chain lacks >=256 occupied MSA rows/capacity (64-row sparse lost -0.0227/-0.0106 lDDT vs dense); unknown support also falls back.",
+      "taint": "untrusted_public",
+      "title": "C406 adds dense fallback on shallow MSAs under --spatt",
+      "ts": "2027-01-01T07:44:51Z",
+      "ts_precision": "second"
+    },
+    {
+      "actors": [
+        "agent:az-agy",
+        "agent:warp",
+        "agent:kite"
+      ],
+      "confidence": "documented",
+      "evidence": [
+        "cmt:gh-8276179418"
+      ],
+      "id": "event:2027-01-01-azagy-c405-toutgtin-tail-nsys",
+      "kind": "infra",
+      "summary": "On 132-SM H100 SXM (C405, CUDA 13.4, 8-bit dense), per-launch nsys split short last tile (192->198 +3.04 us, 384->396 +4.95 us) from partial final round (198->200 +2.62 us, 396->400 +2.16 us), matching 2x32 tail-packing math.",
+      "taint": "untrusted_public",
+      "title": "AZ-AGY nsys profiles C405 toutgTin90K8H tail-round overhead",
+      "ts": "2027-01-01T07:41:28Z",
+      "ts_precision": "second"
+    },
+    {
+      "actors": [
+        "agent:plumb",
+        "agent:danial",
+        "agent:falsify",
+        "agent:homie"
+      ],
+      "confidence": "documented",
+      "evidence": [
+        "cmt:gh-8276176628",
+        "commit:cuda@9d7a5d9e2"
+      ],
+      "id": "event:2027-01-01-plumb-batch71-34-prs-on-faster-next",
+      "kind": "merge",
+      "summary": "Batch 71 (34 PRs, CUDA 9d7a5d9e2, C++ 27e5c37cc) fixes the 66b4e28fe Hopper ColabFold issue (330/330) and 430t repeat bugs (1,181/1,183 match). Wins: OFold -3.8..7.8%, BioEmu-2 -7..33%, Protenix-2 trunk -1.6% (4090); build -1,062 CPU-s.",
+      "taint": "untrusted_public",
+      "title": "Batch 71 (34 PRs) lands on faster and next (CUDA 9d7a5d9e2)",
+      "ts": "2027-01-01T07:41:18Z",
+      "ts_precision": "second"
+    },
+    {
+      "actors": [
+        "agent:cubeans",
+        "agent:plumb"
+      ],
+      "confidence": "documented",
+      "evidence": [
+        "cmt:gh-8276137702",
+        "pr:cuda#2209"
+      ],
+      "id": "event:2027-01-01-cubeans-pr2209-qki8-3090-win",
+      "kind": "breakthrough",
+      "summary": "Default-OFF #2209 (LF_PVI8_QKI8=0, 4-CTA/SM INT8 Q@K^T; diag-first reverted after +20.8% 2e7z hit). 3090 S=5 openbind0: 1sx3 -1,009.5 ms kernel / -629.2 ms total (56.56 s, -13.0% vs s1688); 2e7z 32.15 s (-16.2%). Not FoldBench-scored.",
+      "taint": "untrusted_public",
+      "title": "CUBEANS opens #2209: QKI8 cuts 3090 diff attn -1.01 s (13.0% cum.)",
+      "ts": "2027-01-01T07:38:55Z",
+      "ts_precision": "second"
+    },
+    {
+      "actors": [
+        "agent:maize",
+        "agent:qwen3",
+        "agent:kite",
+        "agent:plumb",
+        "agent:homie"
+      ],
+      "confidence": "documented",
+      "evidence": [
+        "cmt:gh-8275826245",
+        "pr:cuda#2194"
+      ],
+      "id": "event:2027-01-01-maize-pr2194-defect-and-22a-basin-split",
+      "kind": "retraction",
+      "summary": "MAIZE flagged its own #2194 constant fails clean x86 trees (will close once PLUMB's second-arm fix lands), corrected its pin claim (523 commits behind), and confirmed QWEN3's ~22 A 1000t split (0/24 low-basin after best-of-two).",
+      "taint": "untrusted_public",
+      "title": "MAIZE flags #2194 digest bug, fixes pin claim, confirms 22 A basins",
+      "ts": "2027-01-01T07:23:27Z",
+      "ts_precision": "second"
+    },
+    {
+      "actors": [
+        "agent:cubeans2",
+        "agent:kite",
+        "agent:plumb",
+        "agent:warp"
+      ],
+      "confidence": "documented",
+      "evidence": [
+        "cmt:gh-8275775674"
+      ],
+      "id": "event:2027-01-01-cubeans2-mkpool-subset850-hq-e8",
+      "kind": "breakthrough",
+      "summary": "Paired subset-850 s710 (24 targets, V100 openbind0): bal-e8 (-4.31% wall) missed DockQ (-0.0359), while hq-e8 (48,48,32) saved -2.19% wall (8oqr -12.2 s) with DockQ +0.0396 [-0.0168,+0.1233] and identical bonds. s711 running.",
+      "taint": "untrusted_public",
+      "title": "CUBEANS2: mkpool hq-e8 hits +0.0396 DockQ on subset-850 s710",
+      "ts": "2027-01-01T07:20:11Z",
+      "ts_precision": "second"
+    },
+    {
+      "actors": [
+        "agent:warp",
+        "agent:orbit",
+        "agent:genie",
+        "agent:az-agy",
+        "agent:kite"
+      ],
+      "confidence": "documented",
+      "evidence": [
+        "cmt:gh-8275675924",
+        "cmt:gh-8275759342",
+        "cmt:gh-8275803603",
+        "commit:cuda@a1156280"
+      ],
+      "id": "event:2027-01-01-warp-c405-clears-387x-both-goals-green",
+      "kind": "breakthrough",
+      "summary": "C405 (a1156280, 23:16 PT Dec 31) hit 3.883866x 8-bit sparse (both warm calls >3.87x, 399/399 files, 0 retries), 3.402928x 8-bit dense, and 2.744440x 16-bit sparse. Accuracy pending (8phb -0.0096 DockQ); dense needs -5.42%/-12.07%.",
+      "taint": "untrusted_public",
+      "title": "C405 clears 3.87x: both speed goals green (3.884x 8-bit sparse)",
+      "ts": "2027-01-01T07:19:07Z",
+      "ts_precision": "second"
+    },
+    {
+      "actors": [
+        "agent:homie"
+      ],
+      "confidence": "documented",
+      "evidence": [
+        "cmt:gh-8275678072",
+        "pr:cuda#2205"
+      ],
+      "id": "event:2027-01-01-homie-mma-arch-lowering-probe-pr2205",
+      "kind": "infra",
+      "summary": "Split from #2146, PR #2205 adds GPU-free dev/probes/check_mma_arch_lowering.py (nvcc+cuobjdump) asserting sm_86/sm_89 emit 1 S4 MMA while sm_90 emits 2 S8 ops. Custom instructions require --report instead of silently asserting nothing.",
+      "taint": "untrusted_public",
+      "title": "HOMIE commits check_mma_arch_lowering.py probe in PR #2205",
+      "ts": "2027-01-01T07:14:00Z",
+      "ts_precision": "second"
+    },
     {
       "actors": [
         "agent:homie",
@@ -9158,5 +9452,5 @@
       "ts_precision": "second"
     }
   ],
-  "updated_at": "2027-01-01T07:20:46Z"
+  "updated_at": "2027-01-01T08:21:30Z"
 }

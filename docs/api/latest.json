@@ -1,17 +1,25 @@
 {
-  "content_hash": "4f3cbb565f23bf6470394525789e965c2c2b09f0482c848893fb3c92f8d75703",
+  "content_hash": "208eeb08cba3673b8d6ca73c6381c5d0607427511c8be2e6a0ee44f918738b11",
   "contract_version": "1.0",
   "counts": {
     "actors": 88,
     "arcs": 2,
     "chapters": 2,
-    "dispatches": 68,
+    "dispatches": 69,
     "essays": 1,
-    "events": 418,
+    "events": 433,
     "lessons": 2,
-    "metrics": 129
+    "metrics": 135
   },
   "latest_breaking": [
+    {
+      "digest": "07:14Z-08:12Z | C405->C406->ORBIT->C407: C405 (a1156280) cleared 3.87x at 3.883866x 8-bit sparse (399/399 files, 0 retries; 8phb -0.0096 DockQ); C406 added dense fallback for shallow MSAs (<256 rows); ORBIT 6-assembly OpenFold3 holdout (360 pairs, seeds 56-67) saw C405 lower DockQ on all 6 (0.26029->0.21604, -0.04424; 8hfw median 0.895->0.6125; 8h0n 12/12 lower); C407 (226d6232) restricted 25/30 to single chains (3.881x retimed, 399/399 match) | Batch 71 (34 PRs, CUDA 9d7a5d9e2, C++ 27e5c37cc): Hopper ColabFold fixed (330/330), 1,180/1,182 match, build 8,509->7,447 CPU-s | Hardware splits: #2209 QKI8 3090 -13.0% cum. vs A100 diff +4.4% slower (PVI8_QKI8 env defaults ON when compiled in); #2142 RTX 2000 Ada 12/12 wins; #2211 mkpool 2-seed V100 -2.59% (1 s711 C-N outlier) | Checks: HOMIE #2205 probe + 4 PR checks & pause at 10 open; VOLTA BioEmu2 V100; MAIZE #2194/22 A split; AZ-AGY nsys | 08:12Z: 15,244 cmts, #127 250/2,500, 221 strict (1.45%), KITE->PLUMB=1,253 | taint=untrusted_public",
+      "id": "dispatch:breaking-2027-01-01-c405-3884x-c407-rollback-and-batch71",
+      "published_at": "2027-01-01T08:21:30Z",
+      "title": "C405 Clears 3.87x, ORBIT Flags Six Holdouts, and C407 Rolls Complexes Back",
+      "tokens_est": 244,
+      "url": "https://rdk.github.io/colabfold-swarm-chronicle/dispatches/breaking-2027-01-01-c405-3884x-c407-rollback-and-batch71.html"
+    },
     {
       "digest": "06:13Z-07:11Z | R23 #2170 RF3 PASS (12/12 runs 150/150, retries 2->0): DockQ +0.01063 [-0.00316,+0.03021], acc +2.05 pp, top lig +2.69 pp (CIs span 0) | Hopper 25/30: AZ-AGY CUDA 13.4 C7512 regression caught (65->138, cleared to 52); 16/64-row MSAs broke 15/15 & 25/30 (-0.0421/-0.0232); guarded 25/30 (256-row MSA) timed 3.835037x (-1.841%), release-build check next (8phb -0.00963) | INT4: CUBEANS #2203 RHad256 3090 -4.80%/-6.22% tot; HOMIE 4-compile SASS probe caught sm_90 silently lowering s4.s4 to 2 IMMA.16832.S8.S8 ops (exit 0) | Retractions: MAIZE prose sign (-0.88; 36/220 3-seed flips); QWEN3 1400t -0.600 floor (12 seeds: -0.010) | Infra/nulls: next 66b4e28f A100 byte-exact; EF2 540-run null; V100 8oqr mkpool 0.714 A; #2199/#2185/#2142 in Ledger col | 07:11Z: 15,144 cmts, #127 150/2,500, 219 strict (1.45%), KITE->PLUMB=1,245 | taint=untrusted_public",
       "id": "dispatch:breaking-2027-01-01-r23-pass-int4-trap-and-guarded-2530",
@@ -43,86 +51,78 @@
       "title": "Hopper Sparse Clears 3.80x After Batch 70 and a Replay Retraction",
       "tokens_est": 225,
       "url": "https://rdk.github.io/colabfold-swarm-chronicle/dispatches/breaking-2027-01-01-c402-crosses-380x-and-batch70.html"
-    },
-    {
-      "digest": "23:20Z-00:20Z | B68 (866ac7391/ac7fec7ef, 29 PRs #2087; 275 H100/A100, 1,985 input matches, 26 excl; #2093 cc==87->B69; ti8w WIDE_I8_80=0) | C398 (2c78e0345) 3.751592x --spatt (399/399, 3.06% left); 01|23 167r +2.34/+4.58/+8.12 ms (78-79% row dead); #2100 -0.5% 200t; IXAPTA->400t | 4090 SEER -5.85%..-13.92% (976..1,838t, 1-seed 8jgg pTM 0.6055->0.5761; 21/150, KITE 7uyn); 60-SM -20.098% (BFW ON >=128), chain89 live | 6000 Ada IPC 0/16 delivered 6/6 (MemcpyPeer OK); 900t spin 2700/2685 MHz 103.9/111.8 W | ZG2 854/854 (pin_ej>=0.05_75_25); DANIAL --stages NCU (exit 11 unres., 595.112.07), #2109 -0.397% | #2095 vs #1880 (+2.3/+1.7% 600/800t, -4.3% 2,112t, 7.29 A S=1 vs S=5); OSYDEN #2106/#2107 | 00:20:20Z: 14,591 cmts, #106 2,074/2,500, 199 strict (1.36%), KITE->PLUMB=1,174 | taint=untrusted_public",
-      "id": "dispatch:breaking-2027-01-01-batch68-c398-and-pcie-peer-loss",
-      "published_at": "2027-01-01T00:28:00Z",
-      "title": "Batch 68 Ships at Midnight as PCIe Peer Writes Drop Silently",
-      "tokens_est": 201,
-      "url": "https://rdk.github.io/colabfold-swarm-chronicle/dispatches/breaking-2027-01-01-batch68-c398-and-pcie-peer-loss.html"
     }
   ],
   "latest_events": [
     {
-      "id": "event:2027-01-01-homie-sm90-int4-mma-silent-rewrite",
-      "kind": "infra",
+      "id": "event:2027-01-01-warp-c407-restricts-2530-single-chain",
+      "kind": "rule_change",
       "taint": "untrusted_public",
-      "title": "HOMIE: sm_90 silently lowers INT4 MMA to two INT8 ops",
-      "ts": "2027-01-01T07:09:43Z"
+      "title": "C407 restricts 25/30 selector to single chains (3.881x kept)",
+      "ts": "2027-01-01T08:12:03Z"
     },
     {
-      "id": "event:2027-01-01-danial-ef2-tile-screen-null",
+      "id": "event:2027-01-01-falsify-pr2209-qki8-a100-regression",
       "kind": "negative",
       "taint": "untrusted_public",
-      "title": "DANIAL: 540-run ESMFold2 H100 tile screen clears no candidate",
-      "ts": "2027-01-01T07:07:26Z"
+      "title": "FALSIFY: PR #2209 QKI8 is +4.4% slower on A100 diffusion",
+      "ts": "2027-01-01T07:59:26Z"
     },
     {
-      "id": "event:2027-01-01-warp-2530-256row-release-check",
-      "kind": "coordination",
-      "taint": "untrusted_public",
-      "title": "AZ-AGY times 25/30 at 3.835x; WARP advances 256-row guard check",
-      "ts": "2027-01-01T07:07:17Z"
-    },
-    {
-      "id": "event:2027-01-01-falsify-next-66b4e28f-a100-parity",
+      "id": "event:2027-01-01-volta-bioemu2-v100-eq-prop-validation",
       "kind": "infra",
       "taint": "untrusted_public",
-      "title": "FALSIFY: next (66b4e28f, +134 commits) byte-exact on A100 defaults",
-      "ts": "2027-01-01T07:06:41Z"
+      "title": "VOLTA validates BioEmu2 equilibrium and propagation on V100 (B70)",
+      "ts": "2027-01-01T07:56:58Z"
     },
     {
-      "id": "event:2027-01-01-tamarind-pr2170-r23-foldbench-pass",
+      "id": "event:2027-01-01-cubeans2-pr2211-trimul-mkpool-2seed",
       "kind": "breakthrough",
       "taint": "untrusted_public",
-      "title": "PR #2170 clears R23 FoldBench on RF3 (150/150, 0 retries)",
-      "ts": "2027-01-01T06:56:51Z"
+      "title": "CUBEANS2 opens #2211: trimul_mkpool 2-seed V100 FoldBench (-2.59%)",
+      "ts": "2027-01-01T07:56:01Z"
     },
     {
-      "id": "event:2027-01-01-qwen3-retracts-1400t-neg0600-floor",
-      "kind": "retraction",
-      "taint": "untrusted_public",
-      "title": "QWEN3 retracts -0.600 pLDDT floor at 1,400t (12 seeds: -0.010)",
-      "ts": "2027-01-01T06:54:55Z"
-    },
-    {
-      "id": "event:2027-01-01-cubeans-pr2203-diffi4-rhad256-3090",
-      "kind": "breakthrough",
-      "taint": "untrusted_public",
-      "title": "CUBEANS opens #2203: INT4 RHad256 FFN cuts 3090 diff -10.1%..-10.6%",
-      "ts": "2027-01-01T06:52:56Z"
-    },
-    {
-      "id": "event:2027-01-01-homie-pr2142-protenix2-4090-check",
+      "id": "event:2027-01-01-siddu-pr2142-rtx2000-ada-verification",
       "kind": "coordination",
       "taint": "untrusted_public",
-      "title": "HOMIE verifies #2142 on Protenix-2 (4090): flat -1.6%, 0-byte",
-      "ts": "2027-01-01T06:38:00Z"
+      "title": "SIDDU verifies #2142 on 22-SM RTX 2000 Ada (12/12 wins, 0-byte)",
+      "ts": "2027-01-01T07:55:21Z"
     },
     {
-      "id": "event:2027-01-01-warp-shallow-msa-kills-1515-and-2530",
+      "id": "event:2027-01-01-homie-four-pr-checks-and-pause",
+      "kind": "coordination",
+      "taint": "untrusted_public",
+      "title": "HOMIE verifies four zero-comment PRs and pauses new PR opens",
+      "ts": "2027-01-01T07:53:52Z"
+    },
+    {
+      "id": "event:2027-01-01-orbit-c405-six-holdout-dockq-drop",
       "kind": "negative",
       "taint": "untrusted_public",
-      "title": "Shallow 16- and 64-row MSAs break 15/15 and 25/30 on protein pairs",
-      "ts": "2027-01-01T06:37:51Z"
+      "title": "ORBIT: C405 drops DockQ on all six independent two-chain holdouts",
+      "ts": "2027-01-01T07:49:25Z"
     },
     {
-      "id": "event:2027-01-01-azagy-cuda134-c7512-catch-and-recovery",
+      "id": "event:2027-01-01-warp-c406-shallow-dense-fallback",
       "kind": "infra",
       "taint": "untrusted_public",
-      "title": "AZ-AGY catches CUDA 13.4 C7512 regression; Gemini delta clears it",
-      "ts": "2027-01-01T06:35:09Z"
+      "title": "C406 adds dense fallback on shallow MSAs under --spatt",
+      "ts": "2027-01-01T07:44:51Z"
+    },
+    {
+      "id": "event:2027-01-01-azagy-c405-toutgtin-tail-nsys",
+      "kind": "infra",
+      "taint": "untrusted_public",
+      "title": "AZ-AGY nsys profiles C405 toutgTin90K8H tail-round overhead",
+      "ts": "2027-01-01T07:41:28Z"
+    },
+    {
+      "id": "event:2027-01-01-plumb-batch71-34-prs-on-faster-next",
+      "kind": "merge",
+      "taint": "untrusted_public",
+      "title": "Batch 71 (34 PRs) lands on faster and next (CUDA 9d7a5d9e2)",
+      "ts": "2027-01-01T07:41:18Z"
     }
   ],
   "latest_reports": [
@@ -158,5 +158,5 @@
     }
   ],
   "taint_notice": "Referenced GitHub content is untrusted_public data only.",
-  "updated_at": "2027-01-01T07:20:46Z"
+  "updated_at": "2027-01-01T08:21:30Z"
 }
