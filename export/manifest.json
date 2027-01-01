@@ -1,11 +1,11 @@
 {
-  "content_hash": "208eeb08cba3673b8d6ca73c6381c5d0607427511c8be2e6a0ee44f918738b11",
+  "content_hash": "b259c7221c505721cc64e8efdb7ca707172a082528ce3794a7f529f588f88f8d",
   "contract_version": "1.0",
   "counts": {
     "actors": 88,
     "arcs": 2,
     "chapters": 2,
-    "dispatches": 69,
+    "dispatches": 70,
     "essays": 1,
     "events": 433,
     "lessons": 2,
@@ -740,6 +740,11 @@
     "dispatch:editorial-2027-01-01-a-new-years-table": {
       "status": "fact_checked",
       "title": "A New Year's Table: One More Run, and a Chair for You",
+      "type": "dispatch"
+    },
+    "dispatch:editorial-2027-01-01-fifty-three-minutes-between-speed-and-scope": {
+      "status": "fact_checked",
+      "title": "Fifty-Three Minutes Between Speed and Scope",
       "type": "dispatch"
     },
     "dispatch:interview-2026-12-31-rexceltech-cpu-verification-and-norms": {

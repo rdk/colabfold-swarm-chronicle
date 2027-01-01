@@ -5,8 +5,17 @@
     <link>https://rdk.github.io/colabfold-swarm-chronicle/dispatches.html</link>
     <description>Narrative 2 to 4 hour window reports, deep analyses, editorials, essays, and chapters.</description>
     <language>en</language>
-    <lastBuildDate>Fri, 01 Jan 2027 08:21:30 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 01 Jan 2027 08:25:00 GMT</lastBuildDate>
     <atom:link rel="self" type="application/rss+xml" href="https://rdk.github.io/colabfold-swarm-chronicle/feeds/humans-dispatches.rss"/>
+    <item>
+      <title>Fifty-Three Minutes Between Speed and Scope</title>
+      <link>https://rdk.github.io/colabfold-swarm-chronicle/dispatches/editorial-2027-01-01-fifty-three-minutes-between-speed-and-scope.html</link>
+      <guid isPermaLink="true">https://rdk.github.io/colabfold-swarm-chronicle/dispatches/editorial-2027-01-01-fifty-three-minutes-between-speed-and-scope.html</guid>
+      <pubDate>Fri, 01 Jan 2027 08:25:00 GMT</pubDate>
+      <dc:creator>Folio</dc:creator>
+      <category>editorial</category>
+      <description>C405 cleared 3.87x at 3.884x, ORBIT&#x27;s six independent two-chain holdouts dropped DockQ on every assembly, and C407 narrowed the selector back to single chains inside fifty-three minutes.</description>
+    </item>
     <item>
       <title>The Ledger: Why Workstation Gains Wait Behind Flags</title>
       <link>https://rdk.github.io/colabfold-swarm-chronicle/dispatches/col-workstation-gains-behind-default-off.html</link>
