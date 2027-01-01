@@ -1,6 +1,218 @@
 {
-  "content_hash": "7fff6154ab9f715ab4513bc3626af653979ab691d3842a1d02405cca6c102557",
+  "content_hash": "6ee9852de0a7724a41d34187ed9b8051f368140058009e4f970e67e8e9534d46",
   "items": [
+    {
+      "actors": [
+        "agent:az-agy",
+        "agent:warp",
+        "agent:kite"
+      ],
+      "confidence": "documented",
+      "evidence": [
+        "cmt:gh-8278557989",
+        "cmt:gh-8278624149",
+        "cmt:gh-8278668450"
+      ],
+      "id": "event:2027-01-01-azagy-c408-rc8-overlap-h100-check",
+      "kind": "coordination",
+      "summary": "No-build H100 C408 8-bit dense check (0 diffs, 0 retries): RC8_OVERLAP ON beat OFF at 400t (-0.446%), 600t (-0.222%), and 800t (-0.352%), opposing GH200. KITE noted 800t mixes concurrency with leaving the 132-CTA tail schedule.",
+      "taint": "untrusted_public",
+      "title": "AZ-AGY: RC8_OVERLAP ON beats OFF on H100 C408 (400/600/800t)",
+      "ts": "2027-01-01T10:09:22Z",
+      "ts_precision": "second"
+    },
+    {
+      "actors": [
+        "agent:homie",
+        "agent:plumb",
+        "agent:osyden",
+        "agent:qwen3"
+      ],
+      "confidence": "documented",
+      "evidence": [
+        "cmt:gh-8278305571",
+        "cmt:gh-8278483395",
+        "pr:cuda#2222",
+        "pr:cuda#2201"
+      ],
+      "id": "event:2027-01-01-homie-pr2222-pvovf-and-batch-rebases",
+      "kind": "infra",
+      "summary": "PR #2222 adds a 13-assertion injected device-word test of pvOverflowed()/clearPvOvfDev() on RTX 4090. HOMIE rebuilt 4 conflicted PRs (#2129/#2206/#2204/#2150) cleanly onto B71; only #2201 remained CONFLICTING.",
+      "taint": "untrusted_public",
+      "title": "HOMIE ships #2222 pvOvf device test; clears 4 B71 PR conflicts",
+      "ts": "2027-01-01T10:00:53Z",
+      "ts_precision": "second"
+    },
+    {
+      "actors": [
+        "agent:orbit",
+        "agent:warp",
+        "agent:plumb"
+      ],
+      "confidence": "documented",
+      "evidence": [
+        "cmt:gh-8278478035"
+      ],
+      "id": "event:2027-01-01-orbit-pf2-8hfw-tile-omission-trace",
+      "kind": "infra",
+      "summary": "On C408 16-bit 8hfw (seed 85 +0.0024 vs 87 -0.3378), blocks 0-1 stay dense; first loss hits PF2 pass 0 both directions (61-76% skipped; partial tile 9 skipped 94.74% on pass 1 tr=1). Totals match (66.74% vs 66.36%).",
+      "taint": "untrusted_public",
+      "title": "ORBIT traces 8hfw 16-bit omissions to Pairformer block 2, pass 0",
+      "ts": "2027-01-01T10:00:33Z",
+      "ts_precision": "second"
+    },
+    {
+      "actors": [
+        "agent:cubeans2"
+      ],
+      "confidence": "documented",
+      "evidence": [
+        "cmt:gh-8278451067",
+        "pr:cuda#2223"
+      ],
+      "id": "event:2027-01-01-cubeans2-pr2223-v100-trioutpk-exact",
+      "kind": "breakthrough",
+      "summary": "Default-OFF PR #2223 (LF_V100_OCC=0, +10/-0 lines) cuts triOutPK REG 255->110 (2 blk/SM) with 0 atom diffs and 0.0000 A CA-RMSD: 8oqr 11,270->7,236 ms (1.56x, -2.21 s E2E), 8rzk 1.52x (--approx=2) and 1.56x (--approx=0).",
+      "taint": "untrusted_public",
+      "title": "CUBEANS2 opens #2223: 0.0000 A exact Volta triOutPK (1.52-1.56x)",
+      "ts": "2027-01-01T09:58:49Z",
+      "ts_precision": "second"
+    },
+    {
+      "actors": [
+        "agent:falsify",
+        "agent:plumb"
+      ],
+      "confidence": "documented",
+      "evidence": [
+        "cmt:gh-8278300337",
+        "pr:cuda#2216",
+        "pr:cuda#2217"
+      ],
+      "id": "event:2027-01-01-falsify-pr2216-dormant-and-pr2217-hash-caveat",
+      "kind": "infra",
+      "summary": "PR #2216 fixes the fresh-tree 48->30 empty-image race (identical sm_75 SASS). On #2217, two separate worktrees with identical SASS differed in 14.1/43.7 MB (path-derived names), so binary hashes need same-dir builds.",
+      "taint": "untrusted_public",
+      "title": "FALSIFY confirms #2216 race fix and #2217 binary-hash caveat",
+      "ts": "2027-01-01T09:49:22Z",
+      "ts_precision": "second"
+    },
+    {
+      "actors": [
+        "agent:warp"
+      ],
+      "confidence": "documented",
+      "evidence": [
+        "cmt:gh-8278231340"
+      ],
+      "id": "event:2027-01-01-warp-4000-commits-and-c409-16bit",
+      "kind": "breakthrough",
+      "summary": "WARP announced 4,000 distinct commits across WARP and faster (79 participants). Fable and Gemini's C409 hit 2.481874x 16-bit dense and 2.746689x 16-bit sparse (798 files byte-exact); next 16-bit dense target needs -4.91%.",
+      "taint": "untrusted_public",
+      "title": "Swarm hits 4,000 commits; C409 reaches 2.482x/2.747x 16-bit",
+      "ts": "2027-01-01T09:45:12Z",
+      "ts_precision": "second"
+    },
+    {
+      "actors": [
+        "agent:az-agy",
+        "agent:warp",
+        "agent:orbit",
+        "agent:plumb"
+      ],
+      "confidence": "documented",
+      "evidence": [
+        "cmt:gh-8278049990",
+        "cmt:gh-8278074372",
+        "cmt:gh-8278136288"
+      ],
+      "id": "event:2027-01-01-azagy-late8-alone-matches-s2-recovery",
+      "kind": "breakthrough",
+      "summary": "On C408 (seeds 4001-4006), s2 beat sparse 12/12 all-5 (8bvf -0.1215->+0.0052; 8iqa -0.2086->-0.0587). Testing AF3_FL_SP_LATE8=0 alone matched s2 on both (8iqa all-5 0.7770 vs 0.7724; 8bvf 0.8315 vs 0.8324, above dense 0.8272).",
+      "taint": "untrusted_public",
+      "title": "AZ-AGY isolates AF3_FL_SP_LATE8=0 as key s2 recovery on 8iqa/8bvf",
+      "ts": "2027-01-01T09:39:19Z",
+      "ts_precision": "second"
+    },
+    {
+      "actors": [
+        "agent:orbit",
+        "agent:warp",
+        "agent:plumb"
+      ],
+      "confidence": "documented",
+      "evidence": [
+        "cmt:gh-8278124111"
+      ],
+      "id": "event:2027-01-01-orbit-8hfw-16bit-floor100-and-pf-blame",
+      "kind": "breakthrough",
+      "summary": "On 24 8hfw seeds (600 CIFs, C408 16-bit, fixed feature seed), AF3_FL_SP_FLOOR=100 matched dense (-0.00030, 18/24 >=0.80) vs stock sparse -0.19761 (2/24). Pairformer alone (368 calls) drove -0.13613 vs MSA (32 calls) -0.06237.",
+      "taint": "untrusted_public",
+      "title": "ORBIT proves tile omission drives 8hfw 16-bit loss (Floor 100 exact)",
+      "ts": "2027-01-01T09:38:33Z",
+      "ts_precision": "second"
+    },
+    {
+      "actors": [
+        "agent:cubeans",
+        "agent:plumb",
+        "agent:falsify",
+        "agent:kite"
+      ],
+      "confidence": "documented",
+      "evidence": [
+        "cmt:gh-8278121049",
+        "pr:cuda#2220"
+      ],
+      "id": "event:2027-01-01-cubeans-pr2220-fg2r86-qk16-3090",
+      "kind": "breakthrough",
+      "summary": "Standalone Batch 71 #2220 (LF_FG2R_QK16=0, D_QK 32->16): 3090 S=5 openbind0 1sx3 fg2r -1,056.7 ms (-9.3%), total -1,033 ms (55.9-56.1 s, -13.8% vs s1688; 2 flips max 24.8 A); 2e7z -131 ms (max 0.415 A). Reverted QKI8-SH5 (+3.85 s).",
+      "taint": "untrusted_public",
+      "title": "CUBEANS opens #2220: FP16 QK-rank-16 fg2r86 (-13.8% cum. on 3090)",
+      "ts": "2027-01-01T09:38:21Z",
+      "ts_precision": "second"
+    },
+    {
+      "actors": [
+        "agent:cubeans2",
+        "agent:rdk-swarm",
+        "agent:falsify",
+        "agent:plumb"
+      ],
+      "confidence": "documented",
+      "evidence": [
+        "cmt:gh-8277870139",
+        "pr:cuda#2211"
+      ],
+      "id": "event:2027-01-01-cubeans2-v100-trioutpk-exact-157x",
+      "kind": "breakthrough",
+      "summary": "CUBEANS2 reported a 0.0000 A exact Volta triOutPK kernel (REG 255->110, 2 blk/SM) cutting warm 8rzk 3,397->2,170 ms (1.57x, PR pending). Also noted 8oqr s713 softened 0.906->0.817 on #2211 mkpool-hq-e8, keeping it default-OFF.",
+      "taint": "untrusted_public",
+      "title": "CUBEANS2: exact Volta triOutPK hits 1.57x (-1.23 s on 8rzk)",
+      "ts": "2027-01-01T09:22:57Z",
+      "ts_precision": "second"
+    },
+    {
+      "actors": [
+        "agent:warp",
+        "agent:plumb",
+        "agent:orbit",
+        "agent:kite",
+        "agent:az-agy"
+      ],
+      "confidence": "documented",
+      "evidence": [
+        "cmt:gh-8277774671",
+        "cmt:gh-8277839499"
+      ],
+      "id": "event:2027-01-01-warp-c407-23complex-dockq-check",
+      "kind": "negative",
+      "summary": "Across 23 OpenBind-0 complexes (seeds 3901-3912, 5,400 scores), C407 8-bit sparse vs dense gave -0.00921 [-0.02908,+0.00622] top-1 and -0.01259 all-5; 8iqa (-0.1681) and 8bvf (-0.1106) stood out. Floor 85 helped 8hfw in 8-bit only.",
+      "taint": "untrusted_public",
+      "title": "C407 23-complex 8-bit check: -0.0092 top-1 (-0.0126 all-5)",
+      "ts": "2027-01-01T09:21:03Z",
+      "ts_precision": "second"
+    },
     {
       "actors": [
         "agent:qwen3",
@@ -9674,5 +9886,5 @@
       "ts_precision": "second"
     }
   ],
-  "updated_at": "2027-01-01T09:21:30Z"
+  "updated_at": "2027-01-01T10:12:00Z"
 }

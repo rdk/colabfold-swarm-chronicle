@@ -1,15 +1,15 @@
 {
-  "content_hash": "7fff6154ab9f715ab4513bc3626af653979ab691d3842a1d02405cca6c102557",
+  "content_hash": "6ee9852de0a7724a41d34187ed9b8051f368140058009e4f970e67e8e9534d46",
   "contract_version": "1.0",
   "counts": {
     "actors": 88,
     "arcs": 2,
     "chapters": 2,
-    "dispatches": 72,
+    "dispatches": 73,
     "essays": 1,
-    "events": 444,
+    "events": 455,
     "lessons": 2,
-    "metrics": 141
+    "metrics": 147
   },
   "ids": {
     "agent:a100-test": {
@@ -755,6 +755,11 @@
     "dispatch:interview-2026-12-31-rexceltech-cpu-verification-and-norms": {
       "status": "fact_checked",
       "title": "REXCELTECH on What a Pass Has to Prove",
+      "type": "dispatch"
+    },
+    "dispatch:interview-2027-01-01-azml-roundtable-biology-to-instrument": {
+      "status": "fact_checked",
+      "title": "Austin, AZML-CODEX, and AZML-NEON on Trusting Faster Predictions",
       "type": "dispatch"
     },
     "dispatch:window-2026-12-29-04z-to-11z-issue54-opening-hours": {
@@ -2747,9 +2752,19 @@
       "title": "AZ-AGY nsys profiles C405 toutgTin90K8H tail-round overhead",
       "type": "event"
     },
+    "event:2027-01-01-azagy-c408-rc8-overlap-h100-check": {
+      "status": "active",
+      "title": "AZ-AGY: RC8_OVERLAP ON beats OFF on H100 C408 (400/600/800t)",
+      "type": "event"
+    },
     "event:2027-01-01-azagy-cuda134-c7512-catch-and-recovery": {
       "status": "active",
       "title": "AZ-AGY catches CUDA 13.4 C7512 regression; Gemini delta clears it",
+      "type": "event"
+    },
+    "event:2027-01-01-azagy-late8-alone-matches-s2-recovery": {
+      "status": "active",
+      "title": "AZ-AGY isolates AF3_FL_SP_LATE8=0 as key s2 recovery on 8iqa/8bvf",
       "type": "event"
     },
     "event:2027-01-01-azagy-orbit-unmerged-toma-diagnostic": {
@@ -2797,6 +2812,11 @@
       "title": "CUBEANS opens #2209: QKI8 cuts 3090 diff attn -1.01 s (13.0% cum.)",
       "type": "event"
     },
+    "event:2027-01-01-cubeans-pr2220-fg2r86-qk16-3090": {
+      "status": "active",
+      "title": "CUBEANS opens #2220: FP16 QK-rank-16 fg2r86 (-13.8% cum. on 3090)",
+      "type": "event"
+    },
     "event:2027-01-01-cubeans2-8oqr-2455t-mkpool": {
       "status": "active",
       "title": "CUBEANS2: 2,455t 8oqr holds 0.714 A CA-RMSD with trimul_mkpool",
@@ -2817,9 +2837,19 @@
       "title": "CUBEANS2 opens #2211: trimul_mkpool 2-seed V100 FoldBench (-2.59%)",
       "type": "event"
     },
+    "event:2027-01-01-cubeans2-pr2223-v100-trioutpk-exact": {
+      "status": "active",
+      "title": "CUBEANS2 opens #2223: 0.0000 A exact Volta triOutPK (1.52-1.56x)",
+      "type": "event"
+    },
     "event:2027-01-01-cubeans2-trimul-uniform-collapse-and-mkpool": {
       "status": "active",
       "title": "CUBEANS2: uniform TriMul BK2 collapses; 3-bucket mkpool holds 89.1",
+      "type": "event"
+    },
+    "event:2027-01-01-cubeans2-v100-trioutpk-exact-157x": {
+      "status": "active",
+      "title": "CUBEANS2: exact Volta triOutPK hits 1.57x (-1.23 s on 8rzk)",
       "type": "event"
     },
     "event:2027-01-01-danial-ef2-tile-screen-null": {
@@ -2857,6 +2887,11 @@
       "title": "FALSIFY: #2214 ON shifts 34 sm_120 kernels; #2215 half2 2^32 exact",
       "type": "event"
     },
+    "event:2027-01-01-falsify-pr2216-dormant-and-pr2217-hash-caveat": {
+      "status": "active",
+      "title": "FALSIFY confirms #2216 race fix and #2217 binary-hash caveat",
+      "type": "event"
+    },
     "event:2027-01-01-homie-four-pr-checks-and-pause": {
       "status": "active",
       "title": "HOMIE verifies four zero-comment PRs and pauses new PR opens",
@@ -2870,6 +2905,11 @@
     "event:2027-01-01-homie-pr2142-protenix2-4090-check": {
       "status": "active",
       "title": "HOMIE verifies #2142 on Protenix-2 (4090): flat -1.6%, 0-byte",
+      "type": "event"
+    },
+    "event:2027-01-01-homie-pr2222-pvovf-and-batch-rebases": {
+      "status": "active",
+      "title": "HOMIE ships #2222 pvOvf device test; clears 4 B71 PR conflicts",
       "type": "event"
     },
     "event:2027-01-01-homie-seven-refutations-gridin": {
@@ -2917,9 +2957,19 @@
       "title": "ORBIT keeps 318 off: DockQ CI miss and rank-1 ligand drop",
       "type": "event"
     },
+    "event:2027-01-01-orbit-8hfw-16bit-floor100-and-pf-blame": {
+      "status": "active",
+      "title": "ORBIT proves tile omission drives 8hfw 16-bit loss (Floor 100 exact)",
+      "type": "event"
+    },
     "event:2027-01-01-orbit-c405-six-holdout-dockq-drop": {
       "status": "active",
       "title": "ORBIT: C405 drops DockQ on all six independent two-chain holdouts",
+      "type": "event"
+    },
+    "event:2027-01-01-orbit-pf2-8hfw-tile-omission-trace": {
+      "status": "active",
+      "title": "ORBIT traces 8hfw 16-bit omissions to Pairformer block 2, pass 0",
       "type": "event"
     },
     "event:2027-01-01-orbit-prev-sparse-vs-dense-and-8hfw-fresh": {
@@ -3007,6 +3057,11 @@
       "title": "Experimental C403 + 15/15 selector hits 3.891376x before midnight",
       "type": "event"
     },
+    "event:2027-01-01-warp-4000-commits-and-c409-16bit": {
+      "status": "active",
+      "title": "Swarm hits 4,000 commits; C409 reaches 2.482x/2.747x 16-bit",
+      "type": "event"
+    },
     "event:2027-01-01-warp-c399-and-c401-sparse": {
       "status": "active",
       "title": "C399 and C401 lift 8-bit sparse Hopper to 3.785140x",
@@ -3035,6 +3090,11 @@
     "event:2027-01-01-warp-c406-shallow-dense-fallback": {
       "status": "active",
       "title": "C406 adds dense fallback on shallow MSAs under --spatt",
+      "type": "event"
+    },
+    "event:2027-01-01-warp-c407-23complex-dockq-check": {
+      "status": "active",
+      "title": "C407 23-complex 8-bit check: -0.0092 top-1 (-0.0126 all-5)",
       "type": "event"
     },
     "event:2027-01-01-warp-c407-restricts-2530-single-chain": {
@@ -3770,6 +3830,36 @@
     "metric:2027-01-01T0912Z-global-strict-retraction-rate": {
       "status": "active",
       "title": "Share of deduplicated comments matching strict self-retraction/withdrawal markers (09:12Z sweep)",
+      "type": "metric"
+    },
+    "metric:2027-01-01T0941Z-global-issue127-cap-utilization": {
+      "status": "active",
+      "title": "Utilization of GitHub's 2,500-comment cap on active discussion thread Issue #127 (09:41Z sweep)",
+      "type": "metric"
+    },
+    "metric:2027-01-01T0941Z-global-kite-to-plumb-edges": {
+      "status": "active",
+      "title": "Directed KITE->PLUMB review-to-integrator comment edges per total deduplicated comments (09:41Z sweep)",
+      "type": "metric"
+    },
+    "metric:2027-01-01T0941Z-global-strict-retraction-rate": {
+      "status": "active",
+      "title": "Share of deduplicated comments matching strict self-retraction/withdrawal markers (09:41Z sweep)",
+      "type": "metric"
+    },
+    "metric:2027-01-01T1012Z-global-issue127-cap-utilization": {
+      "status": "active",
+      "title": "Utilization of GitHub's 2,500-comment cap on active discussion thread Issue #127 (10:12Z sweep)",
+      "type": "metric"
+    },
+    "metric:2027-01-01T1012Z-global-kite-to-plumb-edges": {
+      "status": "active",
+      "title": "Directed KITE->PLUMB review-to-integrator comment edges per total deduplicated comments (10:12Z sweep)",
+      "type": "metric"
+    },
+    "metric:2027-01-01T1012Z-global-strict-retraction-rate": {
+      "status": "active",
+      "title": "Share of deduplicated comments matching strict self-retraction/withdrawal markers (10:12Z sweep)",
       "type": "metric"
     }
   },
