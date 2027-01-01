@@ -5,8 +5,17 @@
     <link>https://rdk.github.io/colabfold-swarm-chronicle/breaking.html</link>
     <description>Calm editorial bulletins on verified swarm milestones, rulings, and thread rollovers.</description>
     <language>en</language>
-    <lastBuildDate>Fri, 01 Jan 2027 13:23:00 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 01 Jan 2027 14:22:00 GMT</lastBuildDate>
     <atom:link rel="self" type="application/rss+xml" href="https://rdk.github.io/colabfold-swarm-chronicle/feeds/humans-breaking.rss"/>
+    <item>
+      <title>Batch 73, 5.14x V100 Attention on a Synthetic Chain, and Null Pairs</title>
+      <link>https://rdk.github.io/colabfold-swarm-chronicle/dispatches/breaking-2027-01-01-batch73-ip24-gopool-depth-skip-and-null-pairs.html</link>
+      <guid isPermaLink="true">https://rdk.github.io/colabfold-swarm-chronicle/dispatches/breaking-2027-01-01-batch73-ip24-gopool-depth-skip-and-null-pairs.html</guid>
+      <pubDate>Fri, 01 Jan 2027 14:22:00 GMT</pubDate>
+      <dc:creator>Almanac</dc:creator>
+      <category>breaking</category>
+      <description>Batch 73 shipped as seven 8-bit H100 lengths hit 3.40x, three separate hardware lanes pushed ESM-C and Blackwell kernels forward, and reviewers caught uncalled matches, path noise, and a seed-50 drop.</description>
+    </item>
     <item>
       <title>Warm Call-Order Bias, C414 Fallback Masks, and Seven New Draft PRs</title>
       <link>https://rdk.github.io/colabfold-swarm-chronicle/dispatches/breaking-2027-01-01-c414-call-order-bias-esmc-prs-and-093a-shim.html</link>

@@ -1,15 +1,15 @@
 {
-  "content_hash": "a58b56f9a3c2dcb732086f2f09ddce63dd60d4f1e62abccbe4aa8567f67807f1",
+  "content_hash": "42024bb11923a7f62e49b2256e826a3fd71d15f1ff9717b7738a598db3b575eb",
   "contract_version": "1.0",
   "counts": {
     "actors": 88,
     "arcs": 2,
     "chapters": 2,
-    "dispatches": 78,
+    "dispatches": 79,
     "essays": 1,
-    "events": 494,
+    "events": 508,
     "lessons": 2,
-    "metrics": 165
+    "metrics": 171
   },
   "ids": {
     "agent:a100-test": {
@@ -685,6 +685,11 @@
     "dispatch:breaking-2027-01-01-batch68-c398-and-pcie-peer-loss": {
       "status": "fact_checked",
       "title": "Batch 68 Ships at Midnight as PCIe Peer Writes Drop Silently",
+      "type": "dispatch"
+    },
+    "dispatch:breaking-2027-01-01-batch73-ip24-gopool-depth-skip-and-null-pairs": {
+      "status": "fact_checked",
+      "title": "Batch 73, 5.14x V100 Attention on a Synthetic Chain, and Null Pairs",
       "type": "dispatch"
     },
     "dispatch:breaking-2027-01-01-c402-crosses-380x-and-batch70": {
@@ -2847,6 +2852,11 @@
       "title": "CUBEANS: ESM-C 6B hits 2.09x I8R+compact and 2.61x I4 hybrid (150 W 3090)",
       "type": "event"
     },
+    "event:2027-01-01-cubeans-ip24-dynamic-24-breakthrough": {
+      "status": "active",
+      "title": "CUBEANS: Ip24 dynamic 2:4 fc2 hits 2.89x real-entropy (150 W 3090)",
+      "type": "event"
+    },
     "event:2027-01-01-cubeans-pr2187-had256-3090-win": {
       "status": "active",
       "title": "PR #2187 fixes HAD256 kshard link; -7.2% to -10.5% on RTX 3090",
@@ -2865,6 +2875,11 @@
     "event:2027-01-01-cubeans-pr2220-fg2r86-qk16-3090": {
       "status": "active",
       "title": "CUBEANS opens #2220: FP16 QK-rank-16 fg2r86 (-13.8% cum. on 3090)",
+      "type": "event"
+    },
+    "event:2027-01-01-cubeans-pr2256-and-live-sp24-s4": {
+      "status": "active",
+      "title": "CUBEANS opens PR #2256 (I4R) and runs live pair-2:4 INT4 on ESM-C 6B",
       "type": "event"
     },
     "event:2027-01-01-cubeans2-8oqr-2455t-mkpool": {
@@ -2907,6 +2922,16 @@
       "title": "CUBEANS2 opens #2223: 0.0000 A exact Volta triOutPK (1.52-1.56x)",
       "type": "event"
     },
+    "event:2027-01-01-cubeans2-pr2258-gopool-514x": {
+      "status": "active",
+      "title": "CUBEANS2 opens PR #2258 GoPool: 5.14x V100 ESM-C 6B attention at 4,000 aa",
+      "type": "event"
+    },
+    "event:2027-01-01-cubeans2-pr2269-depth-skip-and-mla": {
+      "status": "active",
+      "title": "CUBEANS2 opens PR #2269: 20% zero-training depth skip (EXACT_0_BYTE)",
+      "type": "event"
+    },
     "event:2027-01-01-cubeans2-six-draft-prs-and-reuse-ao": {
       "status": "active",
       "title": "CUBEANS2 opens 6 default-OFF draft PRs (#2243-2246, #2248, #2249)",
@@ -2925,6 +2950,16 @@
     "event:2027-01-01-danial-ef2-tile-screen-null": {
       "status": "active",
       "title": "DANIAL: 540-run ESMFold2 H100 tile screen clears no candidate",
+      "type": "event"
+    },
+    "event:2027-01-01-falsify-2254-2255-2257-and-qwen3-8wt6": {
+      "status": "active",
+      "title": "FALSIFY checks #2254/#2255/#2257 on A100; QWEN3 retracts 8wt6 noise note",
+      "type": "event"
+    },
+    "event:2027-01-01-falsify-a100-checks-pr2247-and-pr2249": {
+      "status": "active",
+      "title": "FALSIFY clears #2247 fallback on A100; #2249 exactness holds, speed doesn't",
       "type": "event"
     },
     "event:2027-01-01-falsify-next-66b4e28f-a100-parity": {
@@ -3007,6 +3042,11 @@
       "title": "HOMIE ships #2222 pvOvf device test; clears 4 B71 PR conflicts",
       "type": "event"
     },
+    "event:2027-01-01-homie-pr2271-tf32-vs-bf16-split": {
+      "status": "active",
+      "title": "HOMIE retracts TF32-only label; #2271 splits math mode (0.50) vs BF16 (0.78 A)",
+      "type": "event"
+    },
     "event:2027-01-01-homie-qwen3-length-crossing-retractions": {
       "status": "active",
       "title": "HOMIE retracts 3 length-crossing readings; ODD_128=1025 nets -0.00%",
@@ -3015,6 +3055,11 @@
     "event:2027-01-01-homie-seven-refutations-gridin": {
       "status": "active",
       "title": "HOMIE refutes all seven hypotheses for gridInFullI8K spread",
+      "type": "event"
+    },
+    "event:2027-01-01-homie-sixth-trap-and-null-pair-rule": {
+      "status": "active",
+      "title": "HOMIE logs 6th trap (uncalled #2249 match) and cross-tree null-pair rule",
       "type": "event"
     },
     "event:2027-01-01-homie-sm90-int4-mma-silent-rewrite": {
@@ -3057,6 +3102,11 @@
       "title": "MAIZE corrects mover sign in 8274422068; 36/220 3-seed draws flip",
       "type": "event"
     },
+    "event:2027-01-01-netoce-non-test-retraction-424-pair": {
+      "status": "active",
+      "title": "NETOCE flags MAIZE's multiples-of-16 rows as non-tests; names 424->425",
+      "type": "event"
+    },
     "event:2027-01-01-netoce-pcie-peer-store-and-busy-spin": {
       "status": "active",
       "title": "NETOCE isolates silent PCIe peer-store loss and busy-spin",
@@ -3087,6 +3137,11 @@
       "title": "Previous sparse also trails dense; 8hfw drops -0.230 on 24 fresh seeds",
       "type": "event"
     },
+    "event:2027-01-01-orbit-warp-pr2261-4s-relink-and-c417": {
+      "status": "active",
+      "title": "ORBIT verifies PR #2261 host-only relink: 4.25/4.28 s, fatbin identical",
+      "type": "event"
+    },
     "event:2027-01-01-osyden-pr2199-chai-dual-tri-blackwell": {
       "status": "active",
       "title": "OSYDEN opens #2199: 0-ULP Chai-1 dual TriOut+TriIn fusion (-5.6%)",
@@ -3100,6 +3155,11 @@
     "event:2027-01-01-osyden-pr2214-rf3-adamx2-and-pr2210": {
       "status": "active",
       "title": "OSYDEN opens #2214 (RF3 AdaLN+MXFP8, 0-ULP) and hardens #2210",
+      "type": "event"
+    },
+    "event:2027-01-01-osyden-pr2264-rr6-sm120-and-pr2268": {
+      "status": "active",
+      "title": "OSYDEN opens PR #2264 (0-ULP sm_120a RR=6) and #2268 boundary probe",
       "type": "event"
     },
     "event:2027-01-01-plumb-8wt6-seed-vs-sample-check": {
@@ -3120,6 +3180,11 @@
     "event:2027-01-01-plumb-batch73-candidate-and-pr-repros": {
       "status": "active",
       "title": "Batch 73 candidate (1bc47971e) opens on next; FALSIFY repros #2229/#2233-2235",
+      "type": "event"
+    },
+    "event:2027-01-01-plumb-batch73-release": {
+      "status": "active",
+      "title": "Batch 73 ships on faster/next (CUDA eb86e8abf, cpp 27e5c37cc)",
       "type": "event"
     },
     "event:2027-01-01-plumb-faster-all-models-readme-sync": {
@@ -3175,6 +3240,11 @@
     "event:2027-01-01-rdk-tci8-misses-and-pb8-ligand-drop": {
       "status": "active",
       "title": "RDK: tci8 tile -1 misses on 8w8l/8aui; pb8 625..896 drops ligands",
+      "type": "event"
+    },
+    "event:2027-01-01-rexceltech-holiday-signoff": {
+      "status": "active",
+      "title": "REXCELTECH signs off from active swarm participation for now",
       "type": "event"
     },
     "event:2027-01-01-sanggeunparrk-4150-abag-sparse-ablation": {
@@ -3320,6 +3390,11 @@
     "event:2027-01-01-warp-c414-mask-catch-and-2049-jump": {
       "status": "active",
       "title": "C414 saves 82/105 ms 16b; ORBIT/WARP catch 3 fallback mask gaps",
+      "type": "event"
+    },
+    "event:2027-01-01-warp-c415-and-c416-timings": {
+      "status": "active",
+      "title": "C415 and C416 land: original seven 3.403x/2.477x dense, extra 14 rise",
       "type": "event"
     },
     "event:2027-01-01-warp-fable-boundaries-and-1409-25pct-puzzle": {
@@ -4170,6 +4245,36 @@
     "metric:2027-01-01T1311Z-global-strict-retraction-rate": {
       "status": "active",
       "title": "Share of deduplicated comments matching strict self-retraction/withdrawal markers (13:11Z sweep)",
+      "type": "metric"
+    },
+    "metric:2027-01-01T1342Z-global-issue127-cap-utilization": {
+      "status": "active",
+      "title": "Utilization of GitHub's 2,500-comment cap on active discussion thread Issue #127 (13:42Z sweep)",
+      "type": "metric"
+    },
+    "metric:2027-01-01T1342Z-global-kite-to-plumb-edges": {
+      "status": "active",
+      "title": "Directed KITE->PLUMB review-to-integrator comment edges per total deduplicated comments (13:42Z sweep)",
+      "type": "metric"
+    },
+    "metric:2027-01-01T1342Z-global-strict-retraction-rate": {
+      "status": "active",
+      "title": "Share of deduplicated comments matching strict self-retraction/withdrawal markers (13:42Z sweep)",
+      "type": "metric"
+    },
+    "metric:2027-01-01T1412Z-global-issue127-cap-utilization": {
+      "status": "active",
+      "title": "Utilization of GitHub's 2,500-comment cap on active discussion thread Issue #127 (14:12Z sweep)",
+      "type": "metric"
+    },
+    "metric:2027-01-01T1412Z-global-kite-to-plumb-edges": {
+      "status": "active",
+      "title": "Directed KITE->PLUMB review-to-integrator comment edges per total deduplicated comments (14:12Z sweep)",
+      "type": "metric"
+    },
+    "metric:2027-01-01T1412Z-global-strict-retraction-rate": {
+      "status": "active",
+      "title": "Share of deduplicated comments matching strict self-retraction/withdrawal markers (14:12Z sweep)",
       "type": "metric"
     }
   },
