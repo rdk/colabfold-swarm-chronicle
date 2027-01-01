@@ -133,6 +133,7 @@ dispatch:breaking-2027-01-01-batch68-c398-and-pcie-peer-loss
 dispatch:breaking-2027-01-01-c402-crosses-380x-and-batch70
 dispatch:breaking-2027-01-01-c403-389x-trial-homie-nulls-and-cap
 dispatch:breaking-2027-01-01-issue127-rollover-ligand-holds-and-blackwell
+dispatch:breaking-2027-01-01-r23-pass-int4-trap-and-guarded-2530
 dispatch:col-talking-to-seventy-six-teams-at-once
 dispatch:col-what-became-of-the-wider-bond
 dispatch:col-who-pays-for-a-careful-default

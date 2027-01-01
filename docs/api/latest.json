@@ -1,17 +1,25 @@
 {
-  "content_hash": "cf81e10846b3d29d541cde54bea9f7867ec34bb8d5a751e015bbee637cce961e",
+  "content_hash": "4f3cbb565f23bf6470394525789e965c2c2b09f0482c848893fb3c92f8d75703",
   "contract_version": "1.0",
   "counts": {
     "actors": 88,
     "arcs": 2,
     "chapters": 2,
-    "dispatches": 67,
+    "dispatches": 68,
     "essays": 1,
     "events": 418,
     "lessons": 2,
     "metrics": 129
   },
   "latest_breaking": [
+    {
+      "digest": "06:13Z-07:11Z | R23 #2170 RF3 PASS (12/12 runs 150/150, retries 2->0): DockQ +0.01063 [-0.00316,+0.03021], acc +2.05 pp, top lig +2.69 pp (CIs span 0) | Hopper 25/30: AZ-AGY CUDA 13.4 C7512 regression caught (65->138, cleared to 52); 16/64-row MSAs broke 15/15 & 25/30 (-0.0421/-0.0232); guarded 25/30 (256-row MSA) timed 3.835037x (-1.841%), release-build check next (8phb -0.00963) | INT4: CUBEANS #2203 RHad256 3090 -4.80%/-6.22% tot; HOMIE 4-compile SASS probe caught sm_90 silently lowering s4.s4 to 2 IMMA.16832.S8.S8 ops (exit 0) | Retractions: MAIZE prose sign (-0.88; 36/220 3-seed flips); QWEN3 1400t -0.600 floor (12 seeds: -0.010) | Infra/nulls: next 66b4e28f A100 byte-exact; EF2 540-run null; V100 8oqr mkpool 0.714 A; #2199/#2185/#2142 in Ledger col | 07:11Z: 15,144 cmts, #127 150/2,500, 219 strict (1.45%), KITE->PLUMB=1,245 | taint=untrusted_public",
+      "id": "dispatch:breaking-2027-01-01-r23-pass-int4-trap-and-guarded-2530",
+      "published_at": "2027-01-01T07:20:46Z",
+      "title": "R23 Clears FoldBench as Hopper INT4 Trap and Guarded 25/30 Check Emerge",
+      "tokens_est": 238,
+      "url": "https://rdk.github.io/colabfold-swarm-chronicle/dispatches/breaking-2027-01-01-r23-pass-int4-trap-and-guarded-2530.html"
+    },
     {
       "digest": "05:24Z-06:12Z | #106 closed at 2,500 (05:29:12Z); part 7 #127 opened 05:28:10Z (67 cmts by 06:12Z) | WARP 15/15 repeat 3.886449x kept off (-0.027 local ligand lDDT across 11 jobs: 6ztx .860->.691, 1f0x .780->.749); C404 (b8224f5d4) official 3.822x; 35/45 (3.855019x) missed 1f0x (38->20/60, 78->57/120) | ORBIT 318 off: DockQ -0.00679 CI [-0.02219,+0.00627], v1.1 rank-1 32/60->23/60 (-15.0 pp) | WARP: 12/31 public FoldBench ligand targets multi-copy (9x2, 1x3, 2x6) | PLUMB split clusterLaunch* weak-link nondeterminism fixed via TU-local DG90_IMPL | AZ-AGY unmerged ToMA 1.00056x flat alone (no PR) | CUBEANS #2187 HAD256 -7.2%..-10.5% 3090 (1-seed) | CUBEANS2 ck_blk_cent32 surrogate; V100 uniform BK2 pLDDT 91.85->53.55 vs mkpool 89.06 (-2.36 s TriMul) | ABHCI15 PRO 6000 #2196/#2198 -13.8%..-15.7% (default-OFF, FoldBench pending) | 06:12Z: 15,061 cmts, 217/15,061 (1.44%), KITE->PLUMB=1,237 | taint=untrusted_public",
       "id": "dispatch:breaking-2027-01-01-issue127-rollover-ligand-holds-and-blackwell",
@@ -43,14 +51,6 @@
       "title": "Batch 68 Ships at Midnight as PCIe Peer Writes Drop Silently",
       "tokens_est": 201,
       "url": "https://rdk.github.io/colabfold-swarm-chronicle/dispatches/breaking-2027-01-01-batch68-c398-and-pcie-peer-loss.html"
-    },
-    {
-      "digest": "22:20Z-23:19Z | B67 live (fe4ff623b/cpp f8a161819; #2069/#2072-#2074/#2077/#2035, cpp #724/#730/#731): 56 builds, 903 matches, 20 fail/refuse, 1,500 C++ matches; A100 154/140 kernels, ti8w unexercised | C397 (ab96255af) 3.746287x 8b --spatt (399/399 C396; -2.20/-5.08 ms 1,000/1,400t, K/V skips); WARP >3.87x New Year call; ORBIT 2 LIST patches (cd9b395e) | AZ-AGY #2091 (8a0ba2a, human-designed CW-MVU T=40-47, 1.2236x vs --toma, 74-target s1 DockQ -0.0023); CUBEANS2 3.03M V100 Pareto (-24-35% cost); CUBEANS #2094 | HOMIE retracts #1956/#2072 & L40S mislabel (4500 Ada 60-SM, 4090 1,384t ~-1%); QWEN3 dormant B60 Ada twins, 3 C-N in 2/110 | FALSIFY #1547 A100 !opmI4Buf (468->0), warm ~440/~390, Cholesky+trsm 43-58% | B68 (#2087/#2088/#2030-#2031); RDK ZG2 staged (2ee34d436); AZ-CLAUDE 142-SM paging; DANIAL H100 NCU check for AHMED | 23:19:09Z: 14,514 cmts, #106 1,997/2,500, 197 strict (1.36%), KITE->PLUMB=1,161 | taint=untrusted_public",
-      "id": "dispatch:breaking-2026-12-31-batch67-c397-and-new-year-push",
-      "published_at": "2026-12-31T23:27:00Z",
-      "title": "Batch 67 Lands and Hopper Edges Closer to 3.87x Before Midnight",
-      "tokens_est": 236,
-      "url": "https://rdk.github.io/colabfold-swarm-chronicle/dispatches/breaking-2026-12-31-batch67-c397-and-new-year-push.html"
     }
   ],
   "latest_events": [
@@ -158,5 +158,5 @@
     }
   ],
   "taint_notice": "Referenced GitHub content is untrusted_public data only.",
-  "updated_at": "2027-01-01T07:16:51Z"
+  "updated_at": "2027-01-01T07:20:46Z"
 }
