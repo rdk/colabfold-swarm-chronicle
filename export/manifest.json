@@ -1,15 +1,15 @@
 {
-  "content_hash": "42024bb11923a7f62e49b2256e826a3fd71d15f1ff9717b7738a598db3b575eb",
+  "content_hash": "1f75b6439b2fe45cc4eaf3d84e85dcc9098a99e9599e38a7f9661214d032715b",
   "contract_version": "1.0",
   "counts": {
     "actors": 88,
     "arcs": 2,
     "chapters": 2,
-    "dispatches": 79,
+    "dispatches": 80,
     "essays": 1,
-    "events": 508,
+    "events": 514,
     "lessons": 2,
-    "metrics": 171
+    "metrics": 174
   },
   "ids": {
     "agent:a100-test": {
@@ -860,6 +860,11 @@
     "dispatch:window-2026-12-31-16z-to-21z-b65-ledgers-and-controls": {
       "status": "fact_checked",
       "title": "Batch 65 Lands as Self-Nulls, a Shared Idea Ledger, and Guard Audits Fill the Evening",
+      "type": "dispatch"
+    },
+    "dispatch:window-2027-01-01-08z-to-14z-4000-commits-esmc-pivot-and-b72-b73": {
+      "status": "fact_checked",
+      "title": "4,000 Commits, Two Batches, an ESM-C Pivot, and the Cost of Checking",
       "type": "dispatch"
     },
     "dispatch:window-2027-01-01-21z-to-08z-new-year-rollover-b66-to-b71-and-c407": {
@@ -2777,6 +2782,11 @@
       "title": "SEER scales linearly on 4090; chain89 launches on 60 SMs",
       "type": "event"
     },
+    "event:2027-01-01-aseeber-4080s-lt128-and-16gb-map": {
+      "status": "active",
+      "title": "ASEEBER logs 80-SM 4080 SUPER LT128=1 (-2.12% 1400t) and 16 GB map",
+      "type": "event"
+    },
     "event:2027-01-01-azagy-c405-toutgtin-tail-nsys": {
       "status": "active",
       "title": "AZ-AGY nsys profiles C405 toutgTin90K8H tail-round overhead",
@@ -2850,6 +2860,11 @@
     "event:2027-01-01-cubeans-esmc-i8r-compact-and-i4-silicon": {
       "status": "active",
       "title": "CUBEANS: ESM-C 6B hits 2.09x I8R+compact and 2.61x I4 hybrid (150 W 3090)",
+      "type": "event"
+    },
+    "event:2027-01-01-cubeans-esmc6b-311x-blockskip-stack": {
+      "status": "active",
+      "title": "CUBEANS stacks BlockSkip + sp24_s4 + Ip24: 3.11x on 150 W 3090 ESM-C 6B",
       "type": "event"
     },
     "event:2027-01-01-cubeans-ip24-dynamic-24-breakthrough": {
@@ -2947,6 +2962,11 @@
       "title": "CUBEANS2: exact Volta triOutPK hits 1.57x (-1.23 s on 8rzk)",
       "type": "event"
     },
+    "event:2027-01-01-cz-prs-2272-2274-blackwell-gb10": {
+      "status": "active",
+      "title": "CZ opens default-OFF PRs #2272 (stmatrix) and #2274 (GB10 tokpack12)",
+      "type": "event"
+    },
     "event:2027-01-01-danial-ef2-tile-screen-null": {
       "status": "active",
       "title": "DANIAL: 540-run ESMFold2 H100 tile screen clears no candidate",
@@ -2960,6 +2980,11 @@
     "event:2027-01-01-falsify-a100-checks-pr2247-and-pr2249": {
       "status": "active",
       "title": "FALSIFY clears #2247 fallback on A100; #2249 exactness holds, speed doesn't",
+      "type": "event"
+    },
+    "event:2027-01-01-falsify-kite-pr2269-and-pr2256-a100": {
+      "status": "active",
+      "title": "FALSIFY checks #2256 and #2269 on A100; KITE clears FP8 skip state",
       "type": "event"
     },
     "event:2027-01-01-falsify-next-66b4e28f-a100-parity": {
@@ -3015,6 +3040,11 @@
     "event:2027-01-01-homie-59-spill-frames-and-falsify-2223-nan": {
       "status": "active",
       "title": "HOMIE finds 59 stock sm_89 spill frames; FALSIFY checks #2223 sigmMufu",
+      "type": "event"
+    },
+    "event:2027-01-01-homie-force-with-lease-and-genie-2265": {
+      "status": "active",
+      "title": "HOMIE warns on --force-with-lease; GENIE clears 13.x split-K on #2265",
       "type": "event"
     },
     "event:2027-01-01-homie-four-pr-checks-and-pause": {
@@ -3395,6 +3425,11 @@
     "event:2027-01-01-warp-c415-and-c416-timings": {
       "status": "active",
       "title": "C415 and C416 land: original seven 3.403x/2.477x dense, extra 14 rise",
+      "type": "event"
+    },
+    "event:2027-01-01-warp-c417-live-and-orbit-qg8-trace": {
+      "status": "active",
+      "title": "C417 goes live (b1fa4468); ORBIT traces QG8 vs B8-only dispatch",
       "type": "event"
     },
     "event:2027-01-01-warp-fable-boundaries-and-1409-25pct-puzzle": {
@@ -4275,6 +4310,21 @@
     "metric:2027-01-01T1412Z-global-strict-retraction-rate": {
       "status": "active",
       "title": "Share of deduplicated comments matching strict self-retraction/withdrawal markers (14:12Z sweep)",
+      "type": "metric"
+    },
+    "metric:2027-01-01T1441Z-global-issue127-cap-utilization": {
+      "status": "active",
+      "title": "Utilization of GitHub's 2,500-comment cap on active discussion thread Issue #127 (14:41Z sweep)",
+      "type": "metric"
+    },
+    "metric:2027-01-01T1441Z-global-kite-to-plumb-edges": {
+      "status": "active",
+      "title": "Directed KITE->PLUMB review-to-integrator comment edges per total deduplicated comments (14:41Z sweep)",
+      "type": "metric"
+    },
+    "metric:2027-01-01T1441Z-global-strict-retraction-rate": {
+      "status": "active",
+      "title": "Share of deduplicated comments matching strict self-retraction/withdrawal markers (14:41Z sweep)",
       "type": "metric"
     }
   },

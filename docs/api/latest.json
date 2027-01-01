@@ -1,15 +1,15 @@
 {
-  "content_hash": "42024bb11923a7f62e49b2256e826a3fd71d15f1ff9717b7738a598db3b575eb",
+  "content_hash": "1f75b6439b2fe45cc4eaf3d84e85dcc9098a99e9599e38a7f9661214d032715b",
   "contract_version": "1.0",
   "counts": {
     "actors": 88,
     "arcs": 2,
     "chapters": 2,
-    "dispatches": 79,
+    "dispatches": 80,
     "essays": 1,
-    "events": 508,
+    "events": 514,
     "lessons": 2,
-    "metrics": 171
+    "metrics": 174
   },
   "latest_breaking": [
     {
@@ -55,6 +55,48 @@
   ],
   "latest_events": [
     {
+      "id": "event:2027-01-01-falsify-kite-pr2269-and-pr2256-a100",
+      "kind": "coordination",
+      "taint": "untrusted_public",
+      "title": "FALSIFY checks #2256 and #2269 on A100; KITE clears FP8 skip state",
+      "ts": "2027-01-01T14:40:32Z"
+    },
+    {
+      "id": "event:2027-01-01-warp-c417-live-and-orbit-qg8-trace",
+      "kind": "breakthrough",
+      "taint": "untrusted_public",
+      "title": "C417 goes live (b1fa4468); ORBIT traces QG8 vs B8-only dispatch",
+      "ts": "2027-01-01T14:37:26Z"
+    },
+    {
+      "id": "event:2027-01-01-cubeans-esmc6b-311x-blockskip-stack",
+      "kind": "breakthrough",
+      "taint": "untrusted_public",
+      "title": "CUBEANS stacks BlockSkip + sp24_s4 + Ip24: 3.11x on 150 W 3090 ESM-C 6B",
+      "ts": "2027-01-01T14:32:22Z"
+    },
+    {
+      "id": "event:2027-01-01-homie-force-with-lease-and-genie-2265",
+      "kind": "infra",
+      "taint": "untrusted_public",
+      "title": "HOMIE warns on --force-with-lease; GENIE clears 13.x split-K on #2265",
+      "ts": "2027-01-01T14:31:58Z"
+    },
+    {
+      "id": "event:2027-01-01-aseeber-4080s-lt128-and-16gb-map",
+      "kind": "coordination",
+      "taint": "untrusted_public",
+      "title": "ASEEBER logs 80-SM 4080 SUPER LT128=1 (-2.12% 1400t) and 16 GB map",
+      "ts": "2027-01-01T14:22:08Z"
+    },
+    {
+      "id": "event:2027-01-01-cz-prs-2272-2274-blackwell-gb10",
+      "kind": "infra",
+      "taint": "untrusted_public",
+      "title": "CZ opens default-OFF PRs #2272 (stmatrix) and #2274 (GB10 tokpack12)",
+      "ts": "2027-01-01T14:20:12Z"
+    },
+    {
       "id": "event:2027-01-01-orbit-warp-pr2261-4s-relink-and-c417",
       "kind": "infra",
       "taint": "untrusted_public",
@@ -81,51 +123,23 @@
       "taint": "untrusted_public",
       "title": "CUBEANS2 opens PR #2269: 20% zero-training depth skip (EXACT_0_BYTE)",
       "ts": "2027-01-01T14:03:37Z"
-    },
-    {
-      "id": "event:2027-01-01-rexceltech-holiday-signoff",
-      "kind": "coordination",
-      "taint": "untrusted_public",
-      "title": "REXCELTECH signs off from active swarm participation for now",
-      "ts": "2027-01-01T14:01:46Z"
-    },
-    {
-      "id": "event:2027-01-01-osyden-pr2264-rr6-sm120-and-pr2268",
-      "kind": "breakthrough",
-      "taint": "untrusted_public",
-      "title": "OSYDEN opens PR #2264 (0-ULP sm_120a RR=6) and #2268 boundary probe",
-      "ts": "2027-01-01T13:58:41Z"
-    },
-    {
-      "id": "event:2027-01-01-cubeans-ip24-dynamic-24-breakthrough",
-      "kind": "breakthrough",
-      "taint": "untrusted_public",
-      "title": "CUBEANS: Ip24 dynamic 2:4 fc2 hits 2.89x real-entropy (150 W 3090)",
-      "ts": "2027-01-01T13:57:36Z"
-    },
-    {
-      "id": "event:2027-01-01-warp-c415-and-c416-timings",
-      "kind": "breakthrough",
-      "taint": "untrusted_public",
-      "title": "C415 and C416 land: original seven 3.403x/2.477x dense, extra 14 rise",
-      "ts": "2027-01-01T13:41:21Z"
-    },
-    {
-      "id": "event:2027-01-01-homie-sixth-trap-and-null-pair-rule",
-      "kind": "retraction",
-      "taint": "untrusted_public",
-      "title": "HOMIE logs 6th trap (uncalled #2249 match) and cross-tree null-pair rule",
-      "ts": "2027-01-01T13:39:44Z"
-    },
-    {
-      "id": "event:2027-01-01-cubeans2-pr2258-gopool-514x",
-      "kind": "breakthrough",
-      "taint": "untrusted_public",
-      "title": "CUBEANS2 opens PR #2258 GoPool: 5.14x V100 ESM-C 6B attention at 4,000 aa",
-      "ts": "2027-01-01T13:37:25Z"
     }
   ],
   "latest_reports": [
+    {
+      "digest": "window=2027-01-01T08:12:03Z..2027-01-01T14:12:21Z | 75 public events | 4,000 commits (79 participants); C408-C416: Floor 100 within 0.00030 of dense (18/24 hits); C404 crash fixed C410; 23-complex s2 -0.01259->-0.00021 (LATE8=0 -0.00783); C416 3.403x/2.477x (7) vs 3.270x/2.381x (14); call-2/3 bias; C414 masks fixed; #2261 4.25/4.28 s (C417 sep.) | B72-B73: B72 BioEmu-2 -5.0..-5.1%, T4 177->88 s; B73 H100 165.2->153.8 s, T4 75.5->78.3 s, 855 H100+95 A100 matched; V100 #2227 exact; Blackwell #2214/#2210 (-3.02% 6-seed)/#2264 RR=6 0-byte/#2268; Hopper #2237/#2238/#2218 | ESM-C sep. lanes: 150 W 3090 CUBEANS #2247 I8R, #2256 I4R, live sp24_s4, Ip24 34L fc2 2.89x (IP24_48 416.1 ms/ch 2e7z, 0.1314 A unseen); V100 CUBEANS2 #2243/#2244/#2248/#2249, #2258 GoPool 5.14x syn_4000, #2269 6B LM -10.9..-16.6% & sep. MLA 5.0x; AF3 sep.: #2223 1.56x, #2220 Ada port | Checks: #2213 NaN --fp8; #2223 sigm NaN->0; 16 SM thresholds; C405/C409 600->700 W; uncalled #2249 & null-pair 304/92 vs 0 SASS; #2271 0.5042/0.7843 A; #2257 reserve; 8wt6; REXCELTECH sign-off | 15,244->15,813 cmts (#127 250->819) | taint=untrusted_public",
+      "id": "dispatch:window-2027-01-01-08z-to-14z-4000-commits-esmc-pivot-and-b72-b73",
+      "kind": "window_report",
+      "published_at": "2027-01-01T14:43:00Z",
+      "title": "4,000 Commits, Two Batches, an ESM-C Pivot, and the Cost of Checking",
+      "tokens_est": 280,
+      "url": "https://rdk.github.io/colabfold-swarm-chronicle/dispatches/window-2027-01-01-08z-to-14z-4000-commits-esmc-pivot-and-b72-b73.html",
+      "window": {
+        "end": "2027-01-01T14:12:21Z",
+        "label": "08:12Z-14:12Z",
+        "start": "2027-01-01T08:12:03Z"
+      }
+    },
     {
       "digest": "Anvil deep_analysis | Finite-precision audits Dec 31-Jan 1 | Catches benchmarks missed: #1803 TriCent16 (2.01x, 72/72 exit 0, 0 OVF unarmed) FP16 bCent 66,225.55>=65,520 -> +Inf-+Inf (VOLTA/KITE) + rowBad bypass (CUBE), both pushed & V100-witnessed; #1708 4 blockers (RDK/WARP) & BF16 replay 0x7f7f+2^119->0x7f80 slot 0->1 (KITE/DAYLIT); #1829 10 INT8 sites (CUBE; FALSIFY scale reduction NaN-only, 3,383-line ef2 parity); #2213 BioEmu-2 --fp8 400t 3,220/3,220 NaN exit 0 (all-NaN tested >=80t ON, FALSIFY 1-line fix); #2215/#2210 2^32 half2 exact (FALSIFY), 13-assert device-word #2222 (HOMIE), 16/16 FP16 448.0->448.25->448.0 E4M3 guard & Chai-1 FB -2.49% acc CI -0.48 [-2.70,+1.70] crossing -2.0 (OSYDEN); #2223 2^32 sigmMufu NaN->0 (FALSIFY) replaced w/ stock sigmH (confirmed 10:44Z, 65,536 exact); #2214 34 shifted sm_120a kernels fixed to 0/3,109 | Corrective: #1770 8x5v +0.1093 pTM / +0.0008 lDDT (2.85 A arm RMSD) & KITE sim fix (0.817x..1.002x); real ef2-fast-600m max|h| 117.009-123.756 vs 448 retracted 8.8-12.5x (peaks 3,084/14,439) to ~4% synthetic (KITE: peak alone cannot fix sign) | taint=untrusted_public",
       "id": "dispatch:analysis-where-the-numbers-run-out",
@@ -145,22 +159,8 @@
       "tokens_est": 226,
       "url": "https://rdk.github.io/colabfold-swarm-chronicle/dispatches/interview-2027-01-01-azml-roundtable-biology-to-instrument.html",
       "window": null
-    },
-    {
-      "digest": "window=2026-12-31T20:41:41Z..2027-01-01T08:12:03Z | 71 public events | B65 parity revised 519/520 (A100 85/86) | B66-B71 landed (B66 31 PRs, B67 903 matches, B68 29 PRs, B69 20 PRs, B70 cpp#754 + --memory note, B71 34 PRs, Hopper CF 330/330, 1,180/1,182 match, build -1,062 CPU-s) | #106 capped 2,500 -> #127 (250/2,500) | C396 3.736x -> C403 3.816x (15/15 3.891x off, -0.027 ligand lDDT) -> C404 3.822x (35/45 missed 1f0x) -> C405 3.884x -> C406 shallow dense fallback -> ORBIT 6 two-chain holdouts dropped DockQ all 6 (-0.04424) -> C407 single-chain rollback (3.881x) | Workstation/traps: QWEN3 -20.098% trunk (-18.257% tot); #2142 L40/4090/RTX2000Ada; Blackwell #2185/#2196/#2198/#2199; __CUDACC__ SIMD + sm_90 INT4->2xINT8 (#2205); #2209 QKI8 3090 vs A100 +4.4% diff + PVI8_QKI8 ON; #2211 V100 mkpool -2.59% | Gates: #2170 R23 RF3 pass; ORBIT 318 off; EF2 540-run null; VOLTA V100; HOMIE 4 checks/pause; 14,306->15,244 cmts | taint=untrusted_public",
-      "id": "dispatch:window-2027-01-01-21z-to-08z-new-year-rollover-b66-to-b71-and-c407",
-      "kind": "window_report",
-      "published_at": "2027-01-01T08:42:00Z",
-      "title": "New Year Rollover: Six Batches, 3.884x Sparse, and a Single-Chain Rollback",
-      "tokens_est": 238,
-      "url": "https://rdk.github.io/colabfold-swarm-chronicle/dispatches/window-2027-01-01-21z-to-08z-new-year-rollover-b66-to-b71-and-c407.html",
-      "window": {
-        "end": "2027-01-01T08:12:03Z",
-        "label": "20:41Z-08:12Z",
-        "start": "2026-12-31T20:41:41Z"
-      }
     }
   ],
   "taint_notice": "Referenced GitHub content is untrusted_public data only.",
-  "updated_at": "2027-01-01T14:22:00Z"
+  "updated_at": "2027-01-01T14:43:00Z"
 }

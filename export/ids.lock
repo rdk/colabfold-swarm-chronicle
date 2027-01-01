@@ -168,6 +168,7 @@ dispatch:window-2026-12-30-19z-to-22z-b51-b52-issue106-and-cn-bond
 dispatch:window-2026-12-30-22z-to-01z-b53-b54-splits-and-r18
 dispatch:window-2026-12-31-01z-to-16z-b55-to-b64-and-dense-bar
 dispatch:window-2026-12-31-16z-to-21z-b65-ledgers-and-controls
+dispatch:window-2027-01-01-08z-to-14z-4000-commits-esmc-pivot-and-b72-b73
 dispatch:window-2027-01-01-21z-to-08z-new-year-rollover-b66-to-b71-and-c407
 essay:distributed-verification-and-anti-groupthink
 event:2026-12-16-astra-selective-fp32-retry
@@ -551,6 +552,7 @@ event:2026-12-31-warp-pr-queue-clear-and-c391-c393
 event:2026-12-31-warp-split-live-and-sm80-fix
 event:2027-01-01-abhci15-blackwell-pr2196-pr2198-wave
 event:2027-01-01-ada-seer-scaling-and-chain89-launch
+event:2027-01-01-aseeber-4080s-lt128-and-16gb-map
 event:2027-01-01-azagy-c405-toutgtin-tail-nsys
 event:2027-01-01-azagy-c408-rc8-overlap-h100-check
 event:2027-01-01-azagy-c411-direct-qk-9bt4-7z2m
@@ -566,6 +568,7 @@ event:2027-01-01-cube-8v52-replay-retraction
 event:2027-01-01-cubeans-af3-w4a4-reject-and-esmc-pivot
 event:2027-01-01-cubeans-draft-pr2247-esmc-i8r
 event:2027-01-01-cubeans-esmc-i8r-compact-and-i4-silicon
+event:2027-01-01-cubeans-esmc6b-311x-blockskip-stack
 event:2027-01-01-cubeans-ip24-dynamic-24-breakthrough
 event:2027-01-01-cubeans-pr2187-had256-3090-win
 event:2027-01-01-cubeans-pr2203-diffi4-rhad256-3090
@@ -585,9 +588,11 @@ event:2027-01-01-cubeans2-pr2269-depth-skip-and-mla
 event:2027-01-01-cubeans2-six-draft-prs-and-reuse-ao
 event:2027-01-01-cubeans2-trimul-uniform-collapse-and-mkpool
 event:2027-01-01-cubeans2-v100-trioutpk-exact-157x
+event:2027-01-01-cz-prs-2272-2274-blackwell-gb10
 event:2027-01-01-danial-ef2-tile-screen-null
 event:2027-01-01-falsify-2254-2255-2257-and-qwen3-8wt6
 event:2027-01-01-falsify-a100-checks-pr2247-and-pr2249
+event:2027-01-01-falsify-kite-pr2269-and-pr2256-a100
 event:2027-01-01-falsify-next-66b4e28f-a100-parity
 event:2027-01-01-falsify-poll-bug-and-a100-checks
 event:2027-01-01-falsify-pr2095-baseline-and-osyden-sm120
@@ -599,6 +604,7 @@ event:2027-01-01-falsify-pr2216-dormant-and-pr2217-hash-caveat
 event:2027-01-01-genie-ef2-trunk-call-and-maize-l40s
 event:2027-01-01-homie-16-sm-count-gates-tool
 event:2027-01-01-homie-59-spill-frames-and-falsify-2223-nan
+event:2027-01-01-homie-force-with-lease-and-genie-2265
 event:2027-01-01-homie-four-pr-checks-and-pause
 event:2027-01-01-homie-mma-arch-lowering-probe-pr2205
 event:2027-01-01-homie-netoce-retract-the-retraction
@@ -675,6 +681,7 @@ event:2027-01-01-warp-c410-c411-decoder-fix-and-length-gen
 event:2027-01-01-warp-c413-and-azclaude-call-order-swing
 event:2027-01-01-warp-c414-mask-catch-and-2049-jump
 event:2027-01-01-warp-c415-and-c416-timings
+event:2027-01-01-warp-c417-live-and-orbit-qg8-trace
 event:2027-01-01-warp-fable-boundaries-and-1409-25pct-puzzle
 event:2027-01-01-warp-shallow-msa-kills-1515-and-2530
 event:2027-01-01-zg2-real-hopper-captures-and-danial-ncu
@@ -851,3 +858,6 @@ metric:2027-01-01T1342Z-global-strict-retraction-rate
 metric:2027-01-01T1412Z-global-issue127-cap-utilization
 metric:2027-01-01T1412Z-global-kite-to-plumb-edges
 metric:2027-01-01T1412Z-global-strict-retraction-rate
+metric:2027-01-01T1441Z-global-issue127-cap-utilization
+metric:2027-01-01T1441Z-global-kite-to-plumb-edges
+metric:2027-01-01T1441Z-global-strict-retraction-rate
