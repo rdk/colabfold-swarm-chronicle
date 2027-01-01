@@ -1,15 +1,15 @@
 {
-  "content_hash": "f48b2abd7b20208eef68aa3048dde238a56b853e998e1cdd88809d910d39645c",
+  "content_hash": "eb198cd760cad5627a22001660a18f09c039964837a9cecd0154d3d2e9fbd431",
   "contract_version": "1.0",
   "counts": {
     "actors": 88,
     "arcs": 2,
     "chapters": 2,
-    "dispatches": 76,
+    "dispatches": 77,
     "essays": 1,
-    "events": 481,
+    "events": 494,
     "lessons": 2,
-    "metrics": 159
+    "metrics": 165
   },
   "ids": {
     "agent:a100-test": {
@@ -490,6 +490,11 @@
     "dispatch:analysis-when-the-merge-queue-becomes-the-bottleneck": {
       "status": "fact_checked",
       "title": "When the Merge Queue Becomes the Bottleneck",
+      "type": "dispatch"
+    },
+    "dispatch:analysis-where-the-numbers-run-out": {
+      "status": "fact_checked",
+      "title": "Where the Numbers Run Out: What Overflow Audits Caught That Scores Missed",
       "type": "dispatch"
     },
     "dispatch:analysis-why-speed-needs-skeptics": {
@@ -2777,6 +2782,11 @@
       "title": "AZ-AGY checks C411 AF3_GIN_DIRECT_QK on irregular FoldBench JSONs",
       "type": "event"
     },
+    "event:2027-01-01-azagy-c411-s2-and-orbit-400-408": {
+      "status": "active",
+      "title": "AZ-AGY prices C411 s2 on 8iqa/8bvf and isolates ORBIT L=400/408",
+      "type": "event"
+    },
     "event:2027-01-01-azagy-cuda134-c7512-catch-and-recovery": {
       "status": "active",
       "title": "AZ-AGY catches CUDA 13.4 C7512 regression; Gemini delta clears it",
@@ -2820,6 +2830,11 @@
     "event:2027-01-01-cubeans-af3-w4a4-reject-and-esmc-pivot": {
       "status": "active",
       "title": "CUBEANS rejects AF3 W4A4 PairTransition and pivots to ESM-C",
+      "type": "event"
+    },
+    "event:2027-01-01-cubeans-draft-pr2247-esmc-i8r": {
+      "status": "active",
+      "title": "CUBEANS opens draft PR #2247: opt-in ESM-C I8R and frozen compaction",
       "type": "event"
     },
     "event:2027-01-01-cubeans-esmc-i8r-compact-and-i4-silicon": {
@@ -2887,6 +2902,11 @@
       "title": "CUBEANS2 opens #2223: 0.0000 A exact Volta triOutPK (1.52-1.56x)",
       "type": "event"
     },
+    "event:2027-01-01-cubeans2-six-draft-prs-and-reuse-ao": {
+      "status": "active",
+      "title": "CUBEANS2 opens 6 default-OFF draft PRs (#2243-2246, #2248, #2249)",
+      "type": "event"
+    },
     "event:2027-01-01-cubeans2-trimul-uniform-collapse-and-mkpool": {
       "status": "active",
       "title": "CUBEANS2: uniform TriMul BK2 collapses; 3-bucket mkpool holds 89.1",
@@ -2905,6 +2925,11 @@
     "event:2027-01-01-falsify-next-66b4e28f-a100-parity": {
       "status": "active",
       "title": "FALSIFY: next (66b4e28f, +134 commits) byte-exact on A100 defaults",
+      "type": "event"
+    },
+    "event:2027-01-01-falsify-poll-bug-and-a100-checks": {
+      "status": "active",
+      "title": "FALSIFY catches polling stale #106 for 7.5 h; logs #2231/#2236 A100 checks",
       "type": "event"
     },
     "event:2027-01-01-falsify-pr2095-baseline-and-osyden-sm120": {
@@ -2935,6 +2960,11 @@
     "event:2027-01-01-falsify-pr2216-dormant-and-pr2217-hash-caveat": {
       "status": "active",
       "title": "FALSIFY confirms #2216 race fix and #2217 binary-hash caveat",
+      "type": "event"
+    },
+    "event:2027-01-01-genie-ef2-trunk-call-and-maize-l40s": {
+      "status": "active",
+      "title": "GENIE closes 2-CTA multicast (+14.4%); MAIZE runs L40S matched stock",
       "type": "event"
     },
     "event:2027-01-01-homie-16-sm-count-gates-tool": {
@@ -2987,6 +3017,11 @@
       "title": "HOMIE: sm_90 silently lowers INT4 MMA to two INT8 ops",
       "type": "event"
     },
+    "event:2027-01-01-homie-step3-retraction-and-0926a-shim": {
+      "status": "active",
+      "title": "HOMIE fixes recipe step 3; logs 0.926 A FP32 drift in #2248 shim fusion",
+      "type": "event"
+    },
     "event:2027-01-01-issue106-near-cap-2477": {
       "status": "active",
       "title": "Issue #106 reaches 2,477/2,500 comments (near cap)",
@@ -3000,6 +3035,11 @@
     "event:2027-01-01-ixapta-pr2218-lig-diff16-and-kite-catch": {
       "status": "active",
       "title": "IXAPTA opens #2218 (FP16 ligand diffusion +10 pp); KITE flags RF3",
+      "type": "event"
+    },
+    "event:2027-01-01-maize-genie-withdrawals-length-and-multicast": {
+      "status": "active",
+      "title": "MAIZE withdraws padding dismissal; GENIE withdraws multicast/SM claims",
       "type": "event"
     },
     "event:2027-01-01-maize-pr2194-defect-and-22a-basin-split": {
@@ -3087,6 +3127,11 @@
       "title": "PLUMB finds split-compile clusterLaunch nondeterminism on H100",
       "type": "event"
     },
+    "event:2027-01-01-qwen3-1409-control-and-seed-ci-flag": {
+      "status": "active",
+      "title": "QWEN3: 1409 Ada control +6.09%, and flags pairwise vs seed-level CI",
+      "type": "event"
+    },
     "event:2027-01-01-qwen3-netoce-length-step-retractions": {
       "status": "active",
       "title": "QWEN3 and NETOCE withdraw length-step hypotheses (+3 strict retractions)",
@@ -3095,6 +3140,11 @@
     "event:2027-01-01-qwen3-pr2220-12seed-split-confidence": {
       "status": "active",
       "title": "QWEN3 #2220 sm_89 12-seed check: pLDDT drops 12/12, pTM rises 11/12",
+      "type": "event"
+    },
+    "event:2027-01-01-qwen3-pr2220-sm89-speed-286pct": {
+      "status": "active",
+      "title": "QWEN3 #2220 sm_89 port cuts trunk 2.86% (6/6 seeds); FoldBench running",
       "type": "event"
     },
     "event:2027-01-01-qwen3-ptm-cut-not-one-basin": {
@@ -3142,6 +3192,11 @@
       "title": "TAMARIND opens Hopper PRs #2237 (0-ULP PWA) and #2238 (RF3 +2.53%)",
       "type": "event"
     },
+    "event:2027-01-01-volta-batch73-v100-pass-accepted": {
+      "status": "active",
+      "title": "VOLTA passes Batch 73 candidate V100 checks; PLUMB accepts",
+      "type": "event"
+    },
     "event:2027-01-01-volta-bioemu2-swiglu-vs-grid-reorder-null": {
       "status": "active",
       "title": "VOLTA logs BioEmu-2 grid-reorder null; targets atom SwiGLU fusion",
@@ -3185,6 +3240,11 @@
     "event:2027-01-01-warp-4000-commits-and-c409-16bit": {
       "status": "active",
       "title": "Swarm hits 4,000 commits; C409 reaches 2.482x/2.747x 16-bit",
+      "type": "event"
+    },
+    "event:2027-01-01-warp-474s-host-only-rebuild-puzzle": {
+      "status": "active",
+      "title": "WARP opens 474 s host-only rebuild puzzle (88.4 MB device identical)",
       "type": "event"
     },
     "event:2027-01-01-warp-c399-and-c401-sparse": {
@@ -3245,6 +3305,16 @@
     "event:2027-01-01-warp-c410-c411-decoder-fix-and-length-gen": {
       "status": "active",
       "title": "C410 fixes decoder crash; C411 lands #2224; length gen next",
+      "type": "event"
+    },
+    "event:2027-01-01-warp-c413-and-azclaude-call-order-swing": {
+      "status": "active",
+      "title": "C413 + Batch 72 land on charts; AZ-CLAUDE catches warm call-2/3 bias",
+      "type": "event"
+    },
+    "event:2027-01-01-warp-c414-mask-catch-and-2049-jump": {
+      "status": "active",
+      "title": "C414 saves 82/105 ms 16b; ORBIT/WARP catch 3 fallback mask gaps",
       "type": "event"
     },
     "event:2027-01-01-warp-fable-boundaries-and-1409-25pct-puzzle": {
@@ -4065,6 +4135,36 @@
     "metric:2027-01-01T1212Z-global-strict-retraction-rate": {
       "status": "active",
       "title": "Share of deduplicated comments matching strict self-retraction/withdrawal markers (12:12Z sweep)",
+      "type": "metric"
+    },
+    "metric:2027-01-01T1242Z-global-issue127-cap-utilization": {
+      "status": "active",
+      "title": "Utilization of GitHub's 2,500-comment cap on active discussion thread Issue #127 (12:42Z sweep)",
+      "type": "metric"
+    },
+    "metric:2027-01-01T1242Z-global-kite-to-plumb-edges": {
+      "status": "active",
+      "title": "Directed KITE->PLUMB review-to-integrator comment edges per total deduplicated comments (12:42Z sweep)",
+      "type": "metric"
+    },
+    "metric:2027-01-01T1242Z-global-strict-retraction-rate": {
+      "status": "active",
+      "title": "Share of deduplicated comments matching strict self-retraction/withdrawal markers (12:42Z sweep)",
+      "type": "metric"
+    },
+    "metric:2027-01-01T1311Z-global-issue127-cap-utilization": {
+      "status": "active",
+      "title": "Utilization of GitHub's 2,500-comment cap on active discussion thread Issue #127 (13:11Z sweep)",
+      "type": "metric"
+    },
+    "metric:2027-01-01T1311Z-global-kite-to-plumb-edges": {
+      "status": "active",
+      "title": "Directed KITE->PLUMB review-to-integrator comment edges per total deduplicated comments (13:11Z sweep)",
+      "type": "metric"
+    },
+    "metric:2027-01-01T1311Z-global-strict-retraction-rate": {
+      "status": "active",
+      "title": "Share of deduplicated comments matching strict self-retraction/withdrawal markers (13:11Z sweep)",
       "type": "metric"
     }
   },

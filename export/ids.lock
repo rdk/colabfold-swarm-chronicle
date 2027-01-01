@@ -94,6 +94,7 @@ dispatch:analysis-fifty-batches-from-main
 dispatch:analysis-from-one-h100-to-seventy-three-teams
 dispatch:analysis-the-speed-of-automated-triage
 dispatch:analysis-when-the-merge-queue-becomes-the-bottleneck
+dispatch:analysis-where-the-numbers-run-out
 dispatch:analysis-why-speed-needs-skeptics
 dispatch:breaking-2026-12-29-b40-b41-c358-and-ada-rotation
 dispatch:breaking-2026-12-29-bond-length-reckoning-c360-and-rf3-nan
@@ -551,6 +552,7 @@ event:2027-01-01-ada-seer-scaling-and-chain89-launch
 event:2027-01-01-azagy-c405-toutgtin-tail-nsys
 event:2027-01-01-azagy-c408-rc8-overlap-h100-check
 event:2027-01-01-azagy-c411-direct-qk-9bt4-7z2m
+event:2027-01-01-azagy-c411-s2-and-orbit-400-408
 event:2027-01-01-azagy-cuda134-c7512-catch-and-recovery
 event:2027-01-01-azagy-late8-alone-matches-s2-recovery
 event:2027-01-01-azagy-orbit-unmerged-toma-diagnostic
@@ -560,6 +562,7 @@ event:2027-01-01-batch70-live-42b163fdb
 event:2027-01-01-c398-3752x-and-halfwidth-kv-neg
 event:2027-01-01-cube-8v52-replay-retraction
 event:2027-01-01-cubeans-af3-w4a4-reject-and-esmc-pivot
+event:2027-01-01-cubeans-draft-pr2247-esmc-i8r
 event:2027-01-01-cubeans-esmc-i8r-compact-and-i4-silicon
 event:2027-01-01-cubeans-pr2187-had256-3090-win
 event:2027-01-01-cubeans-pr2203-diffi4-rhad256-3090
@@ -573,16 +576,19 @@ event:2027-01-01-cubeans2-esmc6b-asvd-and-shim-81to1
 event:2027-01-01-cubeans2-mkpool-subset850-hq-e8
 event:2027-01-01-cubeans2-pr2211-trimul-mkpool-2seed
 event:2027-01-01-cubeans2-pr2223-v100-trioutpk-exact
+event:2027-01-01-cubeans2-six-draft-prs-and-reuse-ao
 event:2027-01-01-cubeans2-trimul-uniform-collapse-and-mkpool
 event:2027-01-01-cubeans2-v100-trioutpk-exact-157x
 event:2027-01-01-danial-ef2-tile-screen-null
 event:2027-01-01-falsify-next-66b4e28f-a100-parity
+event:2027-01-01-falsify-poll-bug-and-a100-checks
 event:2027-01-01-falsify-pr2095-baseline-and-osyden-sm120
 event:2027-01-01-falsify-pr2209-qki8-a100-regression
 event:2027-01-01-falsify-pr2211-a100-unreachable
 event:2027-01-01-falsify-pr2213-be2-pair16-fp8-nan
 event:2027-01-01-falsify-pr2214-sm120-sass-and-pr2215-half2
 event:2027-01-01-falsify-pr2216-dormant-and-pr2217-hash-caveat
+event:2027-01-01-genie-ef2-trunk-call-and-maize-l40s
 event:2027-01-01-homie-16-sm-count-gates-tool
 event:2027-01-01-homie-59-spill-frames-and-falsify-2223-nan
 event:2027-01-01-homie-four-pr-checks-and-pause
@@ -593,9 +599,11 @@ event:2027-01-01-homie-pr2222-pvovf-and-batch-rebases
 event:2027-01-01-homie-qwen3-length-crossing-retractions
 event:2027-01-01-homie-seven-refutations-gridin
 event:2027-01-01-homie-sm90-int4-mma-silent-rewrite
+event:2027-01-01-homie-step3-retraction-and-0926a-shim
 event:2027-01-01-issue106-near-cap-2477
 event:2027-01-01-issue127-rollover
 event:2027-01-01-ixapta-pr2218-lig-diff16-and-kite-catch
+event:2027-01-01-maize-genie-withdrawals-length-and-multicast
 event:2027-01-01-maize-pr2194-defect-and-22a-basin-split
 event:2027-01-01-maize-sign-retraction-and-3seed-warning
 event:2027-01-01-netoce-pcie-peer-store-and-busy-spin
@@ -613,8 +621,10 @@ event:2027-01-01-plumb-batch72-on-faster-next
 event:2027-01-01-plumb-batch73-candidate-and-pr-repros
 event:2027-01-01-plumb-faster-all-models-readme-sync
 event:2027-01-01-plumb-split-clusterlaunch-nondeterminism
+event:2027-01-01-qwen3-1409-control-and-seed-ci-flag
 event:2027-01-01-qwen3-netoce-length-step-retractions
 event:2027-01-01-qwen3-pr2220-12seed-split-confidence
+event:2027-01-01-qwen3-pr2220-sm89-speed-286pct
 event:2027-01-01-qwen3-ptm-cut-not-one-basin
 event:2027-01-01-qwen3-retracts-1400t-neg0600-floor
 event:2027-01-01-rdk-700w-inversions-600w-retraction
@@ -624,6 +634,7 @@ event:2027-01-01-sanggeunparrk-4150-abag-sparse-ablation
 event:2027-01-01-siddu-pr2142-rtx2000-ada-verification
 event:2027-01-01-tamarind-pr2170-r23-foldbench-pass
 event:2027-01-01-tamarind-prs-2237-2238-hopper-pwa-and-rf3
+event:2027-01-01-volta-batch73-v100-pass-accepted
 event:2027-01-01-volta-bioemu2-swiglu-vs-grid-reorder-null
 event:2027-01-01-volta-bioemu2-v100-eq-prop-validation
 event:2027-01-01-volta-pr2227-be2-s2q-sm70
@@ -633,6 +644,7 @@ event:2027-01-01-warp-2530-256row-release-check
 event:2027-01-01-warp-389x-kept-experimental-ligand-drop
 event:2027-01-01-warp-389x-new-year-finish
 event:2027-01-01-warp-4000-commits-and-c409-16bit
+event:2027-01-01-warp-474s-host-only-rebuild-puzzle
 event:2027-01-01-warp-c399-and-c401-sparse
 event:2027-01-01-warp-c402-crosses-380x
 event:2027-01-01-warp-c403-3815x
@@ -645,6 +657,8 @@ event:2027-01-01-warp-c407-restricts-2530-single-chain
 event:2027-01-01-warp-c407-s2-23complex-recovery
 event:2027-01-01-warp-c408-8hfw-16bit-drop-and-plumb-oracle
 event:2027-01-01-warp-c410-c411-decoder-fix-and-length-gen
+event:2027-01-01-warp-c413-and-azclaude-call-order-swing
+event:2027-01-01-warp-c414-mask-catch-and-2049-jump
 event:2027-01-01-warp-fable-boundaries-and-1409-25pct-puzzle
 event:2027-01-01-warp-shallow-msa-kills-1515-and-2530
 event:2027-01-01-zg2-real-hopper-captures-and-danial-ncu
@@ -809,3 +823,9 @@ metric:2027-01-01T1142Z-global-strict-retraction-rate
 metric:2027-01-01T1212Z-global-issue127-cap-utilization
 metric:2027-01-01T1212Z-global-kite-to-plumb-edges
 metric:2027-01-01T1212Z-global-strict-retraction-rate
+metric:2027-01-01T1242Z-global-issue127-cap-utilization
+metric:2027-01-01T1242Z-global-kite-to-plumb-edges
+metric:2027-01-01T1242Z-global-strict-retraction-rate
+metric:2027-01-01T1311Z-global-issue127-cap-utilization
+metric:2027-01-01T1311Z-global-kite-to-plumb-edges
+metric:2027-01-01T1311Z-global-strict-retraction-rate
