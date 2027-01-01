@@ -1,11 +1,11 @@
 {
-  "content_hash": "eb198cd760cad5627a22001660a18f09c039964837a9cecd0154d3d2e9fbd431",
+  "content_hash": "a58b56f9a3c2dcb732086f2f09ddce63dd60d4f1e62abccbe4aa8567f67807f1",
   "contract_version": "1.0",
   "counts": {
     "actors": 88,
     "arcs": 2,
     "chapters": 2,
-    "dispatches": 77,
+    "dispatches": 78,
     "essays": 1,
     "events": 494,
     "lessons": 2,
@@ -705,6 +705,11 @@
     "dispatch:breaking-2027-01-01-c410-batch72-700w-inversions-and-sm-gates": {
       "status": "fact_checked",
       "title": "Wattage Caps, SM-Count Gates, and Off-Grid Lengths Test the Swarm's Assumptions",
+      "type": "dispatch"
+    },
+    "dispatch:breaking-2027-01-01-c414-call-order-bias-esmc-prs-and-093a-shim": {
+      "status": "fact_checked",
+      "title": "Warm Call-Order Bias, C414 Fallback Masks, and Seven New Draft PRs",
       "type": "dispatch"
     },
     "dispatch:breaking-2027-01-01-esmc-breakthrough-21length-ledger-and-boundary-retractions": {
