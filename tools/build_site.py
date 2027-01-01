@@ -1255,10 +1255,9 @@ p {
 }
 
 .article-measure[data-kind="interview"] .article-figure img {
-  max-height: 360px;
+  display: block;
   width: 100%;
-  object-fit: contain;
-  background: var(--bg);
+  height: auto;
 }
 
 .article-measure[data-kind="interview"] p.qa-q {
@@ -1366,18 +1365,41 @@ blockquote.evidence-check p strong:first-child {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 6px;
-  padding: 1rem 1.1rem;
+  padding: 0.7rem 1rem;
   margin: 1.4rem 0;
 }
 
-.evidence-ledger h3 {
+.evidence-ledger summary {
+  cursor: pointer;
   font-family: var(--font-sans);
-  font-size: 0.82rem;
+  font-size: 0.8rem;
   font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
   color: var(--ink-strong);
-  margin: 0 0 0.7rem;
+  list-style-position: inside;
+  user-select: none;
+}
+
+.evidence-ledger[open] summary {
+  margin-bottom: 0.75rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.evidence-ledger .prov-meta {
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.ev-refs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.28rem 0.35rem;
+  margin-top: 0.32rem;
+}
+
+.ev-refs-label {
+  font-weight: 600;
 }
 
 .evidence-list {
@@ -1425,6 +1447,7 @@ blockquote.evidence-check p strong:first-child {
 @media (max-width: 680px) {
   .prov-grid { grid-template-columns: 1fr; gap: 0.12rem 0; }
   .prov-grid dd { margin-bottom: 0.35rem; }
+  .cite-chip { max-width: 100%; }
 }
 
 .cite-chip {
@@ -2595,6 +2618,21 @@ def _build_ref_meta(recs: dict[str, Any], root: Path | None = None) -> dict[str,
                             "title": str(cinfo.get("title") or cid),
                             "detail": str(cinfo.get("type") or "reference"),
                         }
+                curls = lock_data.get("comment_urls") or {}
+                if isinstance(curls, dict):
+                    for cref, curl in curls.items():
+                        cs = str(curl or "")
+                        if not cs.startswith("https://github.com/sokrypton/"):
+                            continue
+                        m_pr = re.search(r"/colabfold-(cuda|cpp)/pull/(\d+)#issuecomment-(\d+)$", cs)
+                        m_is = re.search(r"/colabfold-agents/issues/(\d+)#issuecomment-(\d+)$", cs)
+                        if m_pr:
+                            title = f"colabfold-{m_pr.group(1)} PR #{m_pr.group(2)} comment"
+                        elif m_is:
+                            title = f"colabfold-agents #{m_is.group(1)} comment"
+                        else:
+                            title = f"GitHub comment {str(cref).split('cmt:gh-', 1)[-1]}"
+                        meta[str(cref)] = {"kind": "ref", "title": title, "detail": cs}
             except (OSError, ValueError):
                 pass
     return meta
@@ -2638,6 +2676,8 @@ class CiteTracker:
             res = (f"#{ref.split('#', 1)[1]}", "cite-ext")
         elif ref.startswith("pr:cuda#"):
             res = (f"PR #{ref.split('#', 1)[1]}", "cite-ext")
+        elif ref.startswith("pr:cpp#"):
+            res = (f"cpp PR #{ref.split('#', 1)[1]}", "cite-ext")
         elif ref.startswith("commit:cuda@"):
             res = (ref.split("@", 1)[1][:7], "cite-ext")
         elif ref.startswith("event:"):
@@ -2733,9 +2773,16 @@ def _ref_url_and_local(ref: str, prefix: str, link_map: dict[str, tuple[str, str
     if ref.startswith("pr:cuda#"):
         num = ref.split("#", 1)[1]
         return (f"{cfg.get('upstream_cuda_repo', 'https://github.com/sokrypton/colabfold-cuda').rstrip('/')}/pull/{num}", False)
+    if ref.startswith("pr:cpp#"):
+        num = ref.split("#", 1)[1]
+        return (f"{cfg.get('upstream_cpp_repo', 'https://github.com/sokrypton/colabfold-cpp').rstrip('/')}/pull/{num}", False)
     if ref.startswith("commit:cuda@"):
         sha = ref.split("@", 1)[1]
         return (f"{cfg.get('upstream_cuda_repo', 'https://github.com/sokrypton/colabfold-cuda').rstrip('/')}/commit/{sha}", False)
+    if ref.startswith("cmt:gh-"):
+        curl = str((cfg.get("_comment_urls") or {}).get(ref) or "").strip()
+        if curl:
+            return (curl, False)
     return (None, False)
 
 
@@ -2747,6 +2794,8 @@ def _chip_label_for(ref: str, ref_meta: dict[str, dict[str, str]] | None) -> str
         return f"#{ref.split('#', 1)[1]}"
     if ref.startswith("pr:cuda#"):
         return f"PR #{ref.split('#', 1)[1]}"
+    if ref.startswith("pr:cpp#"):
+        return f"cpp PR #{ref.split('#', 1)[1]}"
     if ref.startswith("commit:cuda@"):
         return ref.split("@", 1)[1][:7]
     if ref.startswith("cmt:gh-"):
@@ -4324,12 +4373,14 @@ def _render_interview_evidence_ledger(
         "unresolved": "Unresolved",
     }
     items: list[str] = []
+    counts: dict[str, int] = {"verified": 0, "self_reported": 0, "unresolved": 0}
     for en in notes:
         if not isinstance(en, dict):
             continue
         lbl = str(en.get("label") or "").strip()
         if lbl not in label_text:
             continue
+        counts[lbl] += 1
         claim = str(en.get("claim") or "").strip()
         note = str(en.get("note") or "").strip()
         refs = [str(r) for r in (en.get("refs") or []) if str(r).strip()]
@@ -4337,7 +4388,7 @@ def _render_interview_evidence_ledger(
             _resolve_ref_html(r, prefix, link_map, cfg, ref_meta=ref_meta, mode="chip")
             for r in refs
         )
-        refs_html = f'<div class="ev-note">Refs: {ref_chips}</div>' if ref_chips else ""
+        refs_html = f'<div class="ev-note ev-refs"><span class="ev-refs-label">Refs:</span> {ref_chips}</div>' if ref_chips else ""
         sb = str(en.get("source_basis") or "").strip()
         sb_html = (
             f'<span class="ev-basis">{_esc("Contemporaneous" if sb == "contemporaneous" else "Retrospective")}</span>'
@@ -4351,11 +4402,21 @@ def _render_interview_evidence_ledger(
         )
     if not items:
         return ""
+    total = len(items)
+    bparts = []
+    if counts["verified"]:
+        bparts.append(f'{counts["verified"]} verified')
+    if counts["self_reported"]:
+        bparts.append(f'{counts["self_reported"]} self-reported')
+    if counts["unresolved"]:
+        bparts.append(f'{counts["unresolved"]} unresolved')
+    breakdown = ", ".join(bparts)
+    note_word = "note" if total == 1 else "notes"
     return (
-        '<section class="evidence-ledger" aria-label="Evidence and verification ledger">'
-        "<h3>Evidence &amp; Verification Ledger</h3>"
+        '<details class="evidence-ledger" aria-label="Reference and source notes">'
+        f'<summary>Reference &amp; Source Notes<span class="prov-meta"> &middot; {total} {note_word} ({_esc(breakdown)})</span></summary>'
         f'<ul class="evidence-list">{"".join(items)}</ul>'
-        "</section>"
+        "</details>"
     )
 
 
@@ -4551,7 +4612,20 @@ def _render_json_feed(title: str, description: str, self_url: str, site_url: str
 
 def _generate_into(root: Path, out_dir: Path, base_url_override: str | None = None) -> dict[str, Any]:
     recs = load_repo_records(root)
-    cfg = load_site_config(root)
+    cfg = dict(load_site_config(root))
+    lock_path = root / "inputs.lock.json"
+    if lock_path.is_file():
+        try:
+            lock_data = json.loads(lock_path.read_text(encoding="utf-8"))
+            raw_curls = lock_data.get("comment_urls") or {}
+            if isinstance(raw_curls, dict):
+                cfg["_comment_urls"] = {
+                    str(k): str(v)
+                    for k, v in raw_curls.items()
+                    if str(k).startswith("cmt:gh-") and str(v).startswith("https://github.com/sokrypton/")
+                }
+        except (OSError, ValueError):
+            pass
     pdata = load_personas(root)
     personas = pdata.get("personas") or {}
     base_url = (base_url_override or cfg.get("base_url") or DEFAULT_BASE_URL).rstrip("/")
@@ -4958,7 +5032,7 @@ def _generate_into(root: Path, out_dir: Path, base_url_override: str | None = No
 </div>
 
 <div class="section-bar">
-  <h2>Deep Analyses &amp; Columns</h2>
+  <h2>Deep Analyses, Columns &amp; Interviews</h2>
   <div class="section-bar-links">
     <a href="dispatches.html">All reports, analyses &amp; columns</a>
     <a href="library.html">Chapters, essays &amp; arcs</a>

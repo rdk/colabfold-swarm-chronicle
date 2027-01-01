@@ -1028,10 +1028,9 @@ p {
 }
 
 .article-measure[data-kind="interview"] .article-figure img {
-  max-height: 360px;
+  display: block;
   width: 100%;
-  object-fit: contain;
-  background: var(--bg);
+  height: auto;
 }
 
 .article-measure[data-kind="interview"] p.qa-q {
@@ -1139,18 +1138,41 @@ blockquote.evidence-check p strong:first-child {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 6px;
-  padding: 1rem 1.1rem;
+  padding: 0.7rem 1rem;
   margin: 1.4rem 0;
 }
 
-.evidence-ledger h3 {
+.evidence-ledger summary {
+  cursor: pointer;
   font-family: var(--font-sans);
-  font-size: 0.82rem;
+  font-size: 0.8rem;
   font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
   color: var(--ink-strong);
-  margin: 0 0 0.7rem;
+  list-style-position: inside;
+  user-select: none;
+}
+
+.evidence-ledger[open] summary {
+  margin-bottom: 0.75rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.evidence-ledger .prov-meta {
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.ev-refs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.28rem 0.35rem;
+  margin-top: 0.32rem;
+}
+
+.ev-refs-label {
+  font-weight: 600;
 }
 
 .evidence-list {
@@ -1198,6 +1220,7 @@ blockquote.evidence-check p strong:first-child {
 @media (max-width: 680px) {
   .prov-grid { grid-template-columns: 1fr; gap: 0.12rem 0; }
   .prov-grid dd { margin-bottom: 0.35rem; }
+  .cite-chip { max-width: 100%; }
 }
 
 .cite-chip {

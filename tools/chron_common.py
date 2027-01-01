@@ -370,7 +370,9 @@ class ExternalResolver:
         self.chron_root = chron_root
         self._exps: set[str] | None = None
         self._prs: dict[str, dict[str, Any]] | None = None
+        self._raw_prs: dict[str, dict[str, dict[str, Any]]] | None = None
         self._cmts: dict[str, dict[str, Any]] | None = None
+        self._raw_pr_cmts: dict[str, str] | None = None
         self._raw_cids: set[str] | None = None
         self._adrs: dict[str, Path] | None = None
         self._sevs: set[str] | None = None
@@ -437,6 +439,33 @@ class ExternalResolver:
                 self._lit_manifest = {}
         return self._lit_manifest
 
+    def raw_prs_by_repo(self, repo: str) -> dict[str, dict[str, Any]]:
+        if self._raw_prs is None:
+            self._raw_prs = {}
+        if repo not in self._raw_prs:
+            bucket: dict[str, dict[str, Any]] = {}
+            p = self.chron_root / "raw" / "prs" / f"colabfold-{repo}_prs.jsonl"
+            if p.is_file():
+                for _, obj in load_jsonl(p):
+                    if obj.get("number") is not None:
+                        bucket[str(obj["number"])] = obj
+            self._raw_prs[repo] = bucket
+        return self._raw_prs[repo]
+
+    def raw_pr_comment_urls(self) -> dict[str, str]:
+        if self._raw_pr_cmts is None:
+            self._raw_pr_cmts = {}
+            pdir = self.chron_root / "raw" / "prs"
+            if pdir.is_dir():
+                for p in sorted(pdir.glob("*_comments*.jsonl")):
+                    if not p.is_file():
+                        continue
+                    for _, obj in load_jsonl(p):
+                        cid = obj.get("id")
+                        if cid is not None:
+                            self._raw_pr_cmts[str(cid)] = str(obj.get("html_url") or "")
+        return self._raw_pr_cmts
+
     def resolve_external(self, ref: str) -> tuple[bool, str]:
         if ref.startswith("exp:"):
             eid = ref[4:]
@@ -446,7 +475,14 @@ class ExternalResolver:
             pr = self.prs_by_num().get(num)
             if pr:
                 return True, str(pr.get("url") or f"https://github.com/sokrypton/colabfold-cuda/pull/{num}")
+            if num in self.raw_prs_by_repo("cuda"):
+                return True, f"https://github.com/sokrypton/colabfold-cuda/pull/{num}"
             return False, f"untracked PR #{num}"
+        if ref.startswith("pr:cpp#"):
+            num = ref[len("pr:cpp#") :]
+            if num in self.raw_prs_by_repo("cpp"):
+                return True, f"https://github.com/sokrypton/colabfold-cpp/pull/{num}"
+            return False, f"untracked cpp PR #{num}"
         if ref.startswith("cmt:gh-"):
             cid = ref[len("cmt:gh-") :]
             cm = self.comments_by_id().get(cid)
@@ -454,6 +490,9 @@ class ExternalResolver:
                 return True, str(cm.get("url") or "")
             if cid in self.raw_comment_ids():
                 return True, f"raw:gh-{cid}"
+            pr_cmts = self.raw_pr_comment_urls()
+            if cid in pr_cmts:
+                return True, pr_cmts[cid] or f"raw:pr-gh-{cid}"
             return False, f"comment {cid} not in state/comments or build/raw_comment_ids.txt"
         if ref.startswith("adr:"):
             num = ref[4:]

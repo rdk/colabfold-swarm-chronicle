@@ -177,6 +177,13 @@ def _scrub_public_stage(stage_dir: Path) -> None:
                 if str(k).startswith("lit:")
             }
             cl["cited_ids"] = pub_cited
+        curls = lock.get("comment_urls")
+        if isinstance(curls, dict):
+            lock["comment_urls"] = {
+                str(k): str(v)
+                for k, v in sorted(curls.items())
+                if str(k).startswith("cmt:gh-") and str(v).startswith("https://github.com/sokrypton/")
+            }
         lock_path.write_text(json.dumps(lock, indent=2, sort_keys=True) + "\n", encoding="utf-8")
 
     # 5. Scrub private sibling repo names from staged CONTRACT.md

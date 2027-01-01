@@ -1303,7 +1303,7 @@ class SiteAndDispatchTests(unittest.TestCase):
         ok, _, probs = build_site(self.root)
         self.assertTrue(ok, msg=probs)
         idx = (self.root / "docs" / "index.html").read_text(encoding="utf-8")
-        self.assertIn("Deep Analyses &amp; Columns", idx)
+        self.assertIn("Deep Analyses, Columns &amp; Interviews", idx)
         self.assertIn("Recent Window Reports", idx)
         self.assertIn("The Ledger: Quiet Maintenance", idx)
         dsp_html = (self.root / "docs" / "dispatches.html").read_text(encoding="utf-8")
@@ -1634,7 +1634,9 @@ class SiteAndDispatchTests(unittest.TestCase):
         self.assertIn("interview-provenance", page)
         self.assertIn('class="qa-q"', page)
         self.assertIn('class="qa-a"', page)
-        self.assertIn("evidence-ledger", page)
+        self.assertIn('<details class="evidence-ledger"', page)
+        self.assertIn("Reference &amp; Source Notes", page)
+        self.assertIn("3 notes (1 verified, 1 self-reported, 1 unresolved)", page)
         self.assertIn("ev-badge-verified", page)
         self.assertIn("ev-badge-self_reported", page)
         self.assertIn("ev-badge-unresolved", page)
@@ -1682,6 +1684,56 @@ class SiteAndDispatchTests(unittest.TestCase):
         atomic_write_text(dsp_path, f"---\n{json.dumps(sb_bad, indent=2)}\n---\n\n{body}")
         errs_sb, _ = validate_repo(self.root, self.state, self.lit)
         self.assertTrue(any("invalid source_basis 'vibes'" in e for e in errs_sb), msg=errs_sb)
+
+        # pr:cpp#* and cmt:gh-* ExternalResolver + inputs.lock.json comment_urls rendering
+        from chron_common import ExternalResolver
+        from build_site import _ref_url_and_local, _chip_label_for
+
+        raw_prs_dir = self.root / "raw" / "prs"
+        raw_prs_dir.mkdir(parents=True, exist_ok=True)
+        atomic_write_text(
+            raw_prs_dir / "colabfold-cpp_prs.jsonl",
+            json.dumps({"number": 294, "title": "test cpp pr"}) + "\n",
+        )
+        atomic_write_text(
+            raw_prs_dir / "cuda_pr_issue_comments_dec29_31.jsonl",
+            json.dumps({
+                "id": 9990001111,
+                "html_url": "https://github.com/sokrypton/colabfold-cuda/pull/1551#issuecomment-9990001111",
+            }) + "\n",
+        )
+        ext_res = ExternalResolver(self.state, self.lit, chron_root=self.root)
+        self.assertEqual(ext_res.resolve_external("pr:cpp#294"), (True, "https://github.com/sokrypton/colabfold-cpp/pull/294"))
+        self.assertEqual(ext_res.resolve_external("cmt:gh-9990001111"), (True, "https://github.com/sokrypton/colabfold-cuda/pull/1551#issuecomment-9990001111"))
+
+        test_cfg = {
+            "upstream_cpp_repo": "https://github.com/sokrypton/colabfold-cpp",
+            "_comment_urls": {
+                "cmt:gh-9990001111": "https://github.com/sokrypton/colabfold-cuda/pull/1551#issuecomment-9990001111",
+            },
+        }
+        self.assertEqual(_ref_url_and_local("pr:cpp#294", "../", {}, test_cfg), ("https://github.com/sokrypton/colabfold-cpp/pull/294", False))
+        self.assertEqual(_chip_label_for("pr:cpp#294", {}), "cpp PR #294")
+        self.assertEqual(
+            _ref_url_and_local("cmt:gh-9990001111", "../", {}, test_cfg),
+            ("https://github.com/sokrypton/colabfold-cuda/pull/1551#issuecomment-9990001111", False),
+        )
+
+        lock_p = self.root / "inputs.lock.json"
+        lock_obj = json.loads(lock_p.read_text(encoding="utf-8"))
+        lock_obj["comment_urls"] = {
+            "cmt:gh-9990001111": "https://github.com/sokrypton/colabfold-cuda/pull/1551#issuecomment-9990001111",
+        }
+        atomic_write_json(lock_p, lock_obj)
+        ok_meta = json.loads(json.dumps(meta))
+        ok_meta["evidence_notes"][0]["refs"] = ["event:2026-12-29-ev1", "pr:cpp#294", "cmt:gh-9990001111"]
+        atomic_write_text(dsp_path, f"---\n{json.dumps(ok_meta, indent=2)}\n---\n\n{body}")
+        ok2, _, probs2 = build_site(self.root)
+        self.assertTrue(ok2, msg=probs2)
+        page2 = (self.root / "docs" / "dispatches" / "interview-warp-test.html").read_text(encoding="utf-8")
+        self.assertIn('href="https://github.com/sokrypton/colabfold-cpp/pull/294"', page2)
+        self.assertIn('href="https://github.com/sokrypton/colabfold-cuda/pull/1551#issuecomment-9990001111"', page2)
+        self.assertIn("colabfold-cuda PR #1551 comment", page2)
 
     def test_editorial_evolution_cli_and_public_exclusion(self) -> None:
         from build_index import build as build_index

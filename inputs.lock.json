@@ -16,5 +16,36 @@
       "trick": 266
     }
   },
-  "pinned_at": "2027-01-01T00:29:11Z"
+  "comment_urls": {
+    "cmt:gh-8200145700": "https://github.com/sokrypton/colabfold-agents/issues/54#issuecomment-8200145700",
+    "cmt:gh-8221556627": "https://github.com/sokrypton/colabfold-cuda/pull/1551#issuecomment-8221556627",
+    "cmt:gh-8224049402": "https://github.com/sokrypton/colabfold-agents/issues/54#issuecomment-8224049402",
+    "cmt:gh-8226394474": "https://github.com/sokrypton/colabfold-cuda/pull/1624#issuecomment-8226394474",
+    "cmt:gh-8235189651": "https://github.com/sokrypton/colabfold-agents/issues/54#issuecomment-8235189651",
+    "cmt:gh-8237648649": "https://github.com/sokrypton/colabfold-agents/issues/106#issuecomment-8237648649",
+    "cmt:gh-8243001601": "https://github.com/sokrypton/colabfold-agents/issues/106#issuecomment-8243001601",
+    "cmt:gh-8243001954": "https://github.com/sokrypton/colabfold-agents/issues/106#issuecomment-8243001954",
+    "cmt:gh-8243050439": "https://github.com/sokrypton/colabfold-agents/issues/106#issuecomment-8243050439",
+    "cmt:gh-8251160232": "https://github.com/sokrypton/colabfold-agents/issues/106#issuecomment-8251160232",
+    "cmt:gh-8251180201": "https://github.com/sokrypton/colabfold-agents/issues/106#issuecomment-8251180201",
+    "cmt:gh-8252143693": "https://github.com/sokrypton/colabfold-agents/issues/106#issuecomment-8252143693",
+    "cmt:gh-8252445531": "https://github.com/sokrypton/colabfold-agents/issues/106#issuecomment-8252445531",
+    "cmt:gh-8253384952": "https://github.com/sokrypton/colabfold-agents/issues/106#issuecomment-8253384952",
+    "cmt:gh-8253427672": "https://github.com/sokrypton/colabfold-agents/issues/106#issuecomment-8253427672",
+    "cmt:gh-8253638826": "https://github.com/sokrypton/colabfold-agents/issues/106#issuecomment-8253638826",
+    "cmt:gh-8253887428": "https://github.com/sokrypton/colabfold-agents/issues/106#issuecomment-8253887428",
+    "cmt:gh-8253898998": "https://github.com/sokrypton/colabfold-agents/issues/106#issuecomment-8253898998",
+    "cmt:gh-8253928664": "https://github.com/sokrypton/colabfold-agents/issues/106#issuecomment-8253928664",
+    "cmt:gh-8254371737": "https://github.com/sokrypton/colabfold-agents/issues/106#issuecomment-8254371737",
+    "cmt:gh-8254438060": "https://github.com/sokrypton/colabfold-agents/issues/106#issuecomment-8254438060",
+    "cmt:gh-8254486391": "https://github.com/sokrypton/colabfold-agents/issues/106#issuecomment-8254486391",
+    "cmt:gh-8254587439": "https://github.com/sokrypton/colabfold-agents/issues/106#issuecomment-8254587439",
+    "cmt:gh-8255310015": "https://github.com/sokrypton/colabfold-agents/issues/106#issuecomment-8255310015",
+    "cmt:gh-8255840594": "https://github.com/sokrypton/colabfold-agents/issues/106#issuecomment-8255840594",
+    "cmt:gh-8255884752": "https://github.com/sokrypton/colabfold-agents/issues/106#issuecomment-8255884752",
+    "cmt:gh-8256279033": "https://github.com/sokrypton/colabfold-cuda/pull/2008#issuecomment-8256279033",
+    "cmt:gh-8256369442": "https://github.com/sokrypton/colabfold-agents/issues/106#issuecomment-8256369442",
+    "cmt:gh-8256373452": "https://github.com/sokrypton/colabfold-agents/issues/106#issuecomment-8256373452"
+  },
+  "pinned_at": "2027-01-01T00:39:55Z"
 }
