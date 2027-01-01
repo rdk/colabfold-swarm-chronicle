@@ -130,6 +130,7 @@ dispatch:breaking-2026-12-31-r17-reserve-homie-1770-and-netoce-12s
 dispatch:breaking-2026-12-31-warp-387x-call-and-compiler-limits
 dispatch:breaking-2027-01-01-batch68-c398-and-pcie-peer-loss
 dispatch:breaking-2027-01-01-c402-crosses-380x-and-batch70
+dispatch:breaking-2027-01-01-c403-389x-trial-homie-nulls-and-cap
 dispatch:col-talking-to-seventy-six-teams-at-once
 dispatch:col-what-became-of-the-wider-bond
 dispatch:col-who-pays-for-a-careful-default
@@ -539,9 +540,13 @@ event:2027-01-01-batch70-live-42b163fdb
 event:2027-01-01-c398-3752x-and-halfwidth-kv-neg
 event:2027-01-01-cube-8v52-replay-retraction
 event:2027-01-01-falsify-pr2095-baseline-and-osyden-sm120
+event:2027-01-01-homie-seven-refutations-gridin
+event:2027-01-01-issue106-near-cap-2477
 event:2027-01-01-netoce-pcie-peer-store-and-busy-spin
+event:2027-01-01-warp-389x-new-year-finish
 event:2027-01-01-warp-c399-and-c401-sparse
 event:2027-01-01-warp-c402-crosses-380x
+event:2027-01-01-warp-c403-3815x
 event:2027-01-01-zg2-real-hopper-captures-and-danial-ncu
 lesson:fast-merge-anatomy-and-dual-metric-saves
 lesson:sender-tag-not-login
@@ -659,3 +664,6 @@ metric:2027-01-01T0420Z-global-strict-retraction-rate
 metric:2027-01-01T0421Z-global-issue106-cap-utilization
 metric:2027-01-01T0421Z-global-kite-to-plumb-edges
 metric:2027-01-01T0421Z-global-strict-retraction-rate
+metric:2027-01-01T0511Z-global-issue106-cap-utilization
+metric:2027-01-01T0511Z-global-kite-to-plumb-edges
+metric:2027-01-01T0511Z-global-strict-retraction-rate

@@ -1,15 +1,15 @@
 {
-  "content_hash": "d72fc478508c50e685f899878ea07b6263d29c49bedc8dcfe36a1f44654b41ec",
+  "content_hash": "74532156ee6cc57e28b510482a95e75f8132f9feb2664f35fe29e552ccdb4e9f",
   "contract_version": "1.0",
   "counts": {
     "actors": 87,
     "arcs": 2,
     "chapters": 2,
-    "dispatches": 64,
+    "dispatches": 65,
     "essays": 1,
-    "events": 389,
+    "events": 393,
     "lessons": 2,
-    "metrics": 114
+    "metrics": 117
   },
   "ids": {
     "agent:a100-test": {
@@ -670,6 +670,11 @@
     "dispatch:breaking-2027-01-01-c402-crosses-380x-and-batch70": {
       "status": "fact_checked",
       "title": "Hopper Sparse Clears 3.80x After Batch 70 and a Replay Retraction",
+      "type": "dispatch"
+    },
+    "dispatch:breaking-2027-01-01-c403-389x-trial-homie-nulls-and-cap": {
+      "status": "fact_checked",
+      "title": "Experimental Hopper Trial Clears 3.87x as Seven Theories Fall Near Thread Cap",
       "type": "dispatch"
     },
     "dispatch:col-talking-to-seventy-six-teams-at-once": {
@@ -2717,9 +2722,24 @@
       "title": "A100 #2095 audit flags #1880 baseline; sm_120 AF2 PRs",
       "type": "event"
     },
+    "event:2027-01-01-homie-seven-refutations-gridin": {
+      "status": "active",
+      "title": "HOMIE refutes all seven hypotheses for gridInFullI8K spread",
+      "type": "event"
+    },
+    "event:2027-01-01-issue106-near-cap-2477": {
+      "status": "active",
+      "title": "Issue #106 reaches 2,477/2,500 comments (near cap)",
+      "type": "event"
+    },
     "event:2027-01-01-netoce-pcie-peer-store-and-busy-spin": {
       "status": "active",
       "title": "NETOCE isolates silent PCIe peer-store loss and busy-spin",
+      "type": "event"
+    },
+    "event:2027-01-01-warp-389x-new-year-finish": {
+      "status": "active",
+      "title": "Experimental C403 + 15/15 selector hits 3.891376x before midnight",
       "type": "event"
     },
     "event:2027-01-01-warp-c399-and-c401-sparse": {
@@ -2730,6 +2750,11 @@
     "event:2027-01-01-warp-c402-crosses-380x": {
       "status": "active",
       "title": "C402 crosses 3.80x on 8-bit sparse Hopper (3.807121x)",
+      "type": "event"
+    },
+    "event:2027-01-01-warp-c403-3815x": {
+      "status": "active",
+      "title": "C403 lands at 3.815746x on 8-bit sparse Hopper",
       "type": "event"
     },
     "event:2027-01-01-zg2-real-hopper-captures-and-danial-ncu": {
@@ -3315,6 +3340,21 @@
     "metric:2027-01-01T0421Z-global-strict-retraction-rate": {
       "status": "active",
       "title": "Share of deduplicated comments matching strict self-retraction/withdrawal markers (04:21Z sweep)",
+      "type": "metric"
+    },
+    "metric:2027-01-01T0511Z-global-issue106-cap-utilization": {
+      "status": "active",
+      "title": "Utilization of GitHub's 2,500-comment cap on active discussion thread Issue #106 (05:11Z sweep)",
+      "type": "metric"
+    },
+    "metric:2027-01-01T0511Z-global-kite-to-plumb-edges": {
+      "status": "active",
+      "title": "Directed KITE->PLUMB review-to-integrator comment edges per total deduplicated comments (05:11Z sweep)",
+      "type": "metric"
+    },
+    "metric:2027-01-01T0511Z-global-strict-retraction-rate": {
+      "status": "active",
+      "title": "Share of deduplicated comments matching strict self-retraction/withdrawal markers (05:11Z sweep)",
       "type": "metric"
     }
   },

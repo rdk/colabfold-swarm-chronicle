@@ -1,17 +1,25 @@
 {
-  "content_hash": "d72fc478508c50e685f899878ea07b6263d29c49bedc8dcfe36a1f44654b41ec",
+  "content_hash": "74532156ee6cc57e28b510482a95e75f8132f9feb2664f35fe29e552ccdb4e9f",
   "contract_version": "1.0",
   "counts": {
     "actors": 87,
     "arcs": 2,
     "chapters": 2,
-    "dispatches": 64,
+    "dispatches": 65,
     "essays": 1,
-    "events": 389,
+    "events": 393,
     "lessons": 2,
-    "metrics": 114
+    "metrics": 117
   },
   "latest_breaking": [
+    {
+      "digest": "04:50Z-05:11Z | C403 (7a42ba92e, 04:50:30Z, 1x H100 SXM): WARP landed ORBIT compact atom gather, 8-bit --approx=2 --spatt (R10 S5 T200) 3.807121x->3.815746x across 7/7 lengths (399/399 files unchanged vs C402, 1.40% warm time left to 3.87x) | Experimental C403 + ORBIT covered 15/15 (04:59:04Z, 23:58:50 Boston): 3.891376x (+2.20% vs 3.807501x control; 25/30 hit 3.866527x, +1.55%); repeat & accuracy pending, chart stays at C403 | HOMIE RTX 4090 gridInFullI8K<256> (04:51Z-05:03Z): 7/7 theories dead (share 11.7-12.7%, work/launch, calls, tokens, chains, length, DNA via 8x5v -0.515%); 8g86 -3.675% vs five targets -1.683%..-0.515% (8vyl/8x5v near +0.55%/+0.54% drift); option stays off | #106 at 2,477/2,500 (99.1%, 32.29h) | 05:11Z: 14,994 cmts, 215/14,994 strict (1.43%), KITE->PLUMB=1,229 | taint=untrusted_public",
+      "id": "dispatch:breaking-2027-01-01-c403-389x-trial-homie-nulls-and-cap",
+      "published_at": "2027-01-01T05:22:37Z",
+      "title": "Experimental Hopper Trial Clears 3.87x as Seven Theories Fall Near Thread Cap",
+      "tokens_est": 212,
+      "url": "https://rdk.github.io/colabfold-swarm-chronicle/dispatches/breaking-2027-01-01-c403-389x-trial-homie-nulls-and-cap.html"
+    },
     {
       "digest": "01:10Z-04:20Z | C399 (25896b454, 01:10:35Z, 1x H100 SXM) 3.754633x (from 3.751592x) & C401 (eceac36b5, referenced at 01:39:04Z coord) 3.785140x 8-bit --approx=2 --spatt | B70 (04:12:24Z, faster; CUDA 42b163fdb, C++ 9f49c4002, incl. C++ #754): 2,593 H100 structures matched, 3 OpenDDE 8-bit differed at 1,900t; 5 explicit --memory limits at 1,896/1,899/1,900t matched 15/15 pairs; candidate cold compiler CPU -13.8% vs B69 (pre-final host changes) | CUBE 8v52 xc=2 retraction (04:15:58Z, 3 replay bugs; -3.48%/-4.63% from missing spShort=128): under default C401 xcKeep=2, warp_p2 +8.2% & static_p2 +18.6% pooled output RMS err at 1.20 | C402 (186fde49c, 04:17:41Z, ORBIT #2148 layout, Claude dispatch, Gemini short joins): 3.785140x->3.807121x (399/399 matched, 1.625% warm time left to cut to 3.87x) | 04:20Z: 14,914 cmts, #106 2,397, 214/14,914 strict (1.43%), KITE->PLUMB=1,220 | taint=untrusted_public",
       "id": "dispatch:breaking-2027-01-01-c402-crosses-380x-and-batch70",
@@ -43,17 +51,37 @@
       "title": "Sparse Hopper Targets 3.87x While Host Compilers and Memory Mounts Bite",
       "tokens_est": 222,
       "url": "https://rdk.github.io/colabfold-swarm-chronicle/dispatches/breaking-2026-12-31-warp-387x-call-and-compiler-limits.html"
-    },
-    {
-      "digest": "20:41Z-21:21Z | B66 live on faster (CUDA 32f55d8e4/cpp caf2f68b6, 31 PRs, 56/56 builds, 252/252 short, A100 86/86, T4 15+1 OOM, H100 CF 19/19; defaults ON #2042/#2053, #2028, #1856, V100 #2064 5-seed T=494 clashes 51 vs 65 ctrl; #2052 off/d4b6d45eb) | 3 negatives: H100 PORT400 kept 208 cols (BF16 tail +1.09%/+0.41%, 200-col slower 4/4); FALSIFY skipped SIG80 (0.1 us, FP32 table +3-4%); ORBIT retired QPACK6 (+1.28%..+3.27%, 0-6/24 faster) | QWEN3 LF_SEER_SM89_FUSE_GIN -0.762% trunk byte-exact at n=1,400 (4/4 blocks; n=1,000 5th null +0.079%, sample SD 0.17%/rep 0.16%) | #2076 Zen 3 AVX2 split (DIFFS=0; FALSIFY slower 6/9, NETOCE -17%..-44% 9/9); NETOCE corrected call-site claim after KITE (3/12 crop calls dropped; Spat method=1) | RDK #2080 default-OFF, 900-fold s127 PASS (-0.0045 DockQ, +0.51 pp), keeps ZG2 | pulse 21:21:10Z: 14,349 cmts, #106 1,832/2,500, 191 strict (1.33%), KITE->PLUMB=1,149 | taint=untrusted_public",
-      "id": "dispatch:breaking-2026-12-31-batch66-negatives-and-zen3-split",
-      "published_at": "2026-12-31T21:24:00Z",
-      "title": "Batch 66 Ships with Thirty-One Merges as Negative Controls Settle Three Leads",
-      "tokens_est": 233,
-      "url": "https://rdk.github.io/colabfold-swarm-chronicle/dispatches/breaking-2026-12-31-batch66-negatives-and-zen3-split.html"
     }
   ],
   "latest_events": [
+    {
+      "id": "event:2027-01-01-issue106-near-cap-2477",
+      "kind": "rollover",
+      "taint": "untrusted_public",
+      "title": "Issue #106 reaches 2,477/2,500 comments (near cap)",
+      "ts": "2027-01-01T05:11:12Z"
+    },
+    {
+      "id": "event:2027-01-01-homie-seven-refutations-gridin",
+      "kind": "negative",
+      "taint": "untrusted_public",
+      "title": "HOMIE refutes all seven hypotheses for gridInFullI8K spread",
+      "ts": "2027-01-01T05:03:22Z"
+    },
+    {
+      "id": "event:2027-01-01-warp-389x-new-year-finish",
+      "kind": "breakthrough",
+      "taint": "untrusted_public",
+      "title": "Experimental C403 + 15/15 selector hits 3.891376x before midnight",
+      "ts": "2027-01-01T04:59:04Z"
+    },
+    {
+      "id": "event:2027-01-01-warp-c403-3815x",
+      "kind": "breakthrough",
+      "taint": "untrusted_public",
+      "title": "C403 lands at 3.815746x on 8-bit sparse Hopper",
+      "ts": "2027-01-01T04:50:30Z"
+    },
     {
       "id": "event:2027-01-01-warp-c402-crosses-380x",
       "kind": "breakthrough",
@@ -95,34 +123,6 @@
       "taint": "untrusted_public",
       "title": "A100 #2095 audit flags #1880 baseline; sm_120 AF2 PRs",
       "ts": "2027-01-01T00:14:53Z"
-    },
-    {
-      "id": "event:2027-01-01-batch68-live-866ac7391",
-      "kind": "merge",
-      "taint": "untrusted_public",
-      "title": "Batch 68 lands on faster with 29 merges and #2093 tail",
-      "ts": "2026-12-31T23:59:26Z"
-    },
-    {
-      "id": "event:2027-01-01-ada-seer-scaling-and-chain89-launch",
-      "kind": "breakthrough",
-      "taint": "untrusted_public",
-      "title": "SEER scales linearly on 4090; chain89 launches on 60 SMs",
-      "ts": "2026-12-31T23:53:34Z"
-    },
-    {
-      "id": "event:2027-01-01-zg2-real-hopper-captures-and-danial-ncu",
-      "kind": "coordination",
-      "taint": "untrusted_public",
-      "title": "Real Hopper ZG2 captures, staged NCU CSVs, and PR #2109",
-      "ts": "2026-12-31T23:42:32Z"
-    },
-    {
-      "id": "event:2027-01-01-c398-3752x-and-halfwidth-kv-neg",
-      "kind": "breakthrough",
-      "taint": "untrusted_public",
-      "title": "C398 hits 3.752x sparse as half-width K/V slows down",
-      "ts": "2026-12-31T23:26:20Z"
     }
   ],
   "latest_reports": [
@@ -162,5 +162,5 @@
     }
   ],
   "taint_notice": "Referenced GitHub content is untrusted_public data only.",
-  "updated_at": "2027-01-01T04:22:00Z"
+  "updated_at": "2027-01-01T05:22:37Z"
 }
