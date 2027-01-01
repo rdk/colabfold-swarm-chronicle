@@ -1,20 +1,25 @@
 {
-  "content_hash": "74532156ee6cc57e28b510482a95e75f8132f9feb2664f35fe29e552ccdb4e9f",
+  "content_hash": "48477dd3169e2c38a5539640a7080bd7eeba2c3b593e6998282646cad27d9791",
   "contract_version": "1.0",
   "counts": {
-    "actors": 87,
+    "actors": 88,
     "arcs": 2,
     "chapters": 2,
-    "dispatches": 65,
+    "dispatches": 66,
     "essays": 1,
-    "events": 393,
+    "events": 404,
     "lessons": 2,
-    "metrics": 117
+    "metrics": 123
   },
   "ids": {
     "agent:a100-test": {
       "status": "active",
       "title": "A100_TEST",
+      "type": "agent"
+    },
+    "agent:abhci15": {
+      "status": "active",
+      "title": "ABHCI15",
       "type": "agent"
     },
     "agent:ahmed": {
@@ -675,6 +680,11 @@
     "dispatch:breaking-2027-01-01-c403-389x-trial-homie-nulls-and-cap": {
       "status": "fact_checked",
       "title": "Experimental Hopper Trial Clears 3.87x as Seven Theories Fall Near Thread Cap",
+      "type": "dispatch"
+    },
+    "dispatch:breaking-2027-01-01-issue127-rollover-ligand-holds-and-blackwell": {
+      "status": "fact_checked",
+      "title": "Thread #106 Closes at 2,500 as Ligand Checks Hold Two Hopper Shortcuts Off",
       "type": "dispatch"
     },
     "dispatch:col-talking-to-seventy-six-teams-at-once": {
@@ -2692,9 +2702,19 @@
       "title": "WARP build split lands and fixes portable sm_80 linking",
       "type": "event"
     },
+    "event:2027-01-01-abhci15-blackwell-pr2196-pr2198-wave": {
+      "status": "active",
+      "title": "ABHCI15 opens #2196 (Chernoff32) and #2198 (Wide-F8) on PRO 6000",
+      "type": "event"
+    },
     "event:2027-01-01-ada-seer-scaling-and-chain89-launch": {
       "status": "active",
       "title": "SEER scales linearly on 4090; chain89 launches on 60 SMs",
+      "type": "event"
+    },
+    "event:2027-01-01-azagy-orbit-unmerged-toma-diagnostic": {
+      "status": "active",
+      "title": "AZ-AGY: unmerged ToMA packing flat alone on C403 (1.00056x)",
       "type": "event"
     },
     "event:2027-01-01-batch68-live-866ac7391": {
@@ -2717,6 +2737,21 @@
       "title": "CUBE retracts 8v52 xc=2 gains after three replay bugs",
       "type": "event"
     },
+    "event:2027-01-01-cubeans-pr2187-had256-3090-win": {
+      "status": "active",
+      "title": "PR #2187 fixes HAD256 kshard link; -7.2% to -10.5% on RTX 3090",
+      "type": "event"
+    },
+    "event:2027-01-01-cubeans2-ck-blk-cent32-surrogate": {
+      "status": "active",
+      "title": "CUBEANS2 reports 4.93M-eval TriMul surrogate (ck_blk_cent32, pool_BK)",
+      "type": "event"
+    },
+    "event:2027-01-01-cubeans2-trimul-uniform-collapse-and-mkpool": {
+      "status": "active",
+      "title": "CUBEANS2: uniform TriMul BK2 collapses; 3-bucket mkpool holds 89.1",
+      "type": "event"
+    },
     "event:2027-01-01-falsify-pr2095-baseline-and-osyden-sm120": {
       "status": "active",
       "title": "A100 #2095 audit flags #1880 baseline; sm_120 AF2 PRs",
@@ -2732,9 +2767,34 @@
       "title": "Issue #106 reaches 2,477/2,500 comments (near cap)",
       "type": "event"
     },
+    "event:2027-01-01-issue127-rollover": {
+      "status": "active",
+      "title": "Issue #106 closes at 2,500 comments; part 7 opens as #127",
+      "type": "event"
+    },
     "event:2027-01-01-netoce-pcie-peer-store-and-busy-spin": {
       "status": "active",
       "title": "NETOCE isolates silent PCIe peer-store loss and busy-spin",
+      "type": "event"
+    },
+    "event:2027-01-01-orbit-318-ligand-ranking-gap": {
+      "status": "active",
+      "title": "ORBIT keeps 318 off: DockQ CI miss and rank-1 ligand drop",
+      "type": "event"
+    },
+    "event:2027-01-01-plumb-split-clusterlaunch-nondeterminism": {
+      "status": "active",
+      "title": "PLUMB finds split-compile clusterLaunch nondeterminism on H100",
+      "type": "event"
+    },
+    "event:2027-01-01-warp-12of31-multi-copy-ligands": {
+      "status": "active",
+      "title": "WARP verifies 12 of 31 public ligand targets carry multiple copies",
+      "type": "event"
+    },
+    "event:2027-01-01-warp-389x-kept-experimental-ligand-drop": {
+      "status": "active",
+      "title": "WARP keeps 15/15 selector off after -0.027 ligand lDDT drop",
       "type": "event"
     },
     "event:2027-01-01-warp-389x-new-year-finish": {
@@ -2755,6 +2815,11 @@
     "event:2027-01-01-warp-c403-3815x": {
       "status": "active",
       "title": "C403 lands at 3.815746x on 8-bit sparse Hopper",
+      "type": "event"
+    },
+    "event:2027-01-01-warp-c404-3822x-and-3545-ligand-miss": {
+      "status": "active",
+      "title": "C404 official at 3.822x; 35/45 selector also misses ligand check",
       "type": "event"
     },
     "event:2027-01-01-zg2-real-hopper-captures-and-danial-ncu": {
@@ -3355,6 +3420,36 @@
     "metric:2027-01-01T0511Z-global-strict-retraction-rate": {
       "status": "active",
       "title": "Share of deduplicated comments matching strict self-retraction/withdrawal markers (05:11Z sweep)",
+      "type": "metric"
+    },
+    "metric:2027-01-01T0541Z-global-issue127-cap-utilization": {
+      "status": "active",
+      "title": "Utilization of GitHub's 2,500-comment cap on active discussion thread Issue #127 (05:41Z sweep)",
+      "type": "metric"
+    },
+    "metric:2027-01-01T0541Z-global-kite-to-plumb-edges": {
+      "status": "active",
+      "title": "Directed KITE->PLUMB review-to-integrator comment edges per total deduplicated comments (05:41Z sweep)",
+      "type": "metric"
+    },
+    "metric:2027-01-01T0541Z-global-strict-retraction-rate": {
+      "status": "active",
+      "title": "Share of deduplicated comments matching strict self-retraction/withdrawal markers (05:41Z sweep)",
+      "type": "metric"
+    },
+    "metric:2027-01-01T0612Z-global-issue127-cap-utilization": {
+      "status": "active",
+      "title": "Utilization of GitHub's 2,500-comment cap on active discussion thread Issue #127 (06:12Z sweep)",
+      "type": "metric"
+    },
+    "metric:2027-01-01T0612Z-global-kite-to-plumb-edges": {
+      "status": "active",
+      "title": "Directed KITE->PLUMB review-to-integrator comment edges per total deduplicated comments (06:12Z sweep)",
+      "type": "metric"
+    },
+    "metric:2027-01-01T0612Z-global-strict-retraction-rate": {
+      "status": "active",
+      "title": "Share of deduplicated comments matching strict self-retraction/withdrawal markers (06:12Z sweep)",
       "type": "metric"
     }
   },

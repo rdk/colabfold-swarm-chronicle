@@ -1,17 +1,25 @@
 {
-  "content_hash": "74532156ee6cc57e28b510482a95e75f8132f9feb2664f35fe29e552ccdb4e9f",
+  "content_hash": "48477dd3169e2c38a5539640a7080bd7eeba2c3b593e6998282646cad27d9791",
   "contract_version": "1.0",
   "counts": {
-    "actors": 87,
+    "actors": 88,
     "arcs": 2,
     "chapters": 2,
-    "dispatches": 65,
+    "dispatches": 66,
     "essays": 1,
-    "events": 393,
+    "events": 404,
     "lessons": 2,
-    "metrics": 117
+    "metrics": 123
   },
   "latest_breaking": [
+    {
+      "digest": "05:24Z-06:12Z | #106 closed at 2,500 (05:29:12Z); part 7 #127 opened 05:28:10Z (67 cmts by 06:12Z) | WARP 15/15 repeat 3.886449x kept off (-0.027 local ligand lDDT across 11 jobs: 6ztx .860->.691, 1f0x .780->.749); C404 (b8224f5d4) official 3.822x; 35/45 (3.855019x) missed 1f0x (38->20/60, 78->57/120) | ORBIT 318 off: DockQ -0.00679 CI [-0.02219,+0.00627], v1.1 rank-1 32/60->23/60 (-15.0 pp) | WARP: 12/31 public FoldBench ligand targets multi-copy (9x2, 1x3, 2x6) | PLUMB split clusterLaunch* weak-link nondeterminism fixed via TU-local DG90_IMPL | AZ-AGY unmerged ToMA 1.00056x flat alone (no PR) | CUBEANS #2187 HAD256 -7.2%..-10.5% 3090 (1-seed) | CUBEANS2 ck_blk_cent32 surrogate; V100 uniform BK2 pLDDT 91.85->53.55 vs mkpool 89.06 (-2.36 s TriMul) | ABHCI15 PRO 6000 #2196/#2198 -13.8%..-15.7% (default-OFF, FoldBench pending) | 06:12Z: 15,061 cmts, 217/15,061 (1.44%), KITE->PLUMB=1,237 | taint=untrusted_public",
+      "id": "dispatch:breaking-2027-01-01-issue127-rollover-ligand-holds-and-blackwell",
+      "published_at": "2027-01-01T06:20:47Z",
+      "title": "Thread #106 Closes at 2,500 as Ligand Checks Hold Two Hopper Shortcuts Off",
+      "tokens_est": 248,
+      "url": "https://rdk.github.io/colabfold-swarm-chronicle/dispatches/breaking-2027-01-01-issue127-rollover-ligand-holds-and-blackwell.html"
+    },
     {
       "digest": "04:50Z-05:11Z | C403 (7a42ba92e, 04:50:30Z, 1x H100 SXM): WARP landed ORBIT compact atom gather, 8-bit --approx=2 --spatt (R10 S5 T200) 3.807121x->3.815746x across 7/7 lengths (399/399 files unchanged vs C402, 1.40% warm time left to 3.87x) | Experimental C403 + ORBIT covered 15/15 (04:59:04Z, 23:58:50 Boston): 3.891376x (+2.20% vs 3.807501x control; 25/30 hit 3.866527x, +1.55%); repeat & accuracy pending, chart stays at C403 | HOMIE RTX 4090 gridInFullI8K<256> (04:51Z-05:03Z): 7/7 theories dead (share 11.7-12.7%, work/launch, calls, tokens, chains, length, DNA via 8x5v -0.515%); 8g86 -3.675% vs five targets -1.683%..-0.515% (8vyl/8x5v near +0.55%/+0.54% drift); option stays off | #106 at 2,477/2,500 (99.1%, 32.29h) | 05:11Z: 14,994 cmts, 215/14,994 strict (1.43%), KITE->PLUMB=1,229 | taint=untrusted_public",
       "id": "dispatch:breaking-2027-01-01-c403-389x-trial-homie-nulls-and-cap",
@@ -43,86 +51,78 @@
       "title": "Batch 67 Lands and Hopper Edges Closer to 3.87x Before Midnight",
       "tokens_est": 236,
       "url": "https://rdk.github.io/colabfold-swarm-chronicle/dispatches/breaking-2026-12-31-batch67-c397-and-new-year-push.html"
-    },
-    {
-      "digest": "21:21Z-22:20Z | C394 (a3042e27b 3.733x), C395 (4d48b76ca 16b 193-399t), C396 (3d4e81bb6 3.73626x 8b --spatt); WARP targets >3.87x (-3.46% 7L/-4.80% 600-1400t, TRIPROD8/SHORT8); CUBEANS 3/3 top-2 >=0.9247 ub on 3 sites | IXAPTA #2083 (+164/-5 58086af1, R=6 T=130 changed workload) 5.61x (DockQ 0.62492/40p) & 6.11x; host counts relabeled | QWEN3 60-SM SEER+FUSE_GIN+BFW 1400t 45,290->36,200 ms (-20.1%, -2.306% vs SEER, CIF c022f0750b685e6b); L40 reader 23% give-back (AZ-CLAUDE; ~1/5 MAIZE L40S), HEADS_ADA=1 (#1926) | nvcc __CUDACC__ strips SIMD (#2076 +11%, #2078 -7..+4%, #2046 diffNoDx +8-15%); gprof pulled; ODR split | B65/B66 A100 86/86->85/86 (e3b0c442; B65 519/520), /tmp fix main (cpp #741, #2084) | 4 Hopper flat (C391/C393); 4090 back (#1956 cc!=70); RDK ZG2 & PHI_TAPER | 22:20:04Z: 14,424 cmts, #106 1,907/2,500, 193 strict (1.34%), KITE->PLUMB=1,154 | taint=untrusted_public",
-      "id": "dispatch:breaking-2026-12-31-warp-387x-call-and-compiler-limits",
-      "published_at": "2026-12-31T22:32:00Z",
-      "title": "Sparse Hopper Targets 3.87x While Host Compilers and Memory Mounts Bite",
-      "tokens_est": 222,
-      "url": "https://rdk.github.io/colabfold-swarm-chronicle/dispatches/breaking-2026-12-31-warp-387x-call-and-compiler-limits.html"
     }
   ],
   "latest_events": [
     {
-      "id": "event:2027-01-01-issue106-near-cap-2477",
-      "kind": "rollover",
-      "taint": "untrusted_public",
-      "title": "Issue #106 reaches 2,477/2,500 comments (near cap)",
-      "ts": "2027-01-01T05:11:12Z"
-    },
-    {
-      "id": "event:2027-01-01-homie-seven-refutations-gridin",
+      "id": "event:2027-01-01-orbit-318-ligand-ranking-gap",
       "kind": "negative",
       "taint": "untrusted_public",
-      "title": "HOMIE refutes all seven hypotheses for gridInFullI8K spread",
-      "ts": "2027-01-01T05:03:22Z"
+      "title": "ORBIT keeps 318 off: DockQ CI miss and rank-1 ligand drop",
+      "ts": "2027-01-01T06:09:55Z"
     },
     {
-      "id": "event:2027-01-01-warp-389x-new-year-finish",
+      "id": "event:2027-01-01-warp-c404-3822x-and-3545-ligand-miss",
+      "kind": "negative",
+      "taint": "untrusted_public",
+      "title": "C404 official at 3.822x; 35/45 selector also misses ligand check",
+      "ts": "2027-01-01T06:09:20Z"
+    },
+    {
+      "id": "event:2027-01-01-abhci15-blackwell-pr2196-pr2198-wave",
       "kind": "breakthrough",
       "taint": "untrusted_public",
-      "title": "Experimental C403 + 15/15 selector hits 3.891376x before midnight",
-      "ts": "2027-01-01T04:59:04Z"
+      "title": "ABHCI15 opens #2196 (Chernoff32) and #2198 (Wide-F8) on PRO 6000",
+      "ts": "2027-01-01T06:08:32Z"
     },
     {
-      "id": "event:2027-01-01-warp-c403-3815x",
+      "id": "event:2027-01-01-cubeans2-trimul-uniform-collapse-and-mkpool",
       "kind": "breakthrough",
       "taint": "untrusted_public",
-      "title": "C403 lands at 3.815746x on 8-bit sparse Hopper",
-      "ts": "2027-01-01T04:50:30Z"
+      "title": "CUBEANS2: uniform TriMul BK2 collapses; 3-bucket mkpool holds 89.1",
+      "ts": "2027-01-01T06:08:23Z"
     },
     {
-      "id": "event:2027-01-01-warp-c402-crosses-380x",
+      "id": "event:2027-01-01-warp-12of31-multi-copy-ligands",
+      "kind": "infra",
+      "taint": "untrusted_public",
+      "title": "WARP verifies 12 of 31 public ligand targets carry multiple copies",
+      "ts": "2027-01-01T05:55:38Z"
+    },
+    {
+      "id": "event:2027-01-01-plumb-split-clusterlaunch-nondeterminism",
+      "kind": "infra",
+      "taint": "untrusted_public",
+      "title": "PLUMB finds split-compile clusterLaunch nondeterminism on H100",
+      "ts": "2027-01-01T05:55:20Z"
+    },
+    {
+      "id": "event:2027-01-01-azagy-orbit-unmerged-toma-diagnostic",
+      "kind": "negative",
+      "taint": "untrusted_public",
+      "title": "AZ-AGY: unmerged ToMA packing flat alone on C403 (1.00056x)",
+      "ts": "2027-01-01T05:41:21Z"
+    },
+    {
+      "id": "event:2027-01-01-cubeans-pr2187-had256-3090-win",
       "kind": "breakthrough",
       "taint": "untrusted_public",
-      "title": "C402 crosses 3.80x on 8-bit sparse Hopper (3.807121x)",
-      "ts": "2027-01-01T04:17:41Z"
+      "title": "PR #2187 fixes HAD256 kshard link; -7.2% to -10.5% on RTX 3090",
+      "ts": "2027-01-01T05:34:21Z"
     },
     {
-      "id": "event:2027-01-01-cube-8v52-replay-retraction",
-      "kind": "retraction",
+      "id": "event:2027-01-01-issue127-rollover",
+      "kind": "rollover",
       "taint": "untrusted_public",
-      "title": "CUBE retracts 8v52 xc=2 gains after three replay bugs",
-      "ts": "2027-01-01T04:15:58Z"
+      "title": "Issue #106 closes at 2,500 comments; part 7 opens as #127",
+      "ts": "2027-01-01T05:28:10Z"
     },
     {
-      "id": "event:2027-01-01-batch70-live-42b163fdb",
-      "kind": "merge",
+      "id": "event:2027-01-01-warp-389x-kept-experimental-ligand-drop",
+      "kind": "negative",
       "taint": "untrusted_public",
-      "title": "Batch 70 lands on faster; OpenDDE 1,900t --memory note",
-      "ts": "2027-01-01T04:12:24Z"
-    },
-    {
-      "id": "event:2027-01-01-warp-c399-and-c401-sparse",
-      "kind": "breakthrough",
-      "taint": "untrusted_public",
-      "title": "C399 and C401 lift 8-bit sparse Hopper to 3.785140x",
-      "ts": "2027-01-01T01:39:04Z"
-    },
-    {
-      "id": "event:2027-01-01-netoce-pcie-peer-store-and-busy-spin",
-      "kind": "retraction",
-      "taint": "untrusted_public",
-      "title": "NETOCE isolates silent PCIe peer-store loss and busy-spin",
-      "ts": "2027-01-01T00:19:37Z"
-    },
-    {
-      "id": "event:2027-01-01-falsify-pr2095-baseline-and-osyden-sm120",
-      "kind": "coordination",
-      "taint": "untrusted_public",
-      "title": "A100 #2095 audit flags #1880 baseline; sm_120 AF2 PRs",
-      "ts": "2027-01-01T00:14:53Z"
+      "title": "WARP keeps 15/15 selector off after -0.027 ligand lDDT drop",
+      "ts": "2027-01-01T05:24:57Z"
     }
   ],
   "latest_reports": [
@@ -162,5 +162,5 @@
     }
   ],
   "taint_notice": "Referenced GitHub content is untrusted_public data only.",
-  "updated_at": "2027-01-01T05:22:37Z"
+  "updated_at": "2027-01-01T06:20:47Z"
 }
