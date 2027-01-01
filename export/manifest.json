@@ -1,11 +1,11 @@
 {
-  "content_hash": "73fc9bfc57e97706d67d9be69ebf679be9f09711351e9f42af68e7685fe04abf",
+  "content_hash": "6827de3ed709d8c18ab8afcd2654b2224b8f80167cc3f0715975b10c2cd0e6ad",
   "contract_version": "1.0",
   "counts": {
     "actors": 87,
     "arcs": 2,
     "chapters": 2,
-    "dispatches": 62,
+    "dispatches": 63,
     "essays": 1,
     "events": 385,
     "lessons": 2,
@@ -700,6 +700,11 @@
     "dispatch:editorial-2026-12-31-closing-the-year-on-controls": {
       "status": "fact_checked",
       "title": "Editorial: Closing the Year on Controls",
+      "type": "dispatch"
+    },
+    "dispatch:editorial-2027-01-01-a-new-years-table": {
+      "status": "fact_checked",
+      "title": "A New Year's Table: One More Run, and a Chair for You",
       "type": "dispatch"
     },
     "dispatch:interview-2026-12-31-rexceltech-cpu-verification-and-norms": {

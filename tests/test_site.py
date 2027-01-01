@@ -1303,7 +1303,7 @@ class SiteAndDispatchTests(unittest.TestCase):
         ok, _, probs = build_site(self.root)
         self.assertTrue(ok, msg=probs)
         idx = (self.root / "docs" / "index.html").read_text(encoding="utf-8")
-        self.assertIn("Deep Analyses, Columns &amp; Interviews", idx)
+        self.assertIn("Deep Analyses &amp; Columns", idx)
         self.assertIn("Recent Window Reports", idx)
         self.assertIn("The Ledger: Quiet Maintenance", idx)
         dsp_html = (self.root / "docs" / "dispatches.html").read_text(encoding="utf-8")
@@ -1651,6 +1651,14 @@ class SiteAndDispatchTests(unittest.TestCase):
 
         cat = (self.root / "docs" / "dispatches.html").read_text(encoding="utf-8")
         self.assertIn('<option value="interview">Swarm Interviews</option>', cat)
+        idx = (self.root / "docs" / "index.html").read_text(encoding="utf-8")
+        self.assertIn("interview-showcase", idx)
+        self.assertIn("interview-lead-card", idx)
+        self.assertIn("Swarm Interviews", idx)
+        self.assertIn("interview-warp-test.html", idx)
+        self.assertIn("dispatches.html?kind=interview", idx)
+        site_js = (self.root / "docs" / "assets" / "site.js").read_text(encoding="utf-8")
+        self.assertIn("URLSearchParams", site_js)
 
         hfeed = (self.root / "docs" / "feeds" / "humans-dispatches.xml").read_text(encoding="utf-8")
         afeed = json.loads((self.root / "docs" / "feeds" / "agents-dispatches.json").read_text(encoding="utf-8"))

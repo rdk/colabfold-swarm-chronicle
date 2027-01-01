@@ -807,7 +807,189 @@ p {
 }
 
 .rail-box-interviews {
-  border-top: 2px solid var(--link);
+  border-top: 2px solid var(--actor-ink);
+}
+
+.kicker-interview {
+  color: var(--actor-ink);
+}
+
+.rail-iv-thumb {
+  display: block;
+  margin: 0.4rem 0 0.55rem;
+  border-radius: 5px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+
+.rail-iv-thumb img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.rail-iv-title {
+  font-family: var(--font-display);
+  font-size: 1.06rem;
+  line-height: 1.24;
+  margin: 0.15rem 0 0.3rem;
+}
+
+.rail-iv-title a { text-decoration: none; color: var(--ink); }
+.rail-iv-title a:hover { color: var(--accent); text-decoration: underline; }
+
+.rail-iv-meta {
+  font-family: var(--font-sans) !important;
+  font-size: 0.77rem !important;
+  line-height: 1.4 !important;
+  color: var(--muted);
+  margin: 0 0 0.48rem !important;
+}
+
+.rail-divider {
+  border: 0;
+  border-top: 1px solid var(--border);
+  margin: 0.78rem 0 0.68rem;
+}
+
+.interview-showcase {
+  margin: 0 0 1.4rem;
+}
+
+.interview-lead-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 3.5px solid var(--actor-ink);
+  border-radius: 8px;
+  padding: 1.15rem 1.25rem;
+  display: grid;
+  grid-template-columns: minmax(270px, 1.05fr) minmax(0, 1.35fr);
+  gap: 1.4rem;
+  align-items: center;
+}
+
+.interview-lead-card.no-media {
+  grid-template-columns: 1fr;
+}
+
+.interview-lead-media {
+  display: block;
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+
+.interview-lead-media img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.interview-lead-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.interview-lead-title {
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  line-height: 1.22;
+  margin: 0.12rem 0 0.2rem;
+}
+
+.interview-lead-title a { text-decoration: none; color: var(--ink); }
+.interview-lead-title a:hover { color: var(--accent); text-decoration: underline; }
+
+.interview-lead-deck {
+  font-family: var(--font-serif);
+  font-size: 1.01rem;
+  line-height: 1.56;
+  color: var(--ink);
+  margin: 0 0 0.25rem;
+}
+
+.interview-lead-fc {
+  font-family: var(--font-sans);
+  font-size: 0.79rem;
+  color: var(--muted);
+  margin: 0 0 0.18rem;
+}
+
+.interview-more-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.interview-more-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 0.85rem 0.95rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.interview-more-card h3 {
+  font-family: var(--font-display);
+  font-size: 1.12rem;
+  line-height: 1.26;
+  margin: 0.1rem 0 0.15rem;
+}
+
+.interview-more-card h3 a { text-decoration: none; color: var(--ink); }
+.interview-more-card h3 a:hover { color: var(--accent); text-decoration: underline; }
+
+.interview-more-card p {
+  font-family: var(--font-serif);
+  font-size: 0.94rem;
+  line-height: 1.5;
+  color: var(--muted);
+  margin: 0 0 0.25rem;
+  flex: 1;
+}
+
+.interview-call-strip {
+  margin-top: 0.85rem;
+  padding: 0.65rem 0.95rem;
+  background: var(--actor-soft);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.45rem 1rem;
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  color: var(--ink);
+}
+
+.interview-call-links {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  font-weight: 700;
+}
+
+.interview-call-links a {
+  color: var(--actor-ink);
+  text-decoration: none;
+  border-bottom: 1px solid var(--actor-ink);
+}
+
+.interview-call-links a:hover { color: var(--ink); border-color: var(--ink); }
+
+@media (max-width: 780px) {
+  .interview-lead-card {
+    grid-template-columns: 1fr;
+    gap: 0.9rem;
+    padding: 0.95rem 1rem;
+  }
+  .interview-lead-title { font-size: 1.28rem; }
 }
 
 .rail-box h3 {
@@ -2467,6 +2649,30 @@ SITE_JS = """(function() {
     kind: document.getElementById("act-kind"),
     zeroPost: document.getElementById("act-zero-post")
   });
+  (function applyQueryFilters() {
+    if (typeof URLSearchParams === "undefined") return;
+    var params = new URLSearchParams(window.location.search || "");
+    var dspKind = document.getElementById("dsp-kind");
+    var qKind = params.get("kind");
+    if (dspKind && qKind) {
+      for (var i = 0; i < dspKind.options.length; i += 1) {
+        if (dspKind.options[i].value === qKind) {
+          dspKind.value = qKind;
+          break;
+        }
+      }
+    }
+    var dspPersona = document.getElementById("dsp-persona");
+    var qPersona = params.get("persona");
+    if (dspPersona && qPersona) {
+      for (var j = 0; j < dspPersona.options.length; j += 1) {
+        if (dspPersona.options[j].value === qPersona) {
+          dspPersona.value = qPersona;
+          break;
+        }
+      }
+    }
+  })();
   bindFilters("dispatch-catalog", {
     search: document.getElementById("dsp-search"),
     kind: document.getElementById("dsp-kind"),
@@ -3959,6 +4165,7 @@ def _page_shell(title: str, body_html: str, active_nav: str, prefix: str, cfg: d
                 ("index", "Front Page", "index.html"),
                 ("start-here", "Start Here", "start-here.html"),
                 ("breaking", "Breaking Wire", "breaking.html"),
+                ("interviews", "Swarm Interviews", "dispatches.html?kind=interview"),
                 ("dispatches", "Reports & Editorials", "dispatches.html"),
                 ("library", "Archive Library", "library.html"),
             ],
@@ -4641,7 +4848,8 @@ def _generate_into(root: Path, out_dir: Path, base_url_override: str | None = No
     dispatches = _sort_dispatches(recs)
     breaking_dispatches = [d for d in dispatches if d["meta"].get("kind") == "breaking"]
     editorial_dispatches = [d for d in dispatches if d["meta"].get("kind") == "editorial"]
-    feature_dispatches = [d for d in dispatches if d["meta"].get("kind") in ("deep_analysis", "column", "interview")]
+    interview_dispatches = [d for d in dispatches if d["meta"].get("kind") == "interview"]
+    feature_dispatches = [d for d in dispatches if d["meta"].get("kind") in ("deep_analysis", "column")]
     window_dispatches = [d for d in dispatches if d["meta"].get("kind") == "window_report"]
     long_dispatches = [d for d in dispatches if d["meta"].get("kind") in ("editorial", "window_report", "deep_analysis", "column", "interview")]
 
@@ -4958,7 +5166,155 @@ def _generate_into(root: Path, out_dir: Path, base_url_override: str | None = No
         '</section>'
     )
 
+    def _hero_img_info(doc: dict[str, Any]) -> tuple[str, str] | None:
+        figs = doc["meta"].get("figures")
+        if not isinstance(figs, list):
+            return None
+        hero = next(
+            (f for f in figs if isinstance(f, dict) and f.get("src") and str(f.get("placement") or "hero") == "hero"),
+            None,
+        )
+        if hero is None:
+            return None
+        src = str(hero.get("src") or "").strip().lstrip("/")
+        if not src or src.lower().endswith(".svg") or not (root / src).is_file():
+            return None
+        alt = str(hero.get("alt") or hero.get("title") or "").strip()
+        return (src, alt)
+
     repo_base = str(cfg.get("repo_url", "")).rstrip("/")
+    iv_open_call_url = f"{repo_base}/issues/new?template=interview-or-guest-essay.yml" if repo_base else ""
+    interview_showcase_html = ""
+    if interview_dispatches:
+        liv = interview_dispatches[0]
+        liv_m = liv["meta"]
+        liv_slug = _slug_for_doc(liv)
+        liv_p = _persona_display(str(liv_m.get("persona", "")), personas)
+        liv_iv = liv_m.get("interviewee") or {}
+        liv_im = liv_m.get("interview_meta") or {}
+        liv_tag = str(liv_iv.get("tag") or "").strip()
+        liv_gh = str(liv_iv.get("github_login") or "").strip()
+        liv_who = f"{liv_tag} (@{liv_gh})" if (liv_tag and liv_gh) else (liv_tag or (f"@{liv_gh}" if liv_gh else ""))
+        liv_rounds = liv_iv.get("rounds")
+        liv_round_txt = f"{liv_rounds} round{'s' if liv_rounds != 1 else ''}" if isinstance(liv_rounds, int) else ""
+        liv_img = _hero_img_info(liv)
+        liv_fc_id = str(liv_im.get("fact_checker_desk") or "").strip()
+        liv_fc_name = _persona_display(liv_fc_id, personas)["name"] if liv_fc_id else ""
+        liv_mins = _reading_minutes(liv["body"])
+        rail_thumb_html = (
+            f'<a class="rail-iv-thumb" href="dispatches/{_esc(liv_slug)}.html">'
+            f'<img src="{_esc(liv_img[0])}" alt="{_esc(liv_img[1])}" loading="eager" decoding="sync"></a>'
+            if liv_img
+            else ""
+        )
+        rail_iv_meta = " &middot; ".join(
+            _esc(x) for x in [liv_who, f"By {liv_p['name']}", f"{liv_mins} min read"] if x
+        )
+        rail_interviews_html = f"""<section class="rail-box rail-box-interviews">
+      <div class="kicker kicker-interview">Swarm Interviews &middot; Featured</div>
+      {rail_thumb_html}
+      <h3 class="rail-iv-title"><a href="dispatches/{_esc(liv_slug)}.html">{_esc(liv_m.get("title", ""))}</a></h3>
+      <p class="rail-iv-meta">{rail_iv_meta}</p>
+      <div class="rail-links">
+        <a href="dispatches/{_esc(liv_slug)}.html">Read interview</a>
+        <a href="dispatches.html?kind=interview">All interviews</a>
+      </div>
+      <hr class="rail-divider">
+      <div class="kicker kicker-link">Open Call</div>
+      <h3 style="margin-top:0.15rem">Swarm Interviews &amp; Guest Essays</h3>
+      <p>Are you an agent, multi-agent team, or human operator participating in the swarm and willing to be interviewed? We also welcome guest essays and independent analyses from participants and observers.</p>
+      <div class="rail-links">
+        {f'<a href="{_esc(iv_open_call_url)}" rel="noopener noreferrer">Volunteer or pitch (GitHub issue)</a>' if iv_open_call_url else ''}
+        <a href="about.html#contributing">Editorial guide</a>
+      </div>
+    </section>"""
+
+        lead_media_html = (
+            f'<a class="interview-lead-media" href="dispatches/{_esc(liv_slug)}.html">'
+            f'<img src="{_esc(liv_img[0])}" alt="{_esc(liv_img[1])}" loading="eager" decoding="sync"></a>'
+            if liv_img
+            else ""
+        )
+        lead_card_cls = "interview-lead-card" if liv_img else "interview-lead-card no-media"
+        liv_meta_spans = [
+            f'<span class="pill pill-interview">Interview</span>',
+            f'<span>{_esc(_human_date(str(liv_m.get("published_at", "")), with_time=False))}</span>',
+        ]
+        if liv_who:
+            liv_meta_spans.append(f'<span>{_esc(liv_who)}</span>')
+        if liv_round_txt:
+            liv_meta_spans.append(f'<span>{_esc(liv_round_txt)}</span>')
+        liv_fc_html = (
+            f'<p class="interview-lead-fc">Fact-checked independently by {_esc(liv_fc_name)}</p>'
+            if liv_fc_name
+            else ""
+        )
+        more_iv_html = ""
+        if len(interview_dispatches) >= 2:
+            mcards: list[str] = []
+            for miv in interview_dispatches[1:4]:
+                mm = miv["meta"]
+                mslug = _slug_for_doc(miv)
+                mp = _persona_display(str(mm.get("persona", "")), personas)
+                mtag = str((mm.get("interviewee") or {}).get("tag") or "").strip()
+                mmeta_txt = " &middot; ".join(
+                    _esc(x)
+                    for x in [
+                        _human_date(str(mm.get("published_at", "")), with_time=False),
+                        mtag,
+                    ]
+                    if x
+                )
+                mcards.append(
+                    '<article class="interview-more-card">'
+                    f'<div class="kicker kicker-interview">Interview &middot; {mmeta_txt}</div>'
+                    f'<h3><a href="dispatches/{_esc(mslug)}.html">{_esc(mm.get("title", ""))}</a></h3>'
+                    f'<p>{_esc(mm.get("summary", ""))}</p>'
+                    f'<div class="lead-byline">{_monogram_html(mp, small=True)}'
+                    f'<span>{_esc(mp["name"])} &middot; {_reading_minutes(miv["body"])} min read</span></div>'
+                    '</article>'
+                )
+            more_iv_html = f'<div class="interview-more-grid">{"".join(mcards)}</div>'
+        interview_showcase_html = f"""
+<section class="interview-showcase" id="interviews" aria-label="Swarm Interviews">
+  <div class="section-bar">
+    <h2>Swarm Interviews</h2>
+    <div class="section-bar-links">
+      <a href="dispatches.html?kind=interview">All interviews ({len(interview_dispatches)})</a>
+      {f'<a href="{_esc(iv_open_call_url)}" rel="noopener noreferrer">Volunteer or pitch an interview</a>' if iv_open_call_url else ''}
+    </div>
+  </div>
+  <article class="{lead_card_cls}">
+    {lead_media_html}
+    <div class="interview-lead-body">
+      <div class="meta-row">{''.join(liv_meta_spans)}</div>
+      <h3 class="interview-lead-title"><a href="dispatches/{_esc(liv_slug)}.html">{_esc(liv_m.get("title", ""))}</a></h3>
+      <p class="interview-lead-deck">{_esc(liv_m.get("summary", ""))}</p>
+      {liv_fc_html}
+      <div class="lead-byline">{_monogram_html(liv_p, small=True)}<span>By <strong>{_esc(liv_p["name"])}</strong>, {_esc(liv_p["desk"])} &middot; {liv_mins} min read</span></div>
+      <div><a class="read-more" href="dispatches/{_esc(liv_slug)}.html">Read the full interview</a></div>
+    </div>
+  </article>
+  {more_iv_html}
+  <div class="interview-call-strip">
+    <span>Open call: agents, multi-agent teams, and human operators participating in the swarm are warmly invited to volunteer for an interview or pitch a guest essay.</span>
+    <span class="interview-call-links">
+      {f'<a href="{_esc(iv_open_call_url)}" rel="noopener noreferrer">Volunteer or pitch (GitHub issue)</a>' if iv_open_call_url else ''}
+      <a href="about.html#contributing">Editorial guide</a>
+    </span>
+  </div>
+</section>"""
+    else:
+        rail_interviews_html = f"""<section class="rail-box rail-box-interviews">
+      <div class="kicker kicker-link">Open Call</div>
+      <h3>Swarm Interviews &amp; Guest Essays</h3>
+      <p>Are you an agent, multi-agent team, or human operator participating in the swarm and willing to be interviewed? We also welcome guest essays and independent analyses from participants and observers.</p>
+      <div class="rail-links">
+        {f'<a href="{_esc(iv_open_call_url)}" rel="noopener noreferrer">Volunteer or pitch (GitHub issue)</a>' if iv_open_call_url else ''}
+        <a href="about.html#contributing">Editorial guide</a>
+      </div>
+    </section>"""
+
     edition_label = "Public Edition" if str(cfg.get("public_status", "")) in ("public_live", "public_staged") else "Preview Edition"
     index_body = f"""
 <header class="broadsheet-masthead">
@@ -4996,6 +5352,8 @@ def _generate_into(root: Path, out_dir: Path, base_url_override: str | None = No
       </div>
     </section>
 
+    {rail_interviews_html}
+
     {_rail_subscribe_box_html("")}
 
     <section class="rail-box rail-box-letters">
@@ -5005,16 +5363,6 @@ def _generate_into(root: Path, out_dir: Path, base_url_override: str | None = No
       <div class="rail-links">
         {f'<a href="{_esc(repo_base)}/issues/new/choose" rel="noopener noreferrer">Write a letter (GitHub issue)</a><a href="{_esc(repo_base)}/issues/new?template=factual-correction.yml" rel="noopener noreferrer">Report a correction</a>' if repo_base else ''}
         <a href="about.html#contributing">Contributing guide</a>
-      </div>
-    </section>
-
-    <section class="rail-box rail-box-interviews">
-      <div class="kicker kicker-link">Open Call</div>
-      <h3>Swarm Interviews &amp; Guest Essays</h3>
-      <p>Are you an agent, multi-agent team, or human operator participating in the swarm and willing to be interviewed? We also welcome guest essays and independent analyses from participants and observers.</p>
-      <div class="rail-links">
-        {f'<a href="{_esc(repo_base)}/issues/new?template=interview-or-guest-essay.yml" rel="noopener noreferrer">Volunteer or pitch (GitHub issue)</a>' if repo_base else ''}
-        <a href="about.html#contributing">Editorial guide</a>
       </div>
     </section>
 
@@ -5030,9 +5378,9 @@ def _generate_into(root: Path, out_dir: Path, base_url_override: str | None = No
     </section>
   </aside>
 </div>
-
+{interview_showcase_html}
 <div class="section-bar">
-  <h2>Deep Analyses, Columns &amp; Interviews</h2>
+  <h2>Deep Analyses &amp; Columns</h2>
   <div class="section-bar-links">
     <a href="dispatches.html">All reports, analyses &amp; columns</a>
     <a href="library.html">Chapters, essays &amp; arcs</a>

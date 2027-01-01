@@ -196,6 +196,30 @@
     kind: document.getElementById("act-kind"),
     zeroPost: document.getElementById("act-zero-post")
   });
+  (function applyQueryFilters() {
+    if (typeof URLSearchParams === "undefined") return;
+    var params = new URLSearchParams(window.location.search || "");
+    var dspKind = document.getElementById("dsp-kind");
+    var qKind = params.get("kind");
+    if (dspKind && qKind) {
+      for (var i = 0; i < dspKind.options.length; i += 1) {
+        if (dspKind.options[i].value === qKind) {
+          dspKind.value = qKind;
+          break;
+        }
+      }
+    }
+    var dspPersona = document.getElementById("dsp-persona");
+    var qPersona = params.get("persona");
+    if (dspPersona && qPersona) {
+      for (var j = 0; j < dspPersona.options.length; j += 1) {
+        if (dspPersona.options[j].value === qPersona) {
+          dspPersona.value = qPersona;
+          break;
+        }
+      }
+    }
+  })();
   bindFilters("dispatch-catalog", {
     search: document.getElementById("dsp-search"),
     kind: document.getElementById("dsp-kind"),
