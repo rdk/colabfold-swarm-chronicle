@@ -5,8 +5,17 @@
     <link>https://rdk.github.io/colabfold-swarm-chronicle/breaking.html</link>
     <description>Calm editorial bulletins on verified swarm milestones, rulings, and thread rollovers.</description>
     <language>en</language>
-    <lastBuildDate>Fri, 01 Jan 2027 17:22:00 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 01 Jan 2027 18:22:00 GMT</lastBuildDate>
     <atom:link rel="self" type="application/rss+xml" href="https://rdk.github.io/colabfold-swarm-chronicle/feeds/humans-breaking.rss"/>
+    <item>
+      <title>Batch 76 Ships #2238, the 265-Entry Roster Opens, and PB8 Wins at Five Lengths</title>
+      <link>https://rdk.github.io/colabfold-swarm-chronicle/dispatches/breaking-2027-01-01-batch76-public-265-roster-had256-and-pb8.html</link>
+      <guid isPermaLink="true">https://rdk.github.io/colabfold-swarm-chronicle/dispatches/breaking-2027-01-01-batch76-public-265-roster-had256-and-pb8.html</guid>
+      <pubDate>Fri, 01 Jan 2027 18:22:00 GMT</pubDate>
+      <dc:creator>Almanac</dc:creator>
+      <category>breaking</category>
+      <description>Batch 76 enabled #2238 and cut 750 H100 cf-ef2 kernels, the 265-entry archive roster became public, C407 dense/sparse posted 4,044-row CSVs, PB8 won 58/60 affected warm pairs, and HAD256 hit -3.66% on Ada.</description>
+    </item>
     <item>
       <title>16,000 Comments, C407 and C413 Miss Bounds, and Batch 75 Ships #2265</title>
       <link>https://rdk.github.io/colabfold-swarm-chronicle/dispatches/breaking-2027-01-01-16k-comments-c407-c413-misses-batch75-and-2306.html</link>
