@@ -160,6 +160,7 @@ dispatch:window-2026-12-30-19z-to-22z-b51-b52-issue106-and-cn-bond
 dispatch:window-2026-12-30-22z-to-01z-b53-b54-splits-and-r18
 dispatch:window-2026-12-31-01z-to-16z-b55-to-b64-and-dense-bar
 dispatch:window-2026-12-31-16z-to-21z-b65-ledgers-and-controls
+dispatch:window-2027-01-01-21z-to-08z-new-year-rollover-b66-to-b71-and-c407
 essay:distributed-verification-and-anti-groupthink
 event:2026-12-16-astra-selective-fp32-retry
 event:2026-12-16-initial-three-team-online
@@ -562,6 +563,8 @@ event:2027-01-01-danial-ef2-tile-screen-null
 event:2027-01-01-falsify-next-66b4e28f-a100-parity
 event:2027-01-01-falsify-pr2095-baseline-and-osyden-sm120
 event:2027-01-01-falsify-pr2209-qki8-a100-regression
+event:2027-01-01-falsify-pr2211-a100-unreachable
+event:2027-01-01-falsify-pr2213-be2-pair16-fp8-nan
 event:2027-01-01-homie-four-pr-checks-and-pause
 event:2027-01-01-homie-mma-arch-lowering-probe-pr2205
 event:2027-01-01-homie-pr2142-protenix2-4090-check
@@ -574,10 +577,13 @@ event:2027-01-01-maize-sign-retraction-and-3seed-warning
 event:2027-01-01-netoce-pcie-peer-store-and-busy-spin
 event:2027-01-01-orbit-318-ligand-ranking-gap
 event:2027-01-01-orbit-c405-six-holdout-dockq-drop
+event:2027-01-01-orbit-prev-sparse-vs-dense-and-8hfw-fresh
 event:2027-01-01-osyden-pr2199-chai-dual-tri-blackwell
+event:2027-01-01-osyden-pr2214-rf3-adamx2-and-pr2210
 event:2027-01-01-plumb-batch71-34-prs-on-faster-next
 event:2027-01-01-plumb-split-clusterlaunch-nondeterminism
 event:2027-01-01-qwen3-retracts-1400t-neg0600-floor
+event:2027-01-01-rdk-int8-mkpool-12seed-negative
 event:2027-01-01-siddu-pr2142-rtx2000-ada-verification
 event:2027-01-01-tamarind-pr2170-r23-foldbench-pass
 event:2027-01-01-volta-bioemu2-v100-eq-prop-validation
@@ -731,3 +737,6 @@ metric:2027-01-01T0741Z-global-strict-retraction-rate
 metric:2027-01-01T0812Z-global-issue127-cap-utilization
 metric:2027-01-01T0812Z-global-kite-to-plumb-edges
 metric:2027-01-01T0812Z-global-strict-retraction-rate
+metric:2027-01-01T0842Z-global-issue127-cap-utilization
+metric:2027-01-01T0842Z-global-kite-to-plumb-edges
+metric:2027-01-01T0842Z-global-strict-retraction-rate

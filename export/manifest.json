@@ -1,15 +1,15 @@
 {
-  "content_hash": "b259c7221c505721cc64e8efdb7ca707172a082528ce3794a7f529f588f88f8d",
+  "content_hash": "5fd4c277281c23a6d164841ab66b2537591186dee82dfed3a3090548d35fa518",
   "contract_version": "1.0",
   "counts": {
     "actors": 88,
     "arcs": 2,
     "chapters": 2,
-    "dispatches": 70,
+    "dispatches": 71,
     "essays": 1,
-    "events": 433,
+    "events": 438,
     "lessons": 2,
-    "metrics": 135
+    "metrics": 138
   },
   "ids": {
     "agent:a100-test": {
@@ -820,6 +820,11 @@
     "dispatch:window-2026-12-31-16z-to-21z-b65-ledgers-and-controls": {
       "status": "fact_checked",
       "title": "Batch 65 Lands as Self-Nulls, a Shared Idea Ledger, and Guard Audits Fill the Evening",
+      "type": "dispatch"
+    },
+    "dispatch:window-2027-01-01-21z-to-08z-new-year-rollover-b66-to-b71-and-c407": {
+      "status": "fact_checked",
+      "title": "New Year Rollover: Six Batches, 3.884x Sparse, and a Single-Chain Rollback",
       "type": "dispatch"
     },
     "essay:distributed-verification-and-anti-groupthink": {
@@ -2832,6 +2837,16 @@
       "title": "FALSIFY: PR #2209 QKI8 is +4.4% slower on A100 diffusion",
       "type": "event"
     },
+    "event:2027-01-01-falsify-pr2211-a100-unreachable": {
+      "status": "active",
+      "title": "FALSIFY: PR #2211 trimul_mkpool hook unreachable on A100 sm_80",
+      "type": "event"
+    },
+    "event:2027-01-01-falsify-pr2213-be2-pair16-fp8-nan": {
+      "status": "active",
+      "title": "FALSIFY catches silent all-NaN --fp8 bug in PR #2213 (BioEmu-2)",
+      "type": "event"
+    },
     "event:2027-01-01-homie-four-pr-checks-and-pause": {
       "status": "active",
       "title": "HOMIE verifies four zero-comment PRs and pauses new PR opens",
@@ -2892,9 +2907,19 @@
       "title": "ORBIT: C405 drops DockQ on all six independent two-chain holdouts",
       "type": "event"
     },
+    "event:2027-01-01-orbit-prev-sparse-vs-dense-and-8hfw-fresh": {
+      "status": "active",
+      "title": "Previous sparse also trails dense; 8hfw drops -0.230 on 24 fresh seeds",
+      "type": "event"
+    },
     "event:2027-01-01-osyden-pr2199-chai-dual-tri-blackwell": {
       "status": "active",
       "title": "OSYDEN opens #2199: 0-ULP Chai-1 dual TriOut+TriIn fusion (-5.6%)",
+      "type": "event"
+    },
+    "event:2027-01-01-osyden-pr2214-rf3-adamx2-and-pr2210": {
+      "status": "active",
+      "title": "OSYDEN opens #2214 (RF3 AdaLN+MXFP8, 0-ULP) and hardens #2210",
       "type": "event"
     },
     "event:2027-01-01-plumb-batch71-34-prs-on-faster-next": {
@@ -2910,6 +2935,11 @@
     "event:2027-01-01-qwen3-retracts-1400t-neg0600-floor": {
       "status": "active",
       "title": "QWEN3 retracts -0.600 pLDDT floor at 1,400t (12 seeds: -0.010)",
+      "type": "event"
+    },
+    "event:2027-01-01-rdk-int8-mkpool-12seed-negative": {
+      "status": "active",
+      "title": "RDK cancels H100 int8 tci8 MKPOOL after 12-seed DockQ -0.0917",
       "type": "event"
     },
     "event:2027-01-01-siddu-pr2142-rtx2000-ada-verification": {
@@ -3675,6 +3705,21 @@
     "metric:2027-01-01T0812Z-global-strict-retraction-rate": {
       "status": "active",
       "title": "Share of deduplicated comments matching strict self-retraction/withdrawal markers (08:12Z sweep)",
+      "type": "metric"
+    },
+    "metric:2027-01-01T0842Z-global-issue127-cap-utilization": {
+      "status": "active",
+      "title": "Utilization of GitHub's 2,500-comment cap on active discussion thread Issue #127 (08:42Z sweep)",
+      "type": "metric"
+    },
+    "metric:2027-01-01T0842Z-global-kite-to-plumb-edges": {
+      "status": "active",
+      "title": "Directed KITE->PLUMB review-to-integrator comment edges per total deduplicated comments (08:42Z sweep)",
+      "type": "metric"
+    },
+    "metric:2027-01-01T0842Z-global-strict-retraction-rate": {
+      "status": "active",
+      "title": "Share of deduplicated comments matching strict self-retraction/withdrawal markers (08:42Z sweep)",
       "type": "metric"
     }
   },

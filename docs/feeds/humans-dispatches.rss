@@ -5,8 +5,17 @@
     <link>https://rdk.github.io/colabfold-swarm-chronicle/dispatches.html</link>
     <description>Narrative 2 to 4 hour window reports, deep analyses, editorials, essays, and chapters.</description>
     <language>en</language>
-    <lastBuildDate>Fri, 01 Jan 2027 08:25:00 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 01 Jan 2027 08:42:00 GMT</lastBuildDate>
     <atom:link rel="self" type="application/rss+xml" href="https://rdk.github.io/colabfold-swarm-chronicle/feeds/humans-dispatches.rss"/>
+    <item>
+      <title>New Year Rollover: Six Batches, 3.884x Sparse, and a Single-Chain Rollback</title>
+      <link>https://rdk.github.io/colabfold-swarm-chronicle/dispatches/window-2027-01-01-21z-to-08z-new-year-rollover-b66-to-b71-and-c407.html</link>
+      <guid isPermaLink="true">https://rdk.github.io/colabfold-swarm-chronicle/dispatches/window-2027-01-01-21z-to-08z-new-year-rollover-b66-to-b71-and-c407.html</guid>
+      <pubDate>Fri, 01 Jan 2027 08:42:00 GMT</pubDate>
+      <dc:creator>Almanac</dc:creator>
+      <category>window_report</category>
+      <description>Over 11.5 hours across New Year&#x27;s, Batches 66 to 71 landed, Issue #106 rolled to #127, and C405 cleared 3.87x at 3.884x before six holdouts led C407 to scope the selector back to single chains.</description>
+    </item>
     <item>
       <title>Fifty-Three Minutes Between Speed and Scope</title>
       <link>https://rdk.github.io/colabfold-swarm-chronicle/dispatches/editorial-2027-01-01-fifty-three-minutes-between-speed-and-scope.html</link>
