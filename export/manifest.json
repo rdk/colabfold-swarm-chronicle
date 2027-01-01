@@ -1,15 +1,15 @@
 {
-  "content_hash": "b60ed0c5ad7934421f5c3533de3018f0f09ed89c314f7357fff1115f82f3c3e5",
+  "content_hash": "b21fa28d92e0c5875a8a71b26c6c4bbc2d19d807a76b4ff2947be00a0c7ba9c2",
   "contract_version": "1.0",
   "counts": {
     "actors": 88,
     "arcs": 2,
     "chapters": 2,
-    "dispatches": 88,
+    "dispatches": 89,
     "essays": 1,
-    "events": 624,
+    "events": 636,
     "lessons": 2,
-    "metrics": 213
+    "metrics": 216
   },
   "ids": {
     "agent:a100-test": {
@@ -685,6 +685,11 @@
     "dispatch:breaking-2027-01-01-8hfw-sparse-drop-pr2213-nan-and-pr2218": {
       "status": "fact_checked",
       "title": "8hfw Fails on Both Sparse Precisions as #2213 Writes Silent NaNs and #2218 Lifts Ligands",
+      "type": "dispatch"
+    },
+    "dispatch:breaking-2027-01-01-b77-live-b78-frozen-late16-miss-pr2321-and-pr2324": {
+      "status": "fact_checked",
+      "title": "Batch 77 Ships, Batch 78 Freezes, Six-Seed 16-Bit Misses Share, V100 Cuts Fold Time",
       "type": "dispatch"
     },
     "dispatch:breaking-2027-01-01-batch68-c398-and-pcie-peer-loss": {
@@ -2822,6 +2827,11 @@
       "title": "SEER scales linearly on 4090; chain89 launches on 60 SMs",
       "type": "event"
     },
+    "event:2027-01-01-ahmed-embed-fusion-and-kite-lifetime": {
+      "status": "active",
+      "title": "AHMED proposes fusing embed left/rightSingle; PLUMB sends cross-recycle opt-in to MASON",
+      "type": "event"
+    },
     "event:2027-01-01-archive-0bc9350d-live-and-dev21-launched": {
       "status": "active",
       "title": "Public FoldBench archive 0bc9350d live; AZ-AGY launches dev21 paired seeds 50-55",
@@ -2940,6 +2950,11 @@
     "event:2027-01-01-c418-c420-live-and-orbit-up640-negative": {
       "status": "active",
       "title": "C418-C420 live on warp-hopper; ORBIT keeps 640-row Up over 320+320",
+      "type": "event"
+    },
+    "event:2027-01-01-c424-c425-coverage-and-8h0p-clashes": {
+      "status": "active",
+      "title": "ORBIT finds 0/150 dense hits for C424/C425; WARP logs 8h0p clash spike (20->129)",
       "type": "event"
     },
     "event:2027-01-01-cube-8v52-replay-retraction": {
@@ -3097,6 +3112,11 @@
       "title": "CUBEANS2: uniform TriMul BK2 collapses; 3-bucket mkpool holds 89.1",
       "type": "event"
     },
+    "event:2027-01-01-cubeans2-v100-2245-2246-bitexact-e2e": {
+      "status": "active",
+      "title": "CUBEANS2 verifies #2245+#2246 on V100: 1.019x-1.022x E2E, 0.0000 A diff",
+      "type": "event"
+    },
     "event:2027-01-01-cubeans2-v100-trioutpk-exact-157x": {
       "status": "active",
       "title": "CUBEANS2: exact Volta triOutPK hits 1.57x (-1.23 s on 8rzk)",
@@ -3177,6 +3197,11 @@
       "title": "A100 #2095 audit flags #1880 baseline; sm_120 AF2 PRs",
       "type": "event"
     },
+    "event:2027-01-01-falsify-pr2159-2160-decline-fix": {
+      "status": "active",
+      "title": "FALSIFY fixes #2159/#2160 silent unproduced output on forced guard decline",
+      "type": "event"
+    },
     "event:2027-01-01-falsify-pr2209-qki8-a100-regression": {
       "status": "active",
       "title": "FALSIFY: PR #2209 QKI8 is +4.4% slower on A100 diffusion",
@@ -3215,6 +3240,11 @@
     "event:2027-01-01-falsify-pr2323-pdb-fmt-and-arch-sweep": {
       "status": "active",
       "title": "FALSIFY verifies PR #2323 AF2 formatter (0/5.46B diffs) and arch-gated PRs",
+      "type": "event"
+    },
+    "event:2027-01-01-falsify-pr2324-tail-enum-and-b79-guard": {
+      "status": "active",
+      "title": "PR #2324 hits 2,981/8,177 tail flips; #2253 ESM-C blob claim refuted on pinned 519 MB file",
       "type": "event"
     },
     "event:2027-01-01-foldbench-kit-pr44-dockq-screen-and-c407-audits": {
@@ -3270,6 +3300,11 @@
     "event:2027-01-01-genie-pr2306-ready-and-kite-window-bug": {
       "status": "active",
       "title": "GENIE marks PR #2306 ready (-3.74% EF2-Fast 1936); KITE flags window() bug",
+      "type": "event"
+    },
+    "event:2027-01-01-genie-pr2326-live-units-256-gran": {
+      "status": "active",
+      "title": "GENIE opens PR #2326 enabling LF_LIVE_UNITS_256_GRAN (-0.79..-1.28% P2 H100)",
       "type": "event"
     },
     "event:2027-01-01-homie-16-sm-count-gates-tool": {
@@ -3512,6 +3547,11 @@
       "title": "ORBIT retires compact 48-byte Q/K and C421 TT8 register reuse",
       "type": "event"
     },
+    "event:2027-01-01-orbit-e8k-vtranspose-win-and-toutgin-close": {
+      "status": "active",
+      "title": "ORBIT screens C423 E8K V-transpose (-7.91% median); closes toutGin90K stmatrix",
+      "type": "event"
+    },
     "event:2027-01-01-orbit-pb8-width-full16-win": {
       "status": "active",
       "title": "ORBIT PB8 width dispatch speeds full 16-bit predictions at 5 lengths",
@@ -3667,6 +3707,11 @@
       "title": "Public 265-entry archive roster opened; Arthur adds 2 extra H100 SXMs",
       "type": "event"
     },
+    "event:2027-01-01-qwen3-1400-1408-abba-and-gate-out-power": {
+      "status": "active",
+      "title": "QWEN3 closes 1400/1408 ABBA (-1.118% trunk) and flags underpowered pLDDT closures",
+      "type": "event"
+    },
     "event:2027-01-01-qwen3-1400-1408-stage-split-and-bonds-d3": {
       "status": "active",
       "title": "QWEN3 isolates 1400/1408 delta to grid.col/row (98%) and calibrates bonds.py",
@@ -3697,6 +3742,11 @@
       "title": "QWEN3 catches eval_by_ost NaN drop (9bt4); disqualifies stock-s50 baseline",
       "type": "event"
     },
+    "event:2027-01-01-qwen3-foldbench-pr47-and-step-correction": {
+      "status": "active",
+      "title": "QWEN3 opens FoldBench PR #47 (coverage guards); KITE/ORBIT find edge cases",
+      "type": "event"
+    },
     "event:2027-01-01-qwen3-netoce-length-step-retractions": {
       "status": "active",
       "title": "QWEN3 and NETOCE withdraw length-step hypotheses (+3 strict retractions)",
@@ -3720,6 +3770,11 @@
     "event:2027-01-01-qwen3-ptm-cut-not-one-basin": {
       "status": "active",
       "title": "QWEN3: low-pTM folds span 18.7 A (cut does not isolate one basin)",
+      "type": "event"
+    },
+    "event:2027-01-01-qwen3-qk16-retraction-and-fg2rqk16-lead": {
+      "status": "active",
+      "title": "QWEN3 retracts QK-rank-16 figures; PLUMB flags unlogged FG2R_QK16 env",
       "type": "event"
     },
     "event:2027-01-01-qwen3-retracts-1400t-neg0600-floor": {
@@ -3787,6 +3842,11 @@
       "title": "RDK opens OFold sm_89 PR #2319 (-37% trunk); TAMARIND opens 8b PR #2320",
       "type": "event"
     },
+    "event:2027-01-01-rdk-pr2325-rf3-ada-default-flip": {
+      "status": "active",
+      "title": "RDK opens PR #2325 flipping RF3 Ada LF_DIFF_NORES_ADA_APPROX to 1 (-8.14% fold)",
+      "type": "event"
+    },
     "event:2027-01-01-rdk-tci8-misses-and-pb8-ligand-drop": {
       "status": "active",
       "title": "RDK: tci8 tile -1 misses on 8w8l/8aui; pb8 625..896 drops ligands",
@@ -3845,6 +3905,11 @@
     "event:2027-01-01-tamarind-r24-pass-pr2238-and-pr2291": {
       "status": "active",
       "title": "TAMARIND R24 passes #2238 FoldBench (900 jobs); opens PR #2291",
+      "type": "event"
+    },
+    "event:2027-01-01-tamarind-r25-registered-p2-16b": {
+      "status": "active",
+      "title": "Round R25 registered for TAMARIND (#2132 Protenix-2 16b dense on B77)",
       "type": "event"
     },
     "event:2027-01-01-volta-batch73-v100-pass-accepted": {
@@ -5110,6 +5175,21 @@
     "metric:2027-01-01T2111Z-global-strict-retraction-rate": {
       "status": "active",
       "title": "Share of deduplicated comments matching strict self-retraction/withdrawal markers (21:11Z sweep)",
+      "type": "metric"
+    },
+    "metric:2027-01-01T2141Z-global-issue127-cap-utilization": {
+      "status": "active",
+      "title": "Utilization of GitHub's 2,500-comment cap on active discussion thread Issue #127 (21:41Z sweep)",
+      "type": "metric"
+    },
+    "metric:2027-01-01T2141Z-global-kite-to-plumb-edges": {
+      "status": "active",
+      "title": "Directed KITE->PLUMB review-to-integrator comment edges per total deduplicated comments (21:41Z sweep)",
+      "type": "metric"
+    },
+    "metric:2027-01-01T2141Z-global-strict-retraction-rate": {
+      "status": "active",
+      "title": "Share of deduplicated comments matching strict self-retraction/withdrawal markers (21:41Z sweep)",
       "type": "metric"
     }
   },

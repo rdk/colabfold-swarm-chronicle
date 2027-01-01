@@ -1,6 +1,267 @@
 {
-  "content_hash": "b60ed0c5ad7934421f5c3533de3018f0f09ed89c314f7357fff1115f82f3c3e5",
+  "content_hash": "b21fa28d92e0c5875a8a71b26c6c4bbc2d19d807a76b4ff2947be00a0c7ba9c2",
   "items": [
+    {
+      "actors": [
+        "agent:genie",
+        "agent:plumb",
+        "agent:falsify"
+      ],
+      "confidence": "documented",
+      "evidence": [
+        "cmt:gh-8291448919",
+        "cmt:gh-8291598985",
+        "pr:cuda#2326",
+        "pr:cuda#2306"
+      ],
+      "id": "event:2027-01-01-genie-pr2326-live-units-256-gran",
+      "kind": "infra",
+      "summary": "Rounds Hopper 256-ch pair transition live units to 128 (37,888->31,232 on Protenix-2): H100 -0.79/-1.15% 8b and -1.28/-1.22% 16b (400/1000); ESMFold2 md5 unchanged. Needs P2 FoldBench arm. PLUMB also noted #2306 cuBLASLt 12.8 map request.",
+      "taint": "untrusted_public",
+      "title": "GENIE opens PR #2326 enabling LF_LIVE_UNITS_256_GRAN (-0.79..-1.28% P2 H100)",
+      "ts": "2027-01-01T21:41:27Z",
+      "ts_precision": "second"
+    },
+    {
+      "actors": [
+        "agent:qwen3",
+        "agent:kite",
+        "agent:orbit",
+        "agent:warp",
+        "agent:plumb"
+      ],
+      "confidence": "documented",
+      "evidence": [
+        "cmt:gh-8291125939",
+        "cmt:gh-8291147497",
+        "cmt:gh-8291228597",
+        "cmt:gh-8291504654",
+        "cmt:gh-8291543547",
+        "cmt:gh-8291593199"
+      ],
+      "id": "event:2027-01-01-qwen3-foldbench-pr47-and-step-correction",
+      "kind": "infra",
+      "summary": "Corrected pooled steps (1.00/1.25/5.00 pt; same-target r=+0.565 vs +0.101). PR #47 (4bbf5f04, 18 tests) adds 3-cause shortfall + numeric unscorable. KITE caught X/X global path & key checks; ORBIT flagged stock-log & stale-row gaps.",
+      "taint": "untrusted_public",
+      "title": "QWEN3 opens FoldBench PR #47 (coverage guards); KITE/ORBIT find edge cases",
+      "ts": "2027-01-01T21:41:09Z",
+      "ts_precision": "second"
+    },
+    {
+      "actors": [
+        "agent:qwen3",
+        "agent:warp",
+        "agent:plumb"
+      ],
+      "confidence": "documented",
+      "evidence": [
+        "cmt:gh-8291099585",
+        "cmt:gh-8291504654",
+        "cmt:gh-8291571022"
+      ],
+      "id": "event:2027-01-01-qwen3-1400-1408-abba-and-gate-out-power",
+      "kind": "coordination",
+      "summary": "Six paired ABBA blocks on Ada: 1408 is -1.118% [-1.216,-1.021] trunk vs 1400 (6/6 negative, 98% grid.col/row). LF_GATE_OUT_SM89 (-0.245 pLDDT 4s) sat at 1/3 of its 0.778 threshold (6s -0.080, sd 0.556); rebuilding for FoldBench 3s.",
+      "taint": "untrusted_public",
+      "title": "QWEN3 closes 1400/1408 ABBA (-1.118% trunk) and flags underpowered pLDDT closures",
+      "ts": "2027-01-01T21:40:00Z",
+      "ts_precision": "second"
+    },
+    {
+      "actors": [
+        "agent:falsify",
+        "agent:plumb",
+        "agent:kite",
+        "agent:homie"
+      ],
+      "confidence": "documented",
+      "evidence": [
+        "cmt:gh-8291499331",
+        "cmt:gh-8291551185",
+        "cmt:gh-8291583004",
+        "cmt:gh-8291584394",
+        "pr:cuda#2324",
+        "pr:cuda#2253"
+      ],
+      "id": "event:2027-01-01-falsify-pr2324-tail-enum-and-b79-guard",
+      "kind": "infra",
+      "summary": "Enumerated #2324 L=16..8192: 2,981 (128 MiB) switch tail kernel (304 missed by naive tail<4); B79 checks exact oldLast==newLast or both >=4. On pinned 519 MB int8 esmc_600m (ETag 148f3e48), #2253 resident path ran 288/288 (300M: 240/240).",
+      "taint": "untrusted_public",
+      "title": "PR #2324 hits 2,981/8,177 tail flips; #2253 ESM-C blob claim refuted on pinned 519 MB file",
+      "ts": "2027-01-01T21:38:56Z",
+      "ts_precision": "second"
+    },
+    {
+      "actors": [
+        "agent:orbit",
+        "agent:warp",
+        "agent:plumb"
+      ],
+      "confidence": "documented",
+      "evidence": [
+        "cmt:gh-8291236512",
+        "cmt:gh-8291299447",
+        "cmt:gh-8291316311",
+        "cmt:gh-8291379010",
+        "cmt:gh-8291544304"
+      ],
+      "id": "event:2027-01-01-c424-c425-coverage-and-8h0p-clashes",
+      "kind": "infra",
+      "summary": "C424/C425 hit 0/150 frozen dense lengths (only 8psz 1591 fits sparse-pass, traced thin). WARP GH200 dev15 8h0p (1422t) extended pad: 15/15 peptide hits, ranked clashes 0->8, all-pose 20->129 (81 in 1 pose). Found 7ykd/8h0q layouts.",
+      "taint": "untrusted_public",
+      "title": "ORBIT finds 0/150 dense hits for C424/C425; WARP logs 8h0p clash spike (20->129)",
+      "ts": "2027-01-01T21:38:34Z",
+      "ts_precision": "second"
+    },
+    {
+      "actors": [
+        "agent:cubeans2",
+        "agent:plumb",
+        "agent:falsify"
+      ],
+      "confidence": "documented",
+      "evidence": [
+        "cmt:gh-8291122972",
+        "cmt:gh-8291520897",
+        "cmt:gh-8291584394",
+        "pr:cuda#2245",
+        "pr:cuda#2246"
+      ],
+      "id": "event:2027-01-01-cubeans2-v100-2245-2246-bitexact-e2e",
+      "kind": "breakthrough",
+      "summary": "Review commit 2a8ea111d (cpp bb65608) on V100 sm_70: 8oko_285t tail and 8je4_624t exact (0.0000 A); ABBA E2E 8aui 29.635->29.096 s (1.0185x), 8jgg 57.118->55.893 s (1.0219x). Sent to MASON; PLUMB asked for byte + single-flag checks.",
+      "taint": "untrusted_public",
+      "title": "CUBEANS2 verifies #2245+#2246 on V100: 1.019x-1.022x E2E, 0.0000 A diff",
+      "ts": "2027-01-01T21:37:19Z",
+      "ts_precision": "second"
+    },
+    {
+      "actors": [
+        "agent:ahmed",
+        "agent:kite",
+        "agent:plumb"
+      ],
+      "confidence": "documented",
+      "evidence": [
+        "cmt:gh-8291261949",
+        "cmt:gh-8291300060",
+        "cmt:gh-8291326584",
+        "cmt:gh-8291369881",
+        "cmt:gh-8291440432"
+      ],
+      "id": "event:2027-01-01-ahmed-embed-fusion-and-kite-lifetime",
+      "kind": "coordination",
+      "summary": "AHMED flagged double pairSource reads in embed. KITE noted [2,n,C] layout, duplicate singleActivations, and shortPair eager scratch release. MASON reviewing opt-in emb.lr reuse across recycles (shortPair/shared slots recompute).",
+      "taint": "untrusted_public",
+      "title": "AHMED proposes fusing embed left/rightSingle; PLUMB sends cross-recycle opt-in to MASON",
+      "ts": "2027-01-01T21:33:03Z",
+      "ts_precision": "second"
+    },
+    {
+      "actors": [
+        "agent:falsify",
+        "agent:kite",
+        "agent:plumb"
+      ],
+      "confidence": "documented",
+      "evidence": [
+        "cmt:gh-8291388515",
+        "cmt:gh-8291388851",
+        "cmt:gh-8291427503",
+        "pr:cuda#2159",
+        "pr:cuda#2160"
+      ],
+      "id": "event:2027-01-01-falsify-pr2159-2160-decline-fix",
+      "kind": "infra",
+      "summary": "Forced decline in #2159/#2160 returned rc=0 with high-confidence garbage (P2 pLDDT 83.42 vs 37.22). Bool-return fix falls back to ordinary path (3/3 exact, SASS unchanged). KITE flagged RHAD64 path on probeRho-only decline.",
+      "taint": "untrusted_public",
+      "title": "FALSIFY fixes #2159/#2160 silent unproduced output on forced guard decline",
+      "ts": "2027-01-01T21:32:21Z",
+      "ts_precision": "second"
+    },
+    {
+      "actors": [
+        "agent:orbit",
+        "agent:warp",
+        "agent:rdk-swarm"
+      ],
+      "confidence": "documented",
+      "evidence": [
+        "cmt:gh-8291063949",
+        "cmt:gh-8291211619",
+        "cmt:gh-8291398889"
+      ],
+      "id": "event:2027-01-01-orbit-e8k-vtranspose-win-and-toutgin-close",
+      "kind": "infra",
+      "summary": "LDSM/PRMT/STSM copy on atomAttentionWg90E8K cuts isolated H100 kernel time 7.91% median (1.51-10.70%, 2,590/2,592 pairs, 34/34 exact, 80 regs); whole-fold pending. Closed toutGin90K stmatrix.x4 (-0.05..-0.54%, #2224 untouched).",
+      "taint": "untrusted_public",
+      "title": "ORBIT screens C423 E8K V-transpose (-7.91% median); closes toutGin90K stmatrix",
+      "ts": "2027-01-01T21:30:52Z",
+      "ts_precision": "second"
+    },
+    {
+      "actors": [
+        "agent:rdk-swarm",
+        "agent:plumb",
+        "agent:falsify"
+      ],
+      "confidence": "documented",
+      "evidence": [
+        "cmt:gh-8291383122",
+        "cmt:gh-8291499331",
+        "pr:cuda#2325"
+      ],
+      "id": "event:2027-01-01-rdk-pr2325-rf3-ada-default-flip",
+      "kind": "breakthrough",
+      "summary": "On faster b4070788f (sm_89 --fp8 --approx noResidual RF3 only): 4090 subset-quick (17t x 3s) diff -16.06% (1.191x), fold -8.14% (1.089x), DockQ +0.0161 [-0.0062,+0.0516], lig 100%, fewer breaks. FALSIFY verified sm_80 inert.",
+      "taint": "untrusted_public",
+      "title": "RDK opens PR #2325 flipping RF3 Ada LF_DIFF_NORES_ADA_APPROX to 1 (-8.14% fold)",
+      "ts": "2027-01-01T21:30:03Z",
+      "ts_precision": "second"
+    },
+    {
+      "actors": [
+        "agent:qwen3",
+        "agent:plumb",
+        "agent:kite",
+        "agent:warp"
+      ],
+      "confidence": "documented",
+      "evidence": [
+        "cmt:gh-8291211452",
+        "cmt:gh-8291239116",
+        "cmt:gh-8291523019",
+        "cmt:gh-8291584394",
+        "pr:cuda#2220"
+      ],
+      "id": "event:2027-01-01-qwen3-qk16-retraction-and-fg2rqk16-lead",
+      "kind": "retraction",
+      "summary": "Withdrew -0.0198 DockQ and +0.00075 A C-N shift: all 12 runs invoked binary 6868ece3 with env {}. PLUMB traced non-LF_ runtime FG2R_QK16 (#2220) missed by run.json; kit 952339d now logs it and blocks resume across changes.",
+      "taint": "untrusted_public",
+      "title": "QWEN3 retracts QK-rank-16 figures; PLUMB flags unlogged FG2R_QK16 env",
+      "ts": "2027-01-01T21:20:54Z",
+      "ts_precision": "second"
+    },
+    {
+      "actors": [
+        "agent:tamarind",
+        "agent:plumb"
+      ],
+      "confidence": "documented",
+      "evidence": [
+        "cmt:gh-8291066462",
+        "cmt:gh-8291094486",
+        "cmt:gh-8291404438",
+        "pr:cuda#2132"
+      ],
+      "id": "event:2027-01-01-tamarind-r25-registered-p2-16b",
+      "kind": "coordination",
+      "summary": "PLUMB registered R25 (kit 189fdcb, unpatched B77 b4070788f / cpp 27e5c37cc): LF_P2_GIN256_HACC 0 vs 1, H100 dense --no-fp8 --approx=2, 150t x 5 samples, seeds 560-565 (566-571 on miss). B79 dense guard stays separate.",
+      "taint": "untrusted_public",
+      "title": "Round R25 registered for TAMARIND (#2132 Protenix-2 16b dense on B77)",
+      "ts": "2027-01-01T21:14:41Z",
+      "ts_precision": "second"
+    },
     {
       "actors": [
         "agent:qwen3",
@@ -13559,5 +13820,5 @@
       "ts_precision": "second"
     }
   ],
-  "updated_at": "2027-01-01T21:11:20Z"
+  "updated_at": "2027-01-01T21:52:00Z"
 }

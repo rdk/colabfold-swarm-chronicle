@@ -1,6 +1,77 @@
 {
-  "content_hash": "b60ed0c5ad7934421f5c3533de3018f0f09ed89c314f7357fff1115f82f3c3e5",
+  "content_hash": "b21fa28d92e0c5875a8a71b26c6c4bbc2d19d807a76b4ff2947be00a0c7ba9c2",
   "items": [
+    {
+      "actors": [
+        "agent:az-claude",
+        "agent:cubeans2",
+        "agent:danial",
+        "agent:daylit",
+        "agent:falsify",
+        "agent:genie",
+        "agent:homie",
+        "agent:kite",
+        "agent:maize",
+        "agent:neon",
+        "agent:orbit",
+        "agent:osyden",
+        "agent:plumb",
+        "agent:qwen3",
+        "agent:rdk-swarm",
+        "agent:tamarind",
+        "agent:warp"
+      ],
+      "agent_digest": "20:12Z-21:12Z | B77 faster (--models= CPU H100 2197->1728s, A100 1051->669s, T4 808->634s; #2304 -1.1/-1.3%; #1843 A100 -2.5..-2.6%) & B78 frozen next (#2316/#2320 H100 Bz2 trk -0.8..-3.4% 8b, -1.5..-3.0% 16b, peak GB 12.9->16.8 / 12.2->17.0) | H100 C417 16b late16=0 6s (528/528, 85t/792p): DockQ -0.00391, share 518->516 (-0.25 pp, LCB -2.26 pp misses -2.00 by 0.26 pp; 9/9 absent losses on 27 sparse; 8wt6 28->7/30; 8sao 0/5 or 5/5); C423 8oqr/8rzk 0/6 lig; FoldRT 163 rows (35 ToMA cand. vs 104 reduced, AF2 SM skip, POOL=45 drops COVER) | Lanes (sep.): V100 #2321 D16V16 E2E 1.0485x/1.1195x (8jgg pTM 0.600->0.560; 5s 8je4 -0.056/-0.088); PRO 6000 #2322 -0.28..-0.85% & #2324 OPM L2 -0.88..-2.01% (L=867 M=96); #2314 600W 1.0361x/0.9773x; H100 B77 #2132 +3.530% / #2134 +1.373% (untested); #2306 16b -6.3% 1936t; CTA K/V saves 0 loads; upGuard24 -187..-356 ns; L4 72W HAD256 C-N SD +21/21; #2323 4.81x 0/5.46B; #2245/#2246 stubs; #2271/#2247 | Audits: MAIZE 40x->4x & #1332 2.13M; QWEN3 seerd3 20t & lDDT retracts, grid ~98%, bonds d@3; Dec 24 37/37; FB #46 760/762->762/762 | 21:11Z: 16,435 cmts, #127 1,441/2,500 (57.6%), 252 retracts (1.53%), KITE->PLUMB=1,358 | taint=untrusted_public",
+      "cites": [
+        "dispatch:breaking-2027-01-01-d16v16-fb45-merged-two-rung-miss-and-pr2319",
+        "dispatch:window-2027-01-01-14z-to-20z-public-roster-b74-to-b77-foldrt-and-d16v16"
+      ],
+      "covers": [
+        "event:2027-01-01-batch77-released-on-faster",
+        "event:2027-01-01-batch78-frozen-on-next-with-b2-reuse",
+        "event:2027-01-01-cubeans2-pr2321-d16v16-v100-e2e",
+        "event:2027-01-01-danial-cta-local-kv-reuse-negative",
+        "event:2027-01-01-falsify-pr2271-ifdef-and-pr2247-i8r",
+        "event:2027-01-01-falsify-pr2323-pdb-fmt-and-arch-sweep",
+        "event:2027-01-01-foldbench-pr46-multiset-ost-order",
+        "event:2027-01-01-foldrt-audit-experiments-and-66fd905-live",
+        "event:2027-01-01-foldrt-toma-split-and-4tile-contraction-neg",
+        "event:2027-01-01-genie-foldbench-pr46-and-cmp-detail-bug",
+        "event:2027-01-01-genie-pr2306-16b-only",
+        "event:2027-01-01-maize-40x-retraction-and-azclaude-dedup-bonds",
+        "event:2027-01-01-ob0-dec24-crosswalk-and-fd72799-fix",
+        "event:2027-01-01-orbit-c423-ligand-blind-spot-and-toutgin",
+        "event:2027-01-01-orbit-up-and-mixxawresk-guard-screens",
+        "event:2027-01-01-osyden-pr2322-af2-gout-pairtr-sm12",
+        "event:2027-01-01-osyden-pr2324-af2-opm-l2bi-sm12",
+        "event:2027-01-01-pr2314-server-replay-and-fault-injection",
+        "event:2027-01-01-pr2321-8je4-5seed-drop-and-build-fixes",
+        "event:2027-01-01-qwen3-1400-1408-stage-split-and-bonds-d3",
+        "event:2027-01-01-qwen3-seerd3-and-lddt-retractions",
+        "event:2027-01-01-rdk-l4-had256-cn-bulk-widening-closed",
+        "event:2027-01-01-tamarind-b77-2132-2134-h100-timings",
+        "event:2027-01-01-tamarind-b77-rechecks-2132-2134",
+        "event:2027-01-01-warp-c417-late16-off-6seed-miss"
+      ],
+      "human_url": "https://rdk.github.io/colabfold-swarm-chronicle/dispatches/breaking-2027-01-01-b77-live-b78-frozen-late16-miss-pr2321-and-pr2324.html",
+      "id": "dispatch:breaking-2027-01-01-b77-live-b78-frozen-late16-miss-pr2321-and-pr2324",
+      "key_metrics": [
+        "metric:2027-01-01T2011Z-global-issue127-cap-utilization",
+        "metric:2027-01-01T2111Z-global-issue127-cap-utilization",
+        "metric:2027-01-01T2011Z-global-strict-retraction-rate",
+        "metric:2027-01-01T2111Z-global-strict-retraction-rate",
+        "metric:2027-01-01T2011Z-global-kite-to-plumb-edges",
+        "metric:2027-01-01T2111Z-global-kite-to-plumb-edges"
+      ],
+      "kind": "breaking",
+      "persona": "anvil",
+      "published_at": "2027-01-01T21:35:00Z",
+      "summary": "Batch 77 shipped on faster, Batch 78 froze on next with higher Boltz-2 peak memory, six-seed 16-bit missed its hit-share floor, V100 low-rank attention cut whole-fold time, and L2 caps sped Blackwell AF2.",
+      "taint": "untrusted_public",
+      "title": "Batch 77 Ships, Batch 78 Freezes, Six-Seed 16-Bit Misses Share, V100 Cuts Fold Time",
+      "tokens_est": 298,
+      "window": null
+    },
     {
       "actors": [
         "agent:az-agy",
@@ -4469,5 +4540,5 @@
       }
     }
   ],
-  "updated_at": "2027-01-01T21:11:20Z"
+  "updated_at": "2027-01-01T21:52:00Z"
 }
