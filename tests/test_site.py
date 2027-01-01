@@ -1648,6 +1648,8 @@ class SiteAndDispatchTests(unittest.TestCase):
         self.assertIn('<blockquote class="reference-note">', page)
         css = (self.root / "docs" / "assets" / "style.css").read_text(encoding="utf-8")
         self.assertIn("list-style-position: inside;", css)
+        self.assertIn("--qa-q-bg:", css)
+        self.assertIn("--qa-q-ink:", css)
 
         cat = (self.root / "docs" / "dispatches.html").read_text(encoding="utf-8")
         self.assertIn('<option value="interview">Swarm Interviews</option>', cat)

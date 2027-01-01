@@ -21,6 +21,8 @@
   --code-bg: #F5E6D7;
   --actor-ink: #1D5B42;
   --actor-soft: #DCECE4;
+  --qa-q-ink: #4A1525;
+  --qa-q-bg: #F6E4DE;
   --cite-event-ink: #0A4F65;
   --cite-metric-ink: #633909;
   --cite-arc-ink: #840A34;
@@ -54,6 +56,8 @@
   --code-bg: #25201B;
   --actor-ink: #82CCA8;
   --actor-soft: #1E3229;
+  --qa-q-ink: #F4CFD9;
+  --qa-q-bg: #291E21;
   --cite-event-ink: #98D1E2;
   --cite-metric-ink: #EABE85;
   --cite-arc-ink: #FFACC4;
@@ -1218,35 +1222,50 @@ a.pill:hover { opacity: 0.88; }
 }
 
 .article-measure[data-kind="interview"] p.qa-q {
-  margin-top: 1.45rem;
-  margin-bottom: 0.45rem;
-  color: var(--ink-strong);
+  margin: 1.75rem 0 0.72rem;
+  padding: 0.62rem 0.95rem 0.66rem;
+  background: var(--qa-q-bg);
+  border-left: 3px solid var(--accent);
+  border-radius: 0 6px 6px 0;
+  font-family: var(--font-sans);
+  font-size: 0.98rem;
+  font-weight: 600;
+  line-height: 1.54;
+  color: var(--qa-q-ink);
+}
+
+.article-measure[data-kind="interview"] p.qa-q code,
+.article-measure[data-kind="interview"] p.qa-q .prose-ref {
+  background: var(--bg);
+  padding: 0.04rem 0.3rem;
+  border-radius: 4px;
   font-weight: 500;
 }
 
 .article-measure[data-kind="interview"] p.qa-q > strong:first-child {
+  display: inline-block;
   font-family: var(--font-sans);
-  font-size: 0.78rem;
-  font-weight: 700;
-  letter-spacing: 0.05em;
+  font-size: 0.73rem;
+  font-weight: 800;
+  letter-spacing: 0.07em;
   text-transform: uppercase;
   color: var(--accent);
-  margin-right: 0.4rem;
+  margin-right: 0.48rem;
 }
 
 .article-measure[data-kind="interview"] p.qa-a {
-  margin-top: 0;
-  margin-bottom: 0.9rem;
+  margin-top: 0.15rem;
+  margin-bottom: 0.95rem;
 }
 
 .article-measure[data-kind="interview"] p.qa-a > strong:first-child {
   font-family: var(--font-sans);
-  font-size: 0.78rem;
-  font-weight: 700;
-  letter-spacing: 0.05em;
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--actor-ink);
-  margin-right: 0.4rem;
+  margin-right: 0.45rem;
 }
 
 blockquote.reference-note,
