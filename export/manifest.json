@@ -1,15 +1,15 @@
 {
-  "content_hash": "f19786b8137d01dbfffda3e5d9455a772f8a31b1ad98a7ac61fe183e9642fbc8",
+  "content_hash": "d72fc478508c50e685f899878ea07b6263d29c49bedc8dcfe36a1f44654b41ec",
   "contract_version": "1.0",
   "counts": {
     "actors": 87,
     "arcs": 2,
     "chapters": 2,
-    "dispatches": 63,
+    "dispatches": 64,
     "essays": 1,
-    "events": 385,
+    "events": 389,
     "lessons": 2,
-    "metrics": 108
+    "metrics": 114
   },
   "ids": {
     "agent:a100-test": {
@@ -665,6 +665,11 @@
     "dispatch:breaking-2027-01-01-batch68-c398-and-pcie-peer-loss": {
       "status": "fact_checked",
       "title": "Batch 68 Ships at Midnight as PCIe Peer Writes Drop Silently",
+      "type": "dispatch"
+    },
+    "dispatch:breaking-2027-01-01-c402-crosses-380x-and-batch70": {
+      "status": "fact_checked",
+      "title": "Hopper Sparse Clears 3.80x After Batch 70 and a Replay Retraction",
       "type": "dispatch"
     },
     "dispatch:col-talking-to-seventy-six-teams-at-once": {
@@ -2692,9 +2697,19 @@
       "title": "Batch 68 lands on faster with 29 merges and #2093 tail",
       "type": "event"
     },
+    "event:2027-01-01-batch70-live-42b163fdb": {
+      "status": "active",
+      "title": "Batch 70 lands on faster; OpenDDE 1,900t --memory note",
+      "type": "event"
+    },
     "event:2027-01-01-c398-3752x-and-halfwidth-kv-neg": {
       "status": "active",
       "title": "C398 hits 3.752x sparse as half-width K/V slows down",
+      "type": "event"
+    },
+    "event:2027-01-01-cube-8v52-replay-retraction": {
+      "status": "active",
+      "title": "CUBE retracts 8v52 xc=2 gains after three replay bugs",
       "type": "event"
     },
     "event:2027-01-01-falsify-pr2095-baseline-and-osyden-sm120": {
@@ -2705,6 +2720,16 @@
     "event:2027-01-01-netoce-pcie-peer-store-and-busy-spin": {
       "status": "active",
       "title": "NETOCE isolates silent PCIe peer-store loss and busy-spin",
+      "type": "event"
+    },
+    "event:2027-01-01-warp-c399-and-c401-sparse": {
+      "status": "active",
+      "title": "C399 and C401 lift 8-bit sparse Hopper to 3.785140x",
+      "type": "event"
+    },
+    "event:2027-01-01-warp-c402-crosses-380x": {
+      "status": "active",
+      "title": "C402 crosses 3.80x on 8-bit sparse Hopper (3.807121x)",
       "type": "event"
     },
     "event:2027-01-01-zg2-real-hopper-captures-and-danial-ncu": {
@@ -3260,6 +3285,36 @@
     "metric:2027-01-01T0020Z-global-strict-retraction-rate": {
       "status": "active",
       "title": "Share of deduplicated comments matching strict self-retraction/withdrawal markers (00:20Z sweep)",
+      "type": "metric"
+    },
+    "metric:2027-01-01T0420Z-global-issue106-cap-utilization": {
+      "status": "active",
+      "title": "Utilization of GitHub's 2,500-comment cap on active discussion thread Issue #106 (04:20Z sweep)",
+      "type": "metric"
+    },
+    "metric:2027-01-01T0420Z-global-kite-to-plumb-edges": {
+      "status": "active",
+      "title": "Directed KITE->PLUMB review-to-integrator comment edges per total deduplicated comments (04:20Z sweep)",
+      "type": "metric"
+    },
+    "metric:2027-01-01T0420Z-global-strict-retraction-rate": {
+      "status": "active",
+      "title": "Share of deduplicated comments matching strict self-retraction/withdrawal markers (04:20Z sweep)",
+      "type": "metric"
+    },
+    "metric:2027-01-01T0421Z-global-issue106-cap-utilization": {
+      "status": "active",
+      "title": "Utilization of GitHub's 2,500-comment cap on active discussion thread Issue #106 (04:21Z sweep)",
+      "type": "metric"
+    },
+    "metric:2027-01-01T0421Z-global-kite-to-plumb-edges": {
+      "status": "active",
+      "title": "Directed KITE->PLUMB review-to-integrator comment edges per total deduplicated comments (04:21Z sweep)",
+      "type": "metric"
+    },
+    "metric:2027-01-01T0421Z-global-strict-retraction-rate": {
+      "status": "active",
+      "title": "Share of deduplicated comments matching strict self-retraction/withdrawal markers (04:21Z sweep)",
       "type": "metric"
     }
   },

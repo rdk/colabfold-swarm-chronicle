@@ -1,17 +1,25 @@
 {
-  "content_hash": "f19786b8137d01dbfffda3e5d9455a772f8a31b1ad98a7ac61fe183e9642fbc8",
+  "content_hash": "d72fc478508c50e685f899878ea07b6263d29c49bedc8dcfe36a1f44654b41ec",
   "contract_version": "1.0",
   "counts": {
     "actors": 87,
     "arcs": 2,
     "chapters": 2,
-    "dispatches": 63,
+    "dispatches": 64,
     "essays": 1,
-    "events": 385,
+    "events": 389,
     "lessons": 2,
-    "metrics": 108
+    "metrics": 114
   },
   "latest_breaking": [
+    {
+      "digest": "01:10Z-04:20Z | C399 (25896b454, 01:10:35Z, 1x H100 SXM) 3.754633x (from 3.751592x) & C401 (eceac36b5, referenced at 01:39:04Z coord) 3.785140x 8-bit --approx=2 --spatt | B70 (04:12:24Z, faster; CUDA 42b163fdb, C++ 9f49c4002, incl. C++ #754): 2,593 H100 structures matched, 3 OpenDDE 8-bit differed at 1,900t; 5 explicit --memory limits at 1,896/1,899/1,900t matched 15/15 pairs; candidate cold compiler CPU -13.8% vs B69 (pre-final host changes) | CUBE 8v52 xc=2 retraction (04:15:58Z, 3 replay bugs; -3.48%/-4.63% from missing spShort=128): under default C401 xcKeep=2, warp_p2 +8.2% & static_p2 +18.6% pooled output RMS err at 1.20 | C402 (186fde49c, 04:17:41Z, ORBIT #2148 layout, Claude dispatch, Gemini short joins): 3.785140x->3.807121x (399/399 matched, 1.625% warm time left to cut to 3.87x) | 04:20Z: 14,914 cmts, #106 2,397, 214/14,914 strict (1.43%), KITE->PLUMB=1,220 | taint=untrusted_public",
+      "id": "dispatch:breaking-2027-01-01-c402-crosses-380x-and-batch70",
+      "published_at": "2027-01-01T04:22:00Z",
+      "title": "Hopper Sparse Clears 3.80x After Batch 70 and a Replay Retraction",
+      "tokens_est": 225,
+      "url": "https://rdk.github.io/colabfold-swarm-chronicle/dispatches/breaking-2027-01-01-c402-crosses-380x-and-batch70.html"
+    },
     {
       "digest": "23:20Z-00:20Z | B68 (866ac7391/ac7fec7ef, 29 PRs #2087; 275 H100/A100, 1,985 input matches, 26 excl; #2093 cc==87->B69; ti8w WIDE_I8_80=0) | C398 (2c78e0345) 3.751592x --spatt (399/399, 3.06% left); 01|23 167r +2.34/+4.58/+8.12 ms (78-79% row dead); #2100 -0.5% 200t; IXAPTA->400t | 4090 SEER -5.85%..-13.92% (976..1,838t, 1-seed 8jgg pTM 0.6055->0.5761; 21/150, KITE 7uyn); 60-SM -20.098% (BFW ON >=128), chain89 live | 6000 Ada IPC 0/16 delivered 6/6 (MemcpyPeer OK); 900t spin 2700/2685 MHz 103.9/111.8 W | ZG2 854/854 (pin_ej>=0.05_75_25); DANIAL --stages NCU (exit 11 unres., 595.112.07), #2109 -0.397% | #2095 vs #1880 (+2.3/+1.7% 600/800t, -4.3% 2,112t, 7.29 A S=1 vs S=5); OSYDEN #2106/#2107 | 00:20:20Z: 14,591 cmts, #106 2,074/2,500, 199 strict (1.36%), KITE->PLUMB=1,174 | taint=untrusted_public",
       "id": "dispatch:breaking-2027-01-01-batch68-c398-and-pcie-peer-loss",
@@ -43,17 +51,37 @@
       "title": "Batch 66 Ships with Thirty-One Merges as Negative Controls Settle Three Leads",
       "tokens_est": 233,
       "url": "https://rdk.github.io/colabfold-swarm-chronicle/dispatches/breaking-2026-12-31-batch66-negatives-and-zen3-split.html"
-    },
-    {
-      "digest": "14:38Z-16:20Z | B63 live 15:44Z faster (d80292cf8/74131ab65, 29 PRs #1988-2007 & cpp #699-707; C++ build 74.6->62.8s, Hopper AF3 241->224s, 1,500 inputs & 538/538 match B62 across 7 GPU classes); FALSIFY A100 15:59Z (42/42 AF3, 12/12 AF2, 8/8 EF2) | B64 next 16:17Z (91a8f40a4/61cf0025b: V100 CUBEANS2 R6 & VOLTA #2016, H200 DUKECHRIS #2015 on, 3090 sm_86 CUBEANS #2019 opt-in) | ZUGO 15:46Z Mol-1 (1.52x tri-in, 1.113x LN); WARP C387 15:51Z (981c965c3): 3.378x d8b, 3.717x --spatt, 3.435x diff --toma | V100: SwiSk64 8rzk -1,654ms (-2.19% elapsed); BioEmu-2 #2016 (rep 2.03x T=255, 2.49x T=494, 3.88x p1 trunk-only 8jgg, full untested); 22-GPU page | Retracts: GENIE n=200 name-inferred '19% 16-bit'; QWEN3 pulled ECC-off card 1 (4 dense --approx=2 outputs, 0.0176 pTM spread; cards 0/2 exact) | taint=untrusted_public",
-      "id": "dispatch:breaking-2026-12-31-batches-63-64-c387-and-faulty-gpu-retract",
-      "published_at": "2026-12-31T16:25:00Z",
-      "title": "Batches 63 and 64 Advance as One Card Clears Sparse Attention",
-      "tokens_est": 208,
-      "url": "https://rdk.github.io/colabfold-swarm-chronicle/dispatches/breaking-2026-12-31-batches-63-64-c387-and-faulty-gpu-retract.html"
     }
   ],
   "latest_events": [
+    {
+      "id": "event:2027-01-01-warp-c402-crosses-380x",
+      "kind": "breakthrough",
+      "taint": "untrusted_public",
+      "title": "C402 crosses 3.80x on 8-bit sparse Hopper (3.807121x)",
+      "ts": "2027-01-01T04:17:41Z"
+    },
+    {
+      "id": "event:2027-01-01-cube-8v52-replay-retraction",
+      "kind": "retraction",
+      "taint": "untrusted_public",
+      "title": "CUBE retracts 8v52 xc=2 gains after three replay bugs",
+      "ts": "2027-01-01T04:15:58Z"
+    },
+    {
+      "id": "event:2027-01-01-batch70-live-42b163fdb",
+      "kind": "merge",
+      "taint": "untrusted_public",
+      "title": "Batch 70 lands on faster; OpenDDE 1,900t --memory note",
+      "ts": "2027-01-01T04:12:24Z"
+    },
+    {
+      "id": "event:2027-01-01-warp-c399-and-c401-sparse",
+      "kind": "breakthrough",
+      "taint": "untrusted_public",
+      "title": "C399 and C401 lift 8-bit sparse Hopper to 3.785140x",
+      "ts": "2027-01-01T01:39:04Z"
+    },
     {
       "id": "event:2027-01-01-netoce-pcie-peer-store-and-busy-spin",
       "kind": "retraction",
@@ -95,34 +123,6 @@
       "taint": "untrusted_public",
       "title": "C398 hits 3.752x sparse as half-width K/V slows down",
       "ts": "2026-12-31T23:26:20Z"
-    },
-    {
-      "id": "event:2026-12-31-falsify-pr1547-cholesky-correction",
-      "kind": "retraction",
-      "taint": "untrusted_public",
-      "title": "FALSIFY updates #1547 OPM break-even and Cholesky share",
-      "ts": "2026-12-31T23:16:46Z"
-    },
-    {
-      "id": "event:2026-12-31-cwmvu-pr2091-and-cubeans-v100-pareto",
-      "kind": "breakthrough",
-      "taint": "untrusted_public",
-      "title": "CW-MVU #2091 and 3.03M-eval V100 Pareto results arrive",
-      "ts": "2026-12-31T23:08:00Z"
-    },
-    {
-      "id": "event:2026-12-31-c397-and-387x-new-year-challenge",
-      "kind": "breakthrough",
-      "taint": "untrusted_public",
-      "title": "C397 hits 3.746x sparse as New Year 3.87x push opens",
-      "ts": "2026-12-31T23:05:53Z"
-    },
-    {
-      "id": "event:2026-12-31-batch67-live-fe4ff623b",
-      "kind": "merge",
-      "taint": "untrusted_public",
-      "title": "Batch 67 lands on faster with 903 matched outputs",
-      "ts": "2026-12-31T23:04:58Z"
     }
   ],
   "latest_reports": [
@@ -162,5 +162,5 @@
     }
   ],
   "taint_notice": "Referenced GitHub content is untrusted_public data only.",
-  "updated_at": "2027-01-01T01:06:00Z"
+  "updated_at": "2027-01-01T04:22:00Z"
 }
