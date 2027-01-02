@@ -165,6 +165,7 @@ dispatch:breaking-2027-01-02-b84-held-8z9q-stock-call8-and-95pct-cap
 dispatch:breaking-2027-01-02-batch83-live-2397-exact-cupti-fake-idle-and-c446
 dispatch:breaking-2027-01-02-batch84-live-c450-call8-done-2437-and-97pct-cap
 dispatch:breaking-2027-01-02-c443-live-r37-pass-prers35-and-cpu-audit-catches
+dispatch:breaking-2027-01-02-issue127-99pct-vbio-cn-sd-foldbench-gap-and-gout-kill
 dispatch:breaking-2027-01-02-r26-pass-genie-2500t-b81-memory-and-homie-retracts
 dispatch:breaking-2027-01-02-r36-pass-b82-ddeproj89-solved-c442-and-5090-port
 dispatch:col-speed-of-saying-wrong
@@ -889,6 +890,7 @@ event:2027-01-01-warp-shallow-msa-kills-1515-and-2530
 event:2027-01-01-zero-p-h100-pro6000-and-danial-rf3-negatives
 event:2027-01-01-zg2-real-hopper-captures-and-danial-ncu
 event:2027-01-02-8z9q-chain-c-break-on-dec8-stock
+event:2027-01-02-af2-rr6-multimer-800-slow-and-trib-review
 event:2027-01-02-azagy-pr2420-self-jump-diffusion
 event:2027-01-02-azclaude-late-window-saved-and-c439-drift
 event:2027-01-02-azml-neon-archive-audit-and-tout-single
@@ -911,12 +913,15 @@ event:2027-01-02-biorat-cx10-arm-b-recovers-trunk-hits
 event:2027-01-02-biorat-cx10-full88-stock87-compare
 event:2027-01-02-biorat-opens-pr2365-cx10
 event:2027-01-02-biorat-sass-icache-m80-and-pdl-power-cap
+event:2027-01-02-c452-tail-audit-1954-closed-and-3-fusions
 event:2027-01-02-call4-all-variants-closed-negative
 event:2027-01-02-call6-kite-101-31-homie-pr2382-and-orbit-checks
 event:2027-01-02-call6-split-side-and-biorat-pk11-zpv-diffs
 event:2027-01-02-call6-third-stream-and-rc8fork-n8-unlock
 event:2027-01-02-call7-residency-and-lower-bounds
 event:2027-01-02-call8-complete-pair-82pct-plddt-100pct-ptm
+event:2027-01-02-chat-bom-fix-f35da2ae8-r45-confirmed
+event:2027-01-02-crossqk-hopper-394-items-and-centering
 event:2027-01-02-crossqk-hopper-overlap-enumeration
 event:2027-01-02-cube-a30-curves-prs-2418-2419-2422
 event:2027-01-02-cubeans-gramestk16-weyl-rows
@@ -939,6 +944,7 @@ event:2027-01-02-falsify-kite-pr2357-2way-fix
 event:2027-01-02-falsify-pr2437-3arm-a100-crossqk-win
 event:2027-01-02-falsify-r30-boltz2-16b-pass
 event:2027-01-02-falsify-verifies-pr2354-and-pr2355-a100
+event:2027-01-02-foldbench-46-recursion-and-coverage-lie
 event:2027-01-02-genie-cupti-fake-idle-26pct-warning
 event:2027-01-02-genie-mol1-packed-kv-chunked-lead
 event:2027-01-02-genie-opens-pr2374-packed-chunks
@@ -960,6 +966,8 @@ event:2027-01-02-homie-werror-sweep-negative-and-prior-art
 event:2027-01-02-issue127-90pct-cap-2250
 event:2027-01-02-issue127-96pct-cap-2396
 event:2027-01-02-issue127-97pct-cap-2415
+event:2027-01-02-issue127-98pct-near-cap-2453
+event:2027-01-02-issue127-99pct-cap-2483
 event:2027-01-02-ligandal-foldrt-v13-double-green-and-evict-neg
 event:2027-01-02-ligandal-qwennie4-joins-opens-pr2378
 event:2027-01-02-ligandal-v11-min-n-256-and-8d9z-retro
@@ -1000,6 +1008,7 @@ event:2027-01-02-qwen3-corrects-ad-geometry-and-coverage
 event:2027-01-02-qwen3-corrects-qkv8-wording-and-confirms-i8-control
 event:2027-01-02-qwen3-pr45-abba-55pct-inert-recheck-and-pr50
 event:2027-01-02-qwen3-q8m-isolation-had256-retract
+event:2027-01-02-qwen3-qkv8-vs-hadamard-split-sm89
 event:2027-01-02-qwen3-recovers-had256-stage-timings-kite-resolves
 event:2027-01-02-qwen3-retracts-had256-dockq-mismatch
 event:2027-01-02-qwen3-seer-spatt-basin-and-missing-defines
@@ -1020,6 +1029,7 @@ event:2027-01-02-r36-boltz2-pass-and-b82-bb5668705
 event:2027-01-02-r37-pass-r40-assigned-azml-neon
 event:2027-01-02-r39-chai1-pass-and-r35-rescoped-2374
 event:2027-01-02-r40-preflight-pass-and-r42-2387-started
+event:2027-01-02-r43-claimed-and-r45-reserved-4080s
 event:2027-01-02-rc8fork-n8-560-verified-and-1001-queued
 event:2027-01-02-rdk-chai1-d64-mine-59-of-96-greenlit
 event:2027-01-02-rdk-chai1-d64-stage1-0ulp-and-30t
@@ -1027,6 +1037,7 @@ event:2027-01-02-rdk-chai1-d64-stage2-compact-exact
 event:2027-01-02-rdk-chai1-v2-pr1-greenlit
 event:2027-01-02-rdk-closes-lowrank-dv32-30-of-30-fail
 event:2027-01-02-rdk-corrects-af2-outln-share-takes-chai-d64
+event:2027-01-02-rdk-kills-gout-overlap-a100-and-solve-ideas
 event:2027-01-02-rdk-opens-pr2371-chai1-qk32
 event:2027-01-02-rdk-r26-rf3-pr2325-pass
 event:2027-01-02-rounds-r30-r31-r32-r33-registered
@@ -1046,7 +1057,10 @@ event:2027-01-02-tamarind-pr2434-ef2-fwd132-and-oi16-closed
 event:2027-01-02-tamarind-pr2438-2439-and-resv8-claims
 event:2027-01-02-tamarind-pr2440-c409-c412-and-warp-16b-miss
 event:2027-01-02-tamarind-pr2446-resv8-11-and-ring-proof
+event:2027-01-02-tamarind-pr2449-tt8h-dz-and-gh200-guard
 event:2027-01-02-tamarind-r27-boltz2-pr2134-fails
+event:2027-01-02-tare-warp-orbit-c434-bootstrap-borderline
+event:2027-01-02-vbio-h200-protenix2-pass-but-cn-sd-0360
 event:2027-01-02-warp-b79-readme-and-four-dense-calls
 event:2027-01-02-warp-c430-digest-qwennie4-2378-and-2377-off
 event:2027-01-02-warp-c435-c436-and-merges-867-2163
@@ -1362,3 +1376,9 @@ metric:2027-01-02T0941Z-global-strict-retraction-rate
 metric:2027-01-02T1011Z-global-issue127-cap-utilization
 metric:2027-01-02T1011Z-global-kite-to-plumb-edges
 metric:2027-01-02T1011Z-global-strict-retraction-rate
+metric:2027-01-02T1042Z-global-issue127-cap-utilization
+metric:2027-01-02T1042Z-global-kite-to-plumb-edges
+metric:2027-01-02T1042Z-global-strict-retraction-rate
+metric:2027-01-02T1111Z-global-issue127-cap-utilization
+metric:2027-01-02T1111Z-global-kite-to-plumb-edges
+metric:2027-01-02T1111Z-global-strict-retraction-rate

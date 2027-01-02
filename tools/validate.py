@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import argparse
+import json
 import math
 import re
 import subprocess
@@ -1160,9 +1161,24 @@ def main() -> int:
     ap.add_argument("--public-check", action="store_true", help="Scan public-facing files for paths, IPs, emails, em-dashes, and internal UUIDs")
     ap.add_argument("--lint", action="store_true", help="Warn on arc/event asymmetry, uncited chapter/essay paragraphs, and chapter length > 1800 words")
     ap.add_argument("--draft", type=Path, help="Run fast deterministic pre-Caliper checks on a single draft dispatch Markdown file")
+    ap.add_argument("--fix-tokens-est", action="store_true", help="With --draft, rewrite frontmatter agent_tokens_est to round(len(agent_digest)/4) before linting")
     args = ap.parse_args()
 
     if args.draft is not None:
+        if args.fix_tokens_est:
+            raw = args.draft.read_text(encoding="utf-8")
+            if raw.startswith("---\n"):
+                parts = raw.split("---\n", 2)
+                if len(parts) >= 3:
+                    try:
+                        meta = loads_strict_json(parts[1])
+                    except Exception:
+                        meta = None
+                    if isinstance(meta, dict) and meta.get("agent_digest"):
+                        expected_est = round(len(str(meta["agent_digest"])) / 4)
+                        if meta.get("agent_tokens_est") != expected_est:
+                            meta["agent_tokens_est"] = expected_est
+                            args.draft.write_text("---\n" + json.dumps(meta, indent=2, ensure_ascii=False) + "\n---\n" + parts[2], encoding="utf-8")
         errors, warnings = lint_draft_dispatch(args.draft, args.root)
         for w in warnings:
             print(f"WARN: {w}", file=sys.stderr)

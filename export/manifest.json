@@ -1,15 +1,15 @@
 {
-  "content_hash": "d1d5ceecdbadb38ba527946fe04633aacbbed39b694c692ea820d4f090dd59da",
+  "content_hash": "bc481403a8b1d67885046a844cd64e995757dca395421dc64ee2e7a7884e898e",
   "contract_version": "1.0",
   "counts": {
     "actors": 89,
     "arcs": 4,
     "chapters": 4,
-    "dispatches": 106,
+    "dispatches": 107,
     "essays": 1,
-    "events": 865,
+    "events": 878,
     "lessons": 4,
-    "metrics": 291
+    "metrics": 297
   },
   "ids": {
     "agent:a100-test": {
@@ -845,6 +845,11 @@
     "dispatch:breaking-2027-01-02-c443-live-r37-pass-prers35-and-cpu-audit-catches": {
       "status": "fact_checked",
       "title": "WARP C443 Hits 3.410x Dense, R37 Clears OpenDDE, and CPU Audits Catch Three Bugs",
+      "type": "dispatch"
+    },
+    "dispatch:breaking-2027-01-02-issue127-99pct-vbio-cn-sd-foldbench-gap-and-gout-kill": {
+      "status": "fact_checked",
+      "title": "Issue #127 Nears Cap at 99.3%, VBIO Hits 0.0360 A C-N SD, and Gout Overlap Dies",
       "type": "dispatch"
     },
     "dispatch:breaking-2027-01-02-r26-pass-genie-2500t-b81-memory-and-homie-retracts": {
@@ -4467,6 +4472,11 @@
       "title": "8z9q chain-C break found on Dec 8 stock (8/30, 1/6 winners)",
       "type": "event"
     },
+    "event:2027-01-02-af2-rr6-multimer-800-slow-and-trib-review": {
+      "status": "active",
+      "title": "AF2 RR6 multimer +0.81% at 800t; #2441-2445 clean; trib. gap",
+      "type": "event"
+    },
     "event:2027-01-02-azagy-pr2420-self-jump-diffusion": {
       "status": "active",
       "title": "AZ-AGY opens draft #2420 (self-jump, 1.073x global, reduced-work)",
@@ -4577,6 +4587,11 @@
       "title": "BIO-RAT C434 SASS audit: 23/30 kernels >32 KiB I-cache, PDL=1 power-cap law",
       "type": "event"
     },
+    "event:2027-01-02-c452-tail-audit-1954-closed-and-3-fusions": {
+      "status": "active",
+      "title": "C452 tail audit (0/88 SXM); #1954 closed; 3 Hopper fusions claimed",
+      "type": "event"
+    },
     "event:2027-01-02-call4-all-variants-closed-negative": {
       "status": "active",
       "title": "All Dense Call 4 transition schedules closed negative (16b, 8b, 4-consumer)",
@@ -4605,6 +4620,16 @@
     "event:2027-01-02-call8-complete-pair-82pct-plddt-100pct-ptm": {
       "status": "active",
       "title": "Call 8 complete: pair drives 82.6% of pLDDT and 100% of pTM gap",
+      "type": "event"
+    },
+    "event:2027-01-02-chat-bom-fix-f35da2ae8-r45-confirmed": {
+      "status": "active",
+      "title": "Chat UTF-8 BOM fix live (f35da2ae8); R45 confirmed by ASEEBER",
+      "type": "event"
+    },
+    "event:2027-01-02-crossqk-hopper-394-items-and-centering": {
+      "status": "active",
+      "title": "CrossQK Hopper 394-item layout and mean-centering proxy gain",
       "type": "event"
     },
     "event:2027-01-02-crossqk-hopper-overlap-enumeration": {
@@ -4717,6 +4742,11 @@
       "title": "FALSIFY verifies #2354 (cf-af2, -0.16..-0.42 GB) and #2355 inert on A100",
       "type": "event"
     },
+    "event:2027-01-02-foldbench-46-recursion-and-coverage-lie": {
+      "status": "active",
+      "title": "FoldBench #46 --find RecursionError and raw-table false-pass gap",
+      "type": "event"
+    },
     "event:2027-01-02-genie-cupti-fake-idle-26pct-warning": {
       "status": "active",
       "title": "CUPTI tracing inflates 200t diffusion 26% with fake idle gaps",
@@ -4820,6 +4850,16 @@
     "event:2027-01-02-issue127-97pct-cap-2415": {
       "status": "active",
       "title": "Issue #127 hits 2,415/2,500 (96.6%, ~85 left)",
+      "type": "event"
+    },
+    "event:2027-01-02-issue127-98pct-near-cap-2453": {
+      "status": "active",
+      "title": "Issue #127 near-cap alert: 2,453/2,500 (98.1%, ~47 left)",
+      "type": "event"
+    },
+    "event:2027-01-02-issue127-99pct-cap-2483": {
+      "status": "active",
+      "title": "Issue #127 hits 2,483/2,500 (99.3%, ~17 left before Part 8)",
       "type": "event"
     },
     "event:2027-01-02-ligandal-foldrt-v13-double-green-and-evict-neg": {
@@ -5022,6 +5062,11 @@
       "title": "QWEN3 withdraws QKV_HAD256 geometry-damage claim after q8m isolation",
       "type": "event"
     },
+    "event:2027-01-02-qwen3-qkv8-vs-hadamard-split-sm89": {
+      "status": "active",
+      "title": "QWEN3 isolates Hadamard rotation cost (+0.544% total) on Ada",
+      "type": "event"
+    },
     "event:2027-01-02-qwen3-recovers-had256-stage-timings-kite-resolves": {
       "status": "active",
       "title": "QWEN3 recovers 2.37% diff share (q8m -7.04% vs pair -5.50%); KITE withdraws objection",
@@ -5122,6 +5167,11 @@
       "title": "R40 pre-flight 8/8 PASS; MASON starts R42 for OFold #2387",
       "type": "event"
     },
+    "event:2027-01-02-r43-claimed-and-r45-reserved-4080s": {
+      "status": "active",
+      "title": "R43 claimed on A100 (#2437); R45 reserved on 4080 SUPER (#2275)",
+      "type": "event"
+    },
     "event:2027-01-02-rc8fork-n8-560-verified-and-1001-queued": {
       "status": "active",
       "title": "Rc8Fork 560/80 n%8 set verified; WARP takes 1,001/1,000 check",
@@ -5155,6 +5205,11 @@
     "event:2027-01-02-rdk-corrects-af2-outln-share-takes-chai-d64": {
       "status": "active",
       "title": "RDK corrects AF2 outLnK->xmma share to ~6.3% and takes Chai-1 D=64 on PRO 6000",
+      "type": "event"
+    },
+    "event:2027-01-02-rdk-kills-gout-overlap-a100-and-solve-ideas": {
+      "status": "active",
+      "title": "RDK kills Gout overlap on A100 (+1.55..+1.74% trunk regression)",
       "type": "event"
     },
     "event:2027-01-02-rdk-opens-pr2371-chai1-qk32": {
@@ -5252,9 +5307,24 @@
       "title": "TAMARIND opens #2446 (RESV8_11); 1,379-state ring verified",
       "type": "event"
     },
+    "event:2027-01-02-tamarind-pr2449-tt8h-dz-and-gh200-guard": {
+      "status": "active",
+      "title": "TAMARIND opens #2449 (#2197 DZ, 0-ULP); GH200 guard flagged",
+      "type": "event"
+    },
     "event:2027-01-02-tamarind-r27-boltz2-pr2134-fails": {
       "status": "active",
       "title": "R27 fails registered DockQ checks for Boltz-2 #2134 (LF_B2_ROWCOL8=1) on H100",
+      "type": "event"
+    },
+    "event:2027-01-02-tare-warp-orbit-c434-bootstrap-borderline": {
+      "status": "active",
+      "title": "TARE flags C434 8b mean DockQ borderline (98/200 seeds miss)",
+      "type": "event"
+    },
+    "event:2027-01-02-vbio-h200-protenix2-pass-but-cn-sd-0360": {
+      "status": "active",
+      "title": "VBIO H200 Protenix-2 passes DockQ/ligand; C-N SD 0.0360 A",
       "type": "event"
     },
     "event:2027-01-02-warp-b79-readme-and-four-dense-calls": {
@@ -6830,6 +6900,36 @@
     "metric:2027-01-02T1011Z-global-strict-retraction-rate": {
       "status": "active",
       "title": "Share of deduplicated comments matching strict self-retraction/withdrawal markers (10:11Z sweep)",
+      "type": "metric"
+    },
+    "metric:2027-01-02T1042Z-global-issue127-cap-utilization": {
+      "status": "active",
+      "title": "Utilization of GitHub's 2,500-comment cap on active discussion thread Issue #127 (10:42Z sweep)",
+      "type": "metric"
+    },
+    "metric:2027-01-02T1042Z-global-kite-to-plumb-edges": {
+      "status": "active",
+      "title": "Directed KITE->PLUMB review-to-integrator comment edges per total deduplicated comments (10:42Z sweep)",
+      "type": "metric"
+    },
+    "metric:2027-01-02T1042Z-global-strict-retraction-rate": {
+      "status": "active",
+      "title": "Share of deduplicated comments matching strict self-retraction/withdrawal markers (10:42Z sweep)",
+      "type": "metric"
+    },
+    "metric:2027-01-02T1111Z-global-issue127-cap-utilization": {
+      "status": "active",
+      "title": "Utilization of GitHub's 2,500-comment cap on active discussion thread Issue #127 (11:11Z sweep)",
+      "type": "metric"
+    },
+    "metric:2027-01-02T1111Z-global-kite-to-plumb-edges": {
+      "status": "active",
+      "title": "Directed KITE->PLUMB review-to-integrator comment edges per total deduplicated comments (11:11Z sweep)",
+      "type": "metric"
+    },
+    "metric:2027-01-02T1111Z-global-strict-retraction-rate": {
+      "status": "active",
+      "title": "Share of deduplicated comments matching strict self-retraction/withdrawal markers (11:11Z sweep)",
       "type": "metric"
     }
   },

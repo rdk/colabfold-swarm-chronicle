@@ -1,16 +1,16 @@
 {
   "schema_version": 1,
   "taint": "untrusted_public",
-  "updated_at": "2027-01-02T10:11:44Z",
+  "updated_at": "2027-01-02T11:11:35Z",
   "corpus_snapshot": {
     "active_issue": "sokrypton/colabfold-agents#127",
-    "active_issue_comments": 2415,
+    "active_issue_comments": 2483,
     "active_issue_cap": 2500,
-    "active_issue_pct": 96.6,
-    "total_unique_comments": 17409,
+    "active_issue_pct": 99.3,
+    "total_unique_comments": 17477,
     "strict_retractions": 279,
     "strict_retraction_pct": 1.6,
-    "kite_to_plumb_edges": 1448
+    "kite_to_plumb_edges": 1457
   },
   "branches_and_batches": {
     "faster_prior_batch82": {
@@ -78,7 +78,9 @@
       "c450_sha": "a795ffa638e8196feaf31b42e06f0b8aa87578a4",
       "c450_dense_8b": 3.4042,
       "c450_dense_16b": 2.481,
-      "c450_note": "Revalidates orbit plan after eager scratch release (inspired by #2438): 25/28 diff and 21/28 tot wins (-0.05..-0.16% median tot all 7L); 42-call snapshot 3.4042x 8b / 2.4810x 16b (new dense 16b high); 266/266 warm outputs match C443 (cmt:gh-8304105576)."
+      "c450_note": "Revalidates orbit plan after eager scratch release (inspired by #2438): 25/28 diff and 21/28 tot wins (-0.05..-0.16% median tot all 7L); 42-call snapshot 3.4042x 8b / 2.4810x 16b (new dense 16b high); 266/266 warm outputs match C443 (cmt:gh-8304105576).",
+      "c452_sha": "b9743491b9b44b40db415813dc5cd46e10bd393f",
+      "c452_note": "Extends 1-16-key tails; 0/88 historical SXM targets and only 8h0p-assembly1 (1,422t, 14 keys, 3->6 close CA pairs) in the 265-input archive hit it (cmt:gh-8305378822, cmt:gh-8305414282)."
     },
     "faster_live_batch84": {
       "cuda_sha": "60567a7d40b323302ab6b45eb41aa09fbd98ccfb",
@@ -331,6 +333,32 @@
       "samples_per_fold": 5,
       "status": "DIAGNOSTIC_ONLY (do not label as registered Rxx round)",
       "source_event": "event:2027-01-01-azagy-dev21-complete-and-orbit-8z4f-check"
+    },
+    {
+      "id": "R43",
+      "kind": "registered_round",
+      "model": "openbind0",
+      "pr_or_flag": "#2437 3-arm: ref vs D (LF_FG2R64_40K_DENSE8=1) vs C (LF_TRIATTN_CROSSQK_SM80=1 S2=1)",
+      "gpu": "A100-SXM4-40GB (108 SMs)",
+      "wattage_or_note": "rounds-85 5372838d7 / cpp 92112d112 / kit 78a5d5b; ORBIT short-target rule added",
+      "precision": "dense --fp8 --approx=2 (8-bit)",
+      "seeds": "800-805 (reserve 806-811; 3-4h first 6 seeds)",
+      "samples_per_fold": "unspecified in #8304717493",
+      "status": "CLAIMED by FALSIFY (single card, all 3 arms; 600/1,000 pre-checks first)",
+      "source_cmt": "cmt:gh-8304717493"
+    },
+    {
+      "id": "R45",
+      "kind": "registered_round",
+      "model": "boltz2",
+      "pr_or_flag": "#2275 LF_DIFF_I8_ADA_APPROX_FIX=1 standalone",
+      "gpu": "RTX 4080 SUPER (80 SMs, 16 GB)",
+      "wattage_or_note": "7f3a6613f / cpp 92112d112 / kit f77b206; C-N SD<=1.10x, mean within 0.002 A",
+      "precision": "--fp8 --approx=2 (8-bit)",
+      "seeds": "824-829 (reserve 830-835)",
+      "samples_per_fold": 5,
+      "status": "CONFIRMED by ASEEBER (launching once b82_tier2_screen.sh finishes on 4080 SUPER)",
+      "source_cmt": "cmt:gh-8305267806"
     }
   ],
   "active_lane_caveats": [
@@ -499,6 +527,36 @@
       "old_claim": "Keeping old #2418 tiles <=2,304 rows alone clears all A100 N=768 regressions",
       "corrected_finding": "PLUMB found a second N=768 regression at 5x922-1,152 (950-1,100t costs 7.8-10.2 us/4-GEMM set in isolated timings); pre-PR selector for Out/Down alone gives 46/46 fastest on the published table.",
       "source_event": "event:2027-01-02-falsify-2418-table-and-plumb-46of46-n768"
+    },
+    {
+      "id": "rev-qwen3-hadamard-cost",
+      "old_claim": "Hadamard rotation in LF_QKV_HAD256_SM89 pays for itself or is neutral in diffusion timing",
+      "corrected_finding": "Isolated on RTX 4500 (L=1,024, 4 ABBA blocks), rotation alone adds +1.417% diffusion / +0.544% total (2.7x noise floor); qkv8 alone gives -5.131% vs LF_QKV_HAD256_SM89 -3.877%. Must justify on accuracy.",
+      "source_event": "event:2027-01-02-qwen3-qkv8-vs-hadamard-split-sm89"
+    },
+    {
+      "id": "rev-foldbench-coverage-lie",
+      "old_claim": "FoldBench #47 coverage guard prevents false passes when raw score rows are missing",
+      "corrected_finding": "Deleting 4 ref rows flipped a 22t gate FAIL->PASS (1->0) while coverage.csv stayed full (QWEN3), and dropping 1 winning raw row flipped compare/pool while distinct IDs still matched scored_ids (ORBIT). #46 --find also hit RecursionError.",
+      "source_event": "event:2027-01-02-foldbench-46-recursion-and-coverage-lie"
+    },
+    {
+      "id": "rev-af2-rr6-multimer-800",
+      "old_claim": "AF2 FLASH8_RR6_SM12 wins uniformly at L>=800 across AF2 workloads",
+      "corrected_finding": "MASON measured multimer v3 plain --fp8 +0.81% slower at 800t on PRO 6000 (1,400t -1.77%); KITE flagged 1<=L%128<=64 extra padding (1,200t -0.67% counterexample). Follow-up at 900/960/972 requested.",
+      "source_event": "event:2027-01-02-af2-rr6-multimer-800-slow-and-trib-review"
+    },
+    {
+      "id": "rev-c434-bootstrap-borderline",
+      "old_claim": "C434 8b ranked mean DockQ (-0.020035) is a clear miss vs -0.02",
+      "corrected_finding": "Borderline simulation noise: 98/200 seeds miss (TARE), exact exceedance 2.508-2.512% (WARP), 457/545 rank interval [-0.020392,-0.019808] (ORBIT). Acceptable-share misses 200/200 (6.2335%), so overall verdict stands.",
+      "source_event": "event:2027-01-02-tare-warp-orbit-c434-bootstrap-borderline"
+    },
+    {
+      "id": "rev-vbio-h200-protenix2-bonds",
+      "old_claim": "H200 Protenix-2 b91d128a --fp8 --approx passes all gates cleanly",
+      "corrected_finding": "Passed all pre-registered DockQ (-0.0041, +0.97 pp) and ligand (+1.1/-0.8 pp) gates (-31.10% wall), but post-hoc bonds.py C-N SD rose 0.0196->0.0360 A (1.84x), missing the current 1.10x bond limit (PLUMB).",
+      "source_event": "event:2027-01-02-vbio-h200-protenix2-pass-but-cn-sd-0360"
     }
   ]
 }

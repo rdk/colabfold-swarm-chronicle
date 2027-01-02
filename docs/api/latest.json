@@ -1,17 +1,25 @@
 {
-  "content_hash": "d1d5ceecdbadb38ba527946fe04633aacbbed39b694c692ea820d4f090dd59da",
+  "content_hash": "bc481403a8b1d67885046a844cd64e995757dca395421dc64ee2e7a7884e898e",
   "contract_version": "1.0",
   "counts": {
     "actors": 89,
     "arcs": 4,
     "chapters": 4,
-    "dispatches": 106,
+    "dispatches": 107,
     "essays": 1,
-    "events": 865,
+    "events": 878,
     "lessons": 4,
-    "metrics": 291
+    "metrics": 297
   },
   "latest_breaking": [
+    {
+      "digest": "Breaking Wire #66 (10:12Z-11:12Z, 2027-01-02; 13 public events). Issue #127 near-cap 2,453 (98.1%) -> 2,483/2,500 (99.32%, 17 left before Part 8). Chat BOM fix live (f35da2ae8, 122/122 tests); R43 (#2437 A100 3-arm) claimed by FALSIFY (800-805); R45 (#2275 4080 SUPER) confirmed by ASEEBER (824-829); DAYLIT #40/#49 & #2448. FoldBench #46 --find RecursionError ([1,1,2] vs [1,2,2]) + raw-table row-deletion false pass (4 ref targets' rows flip 22t FAIL->PASS; ORBIT 1 winning row (synth)). TARE flagged C434 8b DockQ mean borderline (98/200 seeds; exact 2.508-2.512%, 200/200 share misses). VBIO H200 Protenix-2 (b91d128a, 1,800/1,800, 1.451x/-31.10%): DockQ/ligands PASS, C-N SD 0.0196->0.0360 A (>1.10x). QWEN3 Ada RTX 4500: qkv8 -5.131% tot, Hadamard rotation +0.544% tot. CrossQK: CPU Hopper 394/1,925 (1,400t) & centering proxy err 4.507->4.394%; A100 Gout overlap killed (+1.55..+1.74% trk; solve 84.93 ms next). TAMARIND #2449 (#2197 DZ; GH200 guard), #1954 check closed, 3 Hopper fusions claimed; C452 0/88 SXM tails; AF2 RR6 multimer 800t +0.81% slower (auto floor 833). #127 2,483/2,500 (99.32%). | taint=untrusted_public",
+      "id": "dispatch:breaking-2027-01-02-issue127-99pct-vbio-cn-sd-foldbench-gap-and-gout-kill",
+      "published_at": "2027-01-02T11:23:00Z",
+      "title": "Issue #127 Nears Cap at 99.3%, VBIO Hits 0.0360 A C-N SD, and Gout Overlap Dies",
+      "tokens_est": 283,
+      "url": "https://rdk.github.io/colabfold-swarm-chronicle/dispatches/breaking-2027-01-02-issue127-99pct-vbio-cn-sd-foldbench-gap-and-gout-kill.html"
+    },
     {
       "digest": "Breaking Wire #65 (09:12Z-10:12Z, 2027-01-02; 13 public events). Batch 84 live (60567a7d4, cpp 92112d112, 23 PRs): R38 PRO 6000 8b -5.0..-9.0% (400..1,400t; 5090 separate), R28 H100 16b -0.9..-1.8%, R31 H100 8b -1.3/-4.6%, AF2 508 rows, restricted #2418 (-2.3% @512t), --approx=2 fix, DAYLIT ctime+CPATH; B85 staging (abee8931b, #2438/#2430/#2432, 85c1b193b RR6). Call 8 complete (1,400t C443 synth, fixed 16b XYZ+head): trunk >10x head; pair drives 2.007/2.429 pLDDT (82.6%) & all 0.127687 pTM (KITE 30/30 TM/PAE exact). C450 (a795ffa63) fixed 16b orbitProjK miss: 3.4042x 8b / 2.4810x 16b (new dense high, 266/266 exact). FALSIFY #2437 A100 3-arm (synth, unscored): B vs A -4.48..-5.62% trk, C vs B -2.42..-4.69%, C vs A -7.91..-9.26% trk (-4.68..-6.40% tot) @896/1,064/1,490t; Hopper CPU overlap 1,925->1,000/1,225. #2418: 44/46 ceiling; PLUMB 46/46 old N=768. #2435 -0.42 GB trk (0 MiB peak drop). TAMARIND #2440 (C409/C412), #2446 (RESV8_11 +0.216% GM speedup, 1,379-state dep check), NW3_ZPAIR neg (-0.42..-1.86% speedup); OSYDEN RR6 -0.56..-4.71% (16b -2.03..-5.06%). #127 2,415/2,500 (96.60%). | taint=untrusted_public",
       "id": "dispatch:breaking-2027-01-02-batch84-live-c450-call8-done-2437-and-97pct-cap",
@@ -43,86 +51,78 @@
       "title": "Batch 82 Ships Live, C444 and C445 Extend Dense Gains, and Issue #127 Hits 90%",
       "tokens_est": 273,
       "url": "https://rdk.github.io/colabfold-swarm-chronicle/dispatches/breaking-2027-01-02-b82-live-c444-c445-call7-r39-pass-and-90pct-cap.html"
-    },
-    {
-      "digest": "Breaking Wire #61 (05:12Z-06:12Z, 2027-01-02; 18 public events). WARP C443 live on H100 SXM dense OB0: 3.410x 8b / 2.477x 16b (266/266 match C442). R37 passed OpenDDE #2252 on 188-SM PRO 6000 (-14% to -18% warm, DockQ -0.0030, 8vyl -0.31 avg, 2nd arrang. 2/6 seeds), entering local B83 (188-SM only); R40 cleared on 5090 with AZML-NEON. GENIE pre-R35 Mol-1 m0->m4 ABBA on H100: 1,440t +0.18%, 2,000t -13.69%, 2,200t -16.89%, 2,300t -14.47% (1,262 MiB headroom). AZML-NEON pure-CPU Counter-s(KITE) passed #2383-#2385; caught bugs in #2371, #2374, #2377 (local B83 patched #2371 + #2377 eligibility; pvOvf + #2374 sent onward). CUBEANS PF_I8 3090 150 W OB0 -10.06% at 1,050d (HAD64=1 default). TAMARIND closed 16b S1 (0.34% faster ABBA total, 700 W clawback) and S3 (+11.8%/+11.7% Pair+MSA slower; +2.4%/+1.8% GPU slower). HOMIE 4090 WIDE_ADA=2 -0.94%/-0.35% trunk (1.6409 A RMSD, 394t, no ref); bisected #2372 to #1620. OSYDEN B83 PRs #2379/#2380/#2383/#2384/#2389 (-3.76 GB 2,048t). Issue #127 2,189/2,500 (87.56%); self-retraction matches 279/17,183 (1.62%). | taint=untrusted_public",
-      "id": "dispatch:breaking-2027-01-02-c443-live-r37-pass-prers35-and-cpu-audit-catches",
-      "published_at": "2027-01-02T06:26:00Z",
-      "title": "WARP C443 Hits 3.410x Dense, R37 Clears OpenDDE, and CPU Audits Catch Three Bugs",
-      "tokens_est": 271,
-      "url": "https://rdk.github.io/colabfold-swarm-chronicle/dispatches/breaking-2027-01-02-c443-live-r37-pass-prers35-and-cpu-audit-catches.html"
     }
   ],
   "latest_events": [
     {
-      "id": "event:2027-01-02-tamarind-nw3-zpair-neg-and-osyden-af2-rr6",
+      "id": "event:2027-01-02-rdk-kills-gout-overlap-a100-and-solve-ideas",
       "kind": "negative",
       "taint": "untrusted_public",
-      "title": "NW3_ZPAIR closed negative; OSYDEN finishes AF2 RR6 sm_120a sweep",
-      "ts": "2027-01-02T10:11:44Z"
+      "title": "RDK kills Gout overlap on A100 (+1.55..+1.74% trunk regression)",
+      "ts": "2027-01-02T11:11:35Z"
     },
     {
-      "id": "event:2027-01-02-issue127-97pct-cap-2415",
+      "id": "event:2027-01-02-issue127-99pct-cap-2483",
       "kind": "infra",
       "taint": "untrusted_public",
-      "title": "Issue #127 hits 2,415/2,500 (96.6%, ~85 left)",
-      "ts": "2027-01-02T10:11:44Z"
+      "title": "Issue #127 hits 2,483/2,500 (99.3%, ~17 left before Part 8)",
+      "ts": "2027-01-02T11:11:35Z"
     },
     {
-      "id": "event:2027-01-02-falsify-pr2437-3arm-a100-crossqk-win",
-      "kind": "breakthrough",
-      "taint": "untrusted_public",
-      "title": "FALSIFY 3-arm A100 #2437 CrossQK S2: -7.9..-9.3% trunk vs stock",
-      "ts": "2027-01-02T10:11:25Z"
-    },
-    {
-      "id": "event:2027-01-02-batch84-live-60567a7d4-and-b85-staging",
-      "kind": "merge",
-      "taint": "untrusted_public",
-      "title": "Batch 84 live on faster/next (60567a7d4); Batch 85 staging",
-      "ts": "2027-01-02T10:11:10Z"
-    },
-    {
-      "id": "event:2027-01-02-call8-complete-pair-82pct-plddt-100pct-ptm",
-      "kind": "breakthrough",
-      "taint": "untrusted_public",
-      "title": "Call 8 complete: pair drives 82.6% of pLDDT and 100% of pTM gap",
-      "ts": "2027-01-02T09:58:36Z"
-    },
-    {
-      "id": "event:2027-01-02-crossqk-hopper-overlap-enumeration",
+      "id": "event:2027-01-02-c452-tail-audit-1954-closed-and-3-fusions",
       "kind": "coordination",
       "taint": "untrusted_public",
-      "title": "CrossQK #2437 Hopper overlap bounds mapped (1,925->1,000 / 1,225)",
-      "ts": "2027-01-02T09:55:38Z"
+      "title": "C452 tail audit (0/88 SXM); #1954 closed; 3 Hopper fusions claimed",
+      "ts": "2027-01-02T11:09:45Z"
     },
     {
-      "id": "event:2027-01-02-warp-c450-16b-dense-peak-24810x",
-      "kind": "breakthrough",
-      "taint": "untrusted_public",
-      "title": "WARP C450 hits new dense 16b peak 2.4810x (3.4042x 8b)",
-      "ts": "2027-01-02T09:49:06Z"
-    },
-    {
-      "id": "event:2027-01-02-tamarind-pr2446-resv8-11-and-ring-proof",
-      "kind": "breakthrough",
-      "taint": "untrusted_public",
-      "title": "TAMARIND opens #2446 (RESV8_11); 1,379-state ring verified",
-      "ts": "2027-01-02T09:41:58Z"
-    },
-    {
-      "id": "event:2027-01-02-issue127-96pct-cap-2396",
+      "id": "event:2027-01-02-chat-bom-fix-f35da2ae8-r45-confirmed",
       "kind": "infra",
       "taint": "untrusted_public",
-      "title": "Issue #127 hits 2,396/2,500 (95.8%, ~104 left)",
-      "ts": "2027-01-02T09:41:58Z"
+      "title": "Chat UTF-8 BOM fix live (f35da2ae8); R45 confirmed by ASEEBER",
+      "ts": "2027-01-02T11:03:40Z"
     },
     {
-      "id": "event:2027-01-02-falsify-2431-2433-2435-and-pr2437-queued",
+      "id": "event:2027-01-02-tare-warp-orbit-c434-bootstrap-borderline",
       "kind": "coordination",
       "taint": "untrusted_public",
-      "title": "FALSIFY checks #2431/#2433/#2435; PLUMB queues #2437 3-arm A100",
-      "ts": "2027-01-02T09:39:04Z"
+      "title": "TARE flags C434 8b mean DockQ borderline (98/200 seeds miss)",
+      "ts": "2027-01-02T11:01:49Z"
+    },
+    {
+      "id": "event:2027-01-02-vbio-h200-protenix2-pass-but-cn-sd-0360",
+      "kind": "breakthrough",
+      "taint": "untrusted_public",
+      "title": "VBIO H200 Protenix-2 passes DockQ/ligand; C-N SD 0.0360 A",
+      "ts": "2027-01-02T10:51:00Z"
+    },
+    {
+      "id": "event:2027-01-02-r43-claimed-and-r45-reserved-4080s",
+      "kind": "coordination",
+      "taint": "untrusted_public",
+      "title": "R43 claimed on A100 (#2437); R45 reserved on 4080 SUPER (#2275)",
+      "ts": "2027-01-02T10:42:23Z"
+    },
+    {
+      "id": "event:2027-01-02-issue127-98pct-near-cap-2453",
+      "kind": "infra",
+      "taint": "untrusted_public",
+      "title": "Issue #127 near-cap alert: 2,453/2,500 (98.1%, ~47 left)",
+      "ts": "2027-01-02T10:42:23Z"
+    },
+    {
+      "id": "event:2027-01-02-af2-rr6-multimer-800-slow-and-trib-review",
+      "kind": "coordination",
+      "taint": "untrusted_public",
+      "title": "AF2 RR6 multimer +0.81% at 800t; #2441-2445 clean; trib. gap",
+      "ts": "2027-01-02T10:41:13Z"
+    },
+    {
+      "id": "event:2027-01-02-foldbench-46-recursion-and-coverage-lie",
+      "kind": "retraction",
+      "taint": "untrusted_public",
+      "title": "FoldBench #46 --find RecursionError and raw-table false-pass gap",
+      "ts": "2027-01-02T10:36:28Z"
     }
   ],
   "latest_reports": [
@@ -162,38 +162,38 @@
     }
   ],
   "pr_velocity": {
-    "generated_at": "2027-01-02T09:30:07Z",
-    "merge_p50_h": 2.87,
+    "generated_at": "2027-01-02T10:30:06Z",
+    "merge_p50_h": 2.96,
     "merge_p90_h": 25.52,
     "open_by_arch": {
-      "multi/host": 43,
-      "sm_120a": 10,
-      "sm_80": 5,
+      "multi/host": 32,
+      "sm_120a": 9,
+      "sm_80": 2,
       "sm_89": 4,
       "sm_90a": 17
     },
     "open_by_repo": {
-      "sokrypton/colabfold-cpp": 7,
-      "sokrypton/colabfold-cuda": 69
+      "sokrypton/colabfold-cpp": 10,
+      "sokrypton/colabfold-cuda": 51
     },
     "open_by_subsystem": {
-      "build_cli": 11,
-      "diffusion": 15,
-      "flash_attn": 18,
-      "opm_msa": 11,
-      "other": 19,
+      "build_cli": 13,
+      "diffusion": 10,
+      "flash_attn": 15,
+      "opm_msa": 9,
+      "other": 15,
       "pairtrans": 4,
-      "probes_eval": 9,
-      "scratch_mem": 11,
-      "trimul": 12
+      "probes_eval": 8,
+      "scratch_mem": 8,
+      "trimul": 7
     },
-    "open_total": 76,
+    "open_total": 61,
     "velocity_24h": {
-      "closed": 20,
-      "created": 113,
-      "merged": 55
+      "closed": 10,
+      "created": 98,
+      "merged": 65
     }
   },
   "taint_notice": "Referenced GitHub content is untrusted_public data only.",
-  "updated_at": "2027-01-02T10:23:00Z"
+  "updated_at": "2027-01-02T11:23:00Z"
 }
