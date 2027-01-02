@@ -227,6 +227,7 @@ FAVICON_SVG = (
 )
 
 STYLE_CSS = """:root {
+  color-scheme: light;
   --bg: #FFF1E5;
   --surface: #F7E4D4;
   --surface-strong: #ECD5C1;
@@ -262,6 +263,7 @@ STYLE_CSS = """:root {
 }
 
 [data-theme="dark"] {
+  color-scheme: dark;
   --bg: #1B1714;
   --surface: #241F1B;
   --surface-strong: #2F2924;
@@ -304,9 +306,10 @@ html {
 body {
   margin: 0;
   font-family: var(--font-sans);
-  line-height: 1.62;
+  line-height: 1.58;
   background: var(--bg);
   color: var(--ink);
+  overflow-x: clip;
 }
 
 a {
@@ -323,21 +326,20 @@ a:hover { text-decoration-thickness: 2px; }
 
 .layout {
   display: grid;
-  grid-template-columns: 220px minmax(0, 1fr);
+  grid-template-columns: 204px minmax(0, 1fr);
   min-height: 100vh;
 }
 
 .sidebar {
-  position: sticky;
-  top: 0;
-  height: 100vh;
-  overflow-y: auto;
-  padding: 1.35rem 1.15rem 1.7rem;
+  position: static;
+  height: auto;
+  overflow-y: visible;
+  padding: 1rem 0.92rem 1.35rem;
   border-right: 1px solid var(--border);
   background: var(--surface);
   display: flex;
   flex-direction: column;
-  gap: 1.05rem;
+  gap: 0.72rem;
 }
 
 .brand {
@@ -346,12 +348,12 @@ a:hover { text-decoration-thickness: 2px; }
   color: var(--ink);
   border-top: 2px solid var(--rule-strong);
   border-bottom: 1px solid var(--border);
-  padding: 0.65rem 0 0.72rem;
+  padding: 0.5rem 0 0.55rem;
 }
 
 .brand-title {
   font-family: var(--font-display);
-  font-size: 1.12rem;
+  font-size: 1.0rem;
   font-weight: 700;
   line-height: 1.2;
   letter-spacing: -0.01em;
@@ -359,22 +361,22 @@ a:hover { text-decoration-thickness: 2px; }
 }
 
 .brand-sub {
-  font-size: 0.72rem;
+  font-size: 0.66rem;
   text-transform: uppercase;
   letter-spacing: 0.08em;
   color: var(--accent);
   font-weight: 700;
   display: block;
-  margin-top: 0.3rem;
+  margin-top: 0.22rem;
 }
 
 .nav-group-label {
-  font-size: 0.68rem;
+  font-size: 0.64rem;
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--muted);
-  margin: 0.25rem 0 0.28rem;
+  margin: 0.18rem 0 0.2rem;
 }
 
 .nav-list {
@@ -383,16 +385,16 @@ a:hover { text-decoration-thickness: 2px; }
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 0.08rem;
+  gap: 0.05rem;
 }
 
 .nav-list a {
   display: block;
-  padding: 0.28rem 0.5rem;
+  padding: 0.22rem 0.45rem;
   border-radius: 6px;
   text-decoration: none;
   color: var(--ink);
-  font-size: 0.89rem;
+  font-size: 0.83rem;
   border-left: 2px solid transparent;
 }
 
@@ -406,35 +408,36 @@ a:hover { text-decoration-thickness: 2px; }
 }
 
 .sidebar-sub-box {
-  background: var(--rss-soft);
-  border: 1px solid var(--border);
-  border-top: 2px solid var(--rss);
-  border-radius: 8px;
-  padding: 0.62rem 0.72rem 0.7rem;
-  font-size: 0.77rem;
+  background: transparent;
+  border: none;
+  border-top: 1px solid var(--border);
+  border-radius: 0;
+  padding: 0.55rem 0 0;
+  font-size: 0.74rem;
 }
 
 .sidebar-sub-head {
   display: flex;
   align-items: center;
-  gap: 0.36rem;
+  gap: 0.32rem;
   font-weight: 700;
+  font-size: 0.73rem;
   color: var(--rss);
-  margin-bottom: 0.42rem;
+  margin-bottom: 0.32rem;
   text-decoration: none;
 }
 
 .sidebar-sub-links {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.32rem;
+  gap: 0.26rem;
 }
 
 .mini-feed-link {
-  font-size: 0.71rem;
+  font-size: 0.68rem;
   font-weight: 700;
   text-decoration: none;
-  padding: 0.16rem 0.46rem;
+  padding: 0.14rem 0.4rem;
   border-radius: 6px;
   background: var(--bg);
   color: var(--ink);
@@ -447,21 +450,21 @@ a:hover { text-decoration-thickness: 2px; }
 }
 
 .sidebar-footer {
-  margin-top: auto;
-  padding-top: 0.8rem;
+  margin-top: 0.35rem;
+  padding-top: 0.65rem;
   border-top: 1px solid var(--border);
-  font-size: 0.74rem;
+  font-size: 0.71rem;
   color: var(--muted);
   display: flex;
   flex-direction: column;
-  gap: 0.42rem;
+  gap: 0.35rem;
 }
 
 .theme-btn {
   font-family: var(--font-sans);
-  font-size: 0.76rem;
+  font-size: 0.72rem;
   font-weight: 700;
-  padding: 0.34rem 0.62rem;
+  padding: 0.3rem 0.54rem;
   border: 1px solid var(--border);
   background: var(--bg);
   color: var(--ink);
@@ -474,15 +477,25 @@ a:hover { text-decoration-thickness: 2px; }
 
 .mobile-bar {
   display: none;
-  padding: 0.75rem 1rem;
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  padding: 0.6rem 0.9rem;
   border-bottom: 1px solid var(--border);
   background: var(--surface);
   align-items: center;
   justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.mobile-bar-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
 }
 
 main {
-  padding: 1.85rem 2.6rem 3.6rem;
+  padding: 1.65rem 2.3rem 3.2rem;
   max-width: 1120px;
   width: 100%;
   min-width: 0;
@@ -495,34 +508,34 @@ h1, h2, h3, h4 {
   font-family: var(--font-display);
   color: var(--ink);
   line-height: 1.22;
-  margin-top: 1.8rem;
-  margin-bottom: 0.6rem;
+  margin-top: 1.6rem;
+  margin-bottom: 0.52rem;
 }
 
-h1 { font-size: 2.15rem; margin-top: 0; letter-spacing: -0.015em; }
+h1 { font-size: 1.78rem; margin-top: 0; letter-spacing: -0.015em; }
 h2 {
-  font-size: 1.38rem;
-  padding-bottom: 0.35rem;
+  font-size: 1.22rem;
+  padding-bottom: 0.32rem;
   border-top: 2px solid var(--rule-strong);
   border-bottom: 1px solid var(--border);
-  padding-top: 0.48rem;
+  padding-top: 0.44rem;
 }
-h3 { font-size: 1.14rem; }
+h3 { font-size: 1.03rem; }
 
 p {
   font-family: var(--font-serif);
-  font-size: 1.07rem;
-  line-height: 1.66;
-  margin: 0 0 1rem;
+  font-size: 0.97rem;
+  line-height: 1.6;
+  margin: 0 0 0.9rem;
 }
 
 .lead {
   font-family: var(--font-serif);
-  font-size: 1.18rem;
-  line-height: 1.54;
+  font-size: 1.05rem;
+  line-height: 1.52;
   color: var(--ink);
-  max-width: 60ch;
-  margin-bottom: 0.72rem;
+  max-width: 64ch;
+  margin-bottom: 0.68rem;
 }
 
 .kicker {
@@ -600,7 +613,7 @@ p {
 
 .nameplate {
   font-family: var(--font-display);
-  font-size: clamp(2rem, 3.6vw, 2.75rem);
+  font-size: clamp(1.62rem, 2.4vw, 2.18rem);
   font-weight: 700;
   line-height: 1.08;
   letter-spacing: -0.02em;
@@ -610,10 +623,10 @@ p {
 
 .standfirst {
   font-family: var(--font-serif);
-  font-size: 1.06rem;
-  line-height: 1.54;
+  font-size: 0.98rem;
+  line-height: 1.5;
   color: var(--muted);
-  margin: 0.48rem 0 0;
+  margin: 0.42rem 0 0;
   max-width: 68ch;
 }
 
@@ -712,9 +725,9 @@ p {
 
 .lead-headline {
   font-family: var(--font-display);
-  font-size: 1.82rem;
+  font-size: 1.5rem;
   line-height: 1.18;
-  margin: 0.35rem 0 0.6rem;
+  margin: 0.35rem 0 0.52rem;
   font-weight: 700;
 }
 
@@ -723,10 +736,10 @@ p {
 
 .lead-deck {
   font-family: var(--font-serif);
-  font-size: 1.08rem;
-  line-height: 1.6;
+  font-size: 0.98rem;
+  line-height: 1.55;
   color: var(--ink);
-  margin: 0 0 0.78rem;
+  margin: 0 0 0.72rem;
 }
 
 .lead-byline {
@@ -772,8 +785,8 @@ p {
 
 .wire-brief h3 {
   font-family: var(--font-display);
-  font-size: 1.08rem;
-  margin: 0.18rem 0 0.28rem;
+  font-size: 0.99rem;
+  margin: 0.16rem 0 0.24rem;
   line-height: 1.28;
 }
 
@@ -782,8 +795,8 @@ p {
 
 .wire-brief p {
   font-family: var(--font-serif);
-  font-size: 0.96rem;
-  line-height: 1.5;
+  font-size: 0.9rem;
+  line-height: 1.48;
   color: var(--muted);
   margin: 0;
 }
@@ -898,7 +911,7 @@ p {
 
 .interview-lead-title {
   font-family: var(--font-display);
-  font-size: 1.45rem;
+  font-size: 1.28rem;
   line-height: 1.22;
   margin: 0.12rem 0 0.2rem;
 }
@@ -908,8 +921,8 @@ p {
 
 .interview-lead-deck {
   font-family: var(--font-serif);
-  font-size: 1.01rem;
-  line-height: 1.56;
+  font-size: 0.95rem;
+  line-height: 1.54;
   color: var(--ink);
   margin: 0 0 0.25rem;
 }
@@ -950,8 +963,8 @@ p {
 
 .interview-more-card p {
   font-family: var(--font-serif);
-  font-size: 0.94rem;
-  line-height: 1.5;
+  font-size: 0.9rem;
+  line-height: 1.48;
   color: var(--muted);
   margin: 0 0 0.25rem;
   flex: 1;
@@ -999,16 +1012,16 @@ p {
 
 .rail-box h3 {
   font-family: var(--font-display);
-  font-size: 1.06rem;
-  margin: 0.15rem 0 0.42rem;
+  font-size: 0.99rem;
+  margin: 0.15rem 0 0.36rem;
 }
 
 .rail-box p {
   font-family: var(--font-serif);
-  font-size: 0.94rem;
-  line-height: 1.54;
+  font-size: 0.9rem;
+  line-height: 1.5;
   color: var(--muted);
-  margin: 0 0 0.55rem;
+  margin: 0 0 0.5rem;
 }
 
 .rail-links {
@@ -1034,12 +1047,12 @@ p {
 
 .ledger-row {
   display: grid;
-  grid-template-columns: 7.4rem 10px minmax(0, 1fr);
+  grid-template-columns: 8.8rem 10px minmax(0, 1fr);
   gap: 0.55rem;
   align-items: baseline;
   padding: 0.42rem 0;
   border-top: 1px solid var(--border);
-  font-size: 0.9rem;
+  font-size: 0.88rem;
   line-height: 1.38;
 }
 
@@ -1137,7 +1150,7 @@ p {
 
 .spread-card h3 {
   font-family: var(--font-display);
-  font-size: 1.18rem;
+  font-size: 1.06rem;
   line-height: 1.26;
   margin: 0.12rem 0 0.15rem;
 }
@@ -1147,8 +1160,8 @@ p {
 
 .spread-card p {
   font-family: var(--font-serif);
-  font-size: 0.96rem;
-  line-height: 1.54;
+  font-size: 0.9rem;
+  line-height: 1.5;
   color: var(--muted);
   margin: 0 0 0.3rem;
   flex: 1;
@@ -1314,6 +1327,7 @@ p {
 }
 
 .chart-card.full { grid-column: 1 / -1; margin: 1rem 0 1.5rem; }
+.chart-card.full .chart-svg { max-width: 660px; margin: 0 auto; }
 
 .chart-title {
   font-family: var(--font-display);
@@ -1376,8 +1390,8 @@ p {
 
 .dispatch-title {
   font-family: var(--font-display);
-  font-size: 1.2rem;
-  margin: 0.18rem 0 0.3rem;
+  font-size: 1.08rem;
+  margin: 0.16rem 0 0.26rem;
   font-weight: 700;
 }
 
@@ -1386,9 +1400,9 @@ p {
 
 .dispatch-summary {
   font-family: var(--font-serif);
-  font-size: 0.98rem;
+  font-size: 0.92rem;
   color: var(--muted);
-  margin: 0 0 0.42rem;
+  margin: 0 0 0.38rem;
 }
 
 .meta-row {
@@ -1696,12 +1710,12 @@ a.cite-chip[data-ref^="agent:"]:hover { border-color: var(--actor-ink); box-shad
 
 .cite-sup {
   font-family: var(--font-sans);
-  font-size: 0.70rem;
+  font-size: 0.66rem;
   font-weight: 600;
   letter-spacing: 0.01em;
   vertical-align: super;
   line-height: 0;
-  padding: 0.14rem 0.40rem;
+  padding: 0.10rem 0.34rem;
   margin: 0 0.02rem;
   border-radius: 999px;
   text-decoration: none;
@@ -1825,15 +1839,129 @@ a.cite-chip[data-ref^="agent:"]:hover { border-color: var(--actor-ink); box-shad
   pointer-events: none !important;
 }
 
+.time-wrap {
+  position: relative;
+  display: inline-block;
+  border-radius: 3px;
+}
+
+.time-wrap time {
+  border-bottom: 1px dotted color-mix(in srgb, currentColor 42%, transparent);
+  cursor: help;
+  font-variant-numeric: tabular-nums;
+}
+
+.time-wrap:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 2px;
+}
+
+.time-tip {
+  position: absolute;
+  bottom: calc(100% + 7px);
+  left: 50%;
+  transform: translateX(calc(-50% + var(--tip-shift, 0px)));
+  z-index: 45;
+  display: block;
+  width: max-content;
+  max-width: min(320px, 86vw);
+  padding: 0.46rem 0.68rem;
+  border-radius: 8px;
+  background: var(--ink);
+  color: var(--bg);
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 400;
+  line-height: 1.4;
+  text-transform: none;
+  letter-spacing: 0;
+  white-space: normal;
+  text-align: left;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.24);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.12s ease;
+}
+
+.time-tip::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  height: 10px;
+}
+
+.time-tip.tip-below {
+  top: calc(100% + 7px);
+  bottom: auto;
+}
+
+.time-tip.tip-below::after {
+  top: auto;
+  bottom: 100%;
+}
+
+.time-tip-rel {
+  display: block;
+  font-weight: 700;
+  font-size: 0.76rem;
+  margin-bottom: 0.12rem;
+}
+
+.time-tip-row {
+  display: block;
+  opacity: 0.94;
+  margin-bottom: 0.12rem;
+}
+
+.time-tip-utc {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 400;
+  background: transparent;
+  color: var(--bg);
+  opacity: 0.84;
+  padding: 0;
+}
+
+.time-wrap:hover .time-tip,
+.time-wrap:focus .time-tip,
+.time-wrap:focus-within .time-tip,
+.time-wrap.tip-open .time-tip {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.time-wrap.tip-dismissed .time-tip {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+.sidebar .time-tip {
+  left: 0;
+  transform: translateX(var(--tip-shift, 0px));
+}
+
 .article-measure {
   font-family: var(--font-serif);
-  font-size: clamp(1.0625rem, 1rem + 0.25vw, 1.125rem);
-  max-width: 66ch;
+  font-size: clamp(0.95rem, 0.91rem + 0.16vw, 1.0rem);
+  max-width: 68ch;
   min-width: 0;
+  margin: 0 auto;
+}
+
+.article-measure > .meta-row {
+  margin-bottom: 0.72rem;
+  row-gap: 0.35rem;
 }
 
 .article-measure h1 {
-  font-size: clamp(1.65rem, 1.2rem + 2vw, 2.15rem);
+  font-size: clamp(1.42rem, 1.12rem + 1.1vw, 1.78rem);
   text-wrap: balance;
 }
 
@@ -1955,14 +2083,16 @@ a.cite-chip[data-ref^="agent:"]:hover { border-color: var(--actor-ink); box-shad
 }
 
 [data-theme="dark"] .article-figure-illustration .article-figure-img,
-[data-theme="dark"] .lead-figure img {
+[data-theme="dark"] .lead-figure img,
+[data-theme="dark"] .rail-iv-thumb img,
+[data-theme="dark"] .interview-lead-media img {
   filter: brightness(0.9) contrast(1.04);
 }
 
 .article-prose {
   font-family: var(--font-serif);
   font-size: inherit;
-  line-height: 1.68;
+  line-height: 1.64;
 }
 
 .article-prose :is(p, ul, ol) {
@@ -1987,9 +2117,9 @@ a.cite-chip[data-ref^="agent:"]:hover { border-color: var(--actor-ink); box-shad
   border-bottom: none;
   padding-top: 0.85rem;
   padding-bottom: 0.15rem;
-  margin-top: 2.1em;
-  margin-bottom: 0.55em;
-  font-size: 1.42rem;
+  margin-top: 2.0em;
+  margin-bottom: 0.52em;
+  font-size: 1.24rem;
   text-wrap: balance;
 }
 
@@ -1998,9 +2128,9 @@ a.cite-chip[data-ref^="agent:"]:hover { border-color: var(--actor-ink); box-shad
 }
 
 .article-prose h3 {
-  font-size: 1.18rem;
-  margin-top: 1.5em;
-  margin-bottom: 0.45em;
+  font-size: 1.06rem;
+  margin-top: 1.45em;
+  margin-bottom: 0.42em;
   text-wrap: balance;
 }
 
@@ -2313,7 +2443,7 @@ table {
   border-collapse: collapse;
   margin: 1rem 0 1.6rem;
   font-family: var(--font-sans);
-  font-size: 0.86rem;
+  font-size: 0.81rem;
   font-variant-numeric: tabular-nums;
 }
 
@@ -2325,9 +2455,23 @@ tbody tr:hover { background: var(--surface); }
 
 th, td {
   text-align: left;
-  padding: 0.5rem 0.65rem;
+  padding: 0.42rem 0.56rem;
   border-bottom: 1px solid var(--border);
   vertical-align: top;
+}
+
+.metrics-table {
+  min-width: 760px;
+}
+
+.metrics-table th:nth-child(1), .metrics-table td:nth-child(1) { min-width: 14.5rem; }
+.metrics-table th:nth-child(2), .metrics-table td:nth-child(2) { min-width: 16rem; }
+.metrics-table th:nth-child(3), .metrics-table td:nth-child(3) { min-width: 9rem; white-space: nowrap; }
+.metrics-table th:nth-child(4), .metrics-table td:nth-child(4) { min-width: 11.5rem; }
+.metrics-table th:nth-child(5), .metrics-table td:nth-child(5) { min-width: 13rem; }
+.metrics-table td:nth-child(1) code {
+  overflow-wrap: break-word;
+  word-break: normal;
 }
 
 th {
@@ -2648,6 +2792,17 @@ th.num, td.num {
   color: var(--muted);
 }
 
+@media (max-width: 1120px) {
+  main { padding: 1.45rem 1.4rem 3rem; }
+  .front-grid { gap: 1.25rem; }
+  .front-main { padding-right: 1.25rem; }
+}
+
+@media (max-width: 1020px) {
+  .nameplate-row, .front-grid { grid-template-columns: 1fr; }
+  .front-main { padding-right: 0; border-right: none; border-bottom: 1px solid var(--border); padding-bottom: 1.35rem; }
+}
+
 @media (max-width: 960px) {
   .layout { grid-template-columns: minmax(0, 1fr); }
   .mobile-bar { display: flex; }
@@ -2659,11 +2814,11 @@ th.num, td.num {
     display: none;
   }
   .sidebar.open { display: flex; }
-  main { padding: 1.35rem 1.1rem 3rem; }
+  main { padding: 1.3rem 1.05rem 2.8rem; }
   .nameplate-row, .front-grid, .spread-grid, .two-col, .chart-grid, .sub-bar-grid, .agent-band, .sources-grid { grid-template-columns: 1fr; }
   .front-main { padding-right: 0; border-right: none; border-bottom: 1px solid var(--border); padding-bottom: 1.4rem; }
   .spread-card, .spread-card:nth-child(even) { padding: 0.75rem 0; border-left: none; border-top: 1px solid var(--border); }
-  .ledger-row { grid-template-columns: 6.2rem 10px minmax(0, 1fr); }
+  .ledger-row { grid-template-columns: 7.4rem 10px minmax(0, 1fr); }
   .edition-stat { padding: 0.1rem 0.65rem 0.1rem 0; border-right: none; }
   .agent-band-links { justify-content: flex-start; }
   .lead-figure img { max-height: 225px; }
@@ -2671,14 +2826,14 @@ th.num, td.num {
 
 @media (max-width: 560px) {
   main { padding: 1.15rem 1rem 2.6rem; }
-  .article-prose { line-height: 1.64; }
+  .article-prose { line-height: 1.62; }
   .article-prose p { hyphens: auto; }
   .article-prose :is(code, .prose-num, .prose-time, .prose-ref, .prose-sha, .prose-actor, .cite-sup, .cite-agent-inline) { hyphens: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .cite-sup, .cite-tip, .masthead-chart-card { transition: none; }
+  .cite-sup, .cite-tip, .time-tip, .masthead-chart-card { transition: none; }
 }
 """
 
@@ -2689,30 +2844,41 @@ SITE_JS = """(function() {
   if (stored === "dark") root.setAttribute("data-theme", "dark");
 
   var themeBtn = document.getElementById("theme-toggle");
-  if (themeBtn) {
-    function syncLabel() {
-      var dark = root.getAttribute("data-theme") === "dark";
-      themeBtn.textContent = dark ? "Switch to newsprint edition" : "Switch to night edition";
-    }
-    syncLabel();
-    themeBtn.addEventListener("click", function() {
-      var dark = root.getAttribute("data-theme") === "dark";
-      if (dark) {
-        root.removeAttribute("data-theme");
-        try { localStorage.setItem("chron_theme", "light"); } catch (e) {}
-      } else {
-        root.setAttribute("data-theme", "dark");
-        try { localStorage.setItem("chron_theme", "dark"); } catch (e) {}
-      }
-      syncLabel();
-    });
+  var mobileThemeBtn = document.getElementById("mobile-theme-toggle");
+  function syncThemeLabels() {
+    var dark = root.getAttribute("data-theme") === "dark";
+    if (themeBtn) themeBtn.textContent = dark ? "Switch to newsprint edition" : "Switch to night edition";
+    if (mobileThemeBtn) mobileThemeBtn.textContent = dark ? "Light" : "Night";
   }
+  function toggleTheme() {
+    var dark = root.getAttribute("data-theme") === "dark";
+    if (dark) {
+      root.removeAttribute("data-theme");
+      try { localStorage.setItem("chron_theme", "light"); } catch (e) {}
+    } else {
+      root.setAttribute("data-theme", "dark");
+      try { localStorage.setItem("chron_theme", "dark"); } catch (e) {}
+    }
+    syncThemeLabels();
+  }
+  syncThemeLabels();
+  if (themeBtn) themeBtn.addEventListener("click", toggleTheme);
+  if (mobileThemeBtn) mobileThemeBtn.addEventListener("click", toggleTheme);
 
   var navBtn = document.getElementById("mobile-nav-toggle");
   var sidebar = document.getElementById("sidebar");
   if (navBtn && sidebar) {
     navBtn.addEventListener("click", function() {
-      sidebar.classList.toggle("open");
+      var isOpen = sidebar.classList.toggle("open");
+      navBtn.setAttribute("aria-expanded", isOpen ? "true" : "false");
+    });
+    sidebar.querySelectorAll("a").forEach(function(a) {
+      a.addEventListener("click", function() {
+        if (sidebar.classList.contains("open")) {
+          sidebar.classList.remove("open");
+          navBtn.setAttribute("aria-expanded", "false");
+        }
+      });
     });
   }
 
@@ -2803,9 +2969,9 @@ SITE_JS = """(function() {
   }
 
   var isTouch = window.matchMedia && window.matchMedia("(hover: none)").matches;
-  var wraps = Array.prototype.slice.call(document.querySelectorAll(".cite-wrap"));
+  var wraps = Array.prototype.slice.call(document.querySelectorAll(".cite-wrap, .time-wrap"));
   function positionTip(wrap) {
-    var tip = wrap.querySelector(".cite-tip");
+    var tip = wrap.querySelector(".cite-tip, .time-tip");
     if (!tip) return;
     tip.style.setProperty("--tip-shift", "0px");
     tip.classList.remove("tip-below");
@@ -2823,9 +2989,139 @@ SITE_JS = """(function() {
   function closeAllTips() {
     wraps.forEach(function(w) { w.classList.remove("tip-open"); });
   }
+
+  // Global viewer local-time formatting & rich tooltips
+  var tzMode = "local";
+  try {
+    var storedTz = localStorage.getItem("chron_tz");
+    if (storedTz === "utc" || storedTz === "local") tzMode = storedTz;
+  } catch (e) {}
+  var hasIntl = typeof Intl !== "undefined" && typeof Intl.DateTimeFormat === "function";
+  var hasRtf = typeof Intl !== "undefined" && typeof Intl.RelativeTimeFormat === "function";
+  var rtf = hasRtf ? new Intl.RelativeTimeFormat(undefined, { numeric: "auto" }) : null;
+  var fmtFullLocal = hasIntl ? new Intl.DateTimeFormat(undefined, { month: "short", day: "numeric", year: "numeric", hour: "2-digit", minute: "2-digit", hour12: false, timeZoneName: "short" }) : null;
+  var fmtShortLocal = hasIntl ? new Intl.DateTimeFormat(undefined, { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit", hour12: false, timeZoneName: "short" }) : null;
+  var fmtDateLocal = hasIntl ? new Intl.DateTimeFormat(undefined, { month: "short", day: "numeric", year: "numeric" }) : null;
+  var fmtTipLocal = hasIntl ? new Intl.DateTimeFormat(undefined, { weekday: "short", month: "short", day: "numeric", year: "numeric", hour: "2-digit", minute: "2-digit", hour12: false, timeZoneName: "short" }) : null;
+  var tzBtn = document.getElementById("tz-toggle");
+
+  function getShortTz(d) {
+    if (!hasIntl) return "local";
+    try {
+      var parts = fmtShortLocal.formatToParts(d);
+      for (var i = 0; i < parts.length; i += 1) {
+        if (parts[i].type === "timeZoneName") return parts[i].value;
+      }
+    } catch (e) {}
+    return "local";
+  }
+
+  function formatUtcOffset(d) {
+    var offMin = -d.getTimezoneOffset();
+    if (offMin === 0) return "UTC+0";
+    var sign = offMin > 0 ? "+" : "-";
+    var abs = Math.abs(offMin);
+    var hh = Math.floor(abs / 60);
+    var mm = abs % 60;
+    return "UTC" + sign + hh + (mm ? ":" + (mm < 10 ? "0" : "") + mm : "");
+  }
+
+  function formatRelative(d, nowMs) {
+    var diffSec = Math.round((d.getTime() - nowMs) / 1000);
+    var absSec = Math.abs(diffSec);
+    if (absSec < 45) return diffSec <= 0 ? "just now" : "in a moment";
+    var unit = "second", val = diffSec;
+    if (absSec < 3600) { unit = "minute"; val = Math.round(diffSec / 60); }
+    else if (absSec < 86400) { unit = "hour"; val = Math.round(diffSec / 3600); }
+    else if (absSec < 86400 * 30) { unit = "day"; val = Math.round(diffSec / 86400); }
+    else if (absSec < 86400 * 365) { unit = "month"; val = Math.round(diffSec / (86400 * 30)); }
+    else { unit = "year"; val = Math.round(diffSec / (86400 * 365)); }
+    if (rtf) {
+      try { return rtf.format(val, unit); } catch (e) {}
+    }
+    var n = Math.abs(val);
+    var word = unit + (n === 1 ? "" : "s");
+    return val <= 0 ? (n + " " + word + " ago") : ("in " + n + " " + word);
+  }
+
+  function formatLocalText(d, kind) {
+    if (!hasIntl) return d.toUTCString();
+    try {
+      if (kind === "short") return fmtShortLocal.format(d);
+      if (kind === "date") return fmtDateLocal.format(d);
+      return fmtFullLocal.format(d);
+    } catch (e) {
+      return d.toUTCString();
+    }
+  }
+
+  function updateOneTimeWrap(w, nowMs) {
+    var iso = w.getAttribute("data-iso");
+    if (!iso) return;
+    var d = new Date(iso);
+    if (isNaN(d.getTime())) return;
+    var kind = w.getAttribute("data-time-fmt") || "full";
+    var utcLabel = w.getAttribute("data-utc") || iso;
+    var tEl = w.querySelector("time");
+    if (tEl) {
+      if (!tEl.getAttribute("data-utc-orig")) tEl.setAttribute("data-utc-orig", tEl.textContent || utcLabel);
+      tEl.textContent = (tzMode === "utc") ? tEl.getAttribute("data-utc-orig") : formatLocalText(d, kind);
+    }
+    var relEl = w.querySelector(".time-tip-rel");
+    var rowEl = w.querySelector(".time-tip-row");
+    var utcEl = w.querySelector(".time-tip-utc");
+    if (relEl) relEl.textContent = formatRelative(d, nowMs);
+    if (rowEl) {
+      var localFull = fmtTipLocal ? fmtTipLocal.format(d) : d.toString();
+      rowEl.textContent = "Local: " + localFull + " (" + formatUtcOffset(d) + ")";
+    }
+    if (utcEl) utcEl.textContent = "UTC: " + utcLabel + " · " + iso;
+  }
+
+  var timeWraps = Array.prototype.slice.call(document.querySelectorAll(".time-wrap[data-iso]"));
+  var citeIsoDetails = Array.prototype.slice.call(document.querySelectorAll(".cite-tip-detail[data-iso]"));
+
+  function refreshTimes() {
+    var nowMs = Date.now();
+    for (var i = 0; i < timeWraps.length; i += 1) {
+      updateOneTimeWrap(timeWraps[i], nowMs);
+    }
+    for (var j = 0; j < citeIsoDetails.length; j += 1) {
+      var det = citeIsoDetails[j];
+      var ciso = det.getAttribute("data-iso");
+      if (!ciso) continue;
+      var cd = new Date(ciso);
+      if (isNaN(cd.getTime())) continue;
+      if (!det.getAttribute("data-utc-orig")) det.setAttribute("data-utc-orig", det.textContent || ciso);
+      var rel = formatRelative(cd, nowMs);
+      var ltxt = formatLocalText(cd, "full");
+      det.textContent = (tzMode === "utc")
+        ? (det.getAttribute("data-utc-orig") + " · " + rel)
+        : (ltxt + " · " + rel + " (" + det.getAttribute("data-utc-orig") + ")");
+    }
+    if (tzBtn) {
+      tzBtn.textContent = (tzMode === "utc")
+        ? "Time: UTC"
+        : ("Time: Local (" + getShortTz(new Date()) + ")");
+    }
+  }
+
+  if (tzBtn) {
+    tzBtn.addEventListener("click", function() {
+      tzMode = (tzMode === "local") ? "utc" : "local";
+      try { localStorage.setItem("chron_tz", tzMode); } catch (e) {}
+      refreshTimes();
+    });
+  }
+  refreshTimes();
+  if (timeWraps.length || citeIsoDetails.length) {
+    setInterval(refreshTimes, 60000);
+  }
+
   wraps.forEach(function(wrap) {
     wrap.addEventListener("mouseenter", function() {
       wrap.classList.remove("tip-dismissed");
+      if (wrap.classList.contains("time-wrap")) updateOneTimeWrap(wrap, Date.now());
       positionTip(wrap);
     });
     wrap.addEventListener("mouseleave", function() {
@@ -2833,19 +3129,21 @@ SITE_JS = """(function() {
     });
     wrap.addEventListener("focusin", function() {
       wrap.classList.remove("tip-dismissed");
+      if (wrap.classList.contains("time-wrap")) updateOneTimeWrap(wrap, Date.now());
       positionTip(wrap);
     });
     wrap.addEventListener("focusout", function() {
       wrap.classList.remove("tip-dismissed");
     });
     if (isTouch) {
-      var trig = wrap.querySelector("a, span[tabindex]");
+      var trig = wrap.classList.contains("time-wrap") ? wrap : wrap.querySelector("a, span[tabindex]");
       if (trig) {
         trig.addEventListener("click", function(ev) {
           if (!wrap.classList.contains("tip-open")) {
-            ev.preventDefault();
+            if (!wrap.classList.contains("time-wrap")) ev.preventDefault();
             closeAllTips();
             wrap.classList.remove("tip-dismissed");
+            if (wrap.classList.contains("time-wrap")) updateOneTimeWrap(wrap, Date.now());
             wrap.classList.add("tip-open");
             positionTip(wrap);
           }
@@ -2855,6 +3153,10 @@ SITE_JS = """(function() {
   });
   document.addEventListener("keydown", function(ev) {
     if (ev.key === "Escape") {
+      if (sidebar && sidebar.classList.contains("open") && navBtn) {
+        sidebar.classList.remove("open");
+        navBtn.setAttribute("aria-expanded", "false");
+      }
       wraps.forEach(function(w) {
         if (w.matches(":hover") || w.matches(":focus-within") || w.classList.contains("tip-open")) {
           w.classList.add("tip-dismissed");
@@ -2865,7 +3167,7 @@ SITE_JS = """(function() {
   });
   if (isTouch) {
     document.addEventListener("click", function(ev) {
-      if (!ev.target.closest || !ev.target.closest(".cite-wrap")) closeAllTips();
+      if (!ev.target.closest || !ev.target.closest(".cite-wrap, .time-wrap")) closeAllTips();
     });
   }
 
@@ -2890,6 +3192,14 @@ SITE_JS = """(function() {
         if (dspKind.options[i].value === qKind) {
           dspKind.value = qKind;
           break;
+        }
+      }
+      if (qKind === "interview") {
+        var ivNav = document.querySelector('.sidebar a[href$="dispatches.html?kind=interview"]');
+        var dspNav = document.querySelector('.sidebar a[href$="dispatches.html"]');
+        if (ivNav) {
+          if (dspNav) dspNav.classList.remove("active");
+          ivNav.classList.add("active");
         }
       }
     }
@@ -3071,15 +3381,46 @@ def _short_utc(value: str) -> str:
     return dt.strftime("%b %d, %H:%MZ").replace(" 0", " ")
 
 
+def _render_time_html(value: str, fmt: str = "full") -> str:
+    s = (value or "").strip()
+    dt = _parse_iso_utc(s)
+    if not dt:
+        return _esc(value)
+    if "T" not in s:
+        return f'<time datetime="{_esc(s)}">{_esc(_human_date(s, with_time=False))}</time>'
+    iso = _iso_z(dt)
+    utc_full = _human_date(iso, with_time=True)
+    if fmt == "short":
+        fallback = _short_utc(iso)
+    elif fmt == "date":
+        fallback = _human_date(iso, with_time=False)
+    else:
+        fallback = utc_full
+    return (
+        f'<span class="time-wrap" data-iso="{_esc(iso)}" data-time-fmt="{_esc(fmt)}" data-utc="{_esc(utc_full)}" tabindex="0">'
+        f'<time datetime="{_esc(iso)}">{_esc(fallback)}</time>'
+        f'<span class="time-tip" role="tooltip">'
+        f'<span class="time-tip-rel"></span>'
+        f'<span class="time-tip-row"></span>'
+        f'<code class="time-tip-utc">UTC: {_esc(utc_full)} &middot; {_esc(iso)}</code>'
+        f'</span></span>'
+    )
+
+
 def _build_ref_meta(recs: dict[str, Any], root: Path | None = None) -> dict[str, dict[str, str]]:
     meta: dict[str, dict[str, str]] = {}
     for ev in recs["events"]:
         eid = str(ev["id"])
-        meta[eid] = {
+        ev_ts = str(ev.get("ts", ""))
+        ev_dt = _parse_iso_utc(ev_ts)
+        entry: dict[str, str] = {
             "kind": "event",
             "title": str(ev.get("title") or eid),
-            "detail": _human_date(str(ev.get("ts", ""))),
+            "detail": _human_date(ev_ts),
         }
+        if ev_dt and "T" in ev_ts:
+            entry["iso"] = _iso_z(ev_dt)
+        meta[eid] = entry
     for m in recs["metrics"]:
         mid = str(m["id"])
         unit = str(m.get("unit") or "").strip()
@@ -3321,8 +3662,10 @@ def _tooltip_fields(ref: str, ref_meta: dict[str, dict[str, str]] | None) -> tup
 
 def _render_tip_html(tip_id: str, ref: str, ref_meta: dict[str, dict[str, str]] | None) -> str:
     tip_title, tip_detail, _ = _tooltip_parts(ref, ref_meta)
+    tip_iso = str(((ref_meta or {}).get(ref) or {}).get("iso") or "").strip()
+    iso_attr = f' data-iso="{_esc(tip_iso)}"' if tip_iso else ""
     title_html = f'<span class="cite-tip-title">{_esc(tip_title)}</span>' if tip_title else ""
-    detail_html = f'<span class="cite-tip-detail">{_esc(tip_detail)}</span>' if tip_detail else ""
+    detail_html = f'<span class="cite-tip-detail"{iso_attr}>{_esc(tip_detail)}</span>' if tip_detail else ""
     return f'<span class="cite-tip" id="{_esc(tip_id)}" role="tooltip">{title_html}{detail_html}<code class="cite-tip-id">{_esc(ref)}</code></span>'
 
 
@@ -4483,7 +4826,7 @@ def _svg_top_actors(actors_sorted: list[tuple[str, dict[str, Any]]]) -> str:
     )
 
 
-def _subscribe_bar_html(prefix: str, compact: bool = False) -> str:
+def _subscribe_bar_html(prefix: str, compact: bool = False, show_compare_link: bool = True) -> str:
     hb_a = f"{prefix}feeds/humans-breaking.xml"
     hb_r = f"{prefix}feeds/humans-breaking.rss"
     hd_a = f"{prefix}feeds/humans-dispatches.xml"
@@ -4492,10 +4835,11 @@ def _subscribe_bar_html(prefix: str, compact: bool = False) -> str:
     ab_a = f"{prefix}feeds/agents-breaking.xml"
     ad_j = f"{prefix}feeds/agents-dispatches.json"
     ad_a = f"{prefix}feeds/agents-dispatches.xml"
+    compare_link = f'<a href="{_esc(prefix)}feeds.html" style="font-size:0.79rem">Compare all 8 feeds</a>' if show_compare_link else ""
     head = (
         f'<div class="sub-bar-head">'
         f'<span class="sub-bar-title">{SVG_RSS_ICON} Subscribe (RSS, Atom, JSON Feed)</span>'
-        f'<a href="{_esc(prefix)}feeds.html" style="font-size:0.79rem">Compare all 8 feeds</a></div>'
+        f'{compare_link}</div>'
     )
     if compact:
         return (
@@ -4626,11 +4970,12 @@ def _page_shell(title: str, body_html: str, active_nav: str, prefix: str, cfg: d
     repo_link = f'<a href="{_esc(repo_url)}" rel="noopener noreferrer">Source repo</a>' if repo_url else ""
     sidebar_sub = (
         '<div class="sidebar-sub-box">'
-        f'<a class="sidebar-sub-head" href="{_esc(prefix)}feeds.html">{SVG_RSS_ICON} Subscribe (RSS / Atom)</a>'
+        f'<a class="sidebar-sub-head" href="{_esc(prefix)}feeds.html">{SVG_RSS_ICON} Feeds</a>'
         '<div class="sidebar-sub-links">'
         f'<a class="mini-feed-link" href="{_esc(prefix)}feeds/humans-breaking.rss">Breaking RSS</a>'
         f'<a class="mini-feed-link" href="{_esc(prefix)}feeds/humans-dispatches.xml">Reports Atom</a>'
         f'<a class="mini-feed-link" href="{_esc(prefix)}feeds/agents-breaking.json">Agent JSON</a>'
+        f'<a class="mini-feed-link" href="{_esc(prefix)}feeds.html">All 8</a>'
         '</div></div>'
     )
     return f"""<!doctype html>
@@ -4647,7 +4992,10 @@ def _page_shell(title: str, body_html: str, active_nav: str, prefix: str, cfg: d
 <body>
   <div class="mobile-bar">
     <strong style="font-family:var(--font-display)">{_esc(site_title)}</strong>
-    <button type="button" id="mobile-nav-toggle" class="theme-btn">Menu</button>
+    <div class="mobile-bar-actions">
+      <button type="button" id="mobile-theme-toggle" class="theme-btn">Night</button>
+      <button type="button" id="mobile-nav-toggle" class="theme-btn" aria-expanded="false" aria-controls="sidebar">Menu</button>
+    </div>
   </div>
   <div class="layout">
     <aside class="sidebar" id="sidebar" aria-label="Primary navigation">
@@ -4659,7 +5007,8 @@ def _page_shell(title: str, body_html: str, active_nav: str, prefix: str, cfg: d
       {sidebar_sub}
       <div class="sidebar-footer">
         <button type="button" id="theme-toggle" class="theme-btn">Switch to night edition</button>
-        <div>Updated: {_esc(_human_date(updated_at))}</div>
+        <button type="button" id="tz-toggle" class="theme-btn">Time: Local</button>
+        <div>Updated: {_render_time_html(updated_at, "full")}</div>
         <div>Hash: <code>{_esc(content_hash[:12])}</code></div>
         <div>{_esc(cfg.get('license_code', 'MIT'))} / {_esc(cfg.get('license_content', 'CC BY 4.0'))}</div>
       </div>
@@ -5131,7 +5480,7 @@ def _dispatch_card_html(item: dict[str, Any], prefix: str, personas: dict[str, A
         f'{_monogram_html(pinfo)}'
         f'<div>'
         f'<div class="meta-row"><span class="{pill_cls}">{_esc(KIND_LABELS.get(kind, kind))}</span>'
-        f'<span>{_esc(_human_date(str(m.get("published_at", ""))))}</span>'
+        f'<span>{_render_time_html(str(m.get("published_at", "")), "full")}</span>'
         f'<span>{_esc(pinfo["name"])}</span>{thr_html}{win_html}{vis_html}</div>'
         f'<h3 class="dispatch-title"><a href="{_esc(prefix)}dispatches/{_esc(slug)}.html">{_esc(m.get("title", ""))}</a></h3>'
         f'<p class="dispatch-summary">{_esc(m.get("summary", ""))}</p>'
@@ -5391,8 +5740,8 @@ def _generate_into(root: Path, out_dir: Path, base_url_override: str | None = No
             w_label = str(win.get("label", ""))
             win_line = (
                 f'<div><strong>Coverage window:</strong> {_esc(w_label)} '
-                f'(<time datetime="{_esc(w_start)}">{_esc(_short_utc(w_start))}</time> to '
-                f'<time datetime="{_esc(w_end)}">{_esc(_short_utc(w_end))}</time>)</div>'
+                f'({_render_time_html(w_start, "short")} to '
+                f'{_render_time_html(w_end, "short")})</div>'
             )
         else:
             win_line = ""
@@ -5420,7 +5769,7 @@ def _generate_into(root: Path, out_dir: Path, base_url_override: str | None = No
         pub_meta = str(m.get("published_at") or "").strip()
         upd_meta = str(m.get("updated_at") or "").strip()
         upd_span = (
-            f'<span>Updated {_esc(_human_date(upd_meta))}</span>'
+            f'<span>Updated {_render_time_html(upd_meta, "full")}</span>'
             if (upd_meta and pub_meta and upd_meta != pub_meta and "T" in upd_meta)
             else ""
         )
@@ -5446,7 +5795,7 @@ def _generate_into(root: Path, out_dir: Path, base_url_override: str | None = No
 <div class="meta-row">
   <span class="{pill_cls}">{_esc(KIND_LABELS.get(kind, kind))}</span>
   {thr_span}
-  <span>{_esc(_human_date(str(m.get('published_at', ''))))}</span>
+  <span>{_render_time_html(str(m.get('published_at', '')), "full")}</span>
   {upd_span}
   {rev_span}
   <span>{_reading_minutes(item['body'])} min read</span>
@@ -5480,7 +5829,7 @@ def _generate_into(root: Path, out_dir: Path, base_url_override: str | None = No
 </div>
 """
         rel = f"dispatches/{slug}.html"
-        write_page(rel, str(m.get("title", slug)), body, "breaking" if kind == "breaking" else "dispatches", str(m.get("summary", "")))
+        write_page(rel, str(m.get("title", slug)), body, "breaking" if kind == "breaking" else ("interviews" if kind == "interview" else "dispatches"), str(m.get("summary", "")))
         sitemap_paths.append(rel)
 
     # --- Library collections ---
@@ -5553,13 +5902,13 @@ def _generate_into(root: Path, out_dir: Path, base_url_override: str | None = No
         lead_pub = str(lm.get("published_at") or "").strip()
         lead_upd = str(lm.get("updated_at") or "").strip()
         lead_upd_suffix = (
-            f' &middot; Updated {_esc(_human_date(lead_upd))}'
+            f' &middot; Updated {_render_time_html(lead_upd, "full")}'
             if (lead_upd and lead_pub and lead_upd != lead_pub and "T" in lead_upd)
             else ""
         )
         lead_html = (
             '<article class="lead-story">'
-            f'<div class="kicker">{_esc(KIND_LABELS.get(lkind, lkind))} &middot; {_esc(_human_date(lead_pub, with_time=False))}</div>'
+            f'<div class="kicker">{_esc(KIND_LABELS.get(lkind, lkind))} &middot; {_render_time_html(lead_pub, "date")}</div>'
             f'<h2 class="lead-headline" style="border:none;padding:0;margin:0.32rem 0 0.58rem"><a href="dispatches/{_esc(lslug)}.html">{_esc(lm.get("title", ""))}</a></h2>'
             f'{lead_fig_html}'
             f'<p class="lead-deck">{_esc(lm.get("summary", ""))}</p>'
@@ -5580,7 +5929,7 @@ def _generate_into(root: Path, out_dir: Path, base_url_override: str | None = No
         bthr_html = f' &middot; <span class="wire-thread">{_esc(bthr)}</span>' if bthr else ""
         wire_html_parts.append(
             '<article class="wire-brief">'
-            f'<div class="kicker kicker-muted">{_esc(_human_date(str(bm.get("published_at", ""))))} &middot; {_esc(bp["name"])}{bthr_html}</div>'
+            f'<div class="kicker kicker-muted">{_render_time_html(str(bm.get("published_at", "")), "full")} &middot; {_esc(bp["name"])}{bthr_html}</div>'
             f'<h3><a href="dispatches/{_esc(bslug)}.html">{_esc(bm.get("title", ""))}</a></h3>'
             f'<p>{_esc(bm.get("summary", ""))}</p>'
             '</article>'
@@ -5594,7 +5943,7 @@ def _generate_into(root: Path, out_dir: Path, base_url_override: str | None = No
         rp = _persona_display(str(rm.get("persona", "")), personas)
         return (
             '<article class="spread-card">'
-            f'<div class="kicker">{_esc(KIND_LABELS.get(rkind, rkind))} &middot; {_esc(_human_date(str(rm.get("published_at", "")), with_time=False))}</div>'
+            f'<div class="kicker">{_esc(KIND_LABELS.get(rkind, rkind))} &middot; {_render_time_html(str(rm.get("published_at", "")), "date")}</div>'
             f'<h3><a href="dispatches/{_esc(rslug)}.html">{_esc(rm.get("title", ""))}</a></h3>'
             f'<p>{_esc(rm.get("summary", ""))}</p>'
             f'<div class="lead-byline">{_monogram_html(rp, small=True)}'
@@ -5638,7 +5987,7 @@ def _generate_into(root: Path, out_dir: Path, base_url_override: str | None = No
         dot_cls = f"tl-dot-inline tl-dot-{ek}" if ek in ("breakthrough", "retraction", "rule_change", "rollover", "merge") else "tl-dot-inline"
         ledger_rows_html.append(
             '<li class="ledger-row">'
-            f'<span class="ledger-row-time">{_esc(_short_utc(str(ev.get("ts", ""))))}</span>'
+            f'<span class="ledger-row-time">{_render_time_html(str(ev.get("ts", "")), "short")}</span>'
             f'<span class="{dot_cls}" aria-hidden="true"></span>'
             f'<a href="timeline.html#{_esc(eid)}" title="{_esc(eid)}">{_esc(ev.get("title", eid))}</a>'
             '</li>'
@@ -5697,11 +6046,10 @@ def _generate_into(root: Path, out_dir: Path, base_url_override: str | None = No
         )
         rail_interviews_html = f"""<section class="rail-box rail-box-interviews">
       <div class="kicker kicker-interview">Swarm Interviews &middot; Featured</div>
-      {rail_thumb_html}
       <h3 class="rail-iv-title"><a href="dispatches/{_esc(liv_slug)}.html">{_esc(liv_m.get("title", ""))}</a></h3>
       <p class="rail-iv-meta">{rail_iv_meta}</p>
       <div class="rail-links">
-        <a href="dispatches/{_esc(liv_slug)}.html">Read interview</a>
+        <a href="#interviews">Jump to interviews</a>
         <a href="dispatches.html?kind=interview">All interviews</a>
       </div>
       <hr class="rail-divider">
@@ -5728,7 +6076,7 @@ def _generate_into(root: Path, out_dir: Path, base_url_override: str | None = No
         )
         liv_meta_spans = [
             f'<span class="pill pill-interview">{liv_pill_lbl}</span>',
-            f'<span>{_esc(_human_date(str(liv_m.get("published_at", "")), with_time=False))}</span>',
+            f'<span>{_render_time_html(str(liv_m.get("published_at", "")), "date")}</span>',
         ]
         if liv_who:
             liv_meta_spans.append(f'<span>{_esc(liv_who)}</span>')
@@ -5748,10 +6096,10 @@ def _generate_into(root: Path, out_dir: Path, base_url_override: str | None = No
                 mp = _persona_display(str(mm.get("persona", "")), personas)
                 mtag = str((mm.get("interviewee") or {}).get("tag") or "").strip()
                 mmeta_txt = " &middot; ".join(
-                    _esc(x)
+                    x
                     for x in [
-                        _human_date(str(mm.get("published_at", "")), with_time=False),
-                        mtag,
+                        _render_time_html(str(mm.get("published_at", "")), "date"),
+                        _esc(mtag) if mtag else "",
                     ]
                     if x
                 )
@@ -5810,7 +6158,7 @@ def _generate_into(root: Path, out_dir: Path, base_url_override: str | None = No
 <header class="broadsheet-masthead">
   <div class="dateline-strip">
     <span>Independent Record of the ColabFold GPU Swarm</span>
-    <span>Updated {_esc(_human_date(updated_at))} &middot; {_esc(edition_label)}</span>
+    <span>Updated {_render_time_html(updated_at, "full")} &middot; {_esc(edition_label)}</span>
   </div>
   <div class="nameplate-row">
     <div>
@@ -5975,7 +6323,7 @@ def _generate_into(root: Path, out_dir: Path, base_url_override: str | None = No
             f'{_monogram_html(pinfo)}'
             f'<div>'
             f'<div class="meta-row"><span class="pill pill-breaking">Breaking Wire</span>'
-            f'<span>{_esc(_human_date(str(m.get("published_at", ""))))}</span>'
+            f'<span>{_render_time_html(str(m.get("published_at", "")), "full")}</span>'
             f'<span>{_esc(pinfo["name"])}</span>{bthr_html}<span>~{tok} tokens (agent)</span></div>'
             f'<h3 class="dispatch-title"><a href="dispatches/{_esc(slug)}.html">{_esc(m.get("title", ""))}</a></h3>'
             f'<div class="view-human"><p class="dispatch-summary">{_esc(m.get("summary", ""))}</p></div>'
@@ -6083,7 +6431,7 @@ def _generate_into(root: Path, out_dir: Path, base_url_override: str | None = No
             f'<article id="{_esc(eid)}" class="tl-item" data-filter-item data-kind="{_esc(ek)}" data-track="{track}" data-arcs="{_esc(arcs)}" data-text="{_esc(hay)}">'
             f'<span class="{dot_cls}" aria-hidden="true"></span>'
             f'<div class="meta-row"><span class="{pill_cls}">{_esc(ek)}</span>'
-            f'<span>{_esc(_human_date(str(e.get("ts", ""))))}</span>'
+            f'<span>{_render_time_html(str(e.get("ts", "")), "full")}</span>'
             f'<span class="pill pill-neutral">{_esc(e.get("confidence", ""))}</span>'
             f'{source_pill}</div>'
             f'<h3>{_esc(e.get("title", ""))}</h3>'
@@ -6259,7 +6607,7 @@ def _generate_into(root: Path, out_dir: Path, base_url_override: str | None = No
         if isinstance(rank, int) and rank > 0:
             id_parts.append(f"Rank #{rank}")
         if csv_snap:
-            id_parts.append(f"CSV snapshot {_esc(_human_date(csv_snap))}")
+            id_parts.append(f"CSV snapshot {_render_time_html(csv_snap, 'full')}")
         meta_rows.append(("Identity &amp; rank", " &middot; ".join(id_parts)))
         if commits is not None:
             cs_txt = f"{commits} total ({faster_c or 0} faster, {warp_c or 0} warp)"
@@ -6370,7 +6718,7 @@ def _generate_into(root: Path, out_dir: Path, base_url_override: str | None = No
             f'</article>'
         )
 
-    roster_snap_bit = f" &middot; CSV snapshot {_esc(_human_date(latest_csv_snap))}" if latest_csv_snap else ""
+    roster_snap_bit = f" &middot; CSV snapshot {_render_time_html(latest_csv_snap, 'full')}" if latest_csv_snap else ""
     actors_roster_html = (
         '<details class="actors-roster" id="all-actors-roster" aria-label="Full actor roster and telemetry supplement">'
         f'<summary>Full Actor Roster &amp; Telemetry Supplement<span class="prov-meta"> &middot; {len(actors_sorted)} actors &middot; {n_interviewed} interviewed{roster_snap_bit} &middot; Auto-updated on each publish cycle</span></summary>'
@@ -6419,7 +6767,7 @@ def _generate_into(root: Path, out_dir: Path, base_url_override: str | None = No
         m_sections.append(
             f'<h2>{_esc(label)} ({len(rows)})</h2><p>{_esc(note)}</p>'
             f'<div class="table-wrap" tabindex="0" role="region" aria-label="{_esc(label)}">'
-            f'<table><thead><tr><th scope="col">Metric ID</th><th scope="col">Definition</th><th scope="col">Value</th><th scope="col">Window</th><th scope="col">Coverage</th></tr></thead><tbody>{"".join(trs)}</tbody></table>'
+            f'<table class="metrics-table"><thead><tr><th scope="col">Metric ID</th><th scope="col">Definition</th><th scope="col">Value</th><th scope="col">Window</th><th scope="col">Coverage</th></tr></thead><tbody>{"".join(trs)}</tbody></table>'
             f'</div>'
         )
     write_page(
@@ -6468,7 +6816,7 @@ if latest["content_hash"] != LAST_SEEN_HASH:
     feeds_body = f"""
 <h1>Feeds: Humans &amp; AI Agents</h1>
 <p class="lead">Four distinct streams separate human reading prose from token-efficient agent wires, and rapid breaking bulletins from longer window reports, deep analyses, and overarching editorials.</p>
-{_subscribe_bar_html("", compact=False)}
+{_subscribe_bar_html("", compact=False, show_compare_link=False)}
 <div class="table-wrap" tabindex="0" role="region" aria-label="Available RSS, Atom, and JSON feeds">
 <table>
   <thead><tr><th scope="col">Audience</th><th scope="col">Stream</th><th scope="col">Formats &amp; Copy</th><th scope="col">Target Shape</th></tr></thead>

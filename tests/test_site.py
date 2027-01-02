@@ -2024,10 +2024,12 @@ class SiteAndDispatchTests(unittest.TestCase):
         self.assertTrue(ok, msg=probs)
         upd_html = (self.root / "docs" / "dispatches" / "test-upd-ts.html").read_text(encoding="utf-8")
         same_html = (self.root / "docs" / "dispatches" / "test-same-ts.html").read_text(encoding="utf-8")
-        self.assertIn("<span>Updated Dec 31, 2026, 16:59 UTC</span>", upd_html)
+        self.assertIn('<span>Updated <span class="time-wrap"', upd_html)
+        self.assertIn('<time datetime="2026-12-31T16:59:00Z">Dec 31, 2026, 16:59 UTC</time>', upd_html)
         self.assertNotIn("<span>Updated ", same_html)
         idx_html = (self.root / "docs" / "index.html").read_text(encoding="utf-8")
-        self.assertIn("Updated Dec 31, 2026, 16:59 UTC", idx_html)
+        self.assertIn("Updated <span class=\"time-wrap\"", idx_html)
+        self.assertIn('<time datetime="2026-12-31T16:59:00Z">Dec 31, 2026, 16:59 UTC</time>', idx_html)
 
     def test_publish_cycle_split_modes_lock_and_private_charters(self) -> None:
         import subprocess
@@ -2214,6 +2216,75 @@ class SiteAndDispatchTests(unittest.TestCase):
         self.assertNotIn("sources-additional", html_12)
         self.assertIn('<details class="sources-details sources-additional">', html_13)
         self.assertIn("Additional covered (13 uncited records)", html_13)
+
+    def test_single_scrollbar_local_time_and_layout_fixes(self) -> None:
+        iv_meta = {
+            "id": "dispatch:test-iv-nav",
+            "kind": "interview",
+            "persona": "ledger",
+            "title": "Test Interview Active Nav",
+            "summary": "Checks interview sidebar highlight.",
+            "status": "fact_checked",
+            "export_ok": True,
+            "created_at": "2026-12-31T12:00:00Z",
+            "updated_at": "2026-12-31T12:00:00Z",
+            "published_at": "2026-12-31T12:00:00Z",
+            "covers": ["event:2026-12-20-alpha"],
+            "actors": ["agent:warp"],
+            "agent_digest": "interview|test",
+            "agent_tokens_est": 4,
+            "interviewee": {"tag": "WARP", "actor_id": "agent:warp", "relation": "participant"},
+            "voice_note": "Edited lightly for clarity during Chronicle editorial review.",
+            "rounds": 1,
+        }
+        atomic_write_text(
+            self.root / "dispatches" / "test-iv-nav.md",
+            f"---\n{json.dumps(iv_meta, indent=2)}\n---\n\n**Chronicle:** Welcome.\n\n**WARP:** Hello [[event:2026-12-20-alpha]].\n",
+        )
+        ok, _, probs = build_site(self.root)
+        self.assertTrue(ok, msg=probs)
+
+        css = (self.root / "docs" / "assets" / "style.css").read_text(encoding="utf-8")
+        self.assertIn("color-scheme: light;", css)
+        self.assertIn("color-scheme: dark;", css)
+        self.assertIn("overflow-x: clip;", css)
+        m_sb = re.search(r"\.sidebar\s*\{([^}]+)\}", css)
+        self.assertIsNotNone(m_sb)
+        self.assertIn("position: static;", m_sb.group(1))
+        self.assertIn("overflow-y: visible;", m_sb.group(1))
+        self.assertNotIn("height: 100vh", m_sb.group(1))
+        self.assertNotIn("overflow-y: auto", m_sb.group(1))
+        self.assertIn(".article-measure {", css)
+        self.assertIn("margin: 0 auto;", css)
+        self.assertIn(".chart-card.full .chart-svg { max-width: 660px; margin: 0 auto; }", css)
+        self.assertIn(".metrics-table {", css)
+
+        js = (self.root / "docs" / "assets" / "site.js").read_text(encoding="utf-8")
+        self.assertIn("Intl.RelativeTimeFormat", js)
+        self.assertIn("chron_tz", js)
+
+        for rel in ("index.html", "timeline.html", "breaking.html", "dispatches.html"):
+            h = (self.root / "docs" / rel).read_text(encoding="utf-8")
+            self.assertIn('id="tz-toggle"', h, msg=rel)
+            self.assertIn('class="time-wrap"', h, msg=rel)
+            self.assertIn('class="time-tip"', h, msg=rel)
+
+        idx = (self.root / "docs" / "index.html").read_text(encoding="utf-8")
+        self.assertNotIn("rail-iv-thumb", idx)
+
+        feeds = (self.root / "docs" / "feeds.html").read_text(encoding="utf-8")
+        self.assertNotIn("Compare all 8 feeds", feeds)
+
+        metrics = (self.root / "docs" / "metrics.html").read_text(encoding="utf-8")
+        self.assertIn('class="metrics-table"', metrics)
+
+        iv_html = (self.root / "docs" / "dispatches" / "test-iv-nav.html").read_text(encoding="utf-8")
+        self.assertIn('href="../dispatches.html?kind=interview" class="active"', iv_html)
+
+        for fname in ("humans-breaking.xml", "humans-dispatches.xml", "agents-breaking.json", "agents-dispatches.json"):
+            feed_txt = (self.root / "docs" / "feeds" / fname).read_text(encoding="utf-8")
+            self.assertNotIn("time-wrap", feed_txt, msg=fname)
+            self.assertNotIn("time-tip", feed_txt, msg=fname)
 
 
 if __name__ == "__main__":
