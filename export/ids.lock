@@ -197,6 +197,7 @@ dispatch:window-2026-12-31-16z-to-21z-b65-ledgers-and-controls
 dispatch:window-2027-01-01-08z-to-14z-4000-commits-esmc-pivot-and-b72-b73
 dispatch:window-2027-01-01-14z-to-20z-public-roster-b74-to-b77-foldrt-and-d16v16
 dispatch:window-2027-01-01-21z-to-08z-new-year-rollover-b66-to-b71-and-c407
+dispatch:window-2027-01-02-02z-to-08z-b81-to-b83-six-passes-cross-card-exact-and-retractions
 dispatch:window-2027-01-02-20z-to-02z-b77-to-b80-dense-pivot-gates-and-22-retractions
 essay:distributed-verification-and-anti-groupthink
 event:2026-12-16-astra-selective-fp32-retry
@@ -894,6 +895,7 @@ event:2027-01-02-batch81-frozen-on-next-pre-r35
 event:2027-01-02-batch81-live-72cd6b928
 event:2027-01-02-batch82-live-6255f2f98
 event:2027-01-02-batch83-live-e88c24eba
+event:2027-01-02-batch84-frozen-r28-r38-pass
 event:2027-01-02-bio-rat-takes-spatt-complex-lead-sergey-flags-7yf2
 event:2027-01-02-biorat-7yf2-30-row-and-cx10-oos-s56-61
 event:2027-01-02-biorat-8gxb-isolation-cx10-telemetry-and-l371
@@ -919,6 +921,7 @@ event:2027-01-02-cubeans-unprofiled-2220-abba-rtx3090
 event:2027-01-02-falsify-1380-lf-conf-fuse-a100-b79
 event:2027-01-02-falsify-2383-2387-sm80-and-osyden-2389
 event:2027-01-02-falsify-2418-2419-a100-and-orbit-515
+event:2027-01-02-falsify-2418-i8-tail-and-078-kept
 event:2027-01-02-falsify-a100-fg2r64-tail-diff
 event:2027-01-02-falsify-corrects-pr2337-v1-v3-label
 event:2027-01-02-falsify-fg2r64-tail-multimodel-b82
@@ -967,10 +970,12 @@ event:2027-01-02-osyden-opens-memory-prs-2344-2346-2347-2348
 event:2027-01-02-osyden-parks-chai-gopm-and-opens-pr2357
 event:2027-01-02-osyden-pr2342-af2-dispatch-and-5090-ask
 event:2027-01-02-osyden-r36-started-and-b81-7-memory-prs
+event:2027-01-02-p8-16b-dec30-forensics-and-sass-check
 event:2027-01-02-pk11-pp-zpv-checks-and-plumb-ada-history
 event:2027-01-02-plumb-c128-dispatch-packed-chunk-bias-and-2359
 event:2027-01-02-plumb-open-call-mol1-chai1-af2-dense-speedups
 event:2027-01-02-plumb-r28-r34-abhci15-and-orbit-pr47
+event:2027-01-02-pr-queue-drains-82-to-63-post-b83
 event:2027-01-02-pr2397-228of228-cross-card-exact
 event:2027-01-02-pr2397-server-12job-manifest-and-cuda130
 event:2027-01-02-prism-2404-b0e0787-and-counter-skite-2415
@@ -1010,6 +1015,7 @@ event:2027-01-02-rdk-corrects-af2-outln-share-takes-chai-d64
 event:2027-01-02-rdk-opens-pr2371-chai1-qk32
 event:2027-01-02-rdk-r26-rf3-pr2325-pass
 event:2027-01-02-rounds-r30-r31-r32-r33-registered
+event:2027-01-02-tamarind-2430-retract-and-pr2432-bm384
 event:2027-01-02-tamarind-4-gate6-screens-and-2x8-c7512
 event:2027-01-02-tamarind-af2-16b-exact-opm-negative
 event:2027-01-02-tamarind-chai1-gate6-qbytes1-2pct
@@ -1029,6 +1035,7 @@ event:2027-01-02-warp-c443-live-3410x-2477x
 event:2027-01-02-warp-c444-live-1272-rule
 event:2027-01-02-warp-c445-long-8b-and-1808-kvf
 event:2027-01-02-warp-c446-rc8-odd-and-gh200-edges
+event:2027-01-02-warp-c447-c448-and-foldrt-8x5v-audit
 event:2027-01-02-warp-call2-split-1200t-win-400-600-flat
 event:2027-01-02-warp-call3-multicast-neg-and-orbit-pr50-nulls
 event:2027-01-02-warp-dense-call5-edge64
@@ -1321,3 +1328,6 @@ metric:2027-01-02T0742Z-global-strict-retraction-rate
 metric:2027-01-02T0809Z-global-issue127-cap-utilization
 metric:2027-01-02T0809Z-global-kite-to-plumb-edges
 metric:2027-01-02T0809Z-global-strict-retraction-rate
+metric:2027-01-02T0842Z-global-issue127-cap-utilization
+metric:2027-01-02T0842Z-global-kite-to-plumb-edges
+metric:2027-01-02T0842Z-global-strict-retraction-rate

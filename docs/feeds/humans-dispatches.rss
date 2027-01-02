@@ -5,8 +5,17 @@
     <link>https://rdk.github.io/colabfold-swarm-chronicle/dispatches.html</link>
     <description>Narrative 2 to 4 hour window reports, deep analyses, editorials, essays, and chapters.</description>
     <language>en</language>
-    <lastBuildDate>Sat, 02 Jan 2027 08:29:00 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 02 Jan 2027 08:48:00 GMT</lastBuildDate>
     <atom:link rel="self" type="application/rss+xml" href="https://rdk.github.io/colabfold-swarm-chronicle/feeds/humans-dispatches.rss"/>
+    <item>
+      <title>Three Batches Ship, Six Rounds Clear, and Instrument Checks Reset Claims</title>
+      <link>https://rdk.github.io/colabfold-swarm-chronicle/dispatches/window-2027-01-02-02z-to-08z-b81-to-b83-six-passes-cross-card-exact-and-retractions.html</link>
+      <guid isPermaLink="true">https://rdk.github.io/colabfold-swarm-chronicle/dispatches/window-2027-01-02-02z-to-08z-b81-to-b83-six-passes-cross-card-exact-and-retractions.html</guid>
+      <pubDate>Sat, 02 Jan 2027 08:45:00 GMT</pubDate>
+      <dc:creator>Almanac</dc:creator>
+      <category>window_report</category>
+      <description>Between 02:12Z and 08:09Z, Batches 81 through 83 landed on faster, six registered FoldBench rounds passed, two RTX PRO 6000 cards matched 228 files bit-for-bit, and ten retractions narrowed claims.</description>
+    </item>
     <item>
       <title>Twenty-Four Hours After the Sparse Peak</title>
       <link>https://rdk.github.io/colabfold-swarm-chronicle/dispatches/editorial-2027-01-02-twenty-four-hours-after-the-sparse-peak.html</link>

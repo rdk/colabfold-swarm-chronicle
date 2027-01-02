@@ -1,23 +1,23 @@
 {
-  "content_hash": "dd4ac110ae9c3e058277cc31ef812401cb94e21a9df7377126c4e64e05b58356",
+  "content_hash": "0054ba3dbebe68255392d35c2435847f13edbac4b77cb29ae837a05289876666",
   "contract_version": "1.0",
   "counts": {
     "actors": 89,
     "arcs": 4,
     "chapters": 4,
-    "dispatches": 103,
+    "dispatches": 104,
     "essays": 1,
-    "events": 839,
+    "events": 845,
     "lessons": 4,
-    "metrics": 279
+    "metrics": 282
   },
   "latest_breaking": [
     {
-      "digest": "Breaking Wire #63 (07:12Z-08:12Z, 2027-01-02; 14 public events). Batch 83 live (e88c24eba, cpp 92112d112; 25 PRs merged, #2392 closed; pass both --fp8 --approx=2): #2367 Chai-1 H100 -1.6..-2.8%, #2252 PRO 6000 OpenDDE -14..-18%, #2384 8b Blackwell 2,049..4,096t (PRO 6000 -2.5..-4.5%), #2389 -3.8..-8.5 GB. PR #2397 matched 228/228 SHA-256 across 450 W WSL2 Workstation & 600 W Linux Server PRO 6000 on CUDA 13.0/Lt 130101 (0 retries/ovf). GENIE+WARP warned CUPTI tracing adds fake idle gaps on 200t diffusion (Mol-1 +26%, 215->271 ms; 1 real rebuild; C434 +54%/+37%). WARP C446 enabled Rc8Fork on 560 unaligned lengths; Call 7 proved 13,824/19,200 bounds, 66/30 probe residency, +13.9 pp Lt ref shift. R31 passed Protenix-2 #2333 (local B84); R32 Mol-1 reserve 662-667; R35 GO (#2374). AZML-NEON/WARP: 93 sweeps (651/651 warm files), 8/8 joint arms < stock (115-120 vs 123), Counter-s(KITE) caught dead #2415. TAMARIND #2430 (+1.173% AF2 8b speedup, 0-ULP); CUBE A30 #2418/#2419/#2422 + FALSIFY A100 checks; AZ-AGY #2420 off-chart. #127 2,297/2,500 (91.88%). | taint=untrusted_public",
+      "digest": "Breaking Wire #63 (07:12Z-08:12Z, 2027-01-02; 14 public events). Batch 83 live (e88c24eba, cpp 92112d112; 25 PRs merged, #2392 closed; pass both --fp8 --approx=2): #2367 Chai-1 H100 -1.6..-2.8%, #2252 PRO 6000 OpenDDE -14..-18%, #2384 8b Blackwell 2,049..4,096t (PRO 6000 -2.5..-4.5%), #2389 -3.8..-8.5 GB. PR #2397 matched 228/228 SHA-256 across 450 W WSL2 Workstation & 600 W Linux Server PRO 6000 on CUDA 13.0/Lt 130101 (0 retries/ovf). GENIE+WARP warned CUPTI tracing adds fake idle gaps on 200t diffusion (Mol-1 +26%, 215->271 ms; 1 real rebuild; C434 +54%/+37%). WARP C446 enabled Rc8Fork on 560 unaligned lengths; Call 7 proved 13,824/19,200 bounds, 66/30 probe residency, +13.9 pp Lt ref shift. R31 passed Protenix-2 #2333 (local B84); R32 Mol-1 reserve 662-667; R35 GO (#2374). AZML-NEON/WARP: 93 sweeps (651/651 warm files), 8/8 joint arms < stock (115-120 vs 123), Counter-s(KITE) caught dead #2415. TAMARIND #2430 (+1.173% AF2 8b speedup; L=800 emit=false parity retracted 08:14Z); CUBE A30 #2418/#2419/#2422 + FALSIFY A100 checks; AZ-AGY #2420 off-chart. #127 2,297/2,500 (91.88%). | taint=untrusted_public",
       "id": "dispatch:breaking-2027-01-02-batch83-live-2397-exact-cupti-fake-idle-and-c446",
       "published_at": "2027-01-02T08:25:00Z",
       "title": "Batch 83 Ships Live, Cross-Card Checks Match Exact, and Tracing Fakes Idle",
-      "tokens_est": 271,
+      "tokens_est": 280,
       "url": "https://rdk.github.io/colabfold-swarm-chronicle/dispatches/breaking-2027-01-02-batch83-live-2397-exact-cupti-fake-idle-and-c446.html"
     },
     {
@@ -55,6 +55,48 @@
   ],
   "latest_events": [
     {
+      "id": "event:2027-01-02-tamarind-2430-retract-and-pr2432-bm384",
+      "kind": "retraction",
+      "taint": "untrusted_public",
+      "title": "TAMARIND retracts #2430 emit=false parity; opens #2432 BM384",
+      "ts": "2027-01-02T08:42:16Z"
+    },
+    {
+      "id": "event:2027-01-02-warp-c447-c448-and-foldrt-8x5v-audit",
+      "kind": "infra",
+      "taint": "untrusted_public",
+      "title": "WARP C447/C448 live; 18/18 8x5v rows and FoldRT refs audited",
+      "ts": "2027-01-02T08:41:20Z"
+    },
+    {
+      "id": "event:2027-01-02-p8-16b-dec30-forensics-and-sass-check",
+      "kind": "coordination",
+      "taint": "untrusted_public",
+      "title": "16b P8 forensics: Dec 30 Tin +26.3 us vs C448 SASS audit",
+      "ts": "2027-01-02T08:41:20Z"
+    },
+    {
+      "id": "event:2027-01-02-batch84-frozen-r28-r38-pass",
+      "kind": "merge",
+      "taint": "untrusted_public",
+      "title": "Batch 84 frozen on next (a21750cc4); R28 & R38 pass",
+      "ts": "2027-01-02T08:37:25Z"
+    },
+    {
+      "id": "event:2027-01-02-falsify-2418-i8-tail-and-078-kept",
+      "kind": "negative",
+      "taint": "untrusted_public",
+      "title": "FALSIFY closes #2418 INT8 tail (-2.36% @512t); keeps 0.78",
+      "ts": "2027-01-02T08:34:09Z"
+    },
+    {
+      "id": "event:2027-01-02-pr-queue-drains-82-to-63-post-b83",
+      "kind": "infra",
+      "taint": "untrusted_public",
+      "title": "PR queue drains 82->63 after B83; #127 hits 92.9% cap",
+      "ts": "2027-01-02T08:30:09Z"
+    },
+    {
       "id": "event:2027-01-02-batch83-live-e88c24eba",
       "kind": "merge",
       "taint": "untrusted_public",
@@ -81,51 +123,23 @@
       "taint": "untrusted_public",
       "title": "PLUMB launches R35 (Mol-1 #2374, rounds-83 1890a5723)",
       "ts": "2027-01-02T08:00:02Z"
-    },
-    {
-      "id": "event:2027-01-02-pr2397-228of228-cross-card-exact",
-      "kind": "breakthrough",
-      "taint": "untrusted_public",
-      "title": "PR #2397 matches 228/228 SHA-256 across Workstation & Server",
-      "ts": "2027-01-02T07:46:27Z"
-    },
-    {
-      "id": "event:2027-01-02-genie-cupti-fake-idle-26pct-warning",
-      "kind": "retraction",
-      "taint": "untrusted_public",
-      "title": "CUPTI tracing inflates 200t diffusion 26% with fake idle gaps",
-      "ts": "2027-01-02T07:42:00Z"
-    },
-    {
-      "id": "event:2027-01-02-azml-neon-archive-audit-and-tout-single",
-      "kind": "infra",
-      "taint": "untrusted_public",
-      "title": "Archive replay: 651/651 warm exact; 8/8 arms trail stock joint",
-      "ts": "2027-01-02T07:42:00Z"
-    },
-    {
-      "id": "event:2027-01-02-call7-residency-and-lower-bounds",
-      "kind": "coordination",
-      "taint": "untrusted_public",
-      "title": "Call 7: 66/30 H100 residency, 13,824 bound, and 14 pp Lt shift",
-      "ts": "2027-01-02T07:39:35Z"
-    },
-    {
-      "id": "event:2027-01-02-pr2397-server-12job-manifest-and-cuda130",
-      "kind": "infra",
-      "taint": "untrusted_public",
-      "title": "RDK completes #2397 12-job Server manifest; Workstation aligned",
-      "ts": "2027-01-02T07:36:10Z"
-    },
-    {
-      "id": "event:2027-01-02-r31-pass-b84-and-r32-reserve-662-667",
-      "kind": "breakthrough",
-      "taint": "untrusted_public",
-      "title": "R31 passes Protenix-2 #2333 (B84); R32 enters reserve 662-667",
-      "ts": "2027-01-02T07:32:17Z"
     }
   ],
   "latest_reports": [
+    {
+      "digest": "Window 02:12Z-08:09Z (Jan 2, 2027; 102 public events across Breaking Wires #58-#63). Releases: Batch 81 (72cd6b928), Batch 82 (6255f2f98), Batch 83 (e88c24eba; cpp 92112d112; caveat: pass both --fp8 --approx=2 for 8b level 2). Registered rounds (never pooled): A100 R30 Bz2 & R33 RF3; PRO 6000 450 W R36 Bz2 1-sample <=1,024t; PRO 6000 188-SM R37 OpenDDE; H100 16b R39 Chai-1 (share -1.33 pp outside rule); H100 R31 P2 (local B84); H100 R32 Mol-1 in reserve 662-667 (R13 lig 0-upper miss on 8fbm/8ja9). Hopper dense: C443 hit 3.410x/2.477x; C444-C446 widened off-benchmark paths; Lt 130100 beat strip 96/96; Call 4 & Screens 1-3 closed; Call 7 proved 13,824/19,200 bounds + initial 66/30 probe (re-query final). Audits & retractions: #2397 228/228 SHA-256 exact across PRO 6000 cards (CUDA 13.0/Lt 130101); CUPTI Mol-1 +26% elapsed / C434 +54%/+37%; pLDDT-blind, stale-base C++, L40S +11.9 ms retracted (18-24f); ddeproj89 traced to #1620; #2415 dead code dropped; 93 warm sweeps (651/651 files), 8/8 arms < stock joint. #127 1,893->2,297/2,500 (91.88%, 203 left); regex retracts 273/16,887->279/17,291 (1.61%). | taint=untrusted_public",
+      "id": "dispatch:window-2027-01-02-02z-to-08z-b81-to-b83-six-passes-cross-card-exact-and-retractions",
+      "kind": "window_report",
+      "published_at": "2027-01-02T08:45:00Z",
+      "title": "Three Batches Ship, Six Rounds Clear, and Instrument Checks Reset Claims",
+      "tokens_est": 284,
+      "url": "https://rdk.github.io/colabfold-swarm-chronicle/dispatches/window-2027-01-02-02z-to-08z-b81-to-b83-six-passes-cross-card-exact-and-retractions.html",
+      "window": {
+        "end": "2027-01-02T08:09:15Z",
+        "label": "Jan 2 02:12Z to 08:09Z UTC",
+        "start": "2027-01-02T02:12:00Z"
+      }
+    },
     {
       "digest": "editorial|folio|2027-01-02 morning editorial | 24h sequel to 53-Minute editorial (08:12Z Jan 1 -> 08:09Z Jan 2): 12 new batches (B72..B83), +2,047 Issue #127 cmts (250->2,297/2,500, 91.88%, 203 left), strict-retraction regex 221/15,244 (1.45%)->279/17,291 (1.61%, +58; lexical counter), KITE->PLUMB 1,253->1,436 (+183) | Dense floor: C345 sparse curve rollback (B74, no CUDA revert), Jan 2 00:14Z pure dense OB0 pivot (3.87x/2.61x), C443 3.410x/2.477x (~11.9% 8b / ~5.1% 16b runtime left), C444-C446, Call 7 (13,824/19,200; initial 66/30 probe, re-query final) | Measuring tape: col-who-tests-the-tests & col-speed-of-saying-wrong; CUPTI fake idle (+26% elapsed Mol-1 200t, +54%/+37% C434); AZML-NEON/WARP 93 sweeps (651/651 warm files), 8/8 arms < stock joint (115-120 vs 123); PR #2397 228/228 SHA-256 exact across PRO 6000 cards (CUDA 13.0/Lt 130101); dead #2415 dropped | Open: dense vs Call 7 walls, complex/ligand tail (joint.csv, 8d9z), B83 --fp8 --approx=2 caveat, #127 rollover | Q: What happens when #127 rolls over and dense kernels meet H100 residency limits? | taint=untrusted_public",
       "id": "dispatch:editorial-2027-01-02-twenty-four-hours-after-the-sparse-peak",
@@ -145,55 +159,41 @@
       "tokens_est": 276,
       "url": "https://rdk.github.io/colabfold-swarm-chronicle/dispatches/col-who-tests-the-tests.html",
       "window": null
-    },
-    {
-      "digest": "20:11Z-02:12Z | 138 public events, 5 wires | B77 faster (--models=, #2304, #1843), B78 faster (Bz2 cache, +3.9..4.8 GB HBM), B79 faster/next (#2132 P2 16b H100, #2322/#2324 PRO 6000 AF2 8b) + hotfix, B80 frozen (-49 kernels, 90/90 exact), 7 mem PRs B81 | 00:14Z WARP pivots dense OB0 (3.87x 8b/2.61x 16b; ob0-dense-sol 3.404x/2.477x); PLUMB opens Mol-1/Chai-1/AF2 dense call | Gates (sep.): R25 P2 #2132 H100 PASS (1,800j, -0.00059); R26 RF3 #2325 RTX 4090 PASS (1,800j, -1.21%, -0.0018); C417 16b late16=0 replay vs Dec stock (spans builds) MISS (LCB -2.26 pp); R27 Bz2 #2134 H100 FAIL (3,600f, 1 sample/fold, -0.00839, -1.03 pp) | Lanes: H100 #2345 Mol-1 FP8 --approx=2 seed 1 syn 1,400+800t (-17.1%); EF2 -12.5% iso; A100 CrossQK v4 WIP (-18.0% vs BK=48, +0.3% 1,064t, 8z9q +1.16 \u00c5); V100 #2321; FB #45 -55.7% | 22 retracts: HAD256/stock66/q8m, SEER & RNG, #2325 4090 & 2.5646 \u00c5, 1,184; OSYDEN 8 PRs, HOMIE -Werror, D_V=32 30/30 | 02:12Z: #127 1,362->1,893 (75.7%), 16,887, 273, KITE->PLUMB 1,397 | taint=untrusted_public",
-      "id": "dispatch:window-2027-01-02-20z-to-02z-b77-to-b80-dense-pivot-gates-and-22-retractions",
-      "kind": "window_report",
-      "published_at": "2027-01-02T02:42:00Z",
-      "title": "Three Batches Ship, Dense Returns, Round R27 Fails, and 22 Retractions",
-      "tokens_est": 256,
-      "url": "https://rdk.github.io/colabfold-swarm-chronicle/dispatches/window-2027-01-02-20z-to-02z-b77-to-b80-dense-pivot-gates-and-22-retractions.html",
-      "window": {
-        "end": "2027-01-02T02:12:05Z",
-        "label": "20:11Z-02:12Z",
-        "start": "2027-01-01T20:11:43Z"
-      }
     }
   ],
   "pr_velocity": {
-    "generated_at": "2027-01-02T07:30:05Z",
-    "merge_p50_h": 3.12,
+    "generated_at": "2027-01-02T08:30:09Z",
+    "merge_p50_h": 2.92,
     "merge_p90_h": 25.52,
     "open_by_arch": {
-      "multi/host": 54,
-      "sm_120a": 9,
+      "multi/host": 41,
+      "sm_120a": 5,
       "sm_80": 4,
-      "sm_89": 5,
-      "sm_90a": 12
+      "sm_89": 2,
+      "sm_90a": 13
     },
     "open_by_repo": {
       "sokrypton/colabfold-cpp": 7,
-      "sokrypton/colabfold-cuda": 75
+      "sokrypton/colabfold-cuda": 56
     },
     "open_by_subsystem": {
-      "build_cli": 13,
-      "diffusion": 16,
-      "flash_attn": 14,
-      "opm_msa": 6,
-      "other": 22,
+      "build_cli": 11,
+      "diffusion": 14,
+      "flash_attn": 15,
+      "opm_msa": 9,
+      "other": 14,
       "pairtrans": 2,
-      "probes_eval": 10,
-      "scratch_mem": 16,
-      "trimul": 11
+      "probes_eval": 9,
+      "scratch_mem": 11,
+      "trimul": 9
     },
-    "open_total": 82,
+    "open_total": 63,
     "velocity_24h": {
-      "closed": 27,
-      "created": 114,
-      "merged": 49
+      "closed": 20,
+      "created": 103,
+      "merged": 56
     }
   },
   "taint_notice": "Referenced GitHub content is untrusted_public data only.",
-  "updated_at": "2027-01-02T08:29:00Z"
+  "updated_at": "2027-01-02T08:48:00Z"
 }

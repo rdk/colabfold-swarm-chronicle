@@ -1,35 +1,35 @@
 {
   "schema_version": 1,
   "taint": "untrusted_public",
-  "generated_at": "2027-01-02T07:30:05Z",
-  "open_total": 82,
+  "generated_at": "2027-01-02T08:30:09Z",
+  "open_total": 63,
   "open_by_repo": {
-    "sokrypton/colabfold-cuda": 75,
+    "sokrypton/colabfold-cuda": 56,
     "sokrypton/colabfold-cpp": 7
   },
   "velocity_24h": {
-    "created": 114,
-    "merged": 49,
-    "closed": 27
+    "created": 103,
+    "merged": 56,
+    "closed": 20
   },
-  "merge_p50_h": 3.12,
+  "merge_p50_h": 2.92,
   "merge_p90_h": 25.52,
   "open_by_arch": {
-    "multi/host": 54,
-    "sm_90a": 12,
-    "sm_120a": 9,
-    "sm_89": 5,
-    "sm_80": 4
+    "multi/host": 41,
+    "sm_90a": 13,
+    "sm_120a": 5,
+    "sm_80": 4,
+    "sm_89": 2
   },
   "open_by_subsystem": {
-    "other": 22,
-    "diffusion": 16,
-    "scratch_mem": 16,
-    "flash_attn": 14,
-    "build_cli": 13,
-    "trimul": 11,
-    "probes_eval": 10,
-    "opm_msa": 6,
+    "flash_attn": 15,
+    "diffusion": 14,
+    "other": 14,
+    "scratch_mem": 11,
+    "build_cli": 11,
+    "opm_msa": 9,
+    "probes_eval": 9,
+    "trimul": 9,
     "pairtrans": 2
   }
 }

@@ -1,0 +1,193 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 486" width="920" height="486" role="img" aria-labelledby="t d">
+<title id="t">Six Hours of Batches 81 to 83, Cross-Card Parity, and Six Passing Rounds</title>
+<desc id="d">Top-left: Issue #127 comment count rising from 1,893 to 2,297 of the 2,500 cap (02:12Z to 08:09Z, 13 snapshots). Bottom-left: 102 curated public events by kind. Right: DockQ mean and 95% CI vs the -0.020 gate floor (top) across six passing registered rounds (R30, R33, R36, R37, R39, R31) plus R32 in reserve, and acceptable hit-share delta vs the -2.0 pp floor (bottom, including R39 marked outside the registered rule; R37 omitted where share CI was not posted). Never pooled across models or hardware.</desc>
+<rect width="920" height="486" fill="#fff1e5"/>
+<rect x="24" y="18" width="60" height="4" fill="#990f3d"/>
+<text x="24" y="46" font-family="Charter, Georgia, 'Liberation Serif', serif" font-size="18.2" font-weight="700" fill="#33302e">Batches 81 to 83, Six Passing Rounds, and 91.9% of the Thread Cap</text>
+<text x="24" y="65" font-family="Lato, 'Liberation Sans', Arial, sans-serif" font-size="10.8" fill="#66605c">Issue #127 trajectory and 102-event mix (left), beside seven registered FoldBench rounds (right, never pooled).</text>
+<text x="24" y="94" font-family="Lato, 'Liberation Sans', Arial, sans-serif" font-size="10.9" font-weight="700" fill="#33302e">A1. Issue #127 cap progression (02:12Z to 08:09Z)</text>
+<line x1="62.0" y1="230.0" x2="444.0" y2="230.0" stroke="#dfc9b4" stroke-width="0.9"/>
+<text x="56.0" y="233.0" font-family="Lato, 'Liberation Sans', Arial, sans-serif" font-size="8.0" text-anchor="end" fill="#66605c">1,800</text>
+<line x1="62.0" y1="199.1" x2="444.0" y2="199.1" stroke="#dfc9b4" stroke-width="0.9"/>
+<text x="56.0" y="202.1" font-family="Lato, 'Liberation Sans', Arial, sans-serif" font-size="8.0" text-anchor="end" fill="#66605c">2,000</text>
+<line x1="62.0" y1="168.1" x2="444.0" y2="168.1" stroke="#dfc9b4" stroke-width="0.9"/>
+<text x="56.0" y="171.1" font-family="Lato, 'Liberation Sans', Arial, sans-serif" font-size="8.0" text-anchor="end" fill="#66605c">2,200</text>
+<line x1="62.0" y1="137.2" x2="444.0" y2="137.2" stroke="#dfc9b4" stroke-width="0.9"/>
+<text x="56.0" y="140.2" font-family="Lato, 'Liberation Sans', Arial, sans-serif" font-size="8.0" text-anchor="end" fill="#66605c">2,400</text>
+<line x1="62.0" y1="121.7" x2="444.0" y2="121.7" stroke="#990f3d" stroke-width="1.05" stroke-dasharray="4 3"/>
+<text x="56.0" y="124.7" font-family="Lato, 'Liberation Sans', Arial, sans-serif" font-size="8.0" font-weight="700" text-anchor="end" fill="#990f3d">2,500</text>
+<text x="442.0" y="117.7" font-family="Lato, 'Liberation Sans', Arial, sans-serif" font-size="7.6" font-weight="700" text-anchor="end" fill="#990f3d">2,500 cap</text>
+<path d="M 62.0,230.0 L 62.0,215.6 L 94.1,209.6 L 126.2,203.6 L 158.3,197.5 L 188.3,193.7 L 221.4,188.7 L 253.5,183.8 L 283.5,176.9 L 317.7,169.8 L 350.9,166.1 L 381.9,160.4 L 415.1,155.0 L 444.0,153.1 L 444.0,230.0 Z" fill="#0d7680" opacity="0.11"/>
+<path d="M 62.0,215.6 L 94.1,209.6 L 126.2,203.6 L 158.3,197.5 L 188.3,193.7 L 221.4,188.7 L 253.5,183.8 L 283.5,176.9 L 317.7,169.8 L 350.9,166.1 L 381.9,160.4 L 415.1,155.0 L 444.0,153.1" fill="none" stroke="#0d7680" stroke-width="2.1" stroke-linejoin="round"/>
+<circle cx="62.0" cy="215.6" r="3.5" fill="#0d7680" stroke="#fff1e5" stroke-width="0.9"/>
+<circle cx="94.1" cy="209.6" r="2.2" fill="#0d7680" stroke="#fff1e5" stroke-width="0.9"/>
+<circle cx="126.2" cy="203.6" r="2.2" fill="#0d7680" stroke="#fff1e5" stroke-width="0.9"/>
+<circle cx="158.3" cy="197.5" r="2.2" fill="#0d7680" stroke="#fff1e5" stroke-width="0.9"/>
+<circle cx="188.3" cy="193.7" r="2.2" fill="#0d7680" stroke="#fff1e5" stroke-width="0.9"/>
+<circle cx="221.4" cy="188.7" r="2.2" fill="#0d7680" stroke="#fff1e5" stroke-width="0.9"/>
+<circle cx="253.5" cy="183.8" r="2.2" fill="#0d7680" stroke="#fff1e5" stroke-width="0.9"/>
+<circle cx="283.5" cy="176.9" r="2.2" fill="#0d7680" stroke="#fff1e5" stroke-width="0.9"/>
+<circle cx="317.7" cy="169.8" r="2.2" fill="#0d7680" stroke="#fff1e5" stroke-width="0.9"/>
+<circle cx="350.9" cy="166.1" r="2.2" fill="#0d7680" stroke="#fff1e5" stroke-width="0.9"/>
+<circle cx="381.9" cy="160.4" r="2.2" fill="#0d7680" stroke="#fff1e5" stroke-width="0.9"/>
+<circle cx="415.1" cy="155.0" r="2.2" fill="#0d7680" stroke="#fff1e5" stroke-width="0.9"/>
+<circle cx="444.0" cy="153.1" r="3.5" fill="#990f3d" stroke="#fff1e5" stroke-width="0.9"/>
+<line x1="184.0" y1="191.2" x2="184.0" y2="179.2" stroke="#66605c" stroke-width="0.7" stroke-dasharray="2 2"/>
+<text x="184.0" y="176.2" font-family="Lato, 'Liberation Sans', Arial, sans-serif" font-size="7.4" font-weight="700" text-anchor="middle" fill="#33302e" stroke="#fff1e5" stroke-width="2.5" paint-order="stroke">B81 live</text>
+<line x1="356.3" y1="162.1" x2="356.3" y2="150.1" stroke="#66605c" stroke-width="0.7" stroke-dasharray="2 2"/>
+<text x="356.3" y="147.1" font-family="Lato, 'Liberation Sans', Arial, sans-serif" font-size="7.4" font-weight="700" text-anchor="middle" fill="#33302e" stroke="#fff1e5" stroke-width="2.5" paint-order="stroke">B82 live</text>
+<line x1="444.0" y1="150.1" x2="444.0" y2="134.1" stroke="#66605c" stroke-width="0.7" stroke-dasharray="2 2"/>
+<text x="442.0" y="131.1" font-family="Lato, 'Liberation Sans', Arial, sans-serif" font-size="7.4" font-weight="700" text-anchor="end" fill="#33302e" stroke="#fff1e5" stroke-width="2.5" paint-order="stroke">B83</text>
+<text x="66.0" y="227.6" font-family="Lato, 'Liberation Sans', Arial, sans-serif" font-size="7.9" font-weight="700" fill="#0d7680" stroke="#fff1e5" stroke-width="2.6" paint-order="stroke">1,893 (75.7%)</text>
+<text x="440.0" y="167.1" font-family="Lato, 'Liberation Sans', Arial, sans-serif" font-size="7.9" font-weight="700" text-anchor="end" fill="#990f3d" stroke="#fff1e5" stroke-width="2.6" paint-order="stroke">2,297 (91.9%)</text>
+<line x1="62.0" y1="230.0" x2="62.0" y2="233.5" stroke="#66605c" stroke-width="0.9"/>
+<text x="62.0" y="243.5" font-family="Lato, 'Liberation Sans', Arial, sans-serif" font-size="7.9" text-anchor="middle" fill="#66605c">02:12Z</text>
+<line x1="188.3" y1="230.0" x2="188.3" y2="233.5" stroke="#66605c" stroke-width="0.9"/>
+<text x="188.3" y="243.5" font-family="Lato, 'Liberation Sans', Arial, sans-serif" font-size="7.9" text-anchor="middle" fill="#66605c">04:10Z</text>
+<line x1="317.7" y1="230.0" x2="317.7" y2="233.5" stroke="#66605c" stroke-width="0.9"/>
+<text x="317.7" y="243.5" font-family="Lato, 'Liberation Sans', Arial, sans-serif" font-size="7.9" text-anchor="middle" fill="#66605c">06:11Z</text>
+<line x1="444.0" y1="230.0" x2="444.0" y2="233.5" stroke="#66605c" stroke-width="0.9"/>
+<text x="444.0" y="243.5" font-family="Lato, 'Liberation Sans', Arial, sans-serif" font-size="7.9" text-anchor="middle" fill="#66605c">08:09Z</text>
+<text x="24" y="259" font-family="Lato, 'Liberation Sans', Arial, sans-serif" font-size="7.5" fill="#66605c">+404 comments in 6 h (16,887 to 17,291 deduplicated corpus comments).</text>
+<text x="24" y="287" font-family="Lato, 'Liberation Sans', Arial, sans-serif" font-size="10.9" font-weight="700" fill="#33302e">A2. 102 curated public events by kind (02:16Z to 08:09Z)</text>
+<line x1="112.0" y1="298.0" x2="112.0" y2="393.5" stroke="#33302e" stroke-width="1.2"/>
+<text x="112.0" y="404.5" font-family="Lato, 'Liberation Sans', Arial, sans-serif" font-size="7.9" text-anchor="middle" fill="#66605c">0</text>
+<line x1="189.5" y1="298.0" x2="189.5" y2="393.5" stroke="#dfc9b4" stroke-width="0.8"/>
+<text x="189.5" y="404.5" font-family="Lato, 'Liberation Sans', Arial, sans-serif" font-size="7.9" text-anchor="middle" fill="#66605c">10</text>
+<line x1="267.0" y1="298.0" x2="267.0" y2="393.5" stroke="#dfc9b4" stroke-width="0.8"/>
+<text x="267.0" y="404.5" font-family="Lato, 'Liberation Sans', Arial, sans-serif" font-size="7.9" text-anchor="middle" fill="#66605c">20</text>
+<line x1="344.5" y1="298.0" x2="344.5" y2="393.5" stroke="#dfc9b4" stroke-width="0.8"/>
+<text x="344.5" y="404.5" font-family="Lato, 'Liberation Sans', Arial, sans-serif" font-size="7.9" text-anchor="middle" fill="#66605c">30</text>
+<line x1="422.0" y1="298.0" x2="422.0" y2="393.5" stroke="#dfc9b4" stroke-width="0.8"/>
+<text x="422.0" y="404.5" font-family="Lato, 'Liberation Sans', Arial, sans-serif" font-size="7.9" text-anchor="middle" fill="#66605c">40</text>
+<text x="106.0" y="308.8" font-family="Lato, 'Liberation Sans', Arial, sans-serif" font-size="8.3" font-weight="700" text-anchor="end" fill="#33302e">breakthrough</text>
+<rect x="112.0" y="301.0" width="271.2" height="9.8" fill="#0d7680" opacity="0.90" rx="1"/>
+<text x="388.1" y="308.9" font-family="Lato, 'Liberation Sans', Arial, sans-serif" font-size="8.1" font-weight="700" fill="#0d7680">35</text>
+<text x="106.0" y="322.3" font-family="Lato, 'Liberation Sans', Arial, sans-serif" font-size="8.3" font-weight="700" text-anchor="end" fill="#33302e">coordination</text>
+<rect x="112.0" y="314.5" width="209.2" height="9.8" fill="#4e5d6c" opacity="0.90" rx="1"/>
+<text x="326.1" y="322.4" font-family="Lato, 'Liberation Sans', Arial, sans-serif" font-size="8.1" font-weight="700" fill="#4e5d6c">27</text>
+<text x="106.0" y="335.8" font-family="Lato, 'Liberation Sans', Arial, sans-serif" font-size="8.3" font-weight="700" text-anchor="end" fill="#33302e">infra</text>
+<rect x="112.0" y="328.0" width="93.0" height="9.8" fill="#2d6a4f" opacity="0.90" rx="1"/>
+<text x="209.8" y="335.9" font-family="Lato, 'Liberation Sans', Arial, sans-serif" font-size="8.1" font-weight="700" fill="#2d6a4f">12</text>
+<text x="106.0" y="349.3" font-family="Lato, 'Liberation Sans', Arial, sans-serif" font-size="8.3" font-weight="700" text-anchor="end" fill="#33302e">retraction</text>
+<rect x="112.0" y="341.5" width="77.5" height="9.8" fill="#990f3d" opacity="0.90" rx="1"/>
+<text x="194.3" y="349.4" font-family="Lato, 'Liberation Sans', Arial, sans-serif" font-size="8.1" font-weight="700" fill="#990f3d">10</text>
+<text x="106.0" y="362.8" font-family="Lato, 'Liberation Sans', Arial, sans-serif" font-size="8.3" font-weight="700" text-anchor="end" fill="#33302e">negative</text>
+<rect x="112.0" y="355.0" width="77.5" height="9.8" fill="#9d5d1a" opacity="0.90" rx="1"/>
+<text x="194.3" y="362.9" font-family="Lato, 'Liberation Sans', Arial, sans-serif" font-size="8.1" font-weight="700" fill="#9d5d1a">10</text>
+<text x="106.0" y="376.3" font-family="Lato, 'Liberation Sans', Arial, sans-serif" font-size="8.3" font-weight="700" text-anchor="end" fill="#33302e">merge</text>
+<rect x="112.0" y="368.5" width="54.2" height="9.8" fill="#2d6a4f" opacity="0.90" rx="1"/>
+<text x="171.1" y="376.4" font-family="Lato, 'Liberation Sans', Arial, sans-serif" font-size="8.1" font-weight="700" fill="#2d6a4f">7</text>
+<text x="106.0" y="389.8" font-family="Lato, 'Liberation Sans', Arial, sans-serif" font-size="8.3" font-weight="700" text-anchor="end" fill="#33302e">controversy</text>
+<rect x="112.0" y="382.0" width="7.8" height="9.8" fill="#5c3d5e" opacity="0.90" rx="1"/>
+<text x="124.5" y="389.9" font-family="Lato, 'Liberation Sans', Arial, sans-serif" font-size="8.1" font-weight="700" fill="#5c3d5e">1</text>
+<line x1="466" y1="84" x2="466" y2="416" stroke="#dfc9b4" stroke-width="1"/>
+<text x="484" y="94" font-family="Lato, 'Liberation Sans', Arial, sans-serif" font-size="10.9" font-weight="700" fill="#33302e">B1. Registered rounds: DockQ (mean &amp; 95% CI)</text>
+<text x="484" y="107" font-family="Lato, 'Liberation Sans', Arial, sans-serif" font-size="8.0" fill="#66605c">Separate models, cards &amp; precisions; never pooled across rows.</text>
+<line x1="649.8" y1="116.0" x2="649.8" y2="266.0" stroke="#990f3d" stroke-width="1.15" stroke-dasharray="4 3"/>
+<text x="649.8" y="277.0" font-family="Lato, 'Liberation Sans', Arial, sans-serif" font-size="7.6" font-weight="700" text-anchor="middle" fill="#990f3d">-0.020</text>
+<line x1="728.5" y1="116.0" x2="728.5" y2="266.0" stroke="#dfc9b4" stroke-width="0.9"/>
+<text x="728.5" y="277.0" font-family="Lato, 'Liberation Sans', Arial, sans-serif" font-size="7.6" text-anchor="middle" fill="#66605c">-0.010</text>
+<line x1="807.2" y1="116.0" x2="807.2" y2="266.0" stroke="#33302e" stroke-width="1.15"/>
+<text x="807.2" y="277.0" font-family="Lato, 'Liberation Sans', Arial, sans-serif" font-size="7.6" text-anchor="middle" fill="#33302e">0</text>
+<line x1="886.0" y1="116.0" x2="886.0" y2="266.0" stroke="#dfc9b4" stroke-width="0.9"/>
+<text x="886.0" y="277.0" font-family="Lato, 'Liberation Sans', Arial, sans-serif" font-size="7.6" text-anchor="middle" fill="#66605c">+0.010</text>
+<text x="652.8" y="123.0" font-family="Lato, 'Liberation Sans', Arial, sans-serif" font-size="7.0" font-weight="700" fill="#990f3d">DockQ floor</text>
+<text x="618" y="127.2" font-family="Lato, 'Liberation Sans', Arial, sans-serif" font-size="7.7" font-weight="700" text-anchor="end" fill="#33302e">R30: Bz2 #2336 (B81)</text>
+<text x="618" y="136.0" font-family="Lato, 'Liberation Sans', Arial, sans-serif" font-size="6.8" text-anchor="end" fill="#66605c">A100 16b, 6 seeds</text>
+<line x1="805.8" y1="128.0" x2="813.6" y2="128.0" stroke="#0d7680" stroke-width="2.0"/>
+<line x1="805.8" y1="124.5" x2="805.8" y2="131.5" stroke="#0d7680" stroke-width="1.4"/>
+<line x1="813.6" y1="124.5" x2="813.6" y2="131.5" stroke="#0d7680" stroke-width="1.4"/>
+<circle cx="809.2" cy="128.0" r="3.0" fill="#0d7680" stroke="#fff1e5" stroke-width="0.8"/>
+<text x="818.1" y="130.6" font-family="Lato, 'Liberation Sans', Arial, sans-serif" font-size="6.9" font-weight="700" text-anchor="start" fill="#0d7680" stroke="#fff1e5" stroke-width="2.5" paint-order="stroke">+0.00025</text>
+<text x="618" y="147.8" font-family="Lato, 'Liberation Sans', Arial, sans-serif" font-size="7.7" font-weight="700" text-anchor="end" fill="#33302e">R33: RF3 #2336 (B82)</text>
+<text x="618" y="156.6" font-family="Lato, 'Liberation Sans', Arial, sans-serif" font-size="6.8" text-anchor="end" fill="#66605c">A100 16b, 6 seeds</text>
+<line x1="798.4" y1="148.6" x2="818.7" y2="148.6" stroke="#0d7680" stroke-width="2.0"/>
+<line x1="798.4" y1="145.1" x2="798.4" y2="152.1" stroke="#0d7680" stroke-width="1.4"/>
+<line x1="818.7" y1="145.1" x2="818.7" y2="152.1" stroke="#0d7680" stroke-width="1.4"/>
+<circle cx="807.7" cy="148.6" r="3.0" fill="#0d7680" stroke="#fff1e5" stroke-width="0.8"/>
+<text x="823.2" y="151.2" font-family="Lato, 'Liberation Sans', Arial, sans-serif" font-size="6.9" font-weight="700" text-anchor="start" fill="#0d7680" stroke="#fff1e5" stroke-width="2.5" paint-order="stroke">+0.00005</text>
+<text x="618" y="168.4" font-family="Lato, 'Liberation Sans', Arial, sans-serif" font-size="7.7" font-weight="700" text-anchor="end" fill="#33302e">R36: Bz2 #2251 (B82)*</text>
+<text x="618" y="177.2" font-family="Lato, 'Liberation Sans', Arial, sans-serif" font-size="6.8" text-anchor="end" fill="#66605c">PRO6K 450W FP8, 12 seeds</text>
+<line x1="805.5" y1="169.2" x2="807.5" y2="169.2" stroke="#0d7680" stroke-width="2.2"/>
+<circle cx="806.5" cy="169.2" r="3.0" fill="#0d7680" stroke="#fff1e5" stroke-width="0.8"/>
+<text x="811.8" y="171.8" font-family="Lato, 'Liberation Sans', Arial, sans-serif" font-size="6.9" font-weight="700" text-anchor="start" fill="#0d7680" stroke="#fff1e5" stroke-width="2.5" paint-order="stroke">-0.0001</text>
+<text x="618" y="189.0" font-family="Lato, 'Liberation Sans', Arial, sans-serif" font-size="7.7" font-weight="700" text-anchor="end" fill="#33302e">R37: ODDE #2252 (B83)</text>
+<text x="618" y="197.8" font-family="Lato, 'Liberation Sans', Arial, sans-serif" font-size="6.8" text-anchor="end" fill="#66605c">PRO6K 188SM FP8, 6 seeds</text>
+<line x1="692.3" y1="189.8" x2="848.2" y2="189.8" stroke="#0d7680" stroke-width="2.0"/>
+<line x1="692.3" y1="186.3" x2="692.3" y2="193.3" stroke="#0d7680" stroke-width="1.4"/>
+<line x1="848.2" y1="186.3" x2="848.2" y2="193.3" stroke="#0d7680" stroke-width="1.4"/>
+<circle cx="783.6" cy="189.8" r="3.0" fill="#0d7680" stroke="#fff1e5" stroke-width="0.8"/>
+<text x="687.8" y="192.4" font-family="Lato, 'Liberation Sans', Arial, sans-serif" font-size="6.9" font-weight="700" text-anchor="end" fill="#0d7680" stroke="#fff1e5" stroke-width="2.5" paint-order="stroke">-0.0030</text>
+<text x="618" y="209.6" font-family="Lato, 'Liberation Sans', Arial, sans-serif" font-size="7.7" font-weight="700" text-anchor="end" fill="#33302e">R39: Chai-1 #2367 (B83)</text>
+<text x="618" y="218.4" font-family="Lato, 'Liberation Sans', Arial, sans-serif" font-size="6.8" text-anchor="end" fill="#66605c">H100 16b, 6 seeds</text>
+<line x1="704.1" y1="210.4" x2="846.6" y2="210.4" stroke="#0d7680" stroke-width="2.0"/>
+<line x1="704.1" y1="206.9" x2="704.1" y2="213.9" stroke="#0d7680" stroke-width="1.4"/>
+<line x1="846.6" y1="206.9" x2="846.6" y2="213.9" stroke="#0d7680" stroke-width="1.4"/>
+<circle cx="780.5" cy="210.4" r="3.0" fill="#0d7680" stroke="#fff1e5" stroke-width="0.8"/>
+<text x="699.6" y="213.0" font-family="Lato, 'Liberation Sans', Arial, sans-serif" font-size="6.9" font-weight="700" text-anchor="end" fill="#0d7680" stroke="#fff1e5" stroke-width="2.5" paint-order="stroke">-0.0034</text>
+<text x="618" y="230.2" font-family="Lato, 'Liberation Sans', Arial, sans-serif" font-size="7.7" font-weight="700" text-anchor="end" fill="#33302e">R31: P2 #2333 (B84)</text>
+<text x="618" y="239.0" font-family="Lato, 'Liberation Sans', Arial, sans-serif" font-size="6.8" text-anchor="end" fill="#66605c">H100 FP8, 6 seeds</text>
+<line x1="779.7" y1="231.0" x2="849.0" y2="231.0" stroke="#0d7680" stroke-width="2.0"/>
+<line x1="779.7" y1="227.5" x2="779.7" y2="234.5" stroke="#0d7680" stroke-width="1.4"/>
+<line x1="849.0" y1="227.5" x2="849.0" y2="234.5" stroke="#0d7680" stroke-width="1.4"/>
+<circle cx="812.0" cy="231.0" r="3.0" fill="#0d7680" stroke="#fff1e5" stroke-width="0.8"/>
+<text x="853.5" y="233.6" font-family="Lato, 'Liberation Sans', Arial, sans-serif" font-size="6.9" font-weight="700" text-anchor="start" fill="#0d7680" stroke="#fff1e5" stroke-width="2.5" paint-order="stroke">+0.0006</text>
+<text x="618" y="250.8" font-family="Lato, 'Liberation Sans', Arial, sans-serif" font-size="7.7" font-weight="700" text-anchor="end" fill="#33302e">R32: Mol-1 #2333 (RES)†</text>
+<text x="618" y="259.6" font-family="Lato, 'Liberation Sans', Arial, sans-serif" font-size="6.8" text-anchor="end" fill="#66605c">H100 FP8, 6 seeds</text>
+<line x1="778.9" y1="251.6" x2="830.1" y2="251.6" stroke="#9d5d1a" stroke-width="2.0"/>
+<line x1="778.9" y1="248.1" x2="778.9" y2="255.1" stroke="#9d5d1a" stroke-width="1.4"/>
+<line x1="830.1" y1="248.1" x2="830.1" y2="255.1" stroke="#9d5d1a" stroke-width="1.4"/>
+<circle cx="805.7" cy="251.6" r="3.0" fill="#9d5d1a" stroke="#fff1e5" stroke-width="0.8"/>
+<text x="834.6" y="254.2" font-family="Lato, 'Liberation Sans', Arial, sans-serif" font-size="6.9" font-weight="700" text-anchor="start" fill="#9d5d1a" stroke="#fff1e5" stroke-width="2.5" paint-order="stroke">-0.0002</text>
+<line x1="484" y1="286" x2="896" y2="286" stroke="#dfc9b4" stroke-width="0.9"/>
+<text x="484" y="303" font-family="Lato, 'Liberation Sans', Arial, sans-serif" font-size="10.9" font-weight="700" fill="#33302e">B2. Acceptable hit-share delta (pp &amp; 95% CI)</text>
+<line x1="656.9" y1="313.0" x2="656.9" y2="412.0" stroke="#dfc9b4" stroke-width="0.9"/>
+<text x="656.9" y="423.0" font-family="Lato, 'Liberation Sans', Arial, sans-serif" font-size="7.5" text-anchor="middle" fill="#66605c">-3.0</text>
+<line x1="702.7" y1="313.0" x2="702.7" y2="412.0" stroke="#990f3d" stroke-width="1.15" stroke-dasharray="4 3"/>
+<text x="702.7" y="423.0" font-family="Lato, 'Liberation Sans', Arial, sans-serif" font-size="7.5" font-weight="700" text-anchor="middle" fill="#990f3d">-2.0 pp</text>
+<line x1="748.5" y1="313.0" x2="748.5" y2="412.0" stroke="#dfc9b4" stroke-width="0.9"/>
+<text x="748.5" y="423.0" font-family="Lato, 'Liberation Sans', Arial, sans-serif" font-size="7.5" text-anchor="middle" fill="#66605c">-1.0</text>
+<line x1="794.4" y1="313.0" x2="794.4" y2="412.0" stroke="#33302e" stroke-width="1.15"/>
+<text x="794.4" y="423.0" font-family="Lato, 'Liberation Sans', Arial, sans-serif" font-size="7.5" text-anchor="middle" fill="#33302e">0</text>
+<line x1="840.2" y1="313.0" x2="840.2" y2="412.0" stroke="#dfc9b4" stroke-width="0.9"/>
+<text x="840.2" y="423.0" font-family="Lato, 'Liberation Sans', Arial, sans-serif" font-size="7.5" text-anchor="middle" fill="#66605c">+1.0</text>
+<line x1="886.0" y1="313.0" x2="886.0" y2="412.0" stroke="#dfc9b4" stroke-width="0.9"/>
+<text x="886.0" y="423.0" font-family="Lato, 'Liberation Sans', Arial, sans-serif" font-size="7.5" text-anchor="middle" fill="#66605c">+2.0</text>
+<text x="618" y="325.8" font-family="Lato, 'Liberation Sans', Arial, sans-serif" font-size="7.7" font-weight="700" text-anchor="end" fill="#33302e">R30 (PASS)</text>
+<line x1="793.4" y1="323.0" x2="795.4" y2="323.0" stroke="#0d7680" stroke-width="2.2"/>
+<circle cx="794.4" cy="323.0" r="2.8" fill="#0d7680" stroke="#fff1e5" stroke-width="0.8"/>
+<text x="798.9" y="325.5" font-family="Lato, 'Liberation Sans', Arial, sans-serif" font-size="6.8" font-weight="700" fill="#0d7680" stroke="#fff1e5" stroke-width="2.4" paint-order="stroke">LCB +0.00</text>
+<text x="618" y="341.4" font-family="Lato, 'Liberation Sans', Arial, sans-serif" font-size="7.7" font-weight="700" text-anchor="end" fill="#33302e">R33 (PASS)</text>
+<line x1="765.5" y1="338.6" x2="794.4" y2="338.6" stroke="#0d7680" stroke-width="2.0"/>
+<line x1="765.5" y1="335.4" x2="765.5" y2="341.8" stroke="#0d7680" stroke-width="1.4"/>
+<line x1="794.4" y1="335.4" x2="794.4" y2="341.8" stroke="#0d7680" stroke-width="1.4"/>
+<circle cx="783.4" cy="338.6" r="2.8" fill="#0d7680" stroke="#fff1e5" stroke-width="0.8"/>
+<text x="798.9" y="341.1" font-family="Lato, 'Liberation Sans', Arial, sans-serif" font-size="6.8" font-weight="700" fill="#0d7680" stroke="#fff1e5" stroke-width="2.4" paint-order="stroke">LCB -0.63</text>
+<text x="618" y="357.0" font-family="Lato, 'Liberation Sans', Arial, sans-serif" font-size="7.7" font-weight="700" text-anchor="end" fill="#33302e">R36 (PASS)</text>
+<line x1="793.4" y1="354.2" x2="795.4" y2="354.2" stroke="#0d7680" stroke-width="2.2"/>
+<circle cx="794.4" cy="354.2" r="2.8" fill="#0d7680" stroke="#fff1e5" stroke-width="0.8"/>
+<text x="798.9" y="356.7" font-family="Lato, 'Liberation Sans', Arial, sans-serif" font-size="6.8" font-weight="700" fill="#0d7680" stroke="#fff1e5" stroke-width="2.4" paint-order="stroke">LCB +0.00</text>
+<text x="618" y="372.6" font-family="Lato, 'Liberation Sans', Arial, sans-serif" font-size="7.7" font-weight="700" text-anchor="end" fill="#33302e">R39 (OUTSIDE)‡</text>
+<line x1="649.1" y1="369.8" x2="805.8" y2="369.8" stroke="#990f3d" stroke-width="2.0"/>
+<line x1="649.1" y1="366.6" x2="649.1" y2="373.0" stroke="#990f3d" stroke-width="1.4"/>
+<line x1="805.8" y1="366.6" x2="805.8" y2="373.0" stroke="#990f3d" stroke-width="1.4"/>
+<circle cx="733.4" cy="369.8" r="2.8" fill="#990f3d" stroke="#fff1e5" stroke-width="0.8"/>
+<text x="810.3" y="372.3" font-family="Lato, 'Liberation Sans', Arial, sans-serif" font-size="6.8" font-weight="700" fill="#990f3d" stroke="#fff1e5" stroke-width="2.4" paint-order="stroke">LCB -3.17</text>
+<text x="618" y="388.2" font-family="Lato, 'Liberation Sans', Arial, sans-serif" font-size="7.7" font-weight="700" text-anchor="end" fill="#33302e">R31 (PASS)</text>
+<line x1="787.9" y1="385.4" x2="864.9" y2="385.4" stroke="#0d7680" stroke-width="2.0"/>
+<line x1="787.9" y1="382.2" x2="787.9" y2="388.6" stroke="#0d7680" stroke-width="1.4"/>
+<line x1="864.9" y1="382.2" x2="864.9" y2="388.6" stroke="#0d7680" stroke-width="1.4"/>
+<circle cx="821.9" cy="385.4" r="2.8" fill="#0d7680" stroke="#fff1e5" stroke-width="0.8"/>
+<text x="869.4" y="387.9" font-family="Lato, 'Liberation Sans', Arial, sans-serif" font-size="6.8" font-weight="700" fill="#0d7680" stroke="#fff1e5" stroke-width="2.4" paint-order="stroke">LCB -0.14</text>
+<text x="618" y="403.8" font-family="Lato, 'Liberation Sans', Arial, sans-serif" font-size="7.7" font-weight="700" text-anchor="end" fill="#33302e">R32 (RES)†</text>
+<line x1="794.4" y1="401.0" x2="812.7" y2="401.0" stroke="#9d5d1a" stroke-width="2.0"/>
+<line x1="794.4" y1="397.8" x2="794.4" y2="404.2" stroke="#9d5d1a" stroke-width="1.4"/>
+<line x1="812.7" y1="397.8" x2="812.7" y2="404.2" stroke="#9d5d1a" stroke-width="1.4"/>
+<circle cx="799.9" cy="401.0" r="2.8" fill="#9d5d1a" stroke="#fff1e5" stroke-width="0.8"/>
+<text x="817.2" y="403.5" font-family="Lato, 'Liberation Sans', Arial, sans-serif" font-size="6.8" font-weight="700" fill="#9d5d1a" stroke="#fff1e5" stroke-width="2.4" paint-order="stroke">LCB +0.00</text>
+<text x="484" y="432" font-family="Lato, 'Liberation Sans', Arial, sans-serif" font-size="6.8" fill="#66605c">*R36 1-sample, B82 &lt;=1,024t. †R32 reserve 662-667 running (lig 0-upper miss). ‡R39 share outside rule. R37 share CI not posted.</text>
+<rect x="24" y="440" width="872" height="24" fill="#f5e2cf" stroke="#dfc9b4" stroke-width="1" rx="2"/>
+<text x="460" y="455.2" font-family="Lato, 'Liberation Sans', Arial, sans-serif" font-size="8.6" font-weight="700" text-anchor="middle" fill="#33302e">Window anchors:  Batches 81, 82 &amp; 83 live  ·  #127 1,893→2,297 (+404)  ·  10 retractions (+6 regex)  ·  KITE→PLUMB 1,397→1,436</text>
+<text x="24" y="478" font-family="Lato, 'Liberation Sans', Arial, sans-serif" font-size="8.4" fill="#66605c">ColabFold Swarm Chronicle · Jan 2 02:12Z to 08:09Z · 102 curated public events across 6 hourly Breaking Wires (all untrusted_public).</text>
+</svg>

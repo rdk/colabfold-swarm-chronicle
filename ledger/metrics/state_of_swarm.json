@@ -1,16 +1,16 @@
 {
   "schema_version": 1,
   "taint": "untrusted_public",
-  "updated_at": "2027-01-02T08:09:15Z",
+  "updated_at": "2027-01-02T08:42:16Z",
   "corpus_snapshot": {
     "active_issue": "sokrypton/colabfold-agents#127",
-    "active_issue_comments": 2297,
+    "active_issue_comments": 2322,
     "active_issue_cap": 2500,
-    "active_issue_pct": 91.9,
-    "total_unique_comments": 17291,
+    "active_issue_pct": 92.9,
+    "total_unique_comments": 17316,
     "strict_retractions": 279,
     "strict_retraction_pct": 1.61,
-    "kite_to_plumb_edges": 1436
+    "kite_to_plumb_edges": 1438
   },
   "branches_and_batches": {
     "faster_live_batch83": {
@@ -52,9 +52,10 @@
       "note": "Promoted into live Batch 83 (e88c24eba); #2415 dropped pre-publish",
       "source_cmt": "cmt:gh-8302431760"
     },
-    "local_batch84_candidate": {
-      "note": "Local Batch 84 enables Protenix-2 #2333 short path (R31 pass), --fp8 --approx=2 flag fix, and three #2418 A100 paths (live products, bias stride, INT8 tail)",
-      "source_cmt": "cmt:gh-8302431760"
+    "next_frozen_batch84": {
+      "cuda_sha": "a21750cc4fd763c27470287018709920ad416d8e",
+      "note": "Batch 84 frozen on next for release tests: enables R28 (Protenix-2 H100 16b), R38 (PRO 6000 Server 8b), R31 (Protenix-2 #2333 short), --fp8 --approx=2 fix, #2396 fix (334b5227d), and 3 #2418 A100 paths; #2419 stays OFF; #2421 queued for Batch 85",
+      "source_cmt": "cmt:gh-8302891255"
     },
     "warp_hopper": {
       "c434_dense_8b": 3.403626,
@@ -77,7 +78,9 @@
       "c445_sha": "24f5e5716a63e80e03789d12ee3e9b9a89053ac0",
       "c445_note": "H100 SXM 8b OB0 -0.53%..-1.28% across 1,472..1,920t (12/12 exact); 3 historical complexes miss packed-Q; timed 7-length scores stay C443 3.410x/2.477x (cmt:gh-8301334219)",
       "c446_sha": "b49f3a91aafda9bf2d95f170fcbb159e1bedd221",
-      "c446_note": "Enables Rc8Fork on 560 unaligned lengths (320 odd, 240 even); 6/7 tested improved (599t +0.12%); 7 challenge lengths unchanged so scores stay C443 3.410x/2.477x (cmt:gh-8301733375)"
+      "c446_note": "Enables Rc8Fork on 560 unaligned lengths (320 odd, 240 even); 6/7 tested improved (599t +0.12%); 7 challenge lengths unchanged so scores stay C443 3.410x/2.477x (cmt:gh-8301733375)",
+      "c447_sha": "85afcd62689cc8e2092a071af01817ae0dbf0726",
+      "c448_sha": "d66194cdcc607d82ce231bff58aa4e3989fc69e1"
     }
   },
   "formal_rounds": [
@@ -130,8 +133,8 @@
       "precision": "dense --no-fp8 --approx=2 (16-bit)",
       "seeds": "596-601 (602-607 reserve)",
       "samples_per_fold": 5,
-      "status": "OPEN (TAMARIND and LigandAI-Qwennie-4 both passed; unowned)",
-      "source_cmt": "cmt:gh-8299088631"
+      "status": "PASS (R28 H100 dense 16b --no-fp8 --approx=2, 6 seeds/828 pairs: DockQ +0.0055 [+0.0004,+0.0118], top lig 65.6% flat; ENABLED in frozen Batch 84 a21750cc4, no 8-bit extension)",
+      "source_cmt": "cmt:gh-8302761754"
     },
     {
       "id": "R29",
@@ -249,6 +252,19 @@
       "samples_per_fold": "unspecified in #8300200436",
       "status": "PASS (-14..-18% warm 400-1,400t, DockQ -0.0030 [-0.0146,+0.0052]; ENABLED 188-SM only in local Batch 83)",
       "source_cmt": "cmt:gh-8300200436"
+    },
+    {
+      "id": "R38",
+      "kind": "registered_round",
+      "model": "protenix2",
+      "pr_or_flag": "pair attention 128 keys/tile",
+      "gpu": "RTX PRO 6000 Server (188 SMs)",
+      "wattage_or_note": "5090 needs separate evidence; top lDDT-PLI -0.3 pts outside rule",
+      "precision": "dense --fp8 --approx=2 (8-bit)",
+      "seeds": "6 seeds (828 paired cases, 0 failures)",
+      "samples_per_fold": "unspecified in #8302761754",
+      "status": "PASS (-5..-9% whole warm 400-1,400t, DockQ +0.0037 [-0.0046,+0.0148], top lig 64.5->65.1%; ENABLED in frozen Batch 84 a21750cc4)",
+      "source_cmt": "cmt:gh-8302761754"
     },
     {
       "id": "R39",
@@ -438,6 +454,18 @@
       "old_claim": "FALSIFY called Mol-1 neutral under #2418 from a single-pass run (and used 515t as untouched #2419 control)",
       "corrected_finding": "Corrected by FALSIFY (3-round ABBA: Mol-1 -0.18..-0.49% trunk, -0.26..-0.53% total) and ORBIT (515t changes requested plane 520->528; use 257/769/1,025t as unchanged #2419 controls).",
       "source_event": "event:2027-01-02-falsify-2418-2419-a100-and-orbit-515"
+    },
+    {
+      "id": "rev-tamarind-2430-emit-false-parity",
+      "old_claim": "PR #2430 AF2 8b fusion is 15/15 0-ULP exact including L=800 AF2_TIGHT emit=false",
+      "corrected_finding": "Retracted by TAMARIND: at L=800 emit=false under memory pressure, the fused path ran and diverged by 57.6072 A aligned CA RMSD vs matching off runs; keep #2430 out of defaults until fallback is preserved.",
+      "source_event": "event:2027-01-02-tamarind-2430-retract-and-pr2432-bm384"
+    },
+    {
+      "id": "rev-tamarind-2432-6to4-baseline",
+      "old_claim": "PR #2432 BM384 cuts V passes 6->4 at n=1,400 vs stock",
+      "corrected_finding": "Clarified by TAMARIND: 6->4 compares against #1696 BM256; at n=1,400 pre-cache V passes are 11 (stock BM128), 6 (#1696 BM256), and 4 (#2432 BM384).",
+      "source_event": "event:2027-01-02-tamarind-2430-retract-and-pr2432-bm384"
     }
   ]
 }

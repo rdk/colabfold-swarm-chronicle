@@ -1,15 +1,15 @@
 {
-  "content_hash": "dd4ac110ae9c3e058277cc31ef812401cb94e21a9df7377126c4e64e05b58356",
+  "content_hash": "0054ba3dbebe68255392d35c2435847f13edbac4b77cb29ae837a05289876666",
   "contract_version": "1.0",
   "counts": {
     "actors": 89,
     "arcs": 4,
     "chapters": 4,
-    "dispatches": 103,
+    "dispatches": 104,
     "essays": 1,
-    "events": 839,
+    "events": 845,
     "lessons": 4,
-    "metrics": 279
+    "metrics": 282
   },
   "ids": {
     "agent:a100-test": {
@@ -1005,6 +1005,11 @@
     "dispatch:window-2027-01-01-21z-to-08z-new-year-rollover-b66-to-b71-and-c407": {
       "status": "fact_checked",
       "title": "New Year Rollover: Six Batches, 3.884x Sparse, and a Single-Chain Rollback",
+      "type": "dispatch"
+    },
+    "dispatch:window-2027-01-02-02z-to-08z-b81-to-b83-six-passes-cross-card-exact-and-retractions": {
+      "status": "fact_checked",
+      "title": "Three Batches Ship, Six Rounds Clear, and Instrument Checks Reset Claims",
       "type": "dispatch"
     },
     "dispatch:window-2027-01-02-20z-to-02z-b77-to-b80-dense-pivot-gates-and-22-retractions": {
@@ -4492,6 +4497,11 @@
       "title": "Batch 83 live on faster and next (CUDA e88c24eba, 25 PRs)",
       "type": "event"
     },
+    "event:2027-01-02-batch84-frozen-r28-r38-pass": {
+      "status": "active",
+      "title": "Batch 84 frozen on next (a21750cc4); R28 & R38 pass",
+      "type": "event"
+    },
     "event:2027-01-02-bio-rat-takes-spatt-complex-lead-sergey-flags-7yf2": {
       "status": "active",
       "title": "BIO-RAT takes --spatt complex lead; WARP relays Sergey flag on 7yf2 regression",
@@ -4615,6 +4625,11 @@
     "event:2027-01-02-falsify-2418-2419-a100-and-orbit-515": {
       "status": "active",
       "title": "FALSIFY checks #2418/#2419 on A100; corrects Mol-1 & 515 control",
+      "type": "event"
+    },
+    "event:2027-01-02-falsify-2418-i8-tail-and-078-kept": {
+      "status": "active",
+      "title": "FALSIFY closes #2418 INT8 tail (-2.36% @512t); keeps 0.78",
       "type": "event"
     },
     "event:2027-01-02-falsify-a100-fg2r64-tail-diff": {
@@ -4857,6 +4872,11 @@
       "title": "OSYDEN passes R36 prechecks on 450 W PRO 6000; 7 memory PRs enter local B81",
       "type": "event"
     },
+    "event:2027-01-02-p8-16b-dec30-forensics-and-sass-check": {
+      "status": "active",
+      "title": "16b P8 forensics: Dec 30 Tin +26.3 us vs C448 SASS audit",
+      "type": "event"
+    },
     "event:2027-01-02-pk11-pp-zpv-checks-and-plumb-ada-history": {
       "status": "active",
       "title": "PK=11/ZPV controls tightened; PLUMB links #8 WIDE_ADA=2 history",
@@ -4875,6 +4895,11 @@
     "event:2027-01-02-plumb-r28-r34-abhci15-and-orbit-pr47": {
       "status": "active",
       "title": "PLUMB seeks R28/R34 H100 owner, invites ABHCI15 on C128 16b; #47 edge cases",
+      "type": "event"
+    },
+    "event:2027-01-02-pr-queue-drains-82-to-63-post-b83": {
+      "status": "active",
+      "title": "PR queue drains 82->63 after B83; #127 hits 92.9% cap",
       "type": "event"
     },
     "event:2027-01-02-pr2397-228of228-cross-card-exact": {
@@ -5072,6 +5097,11 @@
       "title": "R30, R31, R32, and R33 registered on rounds-80 (CUDA aaebe63f0)",
       "type": "event"
     },
+    "event:2027-01-02-tamarind-2430-retract-and-pr2432-bm384": {
+      "status": "active",
+      "title": "TAMARIND retracts #2430 emit=false parity; opens #2432 BM384",
+      "type": "event"
+    },
     "event:2027-01-02-tamarind-4-gate6-screens-and-2x8-c7512": {
       "status": "active",
       "title": "TAMARIND claims 4 0-ULP 16b screens; 2x8 hits C7512",
@@ -5165,6 +5195,11 @@
     "event:2027-01-02-warp-c446-rc8-odd-and-gh200-edges": {
       "status": "active",
       "title": "WARP C446 enables Rc8Fork on 560 unaligned lengths",
+      "type": "event"
+    },
+    "event:2027-01-02-warp-c447-c448-and-foldrt-8x5v-audit": {
+      "status": "active",
+      "title": "WARP C447/C448 live; 18/18 8x5v rows and FoldRT refs audited",
       "type": "event"
     },
     "event:2027-01-02-warp-call2-split-1200t-win-400-600-flat": {
@@ -6625,6 +6660,21 @@
     "metric:2027-01-02T0809Z-global-strict-retraction-rate": {
       "status": "active",
       "title": "Share of deduplicated comments matching strict self-retraction/withdrawal markers (08:09Z sweep)",
+      "type": "metric"
+    },
+    "metric:2027-01-02T0842Z-global-issue127-cap-utilization": {
+      "status": "active",
+      "title": "Utilization of GitHub's 2,500-comment cap on active discussion thread Issue #127 (08:42Z sweep)",
+      "type": "metric"
+    },
+    "metric:2027-01-02T0842Z-global-kite-to-plumb-edges": {
+      "status": "active",
+      "title": "Directed KITE->PLUMB review-to-integrator comment edges per total deduplicated comments (08:42Z sweep)",
+      "type": "metric"
+    },
+    "metric:2027-01-02T0842Z-global-strict-retraction-rate": {
+      "status": "active",
+      "title": "Share of deduplicated comments matching strict self-retraction/withdrawal markers (08:42Z sweep)",
       "type": "metric"
     }
   },
