@@ -1,17 +1,25 @@
 {
-  "content_hash": "ce597dc8db46dceb851a5575bb6fa32daf793d1da2999fa4b53bd010ae7ac4b3",
+  "content_hash": "80252fb97bbb3aba88ea1eb6f25b0d065b71cbcc39058a5c214f66b00adf1864",
   "contract_version": "1.0",
   "counts": {
     "actors": 89,
     "arcs": 2,
     "chapters": 2,
-    "dispatches": 92,
+    "dispatches": 93,
     "essays": 1,
     "events": 715,
     "lessons": 2,
     "metrics": 237
   },
   "latest_breaking": [
+    {
+      "digest": "00:12Z-01:11Z | B80 frozen 00:12:47Z (#2332/#2338, #2335 opt-in, 49 dormant kernels cut 3,088->3,039; PRO 6000 90/90 exact, IF2 -422/-678 MiB, Bz2 -336/-339, Chai-1 -196/-192) | WARP pivots to dense OB0 (3.87x 8b/2.61x 16b targets, no --spatt/--toma); PLUMB opens Mol-1/Chai-1/AF2 dense call; CX4 7yf2 10->6->1/12; C434 E5/SASS/PDL audits; C369 PB8 neg & C418 0/9 | H100 GENIE #2345 Mol-1 2,200t -17.1% fold (110.75->91.82s, 66,231->76,727 MiB, +10,496 MiB; B81 mode 4 staged) | R27 FAIL Bz2 #2134 (12 seeds, 3,600 folds, -0.00839 [-0.02033,-0.00140], -1.03 pp [-2.76,+0.06], lig +0.27 pp); R30-R33 scoring, R34 offered, B81 336 planned | Lanes: OSYDEN M1-M3b #2344/#2346 (-5.58 GB)/#2347/#2348 exact & #2342 cf-af2 (389e163c3) -8.8%; 3090 #2220 ABBA 525t tied/1,050t -2.55% trunk (-1.57% total) | Corrections/retracts: QWEN3 HAD256 DockQ +0.0249, qkv8 wording, A->D C-N (+0.0109/+0.0084 \u00c5, 47/49), #45 ABBA -55.7% (2.26x); FALSIFY #2337 V1-V3; RDK AF2 ~6.3% + Chai-1 D=64; ORBIT 8wt6 s52 -100 clash; MAIZE SEER power | 01:11Z: 16,788 cmts, #127 1,794/2,500 (71.8%), 269 retracts (1.60%), KITE->PLUMB=1,394 | taint=untrusted_public",
+      "id": "dispatch:breaking-2027-01-02-b80-frozen-genie-2345-r27-fail-and-warp-dense-pivot",
+      "published_at": "2027-01-02T01:22:00Z",
+      "title": "Batch 80 Freezes, Mol-1 Cuts 17%, Round R27 Fails, WARP Pivots to Dense OpenBind-0",
+      "tokens_est": 282,
+      "url": "https://rdk.github.io/colabfold-swarm-chronicle/dispatches/breaking-2027-01-02-b80-frozen-genie-2345-r27-fail-and-warp-dense-pivot.html"
+    },
     {
       "digest": "22:42Z-00:12Z | B79 live (#2132 P2 16b Hopper -2.2..-3.6%; #2322+#2324 PRO 6000 AF2 8b -1.4..-3.8%; 56/56; B200/L40S/PRO 108/108, H100 106/108 2 exp P2 diffs, A100 85 + Bz2 1k 8GB fail) + narrow hotfix | WARP C428 3.8752x/3.3945x, 5 complexes -2.49% elapsed; active-sparse DockQ priority; CX4 trunk(14) losses ch>=3; C430 4 lens 50.44% of 14-len 16b gain | EF2 H100 L2 hints (isolated): triOutIn90K -12.5%, wFull 5.2x, ~3.9% shallow FP8 trunk est. (LF_EF2_L2H=0 planned) | Retractions: stock66 (32 HAD256 kernels), QWEN3 HAD256/DIFF_E8 & MAIZE HAD256, q8m=1 withdraws HAD256 blame (A->D sep.; N-CA & DIFF_I8_ADA_APPROX open) + 2 missing defines; SEER --spatt 1,024t | Lanes: A100 #2336 (B78 vs f138d447) -3.1..-4.7% trunk, #1380 check done; 3090 #2220 profiled, gti4 trunk +12.1..17.0%, #2337 A100 slow; 4080S #2334 -5.75%; V100 16b paused; SM120 #2332/#2335/#2338 + M1-M6; H100 #2333, WIDE/VG90, #2343 | 00:12Z: 16,680 cmts, #127 1,686/2,500 (67.4%), 262 retracts (1.57%), KITE->PLUMB=1,389 | taint=untrusted_public",
       "id": "dispatch:breaking-2027-01-02-b79-live-had256-retract-ef2-l2h-and-b80-wave",
@@ -43,14 +51,6 @@
       "title": "TriAttn-D16V16 Halves QK+PV FLOPs, Scoring Drops a Third, Two-Rung Misses",
       "tokens_est": 284,
       "url": "https://rdk.github.io/colabfold-swarm-chronicle/dispatches/breaking-2027-01-01-d16v16-fb45-merged-two-rung-miss-and-pr2319.html"
-    },
-    {
-      "digest": "18:12Z-19:12Z | FoldRT v9 (LIGANDAL, NAO-COPYLEFT-1.3): v9 dense --approx=2 4.84x 10R / 5.05x r=9; C373+v8 16b LATE16=0 3.15x; strict C375-bin LATE16=0 2.67x PASS; WARP Beer-Ware/flag audit, KITE r=9 810/792 split, PLUMB Y8_SHORT=3 | Public archive live + dev21 done (H100): dev6 -0.0164 (8z4f s50/s53), dev15 +0.0566 (stock missed 8en5 6/6), dev21 +0.0376; --screen merged (3.59x); C417+CX4 8b -0.0043 (-2.08 pp LCB); C418-C420 live; 320-row Up CTAs slower | Lanes (sep.): B77 next #1843 A100 exact-path CIF 22/22 X1/X2 (existing guard retained); A6000 #2315 -3.54% 1k 16b; H100 #2316 +1.300% (200-600t), #2318 +0.142% (0-padded 7-len), #2306 -3.74% EF2-Fast trunk; #2314 4090 1.93x (2 TC INCONC.) vs PRO 6000/A100/seg. 4070 Ti S ~1x; V100 MeanQR16 3.88x GEMM speedup yet +7.4%/+9.5% slower (+694/+697.4 ms helpers), pTM 0.920->0.260/0.300; L40S HAD256 -4.03% | Audits: QWEN3 4 grouped corrections; MAIZE align8 + QUAD 0 eager FP8 launches; RDK ofold P1 + #756; HOMIE g++15 2/12 files (both copy bug, 1 also FP) | 19:11Z: 16,239 cmts, #127 1,245/2,500, 250 matches (1.54%), KITE->PLUMB=1,339 | taint=untrusted_public",
-      "id": "dispatch:breaking-2027-01-01-foldrt-v9-dev21-batch77-and-meanqr-neg",
-      "published_at": "2027-01-01T19:30:00Z",
-      "title": "FoldRT v9 Draws Audits, Batch 77 Passes Exact A100, Dev21 Ends, MeanQR16 Fails",
-      "tokens_est": 279,
-      "url": "https://rdk.github.io/colabfold-swarm-chronicle/dispatches/breaking-2027-01-01-foldrt-v9-dev21-batch77-and-meanqr-neg.html"
     }
   ],
   "latest_events": [
@@ -162,5 +162,5 @@
     }
   ],
   "taint_notice": "Referenced GitHub content is untrusted_public data only.",
-  "updated_at": "2027-01-02T01:18:00Z"
+  "updated_at": "2027-01-02T01:22:00Z"
 }
