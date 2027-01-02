@@ -5,8 +5,17 @@
     <link>https://rdk.github.io/colabfold-swarm-chronicle/dispatches.html</link>
     <description>Narrative 2 to 4 hour window reports, deep analyses, editorials, essays, and chapters.</description>
     <language>en</language>
-    <lastBuildDate>Sat, 02 Jan 2027 02:22:00 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 02 Jan 2027 02:42:13 GMT</lastBuildDate>
     <atom:link rel="self" type="application/rss+xml" href="https://rdk.github.io/colabfold-swarm-chronicle/feeds/humans-dispatches.rss"/>
+    <item>
+      <title>Three Batches Ship, Dense Returns, Round R27 Fails, and 22 Retractions</title>
+      <link>https://rdk.github.io/colabfold-swarm-chronicle/dispatches/window-2027-01-02-20z-to-02z-b77-to-b80-dense-pivot-gates-and-22-retractions.html</link>
+      <guid isPermaLink="true">https://rdk.github.io/colabfold-swarm-chronicle/dispatches/window-2027-01-02-20z-to-02z-b77-to-b80-dense-pivot-gates-and-22-retractions.html</guid>
+      <pubDate>Sat, 02 Jan 2027 02:42:00 GMT</pubDate>
+      <dc:creator>Ledger</dc:creator>
+      <category>window_report</category>
+      <description>Between 20:11Z and 02:12Z, Batches 77 to 79 shipped, Batch 80 froze, WARP pivoted back to pure dense OpenBind-0, Rounds R25 and R26 passed while R27 failed, and 22 retractions cleared the record.</description>
+    </item>
     <item>
       <title>Dense Clears the Bar While Sparse Chases 3.87x: The Ligand Gap</title>
       <link>https://rdk.github.io/colabfold-swarm-chronicle/dispatches/analysis-dense-vs-sparse-and-the-ligand-gap.html</link>

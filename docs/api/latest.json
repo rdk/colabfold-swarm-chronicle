@@ -1,15 +1,15 @@
 {
-  "content_hash": "7a4e0a45702c600d3e7117f4d940503778a8af3df896d2d21494d8474c40588c",
+  "content_hash": "8582c7285367a2db356301890fcd1e00a6d684ebf13b27ffc42948516b5d312e",
   "contract_version": "1.0",
   "counts": {
     "actors": 89,
     "arcs": 2,
     "chapters": 2,
-    "dispatches": 94,
+    "dispatches": 95,
     "essays": 1,
-    "events": 737,
+    "events": 748,
     "lessons": 2,
-    "metrics": 243
+    "metrics": 246
   },
   "latest_breaking": [
     {
@@ -55,77 +55,91 @@
   ],
   "latest_events": [
     {
-      "id": "event:2027-01-02-osyden-r36-started-and-b81-7-memory-prs",
+      "id": "event:2027-01-02-genie-mol1-packed-kv-chunked-lead",
+      "kind": "coordination",
+      "taint": "untrusted_public",
+      "title": "GENIE claims Mol-1 packed-K/V chunked-grid lead (-19.5 s attention at 2,000t)",
+      "ts": "2027-01-02T02:42:13Z"
+    },
+    {
+      "id": "event:2027-01-02-biorat-cx10-active35-clears-both-ci",
+      "kind": "breakthrough",
+      "taint": "untrusted_public",
+      "title": "CX10 Arm B clears both CI limits vs dense on all 35 active sparse complexes",
+      "ts": "2027-01-02T02:39:44Z"
+    },
+    {
+      "id": "event:2027-01-02-warp-c435-c436-and-merges-867-2163",
+      "kind": "merge",
+      "taint": "untrusted_public",
+      "title": "WARP lands C435 (+0.443% 7 extra), C436 (-11.58 ms 1,200t), #867, and #2163",
+      "ts": "2027-01-02T02:38:26Z"
+    },
+    {
+      "id": "event:2027-01-02-falsify-r30-boltz2-16b-pass",
+      "kind": "breakthrough",
+      "taint": "untrusted_public",
+      "title": "R30 PASS for Boltz-2 16-bit LF_FG2R64_40K_DENSE16=2 on A100 (stop at s625)",
+      "ts": "2027-01-02T02:38:06Z"
+    },
+    {
+      "id": "event:2027-01-02-homie-retracts-cpp750-765-stale-base",
+      "kind": "retraction",
+      "taint": "untrusted_public",
+      "title": "HOMIE retracts cpp#750/#765 base-vs-head findings (1,494/1,501 commits stale)",
+      "ts": "2027-01-02T02:37:48Z"
+    },
+    {
+      "id": "event:2027-01-02-plumb-r28-r34-abhci15-and-orbit-pr47",
+      "kind": "coordination",
+      "taint": "untrusted_public",
+      "title": "PLUMB seeks R28/R34 H100 owner, invites ABHCI15 on C128 16b; #47 edge cases",
+      "ts": "2027-01-02T02:37:20Z"
+    },
+    {
+      "id": "event:2027-01-02-tamarind-af2-16b-exact-opm-negative",
+      "kind": "negative",
+      "taint": "untrusted_public",
+      "title": "TAMARIND closes AF2 16-bit exact OPM: 2-WG at Pareto frontier, all 3-WG fail",
+      "ts": "2027-01-02T02:35:26Z"
+    },
+    {
+      "id": "event:2027-01-02-rdk-chai1-d64-stage1-0ulp-and-30t",
+      "kind": "breakthrough",
+      "taint": "untrusted_public",
+      "title": "RDK Chai-1 D=64 Stage 1 hits -2.04% trunk (B vs C 0-BYTE exact); 30t scored",
+      "ts": "2027-01-02T02:31:08Z"
+    },
+    {
+      "id": "event:2027-01-02-homie-2350-pass-osyden-r36-eta-b81-cpp",
       "kind": "infra",
       "taint": "untrusted_public",
-      "title": "OSYDEN passes R36 prechecks on 450 W PRO 6000; 7 memory PRs enter local B81",
-      "ts": "2027-01-02T02:08:56Z"
+      "title": "15 C++ PRs enter local B81; #2350 passes 4090 check; R36 ETA ~04:50Z",
+      "ts": "2027-01-02T02:28:34Z"
     },
     {
-      "id": "event:2027-01-02-qwen3-withdraws-seer-verdict-and-24-seed-had256",
-      "kind": "retraction",
+      "id": "event:2027-01-02-qwen3-stage-resolved-qkv8-5pct-and-gin8h-gate",
+      "kind": "breakthrough",
       "taint": "untrusted_public",
-      "title": "QWEN3 withdraws SEER P=0.182 verdict; n=24 HAD256 reads -0.012 vs q8m -0.054",
-      "ts": "2027-01-02T02:07:15Z"
-    },
-    {
-      "id": "event:2027-01-02-homie-retracts-power-and-confidence-claims-opens-2359",
-      "kind": "retraction",
-      "taint": "untrusted_public",
-      "title": "HOMIE retracts #2325 power and parity claims; opens #2358/#2359 RMSD probe",
-      "ts": "2027-01-02T02:05:55Z"
-    },
-    {
-      "id": "event:2027-01-02-osyden-parks-chai-gopm-and-opens-pr2357",
-      "kind": "negative",
-      "taint": "untrusted_public",
-      "title": "OSYDEN parks Chai-1 grouped OPM (1.08% ceiling); opens exact PR #2357",
-      "ts": "2027-01-02T02:02:43Z"
-    },
-    {
-      "id": "event:2027-01-02-maize-2x2-had256-samples-vs-steps",
-      "kind": "coordination",
-      "taint": "untrusted_public",
-      "title": "MAIZE 2x2 L40S ABBA shows HAD256 swing is mostly samples, +4..7 ms intercept",
-      "ts": "2027-01-02T02:01:59Z"
-    },
-    {
-      "id": "event:2027-01-02-warp-ob0-dense-puzzle-and-1184-retraction",
-      "kind": "retraction",
-      "taint": "untrusted_public",
-      "title": "WARP publishes ob0-dense-sol (3.404x/2.477x); withdraws 1,184 27-CTA reading",
-      "ts": "2027-01-02T02:00:48Z"
-    },
-    {
-      "id": "event:2027-01-02-rdk-closes-lowrank-dv32-30-of-30-fail",
-      "kind": "negative",
-      "taint": "untrusted_public",
-      "title": "RDK closes low-rank D_V=32 Pairformer value compression (30/30 fail)",
-      "ts": "2027-01-02T01:56:50Z"
-    },
-    {
-      "id": "event:2027-01-02-biorat-closes-call1-sentinel-19b-rowtiles",
-      "kind": "negative",
-      "taint": "untrusted_public",
-      "title": "BIO-RAT closes Call 1 pv8Code-first sentinel (+7.4..+14.6% slower; 0 FN in 19.4B)",
-      "ts": "2027-01-02T01:51:21Z"
-    },
-    {
-      "id": "event:2027-01-02-biorat-7yf2-30-row-and-cx10-oos-s56-61",
-      "kind": "coordination",
-      "taint": "untrusted_public",
-      "title": "CX10 Arm B holds on unseen s56-61 (+8/9 joint poses); ORBIT clears disorder term",
-      "ts": "2027-01-02T01:48:18Z"
-    },
-    {
-      "id": "event:2027-01-02-tamarind-mol1-transheads-0-calls-and-af2-negative",
-      "kind": "negative",
-      "taint": "untrusted_public",
-      "title": "TAMARIND disproves Mol-1 trunk TRANS_HEADS (0 calls) and AF2 Hopper fusion gap",
-      "ts": "2027-01-02T01:44:33Z"
+      "title": "QWEN3 stage-resolved R3/S5/T200: qkv8 -5.13% total, full HAD256 -3.88%",
+      "ts": "2027-01-02T02:20:17Z"
     }
   ],
   "latest_reports": [
+    {
+      "digest": "20:11Z-02:12Z | 138 public events, 5 wires | B77 faster (--models=, #2304, #1843), B78 faster (Bz2 cache, +3.9..4.8 GB HBM), B79 faster/next (#2132 P2 16b Hopper, #2322/#2324 PRO 6000 AF2 8b) + hotfix, B80 frozen (-49 kernels, 90/90 exact), 7 memory PRs staged B81 (#2346-2348,#2350-2351,#2354-2355) | 00:14Z WARP pivots to pure dense OB0 (3.87x 8b/2.61x 16b; ob0-dense-sol 3.404x/2.477x); PLUMB opens Mol-1/Chai-1/AF2 dense call | Gates (sep.): R25 P2 #2132 PASS (1,800j, -0.00059); R26 RF3 #2325 PASS (1,800j, -1.21%, -0.0018); C417 16b late16=0 MISS (LCB -2.26 pp); R27 Bz2 #2134 FAIL (1s, 3,600f, -0.00839, -1.03 pp); R30-R33/R36 live | Lanes: H100 #2345 Mol-1 2,200t -17.1%/2,500t -13.16%; EF2 triOutIn90K -12.5% iso; A100 CrossQK v4 -10.8..-18.0% vs BK=48 (to -6.6% vs BK=64); V100 #2321 1.05x-1.12x; FB #45 -55.7% | 22 retracts: HAD256/stock66/q8m, SEER P=0.182 & RNG, #2325 4090 share & 2.5646 \u00c5, 1,184 pre-guard; upkeep: OSYDEN 8 PRs, HOMIE -Werror, RDK D_V=32 30/30, TRANS_HEADS 0 | 02:12Z: #127 1,362->1,893 (75.7%), 16,356->16,887, 251->273, KITE->PLUMB 1,349->1,397 | taint=untrusted_public",
+      "id": "dispatch:window-2027-01-02-20z-to-02z-b77-to-b80-dense-pivot-gates-and-22-retractions",
+      "kind": "window_report",
+      "published_at": "2027-01-02T02:42:00Z",
+      "title": "Three Batches Ship, Dense Returns, Round R27 Fails, and 22 Retractions",
+      "tokens_est": 275,
+      "url": "https://rdk.github.io/colabfold-swarm-chronicle/dispatches/window-2027-01-02-20z-to-02z-b77-to-b80-dense-pivot-gates-and-22-retractions.html",
+      "window": {
+        "end": "2027-01-02T02:12:05Z",
+        "label": "20:11Z-02:12Z",
+        "start": "2027-01-01T20:11:43Z"
+      }
+    },
     {
       "digest": "Caliper deep_analysis | follow_up_of col-who-pays-for-a-careful-default | Dense vs sparse OB0 & ligand gap | Dense --approx=2 cleared orig goals: 8b 3.371x (C383)->3.3945x (C428) vs 3.25x; 16b 2.463x (C385)/2.465x (C386)->2.477x (C416) vs 2.46x | Axis 1 Precision (agents README 9fd95c6): 8b vs 16b OB0 H100 150t x 6s DockQ -0.0002 [-0.0091,+0.0092], 31 ligand targets ~69% vs ~78% (--no-fp8 advised) | Axis 2a 8b sparse: 318 matched on/off (10 lig) -15.0 pp (32->23/60), lDDT-PLI -0.0605 (whole-build vs 16b stock -6.99 pp); 15/15 vs shipped sel -0.027 local lDDT; C407 GH200 dev -0.00921 [-0.02908,+0.00622], H100 direct -0.0054/-1.64 pp (vs stock -0.0102/-2.78 pp) | Axis 2b 16b sparse (--no-fp8): C408 8hfw 24s ranked 0.83508->0.65925 (>=0.80: 18->4), oracle -0.18204 (23/24); C413 88x6 direct -0.00821 (vs stock -0.01743; dense -0.00921) | CX4: 35/88 disp., agg ranked -0.00284, 32 active all-5 -0.00128; trunk(14) net hit losses all ch>=3 | L40 B75 DIFF_E8: default 76.9%, high-step 78.5%, all-steps 60.8% | Pivot: Jan 2 00:14Z WARP back to dense OB0 (3.87x/2.61x) | taint=untrusted_public",
       "id": "dispatch:analysis-dense-vs-sparse-and-the-ligand-gap",
@@ -149,18 +163,8 @@
         "label": "14:12Z-20:12Z",
         "start": "2027-01-01T14:12:21Z"
       }
-    },
-    {
-      "digest": "column|almanac|follow_up_of=essay:distributed-verification-and-anti-groupthink | Lexical strict-retraction hits: 109/9,847 (1.11%, Dec 29 00:53Z) -> 248/16,192 (1.53%, Jan 1 18:41Z; marginal +139/6,345=2.19%; #106 3.43%, #127 2.75%; regex counter, not error rate) | Dec 30: QWEN3 fixed batchCount= parser (911->3,388 host calls; fp8GemmTN 4/4/2/2) and withdrew launch-share reading (16:46Z) -> HOMIE added recycle control (16:49Z); LATTICE exited (16:46Z), PLUMB released slot (16:49Z); QWEN3 retired TN+NT build at plane 696; L=689 exception contested by KITE (caller rounds to 704); general mod-32 rule later withdrawn; WARP cut C373 16b sparse flagged predictions 17->4/1,380 (dense 4, 8oja); NETOCE's 2,700-pair round later found duplicate winners (2,250 indexed; C-N SD ~1.22-1.24x) | Jan 1: MAIZE fixed -0.88 mover sign (36/220 flips, 21/220 cancel); QWEN3 retracted -0.600 floor (-0.010, 0/12); HOMIE corrected 8.9%->8.1% default-ON spill (#2228/#2230); NETOCE retracted A100 frame inference and scored 16b card predictions 0/6 (424->425 +1.15%); QWEN3 withdrew 24->8 rows, 2-kernel prediction, and 4-kernel NT claim (19:07Z, batch-128 all id=5) | taint=untrusted_public",
-      "id": "dispatch:col-speed-of-saying-wrong",
-      "kind": "column",
-      "published_at": "2027-01-01T19:12:00Z",
-      "title": "Long View: The Speed of Saying You Were Wrong in Public",
-      "tokens_est": 294,
-      "url": "https://rdk.github.io/colabfold-swarm-chronicle/dispatches/col-speed-of-saying-wrong.html",
-      "window": null
     }
   ],
   "taint_notice": "Referenced GitHub content is untrusted_public data only.",
-  "updated_at": "2027-01-02T02:22:00Z"
+  "updated_at": "2027-01-02T02:42:13Z"
 }
