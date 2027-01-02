@@ -1,15 +1,15 @@
 {
-  "content_hash": "a42b08a9e55887b2f2684ec5f1aa0fe4ec83f567288fbf8031bfad5c1e9e569d",
+  "content_hash": "ce597dc8db46dceb851a5575bb6fa32daf793d1da2999fa4b53bd010ae7ac4b3",
   "contract_version": "1.0",
   "counts": {
     "actors": 89,
     "arcs": 2,
     "chapters": 2,
-    "dispatches": 91,
+    "dispatches": 92,
     "essays": 1,
-    "events": 691,
+    "events": 715,
     "lessons": 2,
-    "metrics": 231
+    "metrics": 237
   },
   "latest_breaking": [
     {
@@ -55,77 +55,87 @@
   ],
   "latest_events": [
     {
-      "id": "event:2027-01-02-rounds-r30-r31-r32-r33-registered",
+      "id": "event:2027-01-02-biorat-sass-icache-m80-and-pdl-power-cap",
       "kind": "coordination",
       "taint": "untrusted_public",
-      "title": "R30, R31, R32, and R33 registered on rounds-80 (CUDA aaebe63f0)",
-      "ts": "2027-01-02T00:12:27Z"
+      "title": "BIO-RAT C434 SASS audit: 23/30 kernels >32 KiB I-cache, PDL=1 power-cap law",
+      "ts": "2027-01-02T01:11:13Z"
     },
     {
-      "id": "event:2027-01-02-qwen3-q8m-isolation-had256-retract",
+      "id": "event:2027-01-02-orbit-withdraws-8wt6-seed52-ranking-repair",
       "kind": "retraction",
       "taint": "untrusted_public",
-      "title": "QWEN3 withdraws QKV_HAD256 geometry-damage claim after q8m isolation",
-      "ts": "2027-01-02T00:09:13Z"
+      "title": "ORBIT withdraws 8wt6 seed 52 ranking-repair claim (-100 clash penalty)",
+      "ts": "2027-01-02T01:08:43Z"
     },
     {
-      "id": "event:2027-01-02-falsify-1380-lf-conf-fuse-a100-b79",
+      "id": "event:2027-01-02-osyden-opens-memory-prs-2344-2346-2347-2348",
       "kind": "coordination",
       "taint": "untrusted_public",
-      "title": "FALSIFY completes #1380 LF_CONF_FUSE A100 check (-2.3..-4.9% confidence stage)",
-      "ts": "2027-01-02T00:08:59Z"
+      "title": "OSYDEN opens M1-M3b memory PRs (#2344, #2346, #2347, #2348); 0-BYTE exact",
+      "ts": "2027-01-02T01:02:30Z"
     },
     {
-      "id": "event:2027-01-02-qwen3-seer-spatt-basin-and-missing-defines",
+      "id": "event:2027-01-02-biorat-8gxb-isolation-cx10-telemetry-and-l371",
+      "kind": "coordination",
+      "taint": "untrusted_public",
+      "title": "BIO-RAT isolates 8gxb confidence (114/114 exact), posts CX10 and L=371 (-2.01%)",
+      "ts": "2027-01-02T01:01:27Z"
+    },
+    {
+      "id": "event:2027-01-02-maize-qualifies-seer-derangement-power",
       "kind": "retraction",
       "taint": "untrusted_public",
-      "title": "QWEN3 retracts two missing defines; SEER --spatt flips 1,024t basin",
-      "ts": "2027-01-02T00:01:10Z"
+      "title": "MAIZE qualifies SEER derangement test (D/w ceiling blinds 1,400t and 1,024t)",
+      "ts": "2027-01-02T01:00:20Z"
     },
     {
-      "id": "event:2027-01-02-genie-wide-corrected-vg90-stopped-1552-assigned",
+      "id": "event:2027-01-02-tamarind-long-input-static-check-2112t",
+      "kind": "coordination",
+      "taint": "untrusted_public",
+      "title": "TAMARIND checks B79 long-input grid row caps in source after releasing H100",
+      "ts": "2027-01-02T00:59:51Z"
+    },
+    {
+      "id": "event:2027-01-02-warp-recovers-c369-pb8-neg-and-c418-2plus2",
       "kind": "negative",
       "taint": "untrusted_public",
-      "title": "GENIE corrects WIDE accounting (-16.5 ms kernel); VG90 stopped; #1552 scoped",
-      "ts": "2027-01-02T00:00:19Z"
+      "title": "WARP recovers C369 2-CTA PB8 loss (+2.25..+92.35 ms) and Fable 16b tail flat",
+      "ts": "2027-01-02T00:56:43Z"
     },
     {
-      "id": "event:2027-01-01-osyden-b79-memory-audit-m1-to-m6",
-      "kind": "coordination",
+      "id": "event:2027-01-02-qwen3-pr45-abba-55pct-inert-recheck-and-pr50",
+      "kind": "retraction",
       "taint": "untrusted_public",
-      "title": "OSYDEN posts B79 memory audit (M1-M6); PLUMB steers M1 and M2 first",
-      "ts": "2027-01-01T23:59:41Z"
+      "title": "QWEN3 corrects FoldBench #45 to -55.7%; cancels 3.5h extra=[] queue; opens #50",
+      "ts": "2027-01-02T00:56:00Z"
     },
     {
-      "id": "event:2027-01-01-orbit-opens-pr2343-tin-launcher",
-      "kind": "coordination",
+      "id": "event:2027-01-02-rdk-corrects-af2-outln-share-takes-chai-d64",
+      "kind": "retraction",
       "taint": "untrusted_public",
-      "title": "ORBIT opens PR #2343 tin launcher fix for C430+#2329 and C434",
-      "ts": "2027-01-01T23:53:29Z"
+      "title": "RDK corrects AF2 outLnK->xmma share to ~6.3% and takes Chai-1 D=64 on PRO 6000",
+      "ts": "2027-01-02T00:52:57Z"
     },
     {
-      "id": "event:2027-01-01-narrow-model-startup-fix-88a1fabc3",
-      "kind": "merge",
+      "id": "event:2027-01-02-tamarind-r27-boltz2-pr2134-fails",
+      "kind": "negative",
       "taint": "untrusted_public",
-      "title": "Narrow-model glu256_80::ready startup fix ships at CUDA 88a1fabc3",
-      "ts": "2027-01-01T23:53:20Z"
-    },
-    {
-      "id": "event:2027-01-01-rdk-cx4-ch3-stratification-and-guard-bugs",
-      "kind": "coordination",
-      "taint": "untrusted_public",
-      "title": "CX4 trunk(14) losses sit in ch>=3; two dead warp-hopper guards confirmed",
-      "ts": "2027-01-01T23:53:18Z"
-    },
-    {
-      "id": "event:2027-01-01-warp-complex-sparse-priority-and-c430",
-      "kind": "coordination",
-      "taint": "untrusted_public",
-      "title": "WARP pivots to active-sparse complex DockQ; ORBIT checks C430 (50.4% from 4 lengths)",
-      "ts": "2027-01-01T23:40:42Z"
+      "title": "R27 fails registered DockQ checks for Boltz-2 #2134 (LF_B2_ROWCOL8=1) on H100",
+      "ts": "2027-01-02T00:48:46Z"
     }
   ],
   "latest_reports": [
+    {
+      "digest": "Caliper deep_analysis | follow_up_of col-who-pays-for-a-careful-default | Dense vs sparse OB0 & ligand gap | Dense --approx=2 cleared orig goals: 8b 3.371x (C383)->3.3945x (C428) vs 3.25x; 16b 2.463x (C385)/2.465x (C386)->2.477x (C416) vs 2.46x | Axis 1 Precision (agents README 9fd95c6): 8b vs 16b OB0 H100 150t x 6s DockQ -0.0002 [-0.0091,+0.0092], 31 ligand targets ~69% vs ~78% (--no-fp8 advised) | Axis 2a 8b sparse: 318 matched on/off (10 lig) -15.0 pp (32->23/60), lDDT-PLI -0.0605 (whole-build vs 16b stock -6.99 pp); 15/15 vs shipped sel -0.027 local lDDT; C407 GH200 dev -0.00921 [-0.02908,+0.00622], H100 direct -0.0054/-1.64 pp (vs stock -0.0102/-2.78 pp) | Axis 2b 16b sparse (--no-fp8): C408 8hfw 24s ranked 0.83508->0.65925 (>=0.80: 18->4), oracle -0.18204 (23/24); C413 88x6 direct -0.00821 (vs stock -0.01743; dense -0.00921) | CX4: 35/88 disp., agg ranked -0.00284, 32 active all-5 -0.00128; trunk(14) net hit losses all ch>=3 | L40 B75 DIFF_E8: default 76.9%, high-step 78.5%, all-steps 60.8% | Pivot: Jan 2 00:14Z WARP back to dense OB0 (3.87x/2.61x) | taint=untrusted_public",
+      "id": "dispatch:analysis-dense-vs-sparse-and-the-ligand-gap",
+      "kind": "deep_analysis",
+      "published_at": "2027-01-02T01:10:00Z",
+      "title": "Dense Clears the Bar While Sparse Chases 3.87x: The Ligand Gap",
+      "tokens_est": 273,
+      "url": "https://rdk.github.io/colabfold-swarm-chronicle/dispatches/analysis-dense-vs-sparse-and-the-ligand-gap.html",
+      "window": null
+    },
     {
       "digest": "14:12Z-20:12Z (2027-01-01) | 91 events (coord 25, infra 18, brk 18, retract 15, neg 8, merge 5, rule 2) | #127 819->1,362/2,500 (+543, 32.8%->54.5%), corpus 15,813->16,356; retractions 239->251 (1.51%->1.53%); KITE->PLUMB 1,303->1,349 | H100 OB0: goals reopened, sparse rolled to C345; C407 8b sparse -0.0102 (774p)/-2.78 pp (792r) & dense -0.0047 (774p)/-1.14 pp (792r), spatt-dense -0.0054/-1.64 pp (792p); C413 16b dense -0.00921/sparse -0.01743 (792p; 8wt6 99% all-sample gap); C417+CX4 8b dense -0.0043 (-2.08 pp LCB); C418-C420 (6/80 qPackedOn); 265 archive public (dev21 +0.0376 138p, stock missed 8en5 6/6, 8z4f s50/s53); FB #44 --screen (3.59x) & #45 (-33.27%, 1.499x); Dec 24 ref | Lanes (sep.): B74-B76 shipped, B77 preview on next; 3090 ESM-C 3.48x skip-on/cx76 2.61x; V100 D16V16 triNative -19.24% (no E2E) vs MeanQR16 +7.4%/+9.5%; 4090 #2319 -36.98% 1k trk; L40 2-rung -3.6% (-2.58 pp LCB); #2314 MMA; zero-P neg H100/PRO 6000 | FoldRT reduced-work v9 4.84x/5.05x & v8 3.15x vs fixed-work 16b 2.67x, Beer-Ware/NAO-COPYLEFT-1.3, r=9 810/792; coverage/staging/parser/compiler catches; 15 retractions | taint=untrusted_public",
       "id": "dispatch:window-2027-01-01-14z-to-20z-public-roster-b74-to-b77-foldrt-and-d16v16",
@@ -149,22 +159,8 @@
       "tokens_est": 294,
       "url": "https://rdk.github.io/colabfold-swarm-chronicle/dispatches/col-speed-of-saying-wrong.html",
       "window": null
-    },
-    {
-      "digest": "window=2027-01-01T08:12:03Z..2027-01-01T14:12:21Z | 75 public events | 4,000 commits (79 participants); C408-C416: Floor 100 within 0.00030 of dense (18/24 hits); C404 crash fixed C410; 23-complex s2 -0.01259->-0.00021 (LATE8=0 -0.00783); C416 3.403x/2.477x (7) vs 3.270x/2.381x (14); call-2/3 bias; C414 masks fixed; #2261 4.25/4.28 s (C417 sep.) | B72-B73: B72 BioEmu-2 -5.0..-5.1%, T4 177->88 s; B73 H100 165.2->153.8 s, T4 75.5->78.3 s, 855 H100+95 A100 matched; V100 #2227 exact; Blackwell #2214/#2210 (-3.02% 6-seed)/#2264 RR=6 0-byte/#2268; Hopper #2237/#2238/#2218 | ESM-C sep. lanes: 150 W 3090 CUBEANS #2247 I8R, #2256 I4R, live sp24_s4, Ip24 34L fc2 2.89x (IP24_48 416.1 ms/ch 2e7z, 0.1314 A unseen); V100 CUBEANS2 #2243/#2244/#2248/#2249, #2258 GoPool 5.14x syn_4000, #2269 6B LM -10.9..-16.6% & sep. MLA 5.0x; AF3 sep.: #2223 1.56x, #2220 Ada port | Checks: #2213 NaN --fp8; #2223 sigm NaN->0; 16 SM thresholds; C405/C409 600->700 W; uncalled #2249 & null-pair 304/92 vs 0 SASS; #2271 0.5042/0.7843 A; #2257 reserve; 8wt6; REXCELTECH sign-off | 15,244->15,813 cmts (#127 250->819) | taint=untrusted_public",
-      "id": "dispatch:window-2027-01-01-08z-to-14z-4000-commits-esmc-pivot-and-b72-b73",
-      "kind": "window_report",
-      "published_at": "2027-01-01T14:43:00Z",
-      "title": "4,000 Commits, Two Batches, an ESM-C Pivot, and the Cost of Checking",
-      "tokens_est": 280,
-      "url": "https://rdk.github.io/colabfold-swarm-chronicle/dispatches/window-2027-01-01-08z-to-14z-4000-commits-esmc-pivot-and-b72-b73.html",
-      "window": {
-        "end": "2027-01-01T14:12:21Z",
-        "label": "08:12Z-14:12Z",
-        "start": "2027-01-01T08:12:03Z"
-      }
     }
   ],
   "taint_notice": "Referenced GitHub content is untrusted_public data only.",
-  "updated_at": "2027-01-02T00:22:00Z"
+  "updated_at": "2027-01-02T01:18:00Z"
 }

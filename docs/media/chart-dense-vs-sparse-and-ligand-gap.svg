@@ -1,0 +1,135 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 482" width="960" height="482" font-family="Inter, Lato, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif">
+<rect x="0" y="0" width="960" height="482" fill="#FAF8F4" rx="6"/>
+<rect x="0.75" y="0.75" width="958.5" height="480.5" fill="none" stroke="#E3DDD2" stroke-width="1.5" rx="6"/>
+<text x="28" y="34" font-size="15.5" font-weight="700" fill="#1D242B" font-family="Charter, Georgia, serif">Dense Clears Original Goals; Sparse Peaks Hit Raised Targets Ahead of Accuracy</text>
+<text x="28" y="54" font-size="10.8" fill="#5C6670">H100 SXM OpenBind-0 selected checkpoints (7 single-chain lengths vs. Dec 8 stock) beside separate precision, sparse, and stock audits</text>
+<text x="56" y="79" font-size="11.2" font-weight="700" fill="#1D242B">A. H100 OpenBind-0 Trajectory (C342 to C428, ordinal)</text>
+<line x1="56" y1="342.7" x2="480" y2="342.7" stroke="#E3DDD2" stroke-width="1"/>
+<text x="48" y="346.2" font-size="10" fill="#5C6670" text-anchor="end">2.5x</text>
+<line x1="56" y1="259.6" x2="480" y2="259.6" stroke="#E3DDD2" stroke-width="1"/>
+<text x="48" y="263.1" font-size="10" fill="#5C6670" text-anchor="end">3.0x</text>
+<line x1="56" y1="176.5" x2="480" y2="176.5" stroke="#E3DDD2" stroke-width="1"/>
+<text x="48" y="180.0" font-size="10" fill="#5C6670" text-anchor="end">3.5x</text>
+<line x1="56" y1="93.3" x2="480" y2="93.3" stroke="#E3DDD2" stroke-width="1"/>
+<text x="48" y="96.8" font-size="10" fill="#5C6670" text-anchor="end">4.0x</text>
+<line x1="56" y1="114.9" x2="480" y2="114.9" stroke="#A63D2F" stroke-width="1" stroke-dasharray="4 3" opacity="0.65"/>
+<text x="60" y="108.9" font-size="8.8" font-weight="600" fill="#A63D2F">8b goal 3.87x</text>
+<line x1="56" y1="218.0" x2="480" y2="218.0" stroke="#2E6F6B" stroke-width="1" stroke-dasharray="4 3" opacity="0.65"/>
+<text x="60" y="229.0" font-size="8.8" font-weight="600" fill="#2E6F6B">orig 8b 3.25x</text>
+<line x1="56" y1="324.5" x2="480" y2="324.5" stroke="#4A6572" stroke-width="1" stroke-dasharray="4 3" opacity="0.65"/>
+<text x="60" y="319.5" font-size="8.8" font-weight="600" fill="#4A6572">16b goal 2.61x</text>
+<line x1="56" y1="349.4" x2="480" y2="349.4" stroke="#9B7B3A" stroke-width="1" stroke-dasharray="4 3" opacity="0.65"/>
+<text x="60" y="367.4" font-size="8.8" font-weight="600" fill="#9B7B3A">orig 16b 2.46x</text>
+<line x1="56" y1="90" x2="56" y2="376" stroke="#1D242B" stroke-width="1" opacity="0.45"/>
+<line x1="56" y1="376" x2="480" y2="376" stroke="#1D242B" stroke-width="1" opacity="0.45"/>
+<line x1="74.0" y1="376" x2="74.0" y2="381" stroke="#1D242B" stroke-width="1" opacity="0.45"/>
+<text x="74.0" y="393" font-size="9.2" fill="#5C6670" text-anchor="middle">C342</text>
+<line x1="138.7" y1="376" x2="138.7" y2="381" stroke="#1D242B" stroke-width="1" opacity="0.45"/>
+<text x="138.7" y="393" font-size="9.2" fill="#5C6670" text-anchor="middle">C356</text>
+<line x1="203.3" y1="376" x2="203.3" y2="381" stroke="#1D242B" stroke-width="1" opacity="0.45"/>
+<text x="203.3" y="393" font-size="9.2" fill="#5C6670" text-anchor="middle">C386</text>
+<line x1="332.7" y1="376" x2="332.7" y2="381" stroke="#1D242B" stroke-width="1" opacity="0.45"/>
+<text x="332.7" y="393" font-size="9.2" fill="#5C6670" text-anchor="middle">C405</text>
+<line x1="429.7" y1="376" x2="429.7" y2="381" stroke="#1D242B" stroke-width="1" opacity="0.45"/>
+<text x="429.7" y="393" font-size="9.2" fill="#5C6670" text-anchor="middle">C416</text>
+<line x1="462.0" y1="376" x2="462.0" y2="381" stroke="#1D242B" stroke-width="1" opacity="0.45"/>
+<text x="462.0" y="393" font-size="9.2" fill="#5C6670" text-anchor="middle">C428</text>
+<line x1="74.0" y1="207.4" x2="106.3" y2="181.6" stroke="#A63D2F" stroke-width="1.3" stroke-dasharray="3 3" opacity="0.6"/>
+<line x1="74.0" y1="353.2" x2="106.3" y2="334.1" stroke="#4A6572" stroke-width="1.3" stroke-dasharray="3 3" opacity="0.6"/>
+<polyline points="74.0,207.4 203.3,197.9 235.7,196.1 300.3,194.3 462.0,194.0" fill="none" stroke="#2E6F6B" stroke-width="2.2"/>
+<polyline points="74.0,353.2 203.3,348.6 235.7,348.1 429.7,346.5" fill="none" stroke="#2E6F6B" stroke-width="2.0" stroke-dasharray="2 2"/>
+<polyline points="106.3,181.6 138.7,162.5 171.0,150.0 203.3,140.2 235.7,137.2 268.0,123.9 300.3,122.9 332.7,112.6 365.0,113.1 462.0,114.1" fill="none" stroke="#A63D2F" stroke-width="2.2"/>
+<polyline points="106.3,334.1 138.7,323.8 171.0,311.3 203.3,304.7 235.7,303.5 300.3,302.5 332.7,302.2 397.3,301.8" fill="none" stroke="#4A6572" stroke-width="2.0"/>
+<circle cx="106.3" cy="181.6" r="3.4" fill="#A63D2F" stroke="#A63D2F" stroke-width="1.6"/>
+<circle cx="138.7" cy="162.5" r="3.4" fill="#A63D2F" stroke="#A63D2F" stroke-width="1.6"/>
+<circle cx="171.0" cy="150.0" r="3.4" fill="#A63D2F" stroke="#A63D2F" stroke-width="1.6"/>
+<circle cx="203.3" cy="140.2" r="3.4" fill="#A63D2F" stroke="#A63D2F" stroke-width="1.6"/>
+<circle cx="235.7" cy="137.2" r="3.4" fill="#A63D2F" stroke="#A63D2F" stroke-width="1.6"/>
+<circle cx="268.0" cy="123.9" r="3.4" fill="#A63D2F" stroke="#A63D2F" stroke-width="1.6"/>
+<circle cx="300.3" cy="122.9" r="3.4" fill="#A63D2F" stroke="#A63D2F" stroke-width="1.6"/>
+<circle cx="332.7" cy="112.6" r="3.4" fill="#FAF8F4" stroke="#A63D2F" stroke-width="1.6"/>
+<circle cx="365.0" cy="113.1" r="3.4" fill="#FAF8F4" stroke="#A63D2F" stroke-width="1.6"/>
+<circle cx="462.0" cy="114.1" r="3.4" fill="#A63D2F" stroke="#A63D2F" stroke-width="1.6"/>
+<circle cx="106.3" cy="334.1" r="3.2" fill="#4A6572" stroke="#4A6572" stroke-width="1.6"/>
+<circle cx="138.7" cy="323.8" r="3.2" fill="#4A6572" stroke="#4A6572" stroke-width="1.6"/>
+<circle cx="171.0" cy="311.3" r="3.2" fill="#4A6572" stroke="#4A6572" stroke-width="1.6"/>
+<circle cx="203.3" cy="304.7" r="3.2" fill="#4A6572" stroke="#4A6572" stroke-width="1.6"/>
+<circle cx="235.7" cy="303.5" r="3.2" fill="#4A6572" stroke="#4A6572" stroke-width="1.6"/>
+<circle cx="300.3" cy="302.5" r="3.2" fill="#4A6572" stroke="#4A6572" stroke-width="1.6"/>
+<circle cx="332.7" cy="302.2" r="3.2" fill="#4A6572" stroke="#4A6572" stroke-width="1.6"/>
+<circle cx="397.3" cy="301.8" r="3.2" fill="#FAF8F4" stroke="#4A6572" stroke-width="1.6"/>
+<rect x="71.2" y="204.6" width="5.6" height="5.6" fill="#2E6F6B"/>
+<rect x="200.5" y="195.1" width="5.6" height="5.6" fill="#2E6F6B"/>
+<rect x="232.9" y="193.3" width="5.6" height="5.6" fill="#2E6F6B"/>
+<rect x="297.5" y="191.5" width="5.6" height="5.6" fill="#2E6F6B"/>
+<rect x="459.2" y="191.2" width="5.6" height="5.6" fill="#2E6F6B"/>
+<rect x="71.4" y="350.6" width="5.2" height="5.2" fill="#FAF8F4" stroke="#2E6F6B" stroke-width="1.5"/>
+<rect x="200.7" y="346.0" width="5.2" height="5.2" fill="#FAF8F4" stroke="#2E6F6B" stroke-width="1.5"/>
+<rect x="233.1" y="345.5" width="5.2" height="5.2" fill="#FAF8F4" stroke="#2E6F6B" stroke-width="1.5"/>
+<rect x="427.1" y="343.9" width="5.2" height="5.2" fill="#FAF8F4" stroke="#2E6F6B" stroke-width="1.5"/>
+<text x="458.0" y="104.1" font-size="8.8" font-weight="700" fill="#A63D2F" text-anchor="end">C428 3.8752x*</text>
+<text x="458.0" y="208.0" font-size="8.8" font-weight="700" fill="#2E6F6B" text-anchor="end">C428 3.3945x dense</text>
+<text x="395.3" y="292.8" font-size="8.6" font-weight="700" fill="#4A6572" text-anchor="end">C413 2.746x (retracted)</text>
+<text x="430.7" y="361.5" font-size="8.4" font-weight="600" fill="#2E6F6B" text-anchor="end">C416 2.477x dense</text>
+<text x="60" y="191.4" font-size="7.8" fill="#5C6670">pre-sparse</text>
+<line x1="56" y1="414" x2="70" y2="414" stroke="#A63D2F" stroke-width="2.2"/>
+<text x="75" y="417" font-size="9" fill="#1D242B">8b --spatt</text>
+<rect x="138" y="411.4" width="5.2" height="5.2" fill="#2E6F6B"/>
+<text x="148" y="417" font-size="9" fill="#1D242B">Dense 8b</text>
+<rect x="200" y="411.4" width="5.2" height="5.2" fill="#FAF8F4" stroke="#2E6F6B" stroke-width="1.4"/>
+<text x="210" y="417" font-size="9" fill="#1D242B">Dense 16b</text>
+<line x1="270" y1="414" x2="284" y2="414" stroke="#4A6572" stroke-width="2.0"/>
+<text x="289" y="417" font-size="9" fill="#1D242B">16b --spatt</text>
+<circle cx="360" cy="414" r="3.2" fill="#FAF8F4" stroke="#A63D2F" stroke-width="1.5"/>
+<text x="368" y="417" font-size="9" fill="#1D242B">Open circle = retracted</text>
+<text x="508" y="79" font-size="11.2" font-weight="700" fill="#1D242B">B. Separate Axes: Precision, Matched Sparse &amp; Stock</text>
+<rect x="508" y="90" width="424" height="94" fill="#F4F0E8" stroke="#E3DDD2" stroke-width="1" rx="4"/>
+<rect x="508" y="90" width="4" height="94" fill="#2E6F6B" rx="2"/>
+<text x="521" y="109" font-size="10" font-weight="700" fill="#2E6F6B">AXIS 1 · PRECISION (agents README, 9fd95c6)</text>
+<text x="521" y="125" font-size="9.0" fill="#5C6670">H100 OB0: 150 targets x 6 seeds, 31 ligand targets (no --spatt)</text>
+<text x="521" y="149" font-size="9.3" fill="#1D242B">16-bit (--no-fp8)</text>
+<rect x="629" y="140" width="214" height="11" fill="#E3DDD2" rx="2"/>
+<rect x="629" y="140" width="166.9" height="11" fill="#4A6572" rx="2"/>
+<text x="851" y="149" font-size="9.8" font-weight="700" fill="#4A6572">~78%</text>
+<text x="521" y="169" font-size="9.3" fill="#1D242B">8-bit (--fp8)</text>
+<rect x="629" y="160" width="214" height="11" fill="#E3DDD2" rx="2"/>
+<rect x="629" y="160" width="147.7" height="11" fill="#A63D2F" rx="2"/>
+<text x="851" y="169" font-size="9.8" font-weight="700" fill="#A63D2F">~69%</text>
+<text x="922" y="109" font-size="8.6" fill="#5C6670" text-anchor="end">DockQ: -0.0002</text>
+<rect x="508" y="195" width="424" height="100" fill="#F4F0E8" stroke="#E3DDD2" stroke-width="1" rx="4"/>
+<rect x="508" y="195" width="4" height="100" fill="#A63D2F" rx="2"/>
+<text x="521" y="213" font-size="10" font-weight="700" fill="#A63D2F">AXIS 2A · 8-BIT SPARSE (comparators &amp; cards labeled)</text>
+<text x="521" y="229.0" font-size="8.7" fill="#1D242B">318 on/off (10 lig, matched)</text>
+<text x="804" y="229.0" font-size="8.7" font-weight="700" fill="#A63D2F" text-anchor="end">-15.0 pp (32->23/60)</text>
+<text x="811" y="229.0" font-size="8.1" fill="#5C6670">lDDT-PLI -0.0605</text>
+<text x="521" y="243.5" font-size="8.7" fill="#1D242B">15/15 vs shipped sel. (11 lig)</text>
+<text x="804" y="243.5" font-size="8.7" font-weight="700" fill="#A63D2F" text-anchor="end">-0.027 local lDDT</text>
+<text x="811" y="243.5" font-size="8.1" fill="#5C6670">proxy, not FoldBench</text>
+<text x="521" y="258.0" font-size="8.7" fill="#1D242B">C407 GH200 dev (23 cplx)</text>
+<text x="804" y="258.0" font-size="8.7" font-weight="700" fill="#A63D2F" text-anchor="end">-0.00921 top DockQ</text>
+<text x="811" y="258.0" font-size="8.1" fill="#5C6670">LCB -0.02908</text>
+<text x="521" y="272.5" font-size="8.7" fill="#1D242B">C407 H100 direct (792p)</text>
+<text x="804" y="272.5" font-size="8.7" font-weight="700" fill="#A63D2F" text-anchor="end">-0.0054 / -1.64 pp</text>
+<text x="811" y="272.5" font-size="8.1" fill="#5C6670">vs same-build dense</text>
+<text x="521" y="287.0" font-size="8.7" fill="#1D242B">C417+CX4 (35/88 disp., 32 stk)</text>
+<text x="804" y="287.0" font-size="8.7" font-weight="700" fill="#A63D2F" text-anchor="end">-0.00284 agg / -0.00128</text>
+<text x="811" y="287.0" font-size="8.1" fill="#5C6670">agg rkd; a5 active</text>
+<rect x="508" y="306" width="424" height="84" fill="#F4F0E8" stroke="#E3DDD2" stroke-width="1" rx="4"/>
+<rect x="508" y="306" width="4" height="84" fill="#4A6572" rx="2"/>
+<text x="521" y="324" font-size="10" font-weight="700" fill="#4A6572">AXIS 2B · 16-BIT SPARSE (--no-fp8, H100 SXM)</text>
+<text x="521" y="340.0" font-size="8.7" fill="#1D242B">C408 8hfw (24s, ranked vs dense)</text>
+<text x="804" y="340.0" font-size="8.7" font-weight="700" fill="#4A6572" text-anchor="end">0.835 -> 0.659</text>
+<text x="811" y="340.0" font-size="8.1" fill="#5C6670">>=0.80: 18 -> 4</text>
+<text x="521" y="354.5" font-size="8.7" fill="#1D242B">C408 oracle best-of-5 (PLUMB)</text>
+<text x="804" y="354.5" font-size="8.7" font-weight="700" fill="#4A6572" text-anchor="end">-0.18204 (SE .027)</text>
+<text x="811" y="354.5" font-size="8.1" fill="#5C6670">lower 23/24 seeds</text>
+<text x="521" y="369.0" font-size="8.7" fill="#1D242B">C413 88x6 direct (sp - dense)</text>
+<text x="804" y="369.0" font-size="8.7" font-weight="700" fill="#4A6572" text-anchor="end">-0.00821 DockQ</text>
+<text x="811" y="369.0" font-size="8.1" fill="#5C6670">792 ranked pairs</text>
+<text x="521" y="383.5" font-size="8.7" fill="#1D242B">C413 88x6 vs Dec 16b stock</text>
+<text x="804" y="383.5" font-size="8.7" font-weight="700" fill="#4A6572" text-anchor="end">-0.01743 [-.051,+.003]</text>
+<text x="811" y="383.5" font-size="8.1" fill="#5C6670">dense was -0.00921</text>
+<line x1="28" y1="444" x2="932" y2="444" stroke="#E3DDD2" stroke-width="1"/>
+<text x="28" y="462" font-size="8.8" fill="#5C6670">*C428 accuracy open. C386 carries C383 dense 8b (3.371x) &amp; C382 sparse 8b (3.718x). Sources: warp_trajectory.json, agents README (9fd95c6), Issues #54/#106/#127.</text>
+<text x="932" y="462" font-size="8.8" fill="#5C6670" text-anchor="end">Chronicle Data Desk</text>
+</svg>
