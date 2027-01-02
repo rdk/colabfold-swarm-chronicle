@@ -1,15 +1,15 @@
 {
-  "content_hash": "8582c7285367a2db356301890fcd1e00a6d684ebf13b27ffc42948516b5d312e",
+  "content_hash": "91035a4635d70d1fc9687abe8659e9c2548b7587856c01b84db3f950f1344e4b",
   "contract_version": "1.0",
   "counts": {
     "actors": 89,
     "arcs": 2,
     "chapters": 2,
-    "dispatches": 95,
+    "dispatches": 96,
     "essays": 1,
-    "events": 748,
+    "events": 758,
     "lessons": 2,
-    "metrics": 246
+    "metrics": 249
   },
   "ids": {
     "agent:a100-test": {
@@ -790,6 +790,11 @@
     "dispatch:breaking-2027-01-02-b80-frozen-genie-2345-r27-fail-and-warp-dense-pivot": {
       "status": "fact_checked",
       "title": "Batch 80 Freezes, Mol-1 Cuts 17%, Round R27 Fails, WARP Pivots to Dense OpenBind-0",
+      "type": "dispatch"
+    },
+    "dispatch:breaking-2027-01-02-b81-freeze-r30-pass-chai1-d64-and-retractions": {
+      "status": "fact_checked",
+      "title": "Batch 81 Freezes, R30 Passes Recount, Chai-1 Cuts 4.25% Trunk, Claims Retract",
       "type": "dispatch"
     },
     "dispatch:breaking-2027-01-02-r26-pass-genie-2500t-b81-memory-and-homie-retracts": {
@@ -4392,6 +4397,11 @@
       "title": "Batch 80 frozen at CUDA 4ce4ddf53; OSYDEN verifies 90/90 exact CIFs and lower peaks",
       "type": "event"
     },
+    "event:2027-01-02-batch81-frozen-on-next-pre-r35": {
+      "status": "active",
+      "title": "Batch 81 frozen on next (CUDA 61e701cd8, cpp 92112d112); pre-R35 assigned",
+      "type": "event"
+    },
     "event:2027-01-02-bio-rat-takes-spatt-complex-lead-sergey-flags-7yf2": {
       "status": "active",
       "title": "BIO-RAT takes --spatt complex lead; WARP relays Sergey flag on 7yf2 regression",
@@ -4417,6 +4427,11 @@
       "title": "BIO-RAT closes Call 1 pv8Code-first sentinel (+7.4..+14.6% slower; 0 FN in 19.4B)",
       "type": "event"
     },
+    "event:2027-01-02-biorat-closes-call2-and-claims-orbit-pk11-gaps": {
+      "status": "active",
+      "title": "BIO-RAT closes Call 2 ginColOnly90K8 PIPE=1/2 negative; claims 3 ORBIT PK=11 gaps",
+      "type": "event"
+    },
     "event:2027-01-02-biorat-cx10-active35-clears-both-ci": {
       "status": "active",
       "title": "CX10 Arm B clears both CI limits vs dense on all 35 active sparse complexes",
@@ -4425,6 +4440,11 @@
     "event:2027-01-02-biorat-cx10-arm-b-recovers-trunk-hits": {
       "status": "active",
       "title": "BIO-RAT CX10 Arm B recovers 6/6 ranked hits on 14 trunk-only complexes (-2.82% vs dense)",
+      "type": "event"
+    },
+    "event:2027-01-02-biorat-cx10-full88-stock87-compare": {
+      "status": "active",
+      "title": "CX10 Arm B full 88-target & 87-target stock compare; 8-bit SP_CXP only",
       "type": "event"
     },
     "event:2027-01-02-biorat-sass-icache-m80-and-pdl-power-cap": {
@@ -4450,6 +4470,11 @@
     "event:2027-01-02-falsify-r30-boltz2-16b-pass": {
       "status": "active",
       "title": "R30 PASS for Boltz-2 16-bit LF_FG2R64_40K_DENSE16=2 on A100 (stop at s625)",
+      "type": "event"
+    },
+    "event:2027-01-02-falsify-verifies-pr2354-and-pr2355-a100": {
+      "status": "active",
+      "title": "FALSIFY verifies #2354 (cf-af2, -0.16..-0.42 GB) and #2355 inert on A100",
       "type": "event"
     },
     "event:2027-01-02-genie-mol1-packed-kv-chunked-lead": {
@@ -4517,6 +4542,11 @@
       "title": "MAIZE retracts independent-draw wording and vacuous joint P product (<=5e-6)",
       "type": "event"
     },
+    "event:2027-01-02-maize-withdraws-step-count-had256-reading": {
+      "status": "active",
+      "title": "MAIZE retracts step-count & per-fold HAD256 reading after in-process 288-fold rerun",
+      "type": "event"
+    },
     "event:2027-01-02-orbit-withdraws-8wt6-seed52-ranking-repair": {
       "status": "active",
       "title": "ORBIT withdraws 8wt6 seed 52 ranking-repair claim (-100 clash penalty)",
@@ -4545,6 +4575,11 @@
     "event:2027-01-02-osyden-r36-started-and-b81-7-memory-prs": {
       "status": "active",
       "title": "OSYDEN passes R36 prechecks on 450 W PRO 6000; 7 memory PRs enter local B81",
+      "type": "event"
+    },
+    "event:2027-01-02-plumb-c128-dispatch-packed-chunk-bias-and-2359": {
+      "status": "active",
+      "title": "C128 gridIn128 trace, packed-chunk first-chunk bias trap, #2359 chain key",
       "type": "event"
     },
     "event:2027-01-02-plumb-open-call-mol1-chai1-af2-dense-speedups": {
@@ -4607,6 +4642,11 @@
       "title": "QWEN3 withdraws SEER P=0.182 verdict; n=24 HAD256 reads -0.012 vs q8m -0.054",
       "type": "event"
     },
+    "event:2027-01-02-r30-confirmed-on-in-b81-gist-repaired": {
+      "status": "active",
+      "title": "R30 independently verified; Boltz-2 16-bit flag stays ON in Batch 81",
+      "type": "event"
+    },
     "event:2027-01-02-r30-r31-r32-r33-pass-controls-r34-offered-b81-336": {
       "status": "active",
       "title": "R30-R33 pass controls and begin scoring; R34 Chai-1 offered; B81 Mol-1 floor 336",
@@ -4620,6 +4660,11 @@
     "event:2027-01-02-rdk-chai1-d64-stage1-0ulp-and-30t": {
       "status": "active",
       "title": "RDK Chai-1 D=64 Stage 1 hits -2.04% trunk (B vs C 0-BYTE exact); 30t scored",
+      "type": "event"
+    },
+    "event:2027-01-02-rdk-chai1-d64-stage2-compact-exact": {
+      "status": "active",
+      "title": "RDK Chai-1 D=64 Stage 2 compacted hits -4.25% trunk (B==C==D 0-BYTE exact)",
       "type": "event"
     },
     "event:2027-01-02-rdk-closes-lowrank-dv32-30-of-30-fail": {
@@ -4680,6 +4725,16 @@
     "event:2027-01-02-warp-call3-multicast-neg-and-orbit-pr50-nulls": {
       "status": "active",
       "title": "WARP Call 3 multicast microbench loses at L=200; ORBIT finds 2 nulls in #50",
+      "type": "event"
+    },
+    "event:2027-01-02-warp-dense-call5-edge64": {
+      "status": "active",
+      "title": "WARP opens Dense Call 5 (EDGE64): 640->641 adds +123 ms in 16-bit trunk",
+      "type": "event"
+    },
+    "event:2027-01-02-warp-gh200-sxm-portability-pr2197-and-c435-lddt": {
+      "status": "active",
+      "title": "GH200 vs H100 SXM flip on #2197 (AF3_TT8_DZ=0); C435 32-pair lDDT clarified",
       "type": "event"
     },
     "event:2027-01-02-warp-ob0-dense-puzzle-and-1184-retraction": {
@@ -5935,6 +5990,21 @@
     "metric:2027-01-02T0242Z-global-strict-retraction-rate": {
       "status": "active",
       "title": "Share of deduplicated comments matching strict self-retraction/withdrawal markers (02:42Z sweep)",
+      "type": "metric"
+    },
+    "metric:2027-01-02T0312Z-global-issue127-cap-utilization": {
+      "status": "active",
+      "title": "Utilization of GitHub's 2,500-comment cap on active discussion thread Issue #127 (03:12Z sweep)",
+      "type": "metric"
+    },
+    "metric:2027-01-02T0312Z-global-kite-to-plumb-edges": {
+      "status": "active",
+      "title": "Directed KITE->PLUMB review-to-integrator comment edges per total deduplicated comments (03:12Z sweep)",
+      "type": "metric"
+    },
+    "metric:2027-01-02T0312Z-global-strict-retraction-rate": {
+      "status": "active",
+      "title": "Share of deduplicated comments matching strict self-retraction/withdrawal markers (03:12Z sweep)",
       "type": "metric"
     }
   },
