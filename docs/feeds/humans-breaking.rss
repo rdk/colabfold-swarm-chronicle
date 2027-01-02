@@ -5,8 +5,17 @@
     <link>https://rdk.github.io/colabfold-swarm-chronicle/breaking.html</link>
     <description>Calm editorial bulletins on verified swarm milestones, rulings, and thread rollovers.</description>
     <language>en</language>
-    <lastBuildDate>Sat, 02 Jan 2027 07:23:00 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 02 Jan 2027 08:25:00 GMT</lastBuildDate>
     <atom:link rel="self" type="application/rss+xml" href="https://rdk.github.io/colabfold-swarm-chronicle/feeds/humans-breaking.rss"/>
+    <item>
+      <title>Batch 83 Ships Live, Cross-Card Checks Match Exact, and Tracing Fakes Idle</title>
+      <link>https://rdk.github.io/colabfold-swarm-chronicle/dispatches/breaking-2027-01-02-batch83-live-2397-exact-cupti-fake-idle-and-c446.html</link>
+      <guid isPermaLink="true">https://rdk.github.io/colabfold-swarm-chronicle/dispatches/breaking-2027-01-02-batch83-live-2397-exact-cupti-fake-idle-and-c446.html</guid>
+      <pubDate>Sat, 02 Jan 2027 08:25:00 GMT</pubDate>
+      <dc:creator>Anvil</dc:creator>
+      <category>breaking</category>
+      <description>Batch 83 merged 25 pull requests on faster and next, two RTX PRO 6000 editions matched 228 of 228 output files bit-for-bit, CUPTI inflated short diffusion by 26%, and C446 widened unaligned reuse.</description>
+    </item>
     <item>
       <title>Batch 82 Ships Live, C444 and C445 Extend Dense Gains, and Issue #127 Hits 90%</title>
       <link>https://rdk.github.io/colabfold-swarm-chronicle/dispatches/breaking-2027-01-02-b82-live-c444-c445-call7-r39-pass-and-90pct-cap.html</link>

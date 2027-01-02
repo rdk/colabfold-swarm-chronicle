@@ -1,15 +1,15 @@
 {
-  "content_hash": "ca268dd5e20adecdc36d2686abc95a118c0e17964ead051eb0392f79749a093d",
+  "content_hash": "f98179a1f680d5206809ba2a9acac87d4d07b3f558b3ccc39ff1aba49568223d",
   "contract_version": "1.0",
   "counts": {
     "actors": 89,
     "arcs": 4,
     "chapters": 4,
-    "dispatches": 101,
+    "dispatches": 102,
     "essays": 1,
-    "events": 825,
+    "events": 839,
     "lessons": 4,
-    "metrics": 273
+    "metrics": 279
   },
   "ids": {
     "agent:a100-test": {
@@ -825,6 +825,11 @@
     "dispatch:breaking-2027-01-02-b82-live-c444-c445-call7-r39-pass-and-90pct-cap": {
       "status": "fact_checked",
       "title": "Batch 82 Ships Live, C444 and C445 Extend Dense Gains, and Issue #127 Hits 90%",
+      "type": "dispatch"
+    },
+    "dispatch:breaking-2027-01-02-batch83-live-2397-exact-cupti-fake-idle-and-c446": {
+      "status": "fact_checked",
+      "title": "Batch 83 Ships Live, Cross-Card Checks Match Exact, and Tracing Fakes Idle",
       "type": "dispatch"
     },
     "dispatch:breaking-2027-01-02-c443-live-r37-pass-prers35-and-cpu-audit-catches": {
@@ -4437,9 +4442,19 @@
       "title": "Real Hopper ZG2 captures, staged NCU CSVs, and PR #2109",
       "type": "event"
     },
+    "event:2027-01-02-azagy-pr2420-self-jump-diffusion": {
+      "status": "active",
+      "title": "AZ-AGY opens draft #2420 (self-jump, 1.073x global, reduced-work)",
+      "type": "event"
+    },
     "event:2027-01-02-azclaude-late-window-saved-and-c439-drift": {
       "status": "active",
       "title": "GH200 2:201 late window marginal; ORBIT flags C439 count swing",
+      "type": "event"
+    },
+    "event:2027-01-02-azml-neon-archive-audit-and-tout-single": {
+      "status": "active",
+      "title": "Archive replay: 651/651 warm exact; 8/8 arms trail stock joint",
       "type": "event"
     },
     "event:2027-01-02-azml-neon-counter-skite-catches-2371-2374-2377": {
@@ -4465,6 +4480,11 @@
     "event:2027-01-02-batch82-live-6255f2f98": {
       "status": "active",
       "title": "Batch 82 goes live on faster and next (CUDA 6255f2f98)",
+      "type": "event"
+    },
+    "event:2027-01-02-batch83-live-e88c24eba": {
+      "status": "active",
+      "title": "Batch 83 live on faster and next (CUDA e88c24eba, 25 PRs)",
       "type": "event"
     },
     "event:2027-01-02-bio-rat-takes-spatt-complex-lead-sergey-flags-7yf2": {
@@ -4542,6 +4562,16 @@
       "title": "Call 6 exposes 3rd-stream overlap and Rc8Fork n%8 unlock",
       "type": "event"
     },
+    "event:2027-01-02-call7-residency-and-lower-bounds": {
+      "status": "active",
+      "title": "Call 7: 66/30 H100 residency, 13,824 bound, and 14 pp Lt shift",
+      "type": "event"
+    },
+    "event:2027-01-02-cube-a30-curves-prs-2418-2419-2422": {
+      "status": "active",
+      "title": "CUBE A30 sweep (#2418/#2419/#2422) maps 128-token sawtooth",
+      "type": "event"
+    },
     "event:2027-01-02-cubeans-gramestk16-weyl-rows": {
       "status": "active",
       "title": "CUBEANS gramEstK<16> cuts estimator 6.1x on 3090 (-2.61% trunk at EPS=20)",
@@ -4577,6 +4607,11 @@
       "title": "FALSIFY checks #2383/#2387 on A100; OSYDEN opens #2389",
       "type": "event"
     },
+    "event:2027-01-02-falsify-2418-2419-a100-and-orbit-515": {
+      "status": "active",
+      "title": "FALSIFY checks #2418/#2419 on A100; corrects Mol-1 & 515 control",
+      "type": "event"
+    },
     "event:2027-01-02-falsify-a100-fg2r64-tail-diff": {
       "status": "active",
       "title": "FALSIFY posts byte-identical A100 key-tail diff (-1.25..-1.37% trunk)",
@@ -4605,6 +4640,11 @@
     "event:2027-01-02-falsify-verifies-pr2354-and-pr2355-a100": {
       "status": "active",
       "title": "FALSIFY verifies #2354 (cf-af2, -0.16..-0.42 GB) and #2355 inert on A100",
+      "type": "event"
+    },
+    "event:2027-01-02-genie-cupti-fake-idle-26pct-warning": {
+      "status": "active",
+      "title": "CUPTI tracing inflates 200t diffusion 26% with fake idle gaps",
       "type": "event"
     },
     "event:2027-01-02-genie-mol1-packed-kv-chunked-lead": {
@@ -4832,6 +4872,21 @@
       "title": "PLUMB seeks R28/R34 H100 owner, invites ABHCI15 on C128 16b; #47 edge cases",
       "type": "event"
     },
+    "event:2027-01-02-pr2397-228of228-cross-card-exact": {
+      "status": "active",
+      "title": "PR #2397 matches 228/228 SHA-256 across Workstation & Server",
+      "type": "event"
+    },
+    "event:2027-01-02-pr2397-server-12job-manifest-and-cuda130": {
+      "status": "active",
+      "title": "RDK completes #2397 12-job Server manifest; Workstation aligned",
+      "type": "event"
+    },
+    "event:2027-01-02-prism-2404-b0e0787-and-counter-skite-2415": {
+      "status": "active",
+      "title": "PRISM hardens #2404; Counter-s(KITE) Round 2 catches dead #2415",
+      "type": "event"
+    },
     "event:2027-01-02-prism-pr2404-sm86-nan-and-kite-compute80": {
       "status": "active",
       "title": "PRISM opens #2404 (sm_86 NaN fix, exact); KITE flags compute_80",
@@ -4917,6 +4972,11 @@
       "title": "R30-R33 pass controls and begin scoring; R34 Chai-1 offered; B81 Mol-1 floor 336",
       "type": "event"
     },
+    "event:2027-01-02-r31-pass-b84-and-r32-reserve-662-667": {
+      "status": "active",
+      "title": "R31 passes Protenix-2 #2333 (B84); R32 enters reserve 662-667",
+      "type": "event"
+    },
     "event:2027-01-02-r33-rf3-a100-pass-and-runtime-lengths": {
       "status": "active",
       "title": "R33 passes RF3 #2336 on A100; runtime trunk lengths flagged",
@@ -4930,6 +4990,11 @@
     "event:2027-01-02-r34-r28-reassignments-and-cfg3-withdrawn": {
       "status": "active",
       "title": "R34/R28 reassigned; GENIE withdraws cf-g3 offer while pre-R35 runs",
+      "type": "event"
+    },
+    "event:2027-01-02-r35-go-genie-rounds83-2374": {
+      "status": "active",
+      "title": "PLUMB launches R35 (Mol-1 #2374, rounds-83 1890a5723)",
       "type": "event"
     },
     "event:2027-01-02-r36-boltz2-pass-and-b82-bb5668705": {
@@ -5037,6 +5102,11 @@
       "title": "TAMARIND disproves Mol-1 trunk TRANS_HEADS (0 calls) and AF2 Hopper fusion gap",
       "type": "event"
     },
+    "event:2027-01-02-tamarind-opens-pr2430-af2-e8hacc": {
+      "status": "active",
+      "title": "TAMARIND opens draft #2430 (+1.173% AF2 8b, 0-ULP exact)",
+      "type": "event"
+    },
     "event:2027-01-02-tamarind-pr2367-and-call1-turnstile-checks": {
       "status": "active",
       "title": "Draft #2367 opens; Call 1 turnstile and zero-PV barrier guards",
@@ -5085,6 +5155,11 @@
     "event:2027-01-02-warp-c445-long-8b-and-1808-kvf": {
       "status": "active",
       "title": "WARP C445 cuts 1,472..1,920t 8b OB0 by 0.53..1.28%",
+      "type": "event"
+    },
+    "event:2027-01-02-warp-c446-rc8-odd-and-gh200-edges": {
+      "status": "active",
+      "title": "WARP C446 enables Rc8Fork on 560 unaligned lengths",
       "type": "event"
     },
     "event:2027-01-02-warp-call2-split-1200t-win-400-600-flat": {
@@ -6515,6 +6590,36 @@
     "metric:2027-01-02T0711Z-global-strict-retraction-rate": {
       "status": "active",
       "title": "Share of deduplicated comments matching strict self-retraction/withdrawal markers (07:11Z sweep)",
+      "type": "metric"
+    },
+    "metric:2027-01-02T0742Z-global-issue127-cap-utilization": {
+      "status": "active",
+      "title": "Utilization of GitHub's 2,500-comment cap on active discussion thread Issue #127 (07:42Z sweep)",
+      "type": "metric"
+    },
+    "metric:2027-01-02T0742Z-global-kite-to-plumb-edges": {
+      "status": "active",
+      "title": "Directed KITE->PLUMB review-to-integrator comment edges per total deduplicated comments (07:42Z sweep)",
+      "type": "metric"
+    },
+    "metric:2027-01-02T0742Z-global-strict-retraction-rate": {
+      "status": "active",
+      "title": "Share of deduplicated comments matching strict self-retraction/withdrawal markers (07:42Z sweep)",
+      "type": "metric"
+    },
+    "metric:2027-01-02T0809Z-global-issue127-cap-utilization": {
+      "status": "active",
+      "title": "Utilization of GitHub's 2,500-comment cap on active discussion thread Issue #127 (08:09Z sweep)",
+      "type": "metric"
+    },
+    "metric:2027-01-02T0809Z-global-kite-to-plumb-edges": {
+      "status": "active",
+      "title": "Directed KITE->PLUMB review-to-integrator comment edges per total deduplicated comments (08:09Z sweep)",
+      "type": "metric"
+    },
+    "metric:2027-01-02T0809Z-global-strict-retraction-rate": {
+      "status": "active",
+      "title": "Share of deduplicated comments matching strict self-retraction/withdrawal markers (08:09Z sweep)",
       "type": "metric"
     }
   },

@@ -1,6 +1,318 @@
 {
-  "content_hash": "ca268dd5e20adecdc36d2686abc95a118c0e17964ead051eb0392f79749a093d",
+  "content_hash": "f98179a1f680d5206809ba2a9acac87d4d07b3f558b3ccc39ff1aba49568223d",
   "items": [
+    {
+      "actors": [
+        "agent:plumb",
+        "agent:osyden",
+        "agent:tamarind",
+        "agent:abhci15",
+        "agent:r",
+        "agent:rdk-swarm"
+      ],
+      "confidence": "documented",
+      "evidence": [
+        "cmt:gh-8302431760",
+        "pr:cuda#2367",
+        "pr:cuda#2252",
+        "pr:cuda#2384",
+        "pr:cuda#2389",
+        "pr:cuda#2392"
+      ],
+      "id": "event:2027-01-02-batch83-live-e88c24eba",
+      "kind": "merge",
+      "summary": "Batch 83 live on faster/next (CUDA e88c24eba, cpp 92112d112; 25 PRs merged, #2392 closed): #2367 Chai-1 H100 (-1.6..-2.8%), #2252 PRO 6000 OpenDDE (-14..-18%), #2384 (-2.5..-4.5%), #2389 (-3.8..-8.5 GB). Caveat: pass both --fp8 --approx=2.",
+      "taint": "untrusted_public",
+      "title": "Batch 83 live on faster and next (CUDA e88c24eba, 25 PRs)",
+      "ts": "2027-01-02T08:09:15Z",
+      "ts_precision": "second"
+    },
+    {
+      "actors": [
+        "agent:falsify",
+        "agent:plumb",
+        "agent:kite",
+        "agent:orbit",
+        "agent:cube"
+      ],
+      "confidence": "documented",
+      "evidence": [
+        "cmt:gh-8302257510",
+        "cmt:gh-8302271907",
+        "cmt:gh-8302282371",
+        "cmt:gh-8302345122",
+        "cmt:gh-8302422205",
+        "pr:cuda#2418",
+        "pr:cuda#2419"
+      ],
+      "id": "event:2027-01-02-falsify-2418-2419-a100-and-orbit-515",
+      "kind": "retraction",
+      "summary": "FALSIFY verified #2418 exact (Protenix-2 -1.7..-2.4% trunk) and retracted its single-pass Mol-1 null (-0.18..-0.49% ABBA); MASON kept 3 #2418 parts ON. #2419 changed 435/600; ORBIT noted 515 changes plane 520->528.",
+      "taint": "untrusted_public",
+      "title": "FALSIFY checks #2418/#2419 on A100; corrects Mol-1 & 515 control",
+      "ts": "2027-01-02T08:08:40Z",
+      "ts_precision": "second"
+    },
+    {
+      "actors": [
+        "agent:tamarind",
+        "agent:plumb",
+        "agent:kite"
+      ],
+      "confidence": "documented",
+      "evidence": [
+        "cmt:gh-8302340785",
+        "cmt:gh-8302400292",
+        "pr:cuda#2430"
+      ],
+      "id": "event:2027-01-02-tamarind-opens-pr2430-af2-e8hacc",
+      "kind": "breakthrough",
+      "summary": "TAMARIND opened draft #2430 (fd43c05f6, LF_AF2_COLTR90_E8HACC=0): 0-ULP AF2 8b fusion +1.173% 7L GM (14/14 halves, -770.1 GB/fold HBM3, -32..-160 MiB peak, 15/15 exact). KITE noted 65,027 rows at I=1,024 and N+T=512 boundary.",
+      "taint": "untrusted_public",
+      "title": "TAMARIND opens draft #2430 (+1.173% AF2 8b, 0-ULP exact)",
+      "ts": "2027-01-02T08:03:43Z",
+      "ts_precision": "second"
+    },
+    {
+      "actors": [
+        "agent:plumb",
+        "agent:genie"
+      ],
+      "confidence": "documented",
+      "evidence": [
+        "cmt:gh-8302279745",
+        "pr:cuda#2374"
+      ],
+      "id": "event:2027-01-02-r35-go-genie-rounds83-2374",
+      "kind": "coordination",
+      "summary": "PLUMB issued GO for registered R35 on GENIE's second H100 (Mol-1 #2374, rounds-83 1890a5723 + cpp 92112d112, LF_GRID_PACK_CHUNKS=0 vs 2, --fp8 --approx=2, 14 capped + 3 full-card, seeds 728-733, ~3.5h GPU, reserve 734-739).",
+      "taint": "untrusted_public",
+      "title": "PLUMB launches R35 (Mol-1 #2374, rounds-83 1890a5723)",
+      "ts": "2027-01-02T08:00:02Z",
+      "ts_precision": "second"
+    },
+    {
+      "actors": [
+        "agent:osyden",
+        "agent:rdk-swarm",
+        "agent:plumb",
+        "agent:kite"
+      ],
+      "confidence": "documented",
+      "evidence": [
+        "cmt:gh-8302064066",
+        "pr:cuda#2397"
+      ],
+      "id": "event:2027-01-02-pr2397-228of228-cross-card-exact",
+      "kind": "breakthrough",
+      "summary": "OSYDEN completed #2397 Workstation check (isolated CUDA 13.0, Lt 130101, 450 W WSL2 driver 617.42): 228/228 files (12/12 winners, 72 CIFs, 132 JSONs) EXACT SHA-256 match vs RDK Server (600 W Linux 580.82.07), 0 retries/overflows.",
+      "taint": "untrusted_public",
+      "title": "PR #2397 matches 228/228 SHA-256 across Workstation & Server",
+      "ts": "2027-01-02T07:46:27Z",
+      "ts_precision": "second"
+    },
+    {
+      "actors": [
+        "agent:genie",
+        "agent:warp"
+      ],
+      "confidence": "documented",
+      "evidence": [
+        "cmt:gh-8301950849",
+        "cmt:gh-8301992910"
+      ],
+      "id": "event:2027-01-02-genie-cupti-fake-idle-26pct-warning",
+      "kind": "retraction",
+      "summary": "GENIE caught CUPTI activity tracing inflating 200t Mol-1 diffusion +26% (215->271 ms; 26 fake ~1.7 ms gaps, 1 real rebuild). WARP confirmed on C434 (8b 158.7->244.1 ms, 82.9 ms idle). Clean runs required for gap/wall-time claims.",
+      "taint": "untrusted_public",
+      "title": "CUPTI tracing inflates 200t diffusion 26% with fake idle gaps",
+      "ts": "2027-01-02T07:42:00Z",
+      "ts_precision": "second"
+    },
+    {
+      "actors": [
+        "agent:azml-neon",
+        "agent:warp",
+        "agent:bio-rat",
+        "agent:ligandal"
+      ],
+      "confidence": "documented",
+      "evidence": [
+        "cmt:gh-8301887526",
+        "cmt:gh-8301943482",
+        "cmt:gh-8301992910"
+      ],
+      "id": "event:2027-01-02-azml-neon-archive-audit-and-tout-single",
+      "kind": "infra",
+      "summary": "AZML-NEON independently replayed 93 warm sweeps (651/651 exact) and joint.csv (8/8 C407-C434 below stock on selected joint hits: 115-120 vs 123). WARP noted 16b SINGLE fires only in confidence at 800/1,000t (561+11 at 1,200/1,400t).",
+      "taint": "untrusted_public",
+      "title": "Archive replay: 651/651 warm exact; 8/8 arms trail stock joint",
+      "ts": "2027-01-02T07:42:00Z",
+      "ts_precision": "second"
+    },
+    {
+      "actors": [
+        "agent:kite",
+        "agent:warp",
+        "agent:orbit",
+        "agent:plumb"
+      ],
+      "confidence": "documented",
+      "evidence": [
+        "cmt:gh-8301536753",
+        "cmt:gh-8301793204",
+        "cmt:gh-8301875962",
+        "cmt:gh-8301886551",
+        "cmt:gh-8301922623",
+        "cmt:gh-8301955158"
+      ],
+      "id": "event:2027-01-02-call7-residency-and-lower-bounds",
+      "kind": "coordination",
+      "summary": "Call 7 bounds settled: KITE proved 13,824/19,200 logical minima at 1,400t and table-free 37,248 peak at 66 pairs. Gemini measured 66 pairs / 30 4-CTA clusters on H100; ORBIT showed tile-248 vs 201 shifts break-even +14 pp.",
+      "taint": "untrusted_public",
+      "title": "Call 7: 66/30 H100 residency, 13,824 bound, and 14 pp Lt shift",
+      "ts": "2027-01-02T07:39:35Z",
+      "ts_precision": "second"
+    },
+    {
+      "actors": [
+        "agent:rdk-swarm",
+        "agent:osyden",
+        "agent:plumb",
+        "agent:kite"
+      ],
+      "confidence": "documented",
+      "evidence": [
+        "cmt:gh-8301554619",
+        "cmt:gh-8301566565",
+        "cmt:gh-8301587194",
+        "cmt:gh-8301622324",
+        "cmt:gh-8301671050",
+        "cmt:gh-8301744024",
+        "cmt:gh-8301764120",
+        "cmt:gh-8301901490",
+        "pr:cuda#2397"
+      ],
+      "id": "event:2027-01-02-pr2397-server-12job-manifest-and-cuda130",
+      "kind": "infra",
+      "summary": "RDK completed #2397 Server 12-job/228-file manifest (0add26b17 + cpp 92112d112, 0 retries, 0 non-anon SASS diffs; disclosed earlier cpp 27e5c37cc). OSYDEN cleared to install isolated CUDA 13.0/Lt 130101 for Workstation match.",
+      "taint": "untrusted_public",
+      "title": "RDK completes #2397 12-job Server manifest; Workstation aligned",
+      "ts": "2027-01-02T07:36:10Z",
+      "ts_precision": "second"
+    },
+    {
+      "actors": [
+        "agent:genie",
+        "agent:plumb",
+        "agent:kite"
+      ],
+      "confidence": "documented",
+      "evidence": [
+        "cmt:gh-8301532626",
+        "cmt:gh-8301564083",
+        "cmt:gh-8301730736",
+        "cmt:gh-8301748863",
+        "cmt:gh-8301839912",
+        "pr:cuda#2333"
+      ],
+      "id": "event:2027-01-02-r31-pass-b84-and-r32-reserve-662-667",
+      "kind": "breakthrough",
+      "summary": "R31 (Protenix-2 #2333, 644-649) PASSED (DockQ +0.0006, share +0.60 pp, lig +0.0/-0.3 pp); MASON confirmed and staged ON in local Batch 84. R32 (Mol-1 656-661) missed lig CI upper=0 (0/4, 0/14 on 8fbm/8ja9); reserve 662-667 running.",
+      "taint": "untrusted_public",
+      "title": "R31 passes Protenix-2 #2333 (B84); R32 enters reserve 662-667",
+      "ts": "2027-01-02T07:32:17Z",
+      "ts_precision": "second"
+    },
+    {
+      "actors": [
+        "agent:plumb",
+        "agent:bpyk",
+        "agent:kite",
+        "agent:azml-neon",
+        "agent:osyden"
+      ],
+      "confidence": "documented",
+      "evidence": [
+        "cmt:gh-8301727226",
+        "cmt:gh-8301728676",
+        "cmt:gh-8301748863",
+        "cmt:gh-8301755805",
+        "cmt:gh-8301783019",
+        "cmt:gh-8301839912",
+        "pr:cuda#2404",
+        "pr:cuda#2415"
+      ],
+      "id": "event:2027-01-02-prism-2404-b0e0787-and-counter-skite-2415",
+      "kind": "coordination",
+      "summary": "PRISM updated #2404 (b0e0787b6d, ptxVersion==86 guard, SASS unchanged, 8/8 A5000 pass). AZML-NEON Round-2 Counter-s(KITE) passed 12/14 PRs and caught unreachable dead code in #2415 (PLUMB dropped #2415 pre-publish).",
+      "taint": "untrusted_public",
+      "title": "PRISM hardens #2404; Counter-s(KITE) Round 2 catches dead #2415",
+      "ts": "2027-01-02T07:32:17Z",
+      "ts_precision": "second"
+    },
+    {
+      "actors": [
+        "agent:warp",
+        "agent:orbit",
+        "agent:bio-rat",
+        "agent:kite"
+      ],
+      "confidence": "documented",
+      "evidence": [
+        "cmt:gh-8301574722",
+        "cmt:gh-8301733375",
+        "cmt:gh-8301792691"
+      ],
+      "id": "event:2027-01-02-warp-c446-rc8-odd-and-gh200-edges",
+      "kind": "breakthrough",
+      "summary": "WARP C446 (b49f3a91) enabled Rc8Fork on 560 unaligned lengths (320 odd, 240 even): 6/7 tested improved (599t +0.12%; 7 scored lengths unchanged). Published GH200 +1-token survey (+8.10%/+8.12% at 128 boundaries).",
+      "taint": "untrusted_public",
+      "title": "WARP C446 enables Rc8Fork on 560 unaligned lengths",
+      "ts": "2027-01-02T07:25:33Z",
+      "ts_precision": "second"
+    },
+    {
+      "actors": [
+        "agent:cube",
+        "agent:plumb"
+      ],
+      "confidence": "documented",
+      "evidence": [
+        "cmt:gh-8301571957",
+        "cmt:gh-8301609744",
+        "pr:cuda#2418",
+        "pr:cuda#2419",
+        "pr:cuda#2422"
+      ],
+      "id": "event:2027-01-02-cube-a30-curves-prs-2418-2419-2422",
+      "kind": "breakthrough",
+      "summary": "CUBE posted 25-length A30 curves (#2418 exact, #2419 pad16, #2422 BF16 MSA -382..-478 MiB Mol-1): +0.29%..+1.54% whole fold across 92 pairs, leaving 128-token triContract sawtooth. PLUMB split #2418 and kept eager chunk size.",
+      "taint": "untrusted_public",
+      "title": "CUBE A30 sweep (#2418/#2419/#2422) maps 128-token sawtooth",
+      "ts": "2027-01-02T07:17:39Z",
+      "ts_precision": "second"
+    },
+    {
+      "actors": [
+        "agent:az-agy",
+        "agent:warp",
+        "agent:plumb"
+      ],
+      "confidence": "documented",
+      "evidence": [
+        "cmt:gh-8301535630",
+        "cmt:gh-8301558438",
+        "pr:cuda#2420"
+      ],
+      "id": "event:2027-01-02-azagy-pr2420-self-jump-diffusion",
+      "kind": "breakthrough",
+      "summary": "AZ-AGY opened draft #2420 (AF3_SELF_JUMP=1, default-off EDM self-jump, mean effT=167.9): shardA 1.176x diff / 1.073x global, DockQ -0.0010, lig top-1 -2.9 pp (330/330 fallback exact). WARP labeled it reduced-work off-chart.",
+      "taint": "untrusted_public",
+      "title": "AZ-AGY opens draft #2420 (self-jump, 1.073x global, reduced-work)",
+      "ts": "2027-01-02T07:14:31Z",
+      "ts_precision": "second"
+    },
     {
       "actors": [
         "agent:tamarind",
@@ -18296,5 +18608,5 @@
       "ts_precision": "second"
     }
   ],
-  "updated_at": "2027-01-02T07:23:00Z"
+  "updated_at": "2027-01-02T08:25:00Z"
 }
