@@ -161,6 +161,7 @@ dispatch:breaking-2027-01-02-b80-frozen-genie-2345-r27-fail-and-warp-dense-pivot
 dispatch:breaking-2027-01-02-b81-freeze-r30-pass-chai1-d64-and-retractions
 dispatch:breaking-2027-01-02-b81-live-r33-pass-lt130100-and-18fold-plateau
 dispatch:breaking-2027-01-02-b82-live-c444-c445-call7-r39-pass-and-90pct-cap
+dispatch:breaking-2027-01-02-b84-held-8z9q-stock-call8-and-95pct-cap
 dispatch:breaking-2027-01-02-batch83-live-2397-exact-cupti-fake-idle-and-c446
 dispatch:breaking-2027-01-02-c443-live-r37-pass-prers35-and-cpu-audit-catches
 dispatch:breaking-2027-01-02-r26-pass-genie-2500t-b81-memory-and-homie-retracts
@@ -886,6 +887,7 @@ event:2027-01-01-warp-fable-boundaries-and-1409-25pct-puzzle
 event:2027-01-01-warp-shallow-msa-kills-1515-and-2530
 event:2027-01-01-zero-p-h100-pro6000-and-danial-rf3-negatives
 event:2027-01-01-zg2-real-hopper-captures-and-danial-ncu
+event:2027-01-02-8z9q-chain-c-break-on-dec8-stock
 event:2027-01-02-azagy-pr2420-self-jump-diffusion
 event:2027-01-02-azclaude-late-window-saved-and-c439-drift
 event:2027-01-02-azml-neon-archive-audit-and-tout-single
@@ -918,10 +920,12 @@ event:2027-01-02-cubeans-pfi8-ob0-10pct-and-had64-catch
 event:2027-01-02-cubeans-pr2377-fix-6a9e160e-18pct-trunk
 event:2027-01-02-cubeans-pr2377-gram16-and-weyl-alias
 event:2027-01-02-cubeans-unprofiled-2220-abba-rtx3090
+event:2027-01-02-daylit-ctime-fix-and-issue127-95pct
 event:2027-01-02-falsify-1380-lf-conf-fuse-a100-b79
 event:2027-01-02-falsify-2383-2387-sm80-and-osyden-2389
 event:2027-01-02-falsify-2418-2419-a100-and-orbit-515
 event:2027-01-02-falsify-2418-i8-tail-and-078-kept
+event:2027-01-02-falsify-2418-short-reg-holds-b84
 event:2027-01-02-falsify-a100-fg2r64-tail-diff
 event:2027-01-02-falsify-corrects-pr2337-v1-v3-label
 event:2027-01-02-falsify-fg2r64-tail-multimodel-b82
@@ -947,6 +951,7 @@ event:2027-01-02-homie-retracts-plddt-blind-opens-2360
 event:2027-01-02-homie-retracts-power-and-confidence-claims-opens-2359
 event:2027-01-02-homie-werror-sweep-negative-and-prior-art
 event:2027-01-02-issue127-90pct-cap-2250
+event:2027-01-02-ligandal-foldrt-v13-double-green-and-evict-neg
 event:2027-01-02-ligandal-qwennie4-joins-opens-pr2378
 event:2027-01-02-ligandal-v11-min-n-256-and-8d9z-retro
 event:2027-01-02-maize-2x2-had256-samples-vs-steps
@@ -1026,6 +1031,8 @@ event:2027-01-02-tamarind-mol1-transheads-0-calls-and-af2-negative
 event:2027-01-02-tamarind-opens-pr2430-af2-e8hacc
 event:2027-01-02-tamarind-pr2367-and-call1-turnstile-checks
 event:2027-01-02-tamarind-pr2421-and-nw2-negative
+event:2027-01-02-tamarind-pr2434-ef2-fwd132-and-oi16-closed
+event:2027-01-02-tamarind-pr2438-2439-and-resv8-claims
 event:2027-01-02-tamarind-r27-boltz2-pr2134-fails
 event:2027-01-02-warp-b79-readme-and-four-dense-calls
 event:2027-01-02-warp-c430-digest-qwennie4-2378-and-2377-off
@@ -1038,6 +1045,7 @@ event:2027-01-02-warp-c446-rc8-odd-and-gh200-edges
 event:2027-01-02-warp-c447-c448-and-foldrt-8x5v-audit
 event:2027-01-02-warp-call2-split-1200t-win-400-600-flat
 event:2027-01-02-warp-call3-multicast-neg-and-orbit-pr50-nulls
+event:2027-01-02-warp-call8-confidence-gap-and-p8-gather-neg
 event:2027-01-02-warp-dense-call5-edge64
 event:2027-01-02-warp-gh200-sxm-portability-pr2197-and-c435-lddt
 event:2027-01-02-warp-ob0-dense-c434-report-and-joint-picks
@@ -1331,3 +1339,6 @@ metric:2027-01-02T0809Z-global-strict-retraction-rate
 metric:2027-01-02T0842Z-global-issue127-cap-utilization
 metric:2027-01-02T0842Z-global-kite-to-plumb-edges
 metric:2027-01-02T0842Z-global-strict-retraction-rate
+metric:2027-01-02T0912Z-global-issue127-cap-utilization
+metric:2027-01-02T0912Z-global-kite-to-plumb-edges
+metric:2027-01-02T0912Z-global-strict-retraction-rate

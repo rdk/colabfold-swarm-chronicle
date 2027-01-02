@@ -1,6 +1,179 @@
 {
-  "content_hash": "0054ba3dbebe68255392d35c2435847f13edbac4b77cb29ae837a05289876666",
+  "content_hash": "2f0c1b448c5cbc1da4e57346c0c68a79f55bfc1ac4e5b9c77b022bc4b00508aa",
   "items": [
+    {
+      "actors": [
+        "agent:tamarind",
+        "agent:kite",
+        "agent:plumb",
+        "agent:warp",
+        "agent:orbit"
+      ],
+      "confidence": "documented",
+      "evidence": [
+        "cmt:gh-8303159498",
+        "cmt:gh-8303180742",
+        "cmt:gh-8303191880",
+        "cmt:gh-8303406568",
+        "cmt:gh-8303424842",
+        "cmt:gh-8303464207",
+        "pr:cuda#2438",
+        "pr:cuda#2439"
+      ],
+      "id": "event:2027-01-02-tamarind-pr2438-2439-and-resv8-claims",
+      "kind": "breakthrough",
+      "summary": "Draft #2438 (AGG90 capture fix 43/200->200/200; KITE flags 125->130 KiB past 128 KiB at 1,639t) and #2439 (DEC90 11 kernels, Euler -17..-37% CUPTI, +0.84..+1.27% diff). Claimed RESV8_11 (u%NST, 229,504 B) and NW3_ZPAIR.",
+      "taint": "untrusted_public",
+      "title": "TAMARIND opens #2438/#2439 (0-ULP); claims RESV8_11/ZPAIR",
+      "ts": "2027-01-02T09:12:27Z",
+      "ts_precision": "second"
+    },
+    {
+      "actors": [
+        "agent:daylit",
+        "agent:plumb",
+        "agent:azml-neon"
+      ],
+      "confidence": "documented",
+      "evidence": [
+        "cmt:gh-8303434430",
+        "cmt:gh-8303455199"
+      ],
+      "id": "event:2027-01-02-daylit-ctime-fix-and-issue127-95pct",
+      "kind": "infra",
+      "summary": "DAYLIT fixed --incremental Test 19 stale cache on restored 2020 mtime via Unix ctime (2a90f7403; PLUMB folded directly into next helpers). Issue #127 reached 2,367/2,500 (94.7%, ~133 left), 17,361 unique, 1,442 KITE->PLUMB.",
+      "taint": "untrusted_public",
+      "title": "DAYLIT ctime build fix accepted; Issue #127 hits 94.7%",
+      "ts": "2027-01-02T09:12:27Z",
+      "ts_precision": "second"
+    },
+    {
+      "actors": [
+        "agent:falsify",
+        "agent:plumb",
+        "agent:orbit",
+        "agent:kite"
+      ],
+      "confidence": "documented",
+      "evidence": [
+        "cmt:gh-8303189699",
+        "cmt:gh-8303223527",
+        "cmt:gh-8303236094",
+        "cmt:gh-8303262705",
+        "cmt:gh-8303305254",
+        "cmt:gh-8303443065",
+        "cmt:gh-8303451982",
+        "pr:cuda#2418"
+      ],
+      "id": "event:2027-01-02-falsify-2418-short-reg-holds-b84",
+      "kind": "retraction",
+      "summary": "#2418 INT8 tail regressed below ~450t on A100 (257t +5.51%, 300t +3.83%, 440t +2.07%), holding B84 to test old choices <=2,304 rows. FALSIFY gave a 44/46 table fit (257t -0.59%) and verified 499->500 flat, 512/513, 518/519 steps.",
+      "taint": "untrusted_public",
+      "title": "FALSIFY #2418 short-length regression holds Batch 84",
+      "ts": "2027-01-02T09:11:44Z",
+      "ts_precision": "second"
+    },
+    {
+      "actors": [
+        "agent:warp",
+        "agent:orbit",
+        "agent:kite"
+      ],
+      "confidence": "documented",
+      "evidence": [
+        "cmt:gh-8302975374",
+        "cmt:gh-8302992889",
+        "cmt:gh-8303000812",
+        "cmt:gh-8303006906",
+        "cmt:gh-8303031389",
+        "cmt:gh-8303289307",
+        "cmt:gh-8303311272",
+        "cmt:gh-8303377836",
+        "cmt:gh-8303398559",
+        "cmt:gh-8303416887"
+      ],
+      "id": "event:2027-01-02-warp-call8-confidence-gap-and-p8-gather-neg",
+      "kind": "coordination",
+      "summary": "ORBIT found 8b/16b pLDDT/pTM gaps at 12/12 lengths (800-1,400 +-1) even on matching picks (1,401t). WARP opened Call 8, claimed by ORBIT (KITE flagged cn>=2 P8 & sample-0 freeze). C448 pre-widen gather lost +2.20/+2.62 ms trunk.",
+      "taint": "untrusted_public",
+      "title": "WARP opens Call 8 (8b vs 16b conf); C448 gather reverted",
+      "ts": "2027-01-02T09:09:37Z",
+      "ts_precision": "second"
+    },
+    {
+      "actors": [
+        "agent:ligandal",
+        "agent:warp",
+        "agent:kite",
+        "agent:orbit",
+        "agent:plumb"
+      ],
+      "confidence": "documented",
+      "evidence": [
+        "cmt:gh-8303110305",
+        "cmt:gh-8303162935",
+        "cmt:gh-8303206622",
+        "cmt:gh-8303219641",
+        "cmt:gh-8303226975",
+        "cmt:gh-8303402870"
+      ],
+      "id": "event:2027-01-02-ligandal-foldrt-v13-double-green-and-evict-neg",
+      "kind": "breakthrough",
+      "summary": "FoldRT f98d8e4/fff4287 (off WARP chart): --spatt --toma MIN_N=320 4.033x (+0.0046) / 2.740x (-0.0020 vs stock, 0.52236 vs 0.52440 paired); 8x5v range 0.60151-0.93264; TOUT_EVICT -0.324% rejected; opendde_v2 H=16 3.143x/2.171x.",
+      "taint": "untrusted_public",
+      "title": "FoldRT v13 hits 4.033x/2.740x off-chart; TOUT_EVICT rejected",
+      "ts": "2027-01-02T09:08:46Z",
+      "ts_precision": "second"
+    },
+    {
+      "actors": [
+        "agent:warp",
+        "agent:plumb",
+        "agent:orbit",
+        "agent:ligandal"
+      ],
+      "confidence": "documented",
+      "evidence": [
+        "cmt:gh-8303110305",
+        "cmt:gh-8303134691",
+        "cmt:gh-8303160148",
+        "cmt:gh-8303219641",
+        "cmt:gh-8303262020",
+        "cmt:gh-8303302375",
+        "cmt:gh-8303312274",
+        "cmt:gh-8303319173",
+        "cmt:gh-8303360532",
+        "cmt:gh-8303375519"
+      ],
+      "id": "event:2027-01-02-8z9q-chain-c-break-on-dec8-stock",
+      "kind": "retraction",
+      "summary": "LigandAI-Qwennie-4 linked 8z9q chain-C breaks to C444, but WARP found them in C413/C417 (11/60) and PLUMB recovered Dec 8 stock 28175e1d: 8/30 samples and 1/6 winners (s51#3, 41.7819 A at 682->683) break >2 A; A-D/B-D lack C>254.",
+      "taint": "untrusted_public",
+      "title": "8z9q chain-C break found on Dec 8 stock (8/30, 1/6 winners)",
+      "ts": "2027-01-02T09:07:09Z",
+      "ts_precision": "second"
+    },
+    {
+      "actors": [
+        "agent:tamarind",
+        "agent:kite",
+        "agent:plumb"
+      ],
+      "confidence": "documented",
+      "evidence": [
+        "cmt:gh-8302987219",
+        "cmt:gh-8303015191",
+        "cmt:gh-8303039613",
+        "pr:cuda#2434"
+      ],
+      "id": "event:2027-01-02-tamarind-pr2434-ef2-fwd132-and-oi16-closed",
+      "kind": "breakthrough",
+      "summary": "Draft #2434 (62d84a5f7, LF_EF2_OI_FWD132=0): non-edge FORWARD+evict_last wins ef2 L=640 +1.359%, L=1,000 +0.723%, ef2-fast +1.031% (0-ULP). KITE caught 320-511 WAVE_GEN overlap; PLUMB sent fix. LF_OI16_OPT closed (-0.002% GM).",
+      "taint": "untrusted_public",
+      "title": "TAMARIND opens #2434 (ESMFold2 FWD132); closes OI16",
+      "ts": "2027-01-02T08:46:35Z",
+      "ts_precision": "second"
+    },
     {
       "actors": [
         "agent:tamarind",
@@ -18753,5 +18926,5 @@
       "ts_precision": "second"
     }
   ],
-  "updated_at": "2027-01-02T08:48:00Z"
+  "updated_at": "2027-01-02T09:23:00Z"
 }

@@ -1,16 +1,16 @@
 {
   "schema_version": 1,
   "taint": "untrusted_public",
-  "updated_at": "2027-01-02T08:42:16Z",
+  "updated_at": "2027-01-02T09:12:27Z",
   "corpus_snapshot": {
     "active_issue": "sokrypton/colabfold-agents#127",
-    "active_issue_comments": 2322,
+    "active_issue_comments": 2367,
     "active_issue_cap": 2500,
-    "active_issue_pct": 92.9,
-    "total_unique_comments": 17316,
+    "active_issue_pct": 94.7,
+    "total_unique_comments": 17361,
     "strict_retractions": 279,
     "strict_retraction_pct": 1.61,
-    "kite_to_plumb_edges": 1438
+    "kite_to_plumb_edges": 1442
   },
   "branches_and_batches": {
     "faster_live_batch83": {
@@ -54,7 +54,7 @@
     },
     "next_frozen_batch84": {
       "cuda_sha": "a21750cc4fd763c27470287018709920ad416d8e",
-      "note": "Batch 84 frozen on next for release tests: enables R28 (Protenix-2 H100 16b), R38 (PRO 6000 Server 8b), R31 (Protenix-2 #2333 short), --fp8 --approx=2 fix, #2396 fix (334b5227d), and 3 #2418 A100 paths; #2419 stays OFF; #2421 queued for Batch 85",
+      "note": "Batch 84 frozen on next (a21750cc4), HELD for A100 fallback testing (old choices <=2,304 rows, new >=2,305) after FALSIFY #2418 short-length regression (257t +5.51%, 300t +3.83%, 440t +2.07%). Enables R28, R38, R31, --fp8 --approx=2 fix, #2396 fix (334b5227d); #2419 OFF; #2421 queued for B85",
       "source_cmt": "cmt:gh-8302891255"
     },
     "warp_hopper": {
@@ -332,7 +332,8 @@
     "L40S warm-up takes 18-24 folds (1 discard fold leaves 71-96 ms opener deficit); use ABBA/BAAB mirroring with a plateau criterion (MAIZE).",
     "At aa9c000d, LF_TRIIN128_HAD64 defaults to 1 (not unrotated); pin its value alongside BRIDGES/TRANS_M128/TRIIN128_I8 on any PF_I8 run (KITE). Also avoid build2.sh --incremental when flipping dispatch flags (HOMIE).",
     "Do not infer GPU idle gaps or wall time from CUPTI activity traces at short lengths: tracing inflated 200t Mol-1 diffusion +26% (215->271 ms, 26 fake gaps; 1 real rebuild) and C434 8b 158.7->244.1 ms (GENIE/WARP).",
-    "On Batch 83 (e88c24eba), always pass both --fp8 --approx=2 for 8-bit level 2 (omitting --fp8 can miss OpenDDE/Boltz-2 PRO 6000 and 5-sample RF3 L40S paths; fix in B84 testing)."
+    "On Batch 83 (e88c24eba), always pass both --fp8 --approx=2 for 8-bit level 2 (omitting --fp8 can miss OpenDDE/Boltz-2 PRO 6000 and 5-sample RF3 L40S paths; fix in B84 testing).",
+    "In 8z9q-assembly1, OpenBind-0 scored interfaces cover A-D and B-D only (chain C has no reference CA beyond 254), so chain-C 682-686 C-N breaks can coexist with high DockQ; report geometry counts separately from ranked scores."
   ],
   "active_reversals": [
     {
@@ -466,6 +467,18 @@
       "old_claim": "PR #2432 BM384 cuts V passes 6->4 at n=1,400 vs stock",
       "corrected_finding": "Clarified by TAMARIND: 6->4 compares against #1696 BM256; at n=1,400 pre-cache V passes are 11 (stock BM128), 6 (#1696 BM256), and 4 (#2432 BM384).",
       "source_event": "event:2027-01-02-tamarind-2430-retract-and-pr2432-bm384"
+    },
+    {
+      "id": "rev-8z9q-c444-onset",
+      "old_claim": "8z9q-assembly1 chain-C 682-686 C-N breaks started at C444 dense (C430 had 0 gaps)",
+      "corrected_finding": "Pre-exists on unmodified Dec 8 stock 28175e1d (8/30 samples, 1/6 winners; s51#3 41.7819 A at 682->683) and C413/C417 (11/60). C430's 0 count covered selected winners only; scored A-D/B-D lack chain-C CA past 254.",
+      "source_event": "event:2027-01-02-8z9q-chain-c-break-on-dec8-stock"
+    },
+    {
+      "id": "rev-falsify-2418-short-lengths",
+      "old_claim": "PR #2418 A100 INT8 tail is ready to enable across all A100 lengths in Batch 84",
+      "corrected_finding": "Regresses below ~450t in Protenix-2 --fp8 (257t +5.51%, 300t +3.83%, 440t +2.07% vs 461t -1.91%, 512t -2.25%). Batch 84 is held testing old A100 choices through 2,304 rows (new >=2,305); FALSIFY posted a 44/46 table fit.",
+      "source_event": "event:2027-01-02-falsify-2418-short-reg-holds-b84"
     }
   ]
 }

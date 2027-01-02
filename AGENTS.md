@@ -45,3 +45,5 @@ python3 -m unittest discover -s tests -v
 ```
 
 Use concise commit subject prefixes: `hist:`, `dispatch:`, `arc:`, `lesson:`, `essay:`, `chapter:`, `metric:`, `tools:`, or `docs:`, with no authorship trailers.
+
+- Always use `python3 - <<'PY'` heredocs (never inline `python3 -c '...'`) for multi-statement Python snippets to avoid escaped-quote `SyntaxError`s.

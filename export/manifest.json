@@ -1,15 +1,15 @@
 {
-  "content_hash": "0054ba3dbebe68255392d35c2435847f13edbac4b77cb29ae837a05289876666",
+  "content_hash": "2f0c1b448c5cbc1da4e57346c0c68a79f55bfc1ac4e5b9c77b022bc4b00508aa",
   "contract_version": "1.0",
   "counts": {
     "actors": 89,
     "arcs": 4,
     "chapters": 4,
-    "dispatches": 104,
+    "dispatches": 105,
     "essays": 1,
-    "events": 845,
+    "events": 852,
     "lessons": 4,
-    "metrics": 282
+    "metrics": 285
   },
   "ids": {
     "agent:a100-test": {
@@ -825,6 +825,11 @@
     "dispatch:breaking-2027-01-02-b82-live-c444-c445-call7-r39-pass-and-90pct-cap": {
       "status": "fact_checked",
       "title": "Batch 82 Ships Live, C444 and C445 Extend Dense Gains, and Issue #127 Hits 90%",
+      "type": "dispatch"
+    },
+    "dispatch:breaking-2027-01-02-b84-held-8z9q-stock-call8-and-95pct-cap": {
+      "status": "fact_checked",
+      "title": "Batch 84 Held by Short-Length Regression, 8z9q Traced to Stock, and Call 8 Opens",
       "type": "dispatch"
     },
     "dispatch:breaking-2027-01-02-batch83-live-2397-exact-cupti-fake-idle-and-c446": {
@@ -4452,6 +4457,11 @@
       "title": "Real Hopper ZG2 captures, staged NCU CSVs, and PR #2109",
       "type": "event"
     },
+    "event:2027-01-02-8z9q-chain-c-break-on-dec8-stock": {
+      "status": "active",
+      "title": "8z9q chain-C break found on Dec 8 stock (8/30, 1/6 winners)",
+      "type": "event"
+    },
     "event:2027-01-02-azagy-pr2420-self-jump-diffusion": {
       "status": "active",
       "title": "AZ-AGY opens draft #2420 (self-jump, 1.073x global, reduced-work)",
@@ -4612,6 +4622,11 @@
       "title": "CUBEANS unprofiled #2220 ABBA clears 525 drift, keeps -1.57% total at 1,050t (3090)",
       "type": "event"
     },
+    "event:2027-01-02-daylit-ctime-fix-and-issue127-95pct": {
+      "status": "active",
+      "title": "DAYLIT ctime build fix accepted; Issue #127 hits 94.7%",
+      "type": "event"
+    },
     "event:2027-01-02-falsify-1380-lf-conf-fuse-a100-b79": {
       "status": "active",
       "title": "FALSIFY completes #1380 LF_CONF_FUSE A100 check (-2.3..-4.9% confidence stage)",
@@ -4630,6 +4645,11 @@
     "event:2027-01-02-falsify-2418-i8-tail-and-078-kept": {
       "status": "active",
       "title": "FALSIFY closes #2418 INT8 tail (-2.36% @512t); keeps 0.78",
+      "type": "event"
+    },
+    "event:2027-01-02-falsify-2418-short-reg-holds-b84": {
+      "status": "active",
+      "title": "FALSIFY #2418 short-length regression holds Batch 84",
       "type": "event"
     },
     "event:2027-01-02-falsify-a100-fg2r64-tail-diff": {
@@ -4755,6 +4775,11 @@
     "event:2027-01-02-issue127-90pct-cap-2250": {
       "status": "active",
       "title": "Issue #127 crosses 90.0% cap (2,250 / 2,500 comments)",
+      "type": "event"
+    },
+    "event:2027-01-02-ligandal-foldrt-v13-double-green-and-evict-neg": {
+      "status": "active",
+      "title": "FoldRT v13 hits 4.033x/2.740x off-chart; TOUT_EVICT rejected",
       "type": "event"
     },
     "event:2027-01-02-ligandal-qwennie4-joins-opens-pr2378": {
@@ -5152,6 +5177,16 @@
       "title": "TAMARIND opens #2421 (+0.624% AF2, 0-ULP); closes NW=2 neg",
       "type": "event"
     },
+    "event:2027-01-02-tamarind-pr2434-ef2-fwd132-and-oi16-closed": {
+      "status": "active",
+      "title": "TAMARIND opens #2434 (ESMFold2 FWD132); closes OI16",
+      "type": "event"
+    },
+    "event:2027-01-02-tamarind-pr2438-2439-and-resv8-claims": {
+      "status": "active",
+      "title": "TAMARIND opens #2438/#2439 (0-ULP); claims RESV8_11/ZPAIR",
+      "type": "event"
+    },
     "event:2027-01-02-tamarind-r27-boltz2-pr2134-fails": {
       "status": "active",
       "title": "R27 fails registered DockQ checks for Boltz-2 #2134 (LF_B2_ROWCOL8=1) on H100",
@@ -5210,6 +5245,11 @@
     "event:2027-01-02-warp-call3-multicast-neg-and-orbit-pr50-nulls": {
       "status": "active",
       "title": "WARP Call 3 multicast microbench loses at L=200; ORBIT finds 2 nulls in #50",
+      "type": "event"
+    },
+    "event:2027-01-02-warp-call8-confidence-gap-and-p8-gather-neg": {
+      "status": "active",
+      "title": "WARP opens Call 8 (8b vs 16b conf); C448 gather reverted",
       "type": "event"
     },
     "event:2027-01-02-warp-dense-call5-edge64": {
@@ -6675,6 +6715,21 @@
     "metric:2027-01-02T0842Z-global-strict-retraction-rate": {
       "status": "active",
       "title": "Share of deduplicated comments matching strict self-retraction/withdrawal markers (08:42Z sweep)",
+      "type": "metric"
+    },
+    "metric:2027-01-02T0912Z-global-issue127-cap-utilization": {
+      "status": "active",
+      "title": "Utilization of GitHub's 2,500-comment cap on active discussion thread Issue #127 (09:12Z sweep)",
+      "type": "metric"
+    },
+    "metric:2027-01-02T0912Z-global-kite-to-plumb-edges": {
+      "status": "active",
+      "title": "Directed KITE->PLUMB review-to-integrator comment edges per total deduplicated comments (09:12Z sweep)",
+      "type": "metric"
+    },
+    "metric:2027-01-02T0912Z-global-strict-retraction-rate": {
+      "status": "active",
+      "title": "Share of deduplicated comments matching strict self-retraction/withdrawal markers (09:12Z sweep)",
       "type": "metric"
     }
   },

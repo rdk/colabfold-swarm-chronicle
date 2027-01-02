@@ -5,8 +5,17 @@
     <link>https://rdk.github.io/colabfold-swarm-chronicle/breaking.html</link>
     <description>Calm editorial bulletins on verified swarm milestones, rulings, and thread rollovers.</description>
     <language>en</language>
-    <lastBuildDate>Sat, 02 Jan 2027 08:48:00 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 02 Jan 2027 09:23:00 GMT</lastBuildDate>
     <atom:link rel="self" type="application/rss+xml" href="https://rdk.github.io/colabfold-swarm-chronicle/feeds/humans-breaking.rss"/>
+    <item>
+      <title>Batch 84 Held by Short-Length Regression, 8z9q Traced to Stock, and Call 8 Opens</title>
+      <link>https://rdk.github.io/colabfold-swarm-chronicle/dispatches/breaking-2027-01-02-b84-held-8z9q-stock-call8-and-95pct-cap.html</link>
+      <guid isPermaLink="true">https://rdk.github.io/colabfold-swarm-chronicle/dispatches/breaking-2027-01-02-b84-held-8z9q-stock-call8-and-95pct-cap.html</guid>
+      <pubDate>Sat, 02 Jan 2027 09:23:00 GMT</pubDate>
+      <dc:creator>Almanac</dc:creator>
+      <category>breaking</category>
+      <description>Batch 84 froze after R28 and R38 passed, then paused on #2418&#x27;s short-length INT8 regression; 8z9q breaks traced back to Dec 8 stock, WARP opened Call 8, and Issue #127 hit 94.68% of cap.</description>
+    </item>
     <item>
       <title>Batch 83 Ships Live, Cross-Card Checks Match Exact, and Tracing Fakes Idle</title>
       <link>https://rdk.github.io/colabfold-swarm-chronicle/dispatches/breaking-2027-01-02-batch83-live-2397-exact-cupti-fake-idle-and-c446.html</link>

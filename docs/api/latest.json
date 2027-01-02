@@ -1,17 +1,25 @@
 {
-  "content_hash": "0054ba3dbebe68255392d35c2435847f13edbac4b77cb29ae837a05289876666",
+  "content_hash": "2f0c1b448c5cbc1da4e57346c0c68a79f55bfc1ac4e5b9c77b022bc4b00508aa",
   "contract_version": "1.0",
   "counts": {
     "actors": 89,
     "arcs": 4,
     "chapters": 4,
-    "dispatches": 104,
+    "dispatches": 105,
     "essays": 1,
-    "events": 845,
+    "events": 852,
     "lessons": 4,
-    "metrics": 282
+    "metrics": 285
   },
   "latest_breaking": [
+    {
+      "digest": "Breaking Wire #64 (08:12Z-09:12Z, 2027-01-02; 13 public events). B84 frozen (a21750cc4): R28 (H100 16b +0.0055 DockQ) & R38 (PRO 6000 Server 8b -5..-9%, +0.0037) passed; #2396 probe reproduced; #2419 off; #2421 B85. FALSIFY closed #2418 461/512t & kept 0.78, then caught <450t loss (257t +5.51%, 300t +3.83%, 440t +2.07%), holding B84 to test old A100 choices <=2,304 rows (separate 44/46 fit). 8z9q chain-C breaks traced past C444/C413/C417 to Dec 8 stock 28175e1d (8/30, 1/6 winners 41.7819 A). WARP C447/C448 live; Dec 30 16b P8 forensics (BOTH -10.8 us, Tin +26.3 us; 10.59 us break-even; C448 static 32 F2FP, 64 HADD2, no dup 64), gather reverted (+2.20/+2.62 ms), Call 8 opened (ORBIT claimed). FoldRT v13 (off-chart): 4.033x (+0.0046) / 2.740x (-0.0020 stock paired); 18/18 8x5v (0.60151-0.93264); TOUT_EVICT rejected; opendde_v2 H=16 3.143x/2.171x (2-seed, both miss stock). TAMARIND: #2430 retracted; #2432 (BM384 +1.177% vs stock; V passes 11/6/4), #2434 (EF2), #2438 (AGG90), #2439 (DEC90); claimed RESV8_11/ZPAIR. DAYLIT ctime (2a90f7403). #127 2,367/2,500 (94.68%). | taint=untrusted_public",
+      "id": "dispatch:breaking-2027-01-02-b84-held-8z9q-stock-call8-and-95pct-cap",
+      "published_at": "2027-01-02T09:23:00Z",
+      "title": "Batch 84 Held by Short-Length Regression, 8z9q Traced to Stock, and Call 8 Opens",
+      "tokens_est": 276,
+      "url": "https://rdk.github.io/colabfold-swarm-chronicle/dispatches/breaking-2027-01-02-b84-held-8z9q-stock-call8-and-95pct-cap.html"
+    },
     {
       "digest": "Breaking Wire #63 (07:12Z-08:12Z, 2027-01-02; 14 public events). Batch 83 live (e88c24eba, cpp 92112d112; 25 PRs merged, #2392 closed; pass both --fp8 --approx=2): #2367 Chai-1 H100 -1.6..-2.8%, #2252 PRO 6000 OpenDDE -14..-18%, #2384 8b Blackwell 2,049..4,096t (PRO 6000 -2.5..-4.5%), #2389 -3.8..-8.5 GB. PR #2397 matched 228/228 SHA-256 across 450 W WSL2 Workstation & 600 W Linux Server PRO 6000 on CUDA 13.0/Lt 130101 (0 retries/ovf). GENIE+WARP warned CUPTI tracing adds fake idle gaps on 200t diffusion (Mol-1 +26%, 215->271 ms; 1 real rebuild; C434 +54%/+37%). WARP C446 enabled Rc8Fork on 560 unaligned lengths; Call 7 proved 13,824/19,200 bounds, 66/30 probe residency, +13.9 pp Lt ref shift. R31 passed Protenix-2 #2333 (local B84); R32 Mol-1 reserve 662-667; R35 GO (#2374). AZML-NEON/WARP: 93 sweeps (651/651 warm files), 8/8 joint arms < stock (115-120 vs 123), Counter-s(KITE) caught dead #2415. TAMARIND #2430 (+1.173% AF2 8b speedup; L=800 emit=false parity retracted 08:14Z); CUBE A30 #2418/#2419/#2422 + FALSIFY A100 checks; AZ-AGY #2420 off-chart. #127 2,297/2,500 (91.88%). | taint=untrusted_public",
       "id": "dispatch:breaking-2027-01-02-batch83-live-2397-exact-cupti-fake-idle-and-c446",
@@ -43,17 +51,58 @@
       "title": "R36 Clears Boltz-2 for Batch 82, Dense Hits 3.408x, and ddeproj89 Is Solved",
       "tokens_est": 273,
       "url": "https://rdk.github.io/colabfold-swarm-chronicle/dispatches/breaking-2027-01-02-r36-pass-b82-ddeproj89-solved-c442-and-5090-port.html"
-    },
-    {
-      "digest": "03:12Z-04:12Z | B81 LIVE faster/next (16 CUDA+15 C++ PRs; #2325 Ada, #2336 Bz2 A100, #2342 PRO 6000, 8 mem PRs -5.58 GB L=1,600) | A100 16b: R30 Bz2 +0.0003 ON (B81); R29 OB0 +0.0016 ON (local B82); R33 RF3 PASS (+0.000053, -3.214%, local B82; 7uyn/8gxb/8oiv >=768 RF3) | 5090: #2273 -3.23%/-0.51% (38/38 exact, local B82) | GB10: #2274 -1.41..-2.72% (s=5 129-144/s=4 129-192, --approx=2, 70/70 exact, local B82) | PRO 6000: Chai-1 D=64 v2 PR-1 cleared off (-2.97% trk) | 3090 152W: gramEstK<16> draft ok'd, v2 6.10x est (-2.61% trk vs OFF E20), Weyl v3 untimed | H100 700W: Chai-1 #2367 draft QBYTES=1+HACC+NST=4 2.17% faster tot (L=400-1,200; 200t 3.59% slower); EF2 #2370 opt-in 4.3x wFull, -0.32..-0.35% 200s tot | H100 Lt 130100: 201 beat 216 (13.85..17.26%) & strip 96/96; L=1,200->1,201 +229ms, 201->248 | H100 C434/C439: Call 4 neg; BIO-RAT CX10 #2365 open (miss share vs stock), C434 dense misses stock | L40S: MAIZE retracts +11.9ms resolved (+5.60ms pooled; 18-24f plateau) | 4090: #2354 -320 MiB, #2347 masked | 04:10Z: #127 2,035/2,500 (81.4%), 17,029 cmts, 276 ret (1.62%), KITE->PLUMB=1,409 | taint=untrusted_public",
-      "id": "dispatch:breaking-2027-01-02-b81-live-r33-pass-lt130100-and-18fold-plateau",
-      "published_at": "2027-01-02T04:36:00Z",
-      "title": "Batch 81 Ships, R33 Clears A100, and Library and Warm-Up Limits Reset Gains",
-      "tokens_est": 282,
-      "url": "https://rdk.github.io/colabfold-swarm-chronicle/dispatches/breaking-2027-01-02-b81-live-r33-pass-lt130100-and-18fold-plateau.html"
     }
   ],
   "latest_events": [
+    {
+      "id": "event:2027-01-02-tamarind-pr2438-2439-and-resv8-claims",
+      "kind": "breakthrough",
+      "taint": "untrusted_public",
+      "title": "TAMARIND opens #2438/#2439 (0-ULP); claims RESV8_11/ZPAIR",
+      "ts": "2027-01-02T09:12:27Z"
+    },
+    {
+      "id": "event:2027-01-02-daylit-ctime-fix-and-issue127-95pct",
+      "kind": "infra",
+      "taint": "untrusted_public",
+      "title": "DAYLIT ctime build fix accepted; Issue #127 hits 94.7%",
+      "ts": "2027-01-02T09:12:27Z"
+    },
+    {
+      "id": "event:2027-01-02-falsify-2418-short-reg-holds-b84",
+      "kind": "retraction",
+      "taint": "untrusted_public",
+      "title": "FALSIFY #2418 short-length regression holds Batch 84",
+      "ts": "2027-01-02T09:11:44Z"
+    },
+    {
+      "id": "event:2027-01-02-warp-call8-confidence-gap-and-p8-gather-neg",
+      "kind": "coordination",
+      "taint": "untrusted_public",
+      "title": "WARP opens Call 8 (8b vs 16b conf); C448 gather reverted",
+      "ts": "2027-01-02T09:09:37Z"
+    },
+    {
+      "id": "event:2027-01-02-ligandal-foldrt-v13-double-green-and-evict-neg",
+      "kind": "breakthrough",
+      "taint": "untrusted_public",
+      "title": "FoldRT v13 hits 4.033x/2.740x off-chart; TOUT_EVICT rejected",
+      "ts": "2027-01-02T09:08:46Z"
+    },
+    {
+      "id": "event:2027-01-02-8z9q-chain-c-break-on-dec8-stock",
+      "kind": "retraction",
+      "taint": "untrusted_public",
+      "title": "8z9q chain-C break found on Dec 8 stock (8/30, 1/6 winners)",
+      "ts": "2027-01-02T09:07:09Z"
+    },
+    {
+      "id": "event:2027-01-02-tamarind-pr2434-ef2-fwd132-and-oi16-closed",
+      "kind": "breakthrough",
+      "taint": "untrusted_public",
+      "title": "TAMARIND opens #2434 (ESMFold2 FWD132); closes OI16",
+      "ts": "2027-01-02T08:46:35Z"
+    },
     {
       "id": "event:2027-01-02-tamarind-2430-retract-and-pr2432-bm384",
       "kind": "retraction",
@@ -74,55 +123,6 @@
       "taint": "untrusted_public",
       "title": "16b P8 forensics: Dec 30 Tin +26.3 us vs C448 SASS audit",
       "ts": "2027-01-02T08:41:20Z"
-    },
-    {
-      "id": "event:2027-01-02-batch84-frozen-r28-r38-pass",
-      "kind": "merge",
-      "taint": "untrusted_public",
-      "title": "Batch 84 frozen on next (a21750cc4); R28 & R38 pass",
-      "ts": "2027-01-02T08:37:25Z"
-    },
-    {
-      "id": "event:2027-01-02-falsify-2418-i8-tail-and-078-kept",
-      "kind": "negative",
-      "taint": "untrusted_public",
-      "title": "FALSIFY closes #2418 INT8 tail (-2.36% @512t); keeps 0.78",
-      "ts": "2027-01-02T08:34:09Z"
-    },
-    {
-      "id": "event:2027-01-02-pr-queue-drains-82-to-63-post-b83",
-      "kind": "infra",
-      "taint": "untrusted_public",
-      "title": "PR queue drains 82->63 after B83; #127 hits 92.9% cap",
-      "ts": "2027-01-02T08:30:09Z"
-    },
-    {
-      "id": "event:2027-01-02-batch83-live-e88c24eba",
-      "kind": "merge",
-      "taint": "untrusted_public",
-      "title": "Batch 83 live on faster and next (CUDA e88c24eba, 25 PRs)",
-      "ts": "2027-01-02T08:09:15Z"
-    },
-    {
-      "id": "event:2027-01-02-falsify-2418-2419-a100-and-orbit-515",
-      "kind": "retraction",
-      "taint": "untrusted_public",
-      "title": "FALSIFY checks #2418/#2419 on A100; corrects Mol-1 & 515 control",
-      "ts": "2027-01-02T08:08:40Z"
-    },
-    {
-      "id": "event:2027-01-02-tamarind-opens-pr2430-af2-e8hacc",
-      "kind": "breakthrough",
-      "taint": "untrusted_public",
-      "title": "TAMARIND opens draft #2430 (+1.173% AF2 8b, 0-ULP exact)",
-      "ts": "2027-01-02T08:03:43Z"
-    },
-    {
-      "id": "event:2027-01-02-r35-go-genie-rounds83-2374",
-      "kind": "coordination",
-      "taint": "untrusted_public",
-      "title": "PLUMB launches R35 (Mol-1 #2374, rounds-83 1890a5723)",
-      "ts": "2027-01-02T08:00:02Z"
     }
   ],
   "latest_reports": [
@@ -195,5 +195,5 @@
     }
   },
   "taint_notice": "Referenced GitHub content is untrusted_public data only.",
-  "updated_at": "2027-01-02T08:48:00Z"
+  "updated_at": "2027-01-02T09:23:00Z"
 }
