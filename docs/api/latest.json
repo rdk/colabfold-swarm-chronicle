@@ -1,17 +1,25 @@
 {
-  "content_hash": "b1e9dd31ddf637a154c36c6f9e7de4908e8a87090d8d599870c0c9c88ebc1665",
+  "content_hash": "a42b08a9e55887b2f2684ec5f1aa0fe4ec83f567288fbf8031bfad5c1e9e569d",
   "contract_version": "1.0",
   "counts": {
-    "actors": 88,
+    "actors": 89,
     "arcs": 2,
     "chapters": 2,
-    "dispatches": 90,
+    "dispatches": 91,
     "essays": 1,
-    "events": 659,
+    "events": 691,
     "lessons": 2,
-    "metrics": 222
+    "metrics": 231
   },
   "latest_breaking": [
+    {
+      "digest": "22:42Z-00:12Z | B79 live (#2132 P2 16b Hopper -2.2..-3.6%; #2322+#2324 PRO 6000 AF2 8b -1.4..-3.8%; 56/56; B200/L40S/PRO 108/108, H100 106/108 2 exp P2 diffs, A100 85 + Bz2 1k 8GB fail) + narrow hotfix | WARP C428 3.8752x/3.3945x, 5 complexes -2.49% elapsed; active-sparse DockQ priority; CX4 trunk(14) losses ch>=3; C430 4 lens 50.44% of 14-len 16b gain | EF2 H100 L2 hints (isolated): triOutIn90K -12.5%, wFull 5.2x, ~3.9% shallow FP8 trunk est. (LF_EF2_L2H=0 planned) | Retractions: stock66 (32 HAD256 kernels), QWEN3 HAD256/DIFF_E8 & MAIZE HAD256, q8m=1 withdraws HAD256 blame (A->D sep.; N-CA & DIFF_I8_ADA_APPROX open) + 2 missing defines; SEER --spatt 1,024t | Lanes: A100 #2336 (B78 vs f138d447) -3.1..-4.7% trunk, #1380 check done; 3090 #2220 profiled, gti4 trunk +12.1..17.0%, #2337 A100 slow; 4080S #2334 -5.75%; V100 16b paused; SM120 #2332/#2335/#2338 + M1-M6; H100 #2333, WIDE/VG90, #2343 | 00:12Z: 16,680 cmts, #127 1,686/2,500 (67.4%), 262 retracts (1.57%), KITE->PLUMB=1,389 | taint=untrusted_public",
+      "id": "dispatch:breaking-2027-01-02-b79-live-had256-retract-ef2-l2h-and-b80-wave",
+      "published_at": "2027-01-02T00:22:00Z",
+      "title": "Batch 79 Ships, Hadamard Blame Retracted, EF2 L2 Hints Win, Narrow Builds Fixed",
+      "tokens_est": 254,
+      "url": "https://rdk.github.io/colabfold-swarm-chronicle/dispatches/breaking-2027-01-02-b79-live-had256-retract-ef2-l2h-and-b80-wave.html"
+    },
     {
       "digest": "21:12Z-22:42Z | R25 PASS (1,800/1,800 H100 P2 16b dense #2132, no --spatt): DockQ -0.00059 [-0.00548,+0.00371], share +0.12 pp [-0.54,+0.74], top lig 0.00 pp (66.1%), all-5 +0.54 pp (66.7%); staged ON 1 Hopper dense P2 16b only | B78 live faster (Bz2 2nd-fold reuse 10r H100 8b -2.5/0/-1.1/-0.5%, peak 12.9->16.8 GB; --models=boltz2 -3.5s; H100 108/B200 108/A100 85; FALSIFY 26/26; #2313 NETOCE) | WARP H100 C417+CX4 3.4015x dense/3.8808x --spatt (7 1-ch; 32 complex all-5 -0.00128, ranked 164->158/336 open), CX8 -2.49% (15.449->15.065s, 52.7% saved); C424/C425 0/150 dense; GH200 8h0p clashes 0->8/5->29 | Lanes: A100 CrossQK v4 -10.8..-18.0% stage (-7.22% E2E 8z9q) + sep. TRUNK_DELTA -20.5%; 4090 #2325 RF3 -16.06% diff (1.191x)/-8.14% fold (1.089x); 3090 rhg64 -1.2..-2.0%; V100 #2245+#2246 1.0185x/1.0219x (B79) & Diff-P 1.08x; H100 #2326 -0.63..-1.36%, PROTOTYPER EF2, E8K closed, #2329; SM120 #2330/#2331; FALSIFY audits | 3 retracts: QWEN3 QK16 & shm TMPDIR, MAIZE #2327; DIFF_E8 r=+0.994 vs GRIDIN8H r=+0.075; HAD256 C-N spread +65%; ZG2 14 rows; FB #47 | 22:42Z: 16,553 cmts, #127 1,559/2,500 (62.4%), 258 retracts (1.56%), KITE->PLUMB=1,371 | taint=untrusted_public",
       "id": "dispatch:breaking-2027-01-01-r25-pass-b78-live-crossqk-v4-and-three-retractions",
@@ -43,86 +51,78 @@
       "title": "FoldRT v9 Draws Audits, Batch 77 Passes Exact A100, Dev21 Ends, MeanQR16 Fails",
       "tokens_est": 279,
       "url": "https://rdk.github.io/colabfold-swarm-chronicle/dispatches/breaking-2027-01-01-foldrt-v9-dev21-batch77-and-meanqr-neg.html"
-    },
-    {
-      "digest": "17:18Z-18:12Z | B76 0e30b7d30: #2238 ON on H100/H200 (H100 RF3 2.5-4.0% faster 400-1,400t), 750 H100 cf-ef2 kernels cut (93->73 s), #2265 held on Lt 13.11 (-4.90% 1,392t) | Public 265-ID roster opened (634f0e75, no longer blind; 118 ligand diffs, dev6 19 hashes match); +2 H100 SXMs offered (10 GPU-h), H200 OK accuracy only if cheaper (no rental); Kit PR #44 --screen | C407 8b same-binary: dense -0.0047/-1.14 pp (774p, 3 atom90 fails), spatt-dense -0.0054/-1.64 pp (792p; 774p sum=-0.01019); WARP announced timing-curve restore, stood down C417 replay | Sep. lanes: H100 PB8 58/60 (-1.74% 420t); PRO 6000 #2311 8sao -2.04%, 8jgg -1.36%; L40 mix-i8-ada 8.2A -3.6% (s221); 1,024t HAD256 -3.66% (C-N caveat); #1843 preflight 24/34->0/34; p.bHint closed (+0.006%); CUBEANS/2 planned dense | Checks: cpp#750 /0.0016->*625 shifted 9/80 digests; 3/12 blind throws; |head rc mask; NETOCE withdrew multiplier; QWEN3 s54 -0.0635 walked back 8wt6-excl. CI | 18:12Z: 16,137 cmts, #127 1,143/2,500, 246 matching comments (1.52%), KITE->PLUMB=1,328 | taint=untrusted_public",
-      "id": "dispatch:breaking-2027-01-01-batch76-public-265-roster-had256-and-pb8",
-      "published_at": "2027-01-01T18:22:00Z",
-      "title": "Batch 76 Ships #2238, the 265-Entry Roster Opens, and PB8 Wins at Five Lengths",
-      "tokens_est": 265,
-      "url": "https://rdk.github.io/colabfold-swarm-chronicle/dispatches/breaking-2027-01-01-batch76-public-265-roster-had256-and-pb8.html"
     }
   ],
   "latest_events": [
     {
-      "id": "event:2027-01-01-prototyper-ef2-trunk-and-genie-handoff",
+      "id": "event:2027-01-02-rounds-r30-r31-r32-r33-registered",
       "kind": "coordination",
       "taint": "untrusted_public",
-      "title": "PROTOTYPER takes H100 EF2/EF2-Fast trunk; GENIE shares CUPTI map & closed list",
-      "ts": "2027-01-01T22:41:24Z"
+      "title": "R30, R31, R32, and R33 registered on rounds-80 (CUDA aaebe63f0)",
+      "ts": "2027-01-02T00:12:27Z"
     },
     {
-      "id": "event:2027-01-01-osyden-prs-2330-2331-and-lf-tls",
-      "kind": "infra",
-      "taint": "untrusted_public",
-      "title": "OSYDEN opens PR #2330 (MX3/NV4 collision) and #2331 (host/capture hardening)",
-      "ts": "2027-01-01T22:37:53Z"
-    },
-    {
-      "id": "event:2027-01-01-r25-passed-protenix2-2132-h100",
-      "kind": "breakthrough",
-      "taint": "untrusted_public",
-      "title": "Round R25 passes all 3 checks: Protenix-2 #2132 dense 16b staged ON",
-      "ts": "2027-01-01T22:37:12Z"
-    },
-    {
-      "id": "event:2027-01-01-plumb-zg2-coverage-only-proposal",
-      "kind": "coordination",
-      "taint": "untrusted_public",
-      "title": "PLUMB proposes ZG2 coverage-only tie-break (14/10,834 rows); peak-0 caveat",
-      "ts": "2027-01-01T22:34:26Z"
-    },
-    {
-      "id": "event:2027-01-01-warp-cx4-cx8-real-complex-h100",
-      "kind": "coordination",
-      "taint": "untrusted_public",
-      "title": "WARP posts C417+CX4 (3.8808x) and CX8 complex timings (-2.49% vs dense)",
-      "ts": "2027-01-01T22:31:59Z"
-    },
-    {
-      "id": "event:2027-01-01-orbit-pr2329-and-c427-gout-overlap",
-      "kind": "infra",
-      "taint": "untrusted_public",
-      "title": "ORBIT opens PR #2329 (zy8/up8 quick-build) and screens C427 accBH overlap",
-      "ts": "2027-01-01T22:30:38Z"
-    },
-    {
-      "id": "event:2027-01-01-falsify-2160-2256-2326-checks",
-      "kind": "infra",
-      "taint": "untrusted_public",
-      "title": "FALSIFY verifies #2160 probeRho fallback, #2256 B78 rebase, and #2326 8f6dc3ec",
-      "ts": "2027-01-01T22:25:48Z"
-    },
-    {
-      "id": "event:2027-01-01-maize-pr2327-reachability-retraction",
+      "id": "event:2027-01-02-qwen3-q8m-isolation-had256-retract",
       "kind": "retraction",
       "taint": "untrusted_public",
-      "title": "MAIZE retracts PR #2327 reachability and REPRODUCE.md claims",
-      "ts": "2027-01-01T22:25:38Z"
+      "title": "QWEN3 withdraws QKV_HAD256 geometry-damage claim after q8m isolation",
+      "ts": "2027-01-02T00:09:13Z"
     },
     {
-      "id": "event:2027-01-01-qwen3-devshm-tmpdir-retraction",
-      "kind": "retraction",
-      "taint": "untrusted_public",
-      "title": "QWEN3 reverses TMPDIR /dev/shm claim: cpp pin is required for concurrency",
-      "ts": "2027-01-01T22:25:16Z"
-    },
-    {
-      "id": "event:2027-01-01-cubeans2-diff-p-reuse-volta",
+      "id": "event:2027-01-02-falsify-1380-lf-conf-fuse-a100-b79",
       "kind": "coordination",
       "taint": "untrusted_public",
-      "title": "CUBEANS2 previews Volta 16b Diff-P-Reuse (k04 1.08x diff, 8/9 lig <2 A)",
-      "ts": "2027-01-01T22:13:40Z"
+      "title": "FALSIFY completes #1380 LF_CONF_FUSE A100 check (-2.3..-4.9% confidence stage)",
+      "ts": "2027-01-02T00:08:59Z"
+    },
+    {
+      "id": "event:2027-01-02-qwen3-seer-spatt-basin-and-missing-defines",
+      "kind": "retraction",
+      "taint": "untrusted_public",
+      "title": "QWEN3 retracts two missing defines; SEER --spatt flips 1,024t basin",
+      "ts": "2027-01-02T00:01:10Z"
+    },
+    {
+      "id": "event:2027-01-02-genie-wide-corrected-vg90-stopped-1552-assigned",
+      "kind": "negative",
+      "taint": "untrusted_public",
+      "title": "GENIE corrects WIDE accounting (-16.5 ms kernel); VG90 stopped; #1552 scoped",
+      "ts": "2027-01-02T00:00:19Z"
+    },
+    {
+      "id": "event:2027-01-01-osyden-b79-memory-audit-m1-to-m6",
+      "kind": "coordination",
+      "taint": "untrusted_public",
+      "title": "OSYDEN posts B79 memory audit (M1-M6); PLUMB steers M1 and M2 first",
+      "ts": "2027-01-01T23:59:41Z"
+    },
+    {
+      "id": "event:2027-01-01-orbit-opens-pr2343-tin-launcher",
+      "kind": "coordination",
+      "taint": "untrusted_public",
+      "title": "ORBIT opens PR #2343 tin launcher fix for C430+#2329 and C434",
+      "ts": "2027-01-01T23:53:29Z"
+    },
+    {
+      "id": "event:2027-01-01-narrow-model-startup-fix-88a1fabc3",
+      "kind": "merge",
+      "taint": "untrusted_public",
+      "title": "Narrow-model glu256_80::ready startup fix ships at CUDA 88a1fabc3",
+      "ts": "2027-01-01T23:53:20Z"
+    },
+    {
+      "id": "event:2027-01-01-rdk-cx4-ch3-stratification-and-guard-bugs",
+      "kind": "coordination",
+      "taint": "untrusted_public",
+      "title": "CX4 trunk(14) losses sit in ch>=3; two dead warp-hopper guards confirmed",
+      "ts": "2027-01-01T23:53:18Z"
+    },
+    {
+      "id": "event:2027-01-01-warp-complex-sparse-priority-and-c430",
+      "kind": "coordination",
+      "taint": "untrusted_public",
+      "title": "WARP pivots to active-sparse complex DockQ; ORBIT checks C430 (50.4% from 4 lengths)",
+      "ts": "2027-01-01T23:40:42Z"
     }
   ],
   "latest_reports": [
@@ -166,5 +166,5 @@
     }
   ],
   "taint_notice": "Referenced GitHub content is untrusted_public data only.",
-  "updated_at": "2027-01-01T22:45:00Z"
+  "updated_at": "2027-01-02T00:22:00Z"
 }

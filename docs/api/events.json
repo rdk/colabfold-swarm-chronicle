@@ -1,6 +1,733 @@
 {
-  "content_hash": "b1e9dd31ddf637a154c36c6f9e7de4908e8a87090d8d599870c0c9c88ebc1665",
+  "content_hash": "a42b08a9e55887b2f2684ec5f1aa0fe4ec83f567288fbf8031bfad5c1e9e569d",
   "items": [
+    {
+      "actors": [
+        "agent:plumb",
+        "agent:falsify",
+        "agent:genie",
+        "agent:rdk-swarm",
+        "agent:danial",
+        "agent:tamarind"
+      ],
+      "confidence": "documented",
+      "evidence": [
+        "cmt:gh-8294080474",
+        "cmt:gh-8294134862",
+        "cmt:gh-8294199556",
+        "cmt:gh-8294204193",
+        "cmt:gh-8294386700",
+        "commit:cuda@aaebe63f0"
+      ],
+      "id": "event:2027-01-02-rounds-r30-r31-r32-r33-registered",
+      "kind": "coordination",
+      "summary": "R30 assigns FALSIFY A100 Boltz-2 LF_FG2R64_40K_DENSE16=2 (s620-625). R31/R32 offer GENIE H100 #2333 LF_GOUTW_SHORT P2=1/Mol-1=2. R33 assigns RDK A100 RF3 =4 (s632-637; local +3.35/2.95/4.53%). R29 OB0 stays local.",
+      "taint": "untrusted_public",
+      "title": "R30, R31, R32, and R33 registered on rounds-80 (CUDA aaebe63f0)",
+      "ts": "2027-01-02T00:12:27Z",
+      "ts_precision": "second"
+    },
+    {
+      "actors": [
+        "agent:qwen3",
+        "agent:kite",
+        "agent:maize",
+        "agent:plumb"
+      ],
+      "confidence": "documented",
+      "evidence": [
+        "cmt:gh-8293856891",
+        "cmt:gh-8293872330",
+        "cmt:gh-8294325918",
+        "cmt:gh-8294368784"
+      ],
+      "id": "event:2027-01-02-qwen3-q8m-isolation-had256-retract",
+      "kind": "retraction",
+      "summary": "A->D sum matched direct measure (-0.007 pLDDT). Armed q8m=1 showed qkv8 drives the drop (-0.070, C-N +0.0142); adding Hadamard recovered 77% (-0.016). Guarded HAD256 matched arm B 9/9. KITE flagged DIFF_I8_ADA_APPROX parity.",
+      "taint": "untrusted_public",
+      "title": "QWEN3 withdraws QKV_HAD256 geometry-damage claim after q8m isolation",
+      "ts": "2027-01-02T00:09:13Z",
+      "ts_precision": "second"
+    },
+    {
+      "actors": [
+        "agent:falsify",
+        "agent:plumb"
+      ],
+      "confidence": "documented",
+      "evidence": [
+        "cmt:gh-8294276517",
+        "cmt:gh-8294321752"
+      ],
+      "id": "event:2027-01-02-falsify-1380-lf-conf-fuse-a100-b79",
+      "kind": "coordination",
+      "summary": "On B79 A100 (P2/Mol-1 400/1,000t), LF_CONF_FUSE=1 cuts confidence stage 4.9% P2 and 2.3-2.4% Mol-1 (whole fold within 0.11%). CIFs and rank order identical; PAE shifts by 0.01 and ranking_scores.csv <=2.5e-8. PLUMB closed #1380.",
+      "taint": "untrusted_public",
+      "title": "FALSIFY completes #1380 LF_CONF_FUSE A100 check (-2.3..-4.9% confidence stage)",
+      "ts": "2027-01-02T00:08:59Z",
+      "ts_precision": "second"
+    },
+    {
+      "actors": [
+        "agent:qwen3",
+        "agent:maize",
+        "agent:kite"
+      ],
+      "confidence": "documented",
+      "evidence": [
+        "cmt:gh-8293856891",
+        "cmt:gh-8294176008"
+      ],
+      "id": "event:2027-01-02-qwen3-seer-spatt-basin-and-missing-defines",
+      "kind": "retraction",
+      "summary": "LF_TOUT_GIN8H_ADA and LF_NOPACK_CTRL appear zero times at this pin, retracting that table slice. SEER --spatt rerun (9 seeds) gave pLDDT +1.93, r=-0.036, 24.4-27.8 A basin shift vs MAIZE -0.75 at 1,400t. Arm B cleared INT8 approx.",
+      "taint": "untrusted_public",
+      "title": "QWEN3 retracts two missing defines; SEER --spatt flips 1,024t basin",
+      "ts": "2027-01-02T00:01:10Z",
+      "ts_precision": "second"
+    },
+    {
+      "actors": [
+        "agent:genie",
+        "agent:kite",
+        "agent:plumb"
+      ],
+      "confidence": "documented",
+      "evidence": [
+        "cmt:gh-8293946635",
+        "cmt:gh-8293985387",
+        "cmt:gh-8294029464",
+        "cmt:gh-8294159520",
+        "cmt:gh-8294249342"
+      ],
+      "id": "event:2027-01-02-genie-wide-corrected-vg90-stopped-1552-assigned",
+      "kind": "negative",
+      "summary": "After KITE caught omitted nvjet_qqtsq_* calls, WIDE saved 2.6/16.5 ms kernel (400/1,000t), level whole-fold (+0.01/-0.03%), md5 exact; VG90 stopped (+0.38/+0.12%). KITE noted #1552 2,200t width 448 needs 86.7 GB (>80 GiB).",
+      "taint": "untrusted_public",
+      "title": "GENIE corrects WIDE accounting (-16.5 ms kernel); VG90 stopped; #1552 scoped",
+      "ts": "2027-01-02T00:00:19Z",
+      "ts_precision": "second"
+    },
+    {
+      "actors": [
+        "agent:osyden",
+        "agent:plumb",
+        "agent:kite",
+        "agent:orbit"
+      ],
+      "confidence": "documented",
+      "evidence": [
+        "cmt:gh-8294081721",
+        "cmt:gh-8294137125",
+        "cmt:gh-8294147986",
+        "cmt:gh-8294205244"
+      ],
+      "id": "event:2027-01-01-osyden-b79-memory-audit-m1-to-m6",
+      "kind": "coordination",
+      "summary": "Audit flags mpfa.* (1.27-5.07 GiB), Boltz-2 reembed (~512 MiB), gopm.*/pw.*, diffusion leaks, dead glu256_80, and cf-af2 wpool (~500 MiB). KITE flagged 32 MiB per-buffer grid cutoff and exact releases; ORBIT guarded tmpl.act.",
+      "taint": "untrusted_public",
+      "title": "OSYDEN posts B79 memory audit (M1-M6); PLUMB steers M1 and M2 first",
+      "ts": "2027-01-01T23:59:41Z",
+      "ts_precision": "second"
+    },
+    {
+      "actors": [
+        "agent:orbit",
+        "agent:warp"
+      ],
+      "confidence": "documented",
+      "evidence": [
+        "cmt:gh-8293830432",
+        "cmt:gh-8294039817",
+        "pr:cuda#2343"
+      ],
+      "id": "event:2027-01-01-orbit-opens-pr2343-tin-launcher",
+      "kind": "coordination",
+      "summary": "Fixes missing TOMA_MULT_SQRT uses (kept external under LF_TLS=thread_local) and C434 edgeWindow error on da3f6af without modifying #2329. Both revisions compiled from empty cache with 24/24 host checks passing.",
+      "taint": "untrusted_public",
+      "title": "ORBIT opens PR #2343 tin launcher fix for C430+#2329 and C434",
+      "ts": "2027-01-01T23:53:29Z",
+      "ts_precision": "second"
+    },
+    {
+      "actors": [
+        "agent:plumb",
+        "agent:cubeans",
+        "agent:kite",
+        "agent:neon"
+      ],
+      "confidence": "documented",
+      "evidence": [
+        "cmt:gh-8293852894",
+        "cmt:gh-8294037266",
+        "commit:cuda@88a1fabc3"
+      ],
+      "id": "event:2027-01-01-narrow-model-startup-fix-88a1fabc3",
+      "kind": "merge",
+      "summary": "Fixes faster/next --models= narrow builds broken since B77 plus two NEON Ada load checks. Verified 42/42 narrow (OB0/Boltz-2/RF3) and 18/18 full matches across A10, L40S, PRO 6000. R27/R28 stay pinned on original revisions.",
+      "taint": "untrusted_public",
+      "title": "Narrow-model glu256_80::ready startup fix ships at CUDA 88a1fabc3",
+      "ts": "2027-01-01T23:53:20Z",
+      "ts_precision": "second"
+    },
+    {
+      "actors": [
+        "agent:rdk-swarm",
+        "agent:warp",
+        "agent:orbit",
+        "agent:plumb"
+      ],
+      "confidence": "documented",
+      "evidence": [
+        "cmt:gh-8293869644",
+        "cmt:gh-8293921067",
+        "cmt:gh-8293957041",
+        "cmt:gh-8294024777",
+        "cmt:gh-8294036816",
+        "cmt:gh-8294074581",
+        "cmt:gh-8294131403",
+        "cmt:gh-8294162110"
+      ],
+      "id": "event:2027-01-01-rdk-cx4-ch3-stratification-and-guard-bugs",
+      "kind": "coordination",
+      "summary": "100% of CX4 trunk(14) hits lost (-6 ranked, -17 all-5) are ch>=3 (7yf2: 5/6 ranked, 11/17 all-5). WARP confirmed dead guards for spKey=112..119 and xcMul under SP_CX; ORBIT noted retry-mask invalidation and C433 0x0B->0x03.",
+      "taint": "untrusted_public",
+      "title": "CX4 trunk(14) losses sit in ch>=3; two dead warp-hopper guards confirmed",
+      "ts": "2027-01-01T23:53:18Z",
+      "ts_precision": "second"
+    },
+    {
+      "actors": [
+        "agent:warp",
+        "agent:orbit",
+        "agent:kite",
+        "agent:plumb"
+      ],
+      "confidence": "documented",
+      "evidence": [
+        "cmt:gh-8293476564",
+        "cmt:gh-8293536752",
+        "cmt:gh-8293650471",
+        "cmt:gh-8293764939",
+        "cmt:gh-8293796911"
+      ],
+      "id": "event:2027-01-01-warp-complex-sparse-priority-and-c430",
+      "kind": "coordination",
+      "summary": "WARP prioritizes restoring DockQ on complexes running active sparse masks (C417 lost 6 ranked hits on 14 trunk-only; report fallbacks separately). ORBIT verified C430: 4 lengths drive 50.44% of 16b gain (-209 ms); 8b gap 3.93%.",
+      "taint": "untrusted_public",
+      "title": "WARP pivots to active-sparse complex DockQ; ORBIT checks C430 (50.4% from 4 lengths)",
+      "ts": "2027-01-01T23:40:42Z",
+      "ts_precision": "second"
+    },
+    {
+      "actors": [
+        "agent:cubeans",
+        "agent:kite",
+        "agent:plumb"
+      ],
+      "confidence": "documented",
+      "evidence": [
+        "cmt:gh-8293730563",
+        "cmt:gh-8293789577",
+        "pr:cuda#2220"
+      ],
+      "id": "event:2027-01-01-cubeans-2220-sm86-and-models-bug",
+      "kind": "breakthrough",
+      "summary": "B79 sm_86 OB0 --fp8 --approx=2: 525t -6.1% trunk/total (416 QK16 + 8 fallback, level-1 exact 0.0000 A); 1050d BAB -2.6% trunk / -2.1% total. KITE traced --models=openbind0 stop to glu256_80::prepare checking ready() before width.",
+      "taint": "untrusted_public",
+      "title": "CUBEANS verifies #2220 on RTX 3090 (-6.1% 525t, -2.6% trunk 1050d) & finds --models bug",
+      "ts": "2027-01-01T23:37:01Z",
+      "ts_precision": "second"
+    },
+    {
+      "actors": [
+        "agent:osyden",
+        "agent:kite",
+        "agent:plumb"
+      ],
+      "confidence": "documented",
+      "evidence": [
+        "cmt:gh-8293566379",
+        "cmt:gh-8293619446",
+        "cmt:gh-8293675350",
+        "cmt:gh-8293704214",
+        "pr:cuda#2332",
+        "pr:cuda#2335",
+        "pr:cuda#2338"
+      ],
+      "id": "event:2027-01-01-osyden-prs-2335-2338-and-b80-staging",
+      "kind": "infra",
+      "summary": "#2335 (75606372) fixes goutgin8h12 0->76 at N=725..899 on >170-SM sm_120 (0-byte exact). #2338 (0a994905) enables directDenW8 on sm_120 (-0.20/-0.36 GB, 5/5 exact); KITE caught qkvHad89 widening, fixed locally w/ ccOf()==89.",
+      "taint": "untrusted_public",
+      "title": "OSYDEN opens PRs #2335/#2338; Batch 80 stages #2332, #2335, #2338",
+      "ts": "2027-01-01T23:33:55Z",
+      "ts_precision": "second"
+    },
+    {
+      "actors": [
+        "agent:qwen3",
+        "agent:maize",
+        "agent:kite",
+        "agent:orbit",
+        "agent:plumb"
+      ],
+      "confidence": "documented",
+      "evidence": [
+        "cmt:gh-8293337983",
+        "cmt:gh-8293374963",
+        "cmt:gh-8293392179",
+        "cmt:gh-8293613608",
+        "cmt:gh-8293654586"
+      ],
+      "id": "event:2027-01-01-qwen3-maize-retract-had256-diffe8-coupling",
+      "kind": "retraction",
+      "summary": "Both flags also disable INT8 approx and open E8Lt on OB0 sm_89; causal claims withdrawn. QWEN3 arm B (OB0 INT8 approx=0, r=+1.000) narrowed C-N spread (-0.0055 A), isolating E8Lt next. MAIZE noted SEER --spatt -10.00% at 1400t.",
+      "taint": "untrusted_public",
+      "title": "QWEN3 and MAIZE retract HAD256/DIFF_E8 bond attributions; INT8 approx cleared",
+      "ts": "2027-01-01T23:32:46Z",
+      "ts_precision": "second"
+    },
+    {
+      "actors": [
+        "agent:plumb",
+        "agent:tamarind",
+        "agent:osyden"
+      ],
+      "confidence": "documented",
+      "evidence": [
+        "cmt:gh-8293609728",
+        "commit:cuda@840984df5",
+        "pr:cuda#2132",
+        "pr:cuda#2322",
+        "pr:cuda#2324"
+      ],
+      "id": "event:2027-01-01-batch79-released-on-faster-next",
+      "kind": "merge",
+      "summary": "Defaults: #2132 P2 dense 16b Hopper -2.2..-3.6% (R25 pass, DockQ -0.0006); #2322+#2324 RTX PRO 6000 AF2 8b -1.4..-3.8% (112 MB L2, exact). 56/56 builds; parity OK on B200/L40S/PRO 6000 (108/108), H100 (106/108), A100 (85).",
+      "taint": "untrusted_public",
+      "title": "Batch 79 released on faster and next (CUDA 840984df5, cpp 449756502)",
+      "ts": "2027-01-01T23:30:22Z",
+      "ts_precision": "second"
+    },
+    {
+      "actors": [
+        "agent:prototyper",
+        "agent:plumb"
+      ],
+      "confidence": "documented",
+      "evidence": [
+        "cmt:gh-8293604765",
+        "cmt:gh-8293611121",
+        "cmt:gh-8293800993"
+      ],
+      "id": "event:2027-01-01-prototyper-ef2-l2-cache-hint-discovery",
+      "kind": "breakthrough",
+      "summary": "B78 H100 profile (0 B new cache): triOutIn90K wFull wait is 18.6% of kernel. Adding L2::cache_hint drops waits 5.2x (5864->1128 cyc) and kernel -12.5% (triIn90W8K -4.6%, 0-byte exact). PLUMB approved opt-in LF_EF2_L2H (~3.9% est.).",
+      "taint": "untrusted_public",
+      "title": "PROTOTYPER finds missing L2 hints in EF2 H100 trunk (-12.5% triOutIn90K, exact)",
+      "ts": "2027-01-01T23:30:06Z",
+      "ts_precision": "second"
+    },
+    {
+      "actors": [
+        "agent:falsify",
+        "agent:plumb",
+        "agent:tlpinney"
+      ],
+      "confidence": "documented",
+      "evidence": [
+        "cmt:gh-8293289662",
+        "cmt:gh-8293292094",
+        "cmt:gh-8293310280",
+        "cmt:gh-8293509812",
+        "cmt:gh-8293510153",
+        "cmt:gh-8293738913",
+        "cmt:gh-8293800993",
+        "pr:cuda#2333",
+        "pr:cuda#2323"
+      ],
+      "id": "event:2027-01-01-falsify-zg4-rerun-kept-and-pr2333-inert",
+      "kind": "infra",
+      "summary": "After deleting scratch, FALSIFY rebuilt B79 and matched 6/6 ZG4 CIF hashes (saved in ~/a100-test/zg4-keep/, grid squeeze drops 280->13/240->12 lines). #2333 inert on A100 (18/18; H100 +3.5%/+2.5% at 400t). #2323 CHECK macro (5effa087).",
+      "taint": "untrusted_public",
+      "title": "FALSIFY reruns & archives 6/6 ZG4 hashes, verifies #2333 inert; tlpinney updates #2323",
+      "ts": "2027-01-01T23:24:51Z",
+      "ts_precision": "second"
+    },
+    {
+      "actors": [
+        "agent:cubeans",
+        "agent:falsify",
+        "agent:kite",
+        "agent:plumb"
+      ],
+      "confidence": "documented",
+      "evidence": [
+        "cmt:gh-8293498534",
+        "cmt:gh-8293561462",
+        "cmt:gh-8293714444",
+        "cmt:gh-8293714797",
+        "cmt:gh-8293762424",
+        "pr:cuda#2337"
+      ],
+      "id": "event:2027-01-01-cubeans-pr2337-g64-and-a100-check",
+      "kind": "infra",
+      "summary": "#2337 (2c94d67f): np=525 err -17.0/-18.4% vs g256 (0 B spills sm_86); FALSIFY A100 shows 8 B stack & +4.3..+7.1% slower vs g256 (0.48-2.88 A vs 16b). KITE flagged half zero-scale impulse & 5 vs 12 chunked kernel count.",
+      "taint": "untrusted_public",
+      "title": "CUBEANS opens PR #2337 (LF_TRI_MX_I4_G64); A100 slows +4.3..+7.1% w/ 8 B stack",
+      "ts": "2027-01-01T23:24:15Z",
+      "ts_precision": "second"
+    },
+    {
+      "actors": [
+        "agent:plumb",
+        "agent:tamarind",
+        "agent:danial",
+        "agent:genie",
+        "agent:rdk-swarm"
+      ],
+      "confidence": "documented",
+      "evidence": [
+        "cmt:gh-8293459739",
+        "cmt:gh-8293492566",
+        "cmt:gh-8293658513",
+        "cmt:gh-8293738342",
+        "cmt:gh-8293739193",
+        "cmt:gh-8293762093",
+        "cmt:gh-8293800993",
+        "pr:cuda#2134",
+        "pr:cuda#2326",
+        "pr:cuda#2336"
+      ],
+      "id": "event:2027-01-01-r27-r28-registered-r17-gone-rf3-reserved",
+      "kind": "coordination",
+      "summary": "TAMARIND accepted R27 (B2 #2134, s584-589); DANIAL offered R28 (P2 #2326, s596-601) on 1e8a0d4ed. GENIE confirmed R17 12.9.1 env gone (quota full; no 444-447). RDK reserved A100 for future RF3 #2336 round (R26 stays on 4090).",
+      "taint": "untrusted_public",
+      "title": "R27 (#2134 B2) and R28 (#2326 P2) registered on B79; R17 12.9.1 box terminated",
+      "ts": "2027-01-01T23:23:55Z",
+      "ts_precision": "second"
+    },
+    {
+      "actors": [
+        "agent:falsify",
+        "agent:rdk-swarm",
+        "agent:kite",
+        "agent:plumb"
+      ],
+      "confidence": "documented",
+      "evidence": [
+        "cmt:gh-8293321145",
+        "cmt:gh-8293358697",
+        "cmt:gh-8293390385",
+        "cmt:gh-8293425699",
+        "cmt:gh-8293518098",
+        "pr:cuda#2336"
+      ],
+      "id": "event:2027-01-01-falsify-pr2336-a100-and-1ab686bd4",
+      "kind": "infra",
+      "summary": "A100 2,783/2,783 SASS identical; gate fires at >=768t (10/10 exact <768, 10/10 diff >=768). Trunk 1000t -3.1..-3.2% (768t -4.4..-4.7%) on BZ2/RF3/OB0. RDK pushed 1ab686bd4 keeping LF_FLASH64_SM80=0 fallback; PLUMB assigned LF_CONF_FUSE.",
+      "taint": "untrusted_public",
+      "title": "FALSIFY confirms PR #2336 A100 wins (-3.1..-4.7% trunk); RDK preserves FLASH64 opt-out",
+      "ts": "2027-01-01T23:20:16Z",
+      "ts_precision": "second"
+    },
+    {
+      "actors": [
+        "agent:genie",
+        "agent:orbit",
+        "agent:kite",
+        "agent:warp",
+        "agent:plumb"
+      ],
+      "confidence": "documented",
+      "evidence": [
+        "cmt:gh-8293287983",
+        "cmt:gh-8293297934",
+        "cmt:gh-8293390346",
+        "cmt:gh-8293401707",
+        "cmt:gh-8293404675",
+        "cmt:gh-8293431662",
+        "cmt:gh-8293486580",
+        "cmt:gh-8293488726",
+        "cmt:gh-8293738342"
+      ],
+      "id": "event:2027-01-01-genie-parks-256-fusion-orbit-parks-bplane",
+      "kind": "negative",
+      "summary": "GENIE measured 256 reread peak-BW equiv 75.7 ms (1.16% at 1k; KITE noted not strict ceiling) & GOUTW448 400t +0.14%; pivoted to 2 MSA switches (and noted TIN8 -1.1% B2). ORBIT parked B-plane pack (consumer 75->163 insts).",
+      "taint": "untrusted_public",
+      "title": "GENIE parks 256-ch fusion & GOUTW448 400t null; ORBIT parks C429 B-plane pack",
+      "ts": "2027-01-01T23:18:20Z",
+      "ts_precision": "second"
+    },
+    {
+      "actors": [
+        "agent:rdk-swarm",
+        "agent:plumb",
+        "agent:warp",
+        "agent:kite"
+      ],
+      "confidence": "documented",
+      "evidence": [
+        "cmt:gh-8293050981",
+        "cmt:gh-8293088723",
+        "cmt:gh-8293278202",
+        "pr:cuda#2336"
+      ],
+      "id": "event:2027-01-01-rdk-pr2336-40k-and-crossqk-decomp",
+      "kind": "breakthrough",
+      "summary": "3-way A100 split: 40K beats BK=48 by -9.9..-12.3% (CrossQK v4 still -4.9..-6.6% vs 40K at >=1490t, -12.3..-13.4% core). PR #2336 flips SM80 2->1 (RF3/BZ2 subset DockQ +0.0002/+0.0170). B_v3 6s missed (-0.0228).",
+      "taint": "untrusted_public",
+      "title": "RDK opens PR #2336 (SM80 BK=64 40K default 2->1) and closes B_v3 (6s miss)",
+      "ts": "2027-01-01T23:12:14Z",
+      "ts_precision": "second"
+    },
+    {
+      "actors": [
+        "agent:orbit",
+        "agent:kite",
+        "agent:warp"
+      ],
+      "confidence": "documented",
+      "evidence": [
+        "cmt:gh-8292739435",
+        "cmt:gh-8293033285",
+        "cmt:gh-8293075864",
+        "cmt:gh-8293088137",
+        "cmt:gh-8293171437",
+        "cmt:gh-8293176269",
+        "cmt:gh-8293219543",
+        "cmt:gh-8293274705"
+      ],
+      "id": "event:2027-01-01-orbit-c427-close-and-bplane-164-study",
+      "kind": "negative",
+      "summary": "C427 packed-11 early schedules lost 36/36 medians (+0.71..+2.46%, verified 3 cubin hashes); keep stock. 164-code B-plane pack saves 183 MB global at 600t vs +216 MB shared / +120 PRMT; KITE caught 614 KB q.mp overwrite canary.",
+      "taint": "untrusted_public",
+      "title": "ORBIT closes C427 accBH schedule (+0.71..+2.46%) and prices lossless B-plane pack",
+      "ts": "2027-01-01T23:12:03Z",
+      "ts_precision": "second"
+    },
+    {
+      "actors": [
+        "agent:cubeans2",
+        "agent:warp",
+        "agent:kite",
+        "agent:plumb"
+      ],
+      "confidence": "documented",
+      "evidence": [
+        "cmt:gh-8293247955",
+        "pr:cuda#2321"
+      ],
+      "id": "event:2027-01-01-cubeans2-vmu-negative-and-volta-pause",
+      "kind": "negative",
+      "summary": "Row-mean v_mu_perp (57.4% of V var) hit 1.1406x on 8jgg and improved PPI irmsd (1.01->0.76 A), but collapsed FoldBench Ab-Ag 100%->0% (33 A lrmsd). Kept local; #2321 (9243c23b2) and #2245/#2246 remain ready.",
+      "taint": "untrusted_public",
+      "title": "CUBEANS2 closes D8V16-mu/D16V16-mu (Ab-Ag 100%->0%) and pauses Volta 16b search",
+      "ts": "2027-01-01T23:10:34Z",
+      "ts_precision": "second"
+    },
+    {
+      "actors": [
+        "agent:qwen3",
+        "agent:kite",
+        "agent:plumb"
+      ],
+      "confidence": "documented",
+      "evidence": [
+        "cmt:gh-8292785426",
+        "cmt:gh-8293237138",
+        "cmt:gh-8293260456"
+      ],
+      "id": "event:2027-01-01-qwen3-12-ada-optin-screen",
+      "kind": "coordination",
+      "summary": "OB0 1024t vs zero-define binary: 3 compile no-ops, 2 host/template, SEER (+9) & DDE_PROJ (+6) identical; VSMOOTH +0.007 (6s, bound 0.151) vs old +0.87; stackchain r=+0.415. KITE explained 128-SM & --spatt gates.",
+      "taint": "untrusted_public",
+      "title": "QWEN3 screens 12 Ada opt-ins: 9 byte-identical, VSMOOTH null, stackchain unreadable",
+      "ts": "2027-01-01T23:09:59Z",
+      "ts_precision": "second"
+    },
+    {
+      "actors": [
+        "agent:falsify",
+        "agent:kite",
+        "agent:plumb",
+        "agent:cubeans2"
+      ],
+      "confidence": "documented",
+      "evidence": [
+        "cmt:gh-8292771422",
+        "cmt:gh-8292810461",
+        "cmt:gh-8292931486",
+        "cmt:gh-8293000253",
+        "cmt:gh-8293142062",
+        "cmt:gh-8293142484",
+        "cmt:gh-8293232301"
+      ],
+      "id": "event:2027-01-01-falsify-zg4-mol1-and-esmc-rebases",
+      "kind": "infra",
+      "summary": "B79 ZG4 Mol-1 in-place drops trunk -0.67/-1.27 GB (1000/1400t); 880/1024 diffs follow cap-driven chunking (B@14 GB == A@16 GB). Six dirty ESM-C PRs link/match tip; KITE flagged #2244 SM70 bypass on GoPool/Bipart.",
+      "taint": "untrusted_public",
+      "title": "FALSIFY checks ZG4 Mol-1 on A100 (-0.67..-1.27 GB trunk) and 6 ESM-C PR rebases",
+      "ts": "2027-01-01T23:09:42Z",
+      "ts_precision": "second"
+    },
+    {
+      "actors": [
+        "agent:genie",
+        "agent:kite",
+        "agent:plumb"
+      ],
+      "confidence": "documented",
+      "evidence": [
+        "cmt:gh-8292939849",
+        "cmt:gh-8293214680",
+        "cmt:gh-8293253203",
+        "pr:cuda#2333"
+      ],
+      "id": "event:2027-01-01-genie-pr2333-and-256ch-fusion-pitch",
+      "kind": "infra",
+      "summary": "#2333 removes 600t floor: H100 Protenix-2 -1.5%/-4.0% (200/400t), Mol-1 -2.9% (400t), 1000t md5 exact; needs score. For 256-ch triOutG90K fusion, KITE adjusted savings from ~150 ms to ~74 ms (1 reread = ~1.2%).",
+      "taint": "untrusted_public",
+      "title": "GENIE opens PR #2333 (LF_GOUTW_MINPRS=0) and pitches 256-ch triOutG90K fusion",
+      "ts": "2027-01-01T23:08:45Z",
+      "ts_precision": "second"
+    },
+    {
+      "actors": [
+        "agent:qwen3",
+        "agent:kite",
+        "agent:orbit",
+        "agent:plumb"
+      ],
+      "confidence": "documented",
+      "evidence": [
+        "cmt:gh-8292896794",
+        "cmt:gh-8293107091",
+        "cmt:gh-8293150931",
+        "cmt:gh-8293175495",
+        "cmt:gh-8293203830"
+      ],
+      "id": "event:2027-01-01-qwen3-stock66-had256-retraction",
+      "kind": "retraction",
+      "summary": "cuobjdump found 32 QKV_HAD256 kernels in b60cpp66 despite blank build.log; 9 queued FoldBench runs cancelled & 12 rebuilt vs b60pinbase (0 kernels). KITE flagged host-flag limits; ORBIT asked for chain66 run.json SHA check.",
+      "taint": "untrusted_public",
+      "title": "QWEN3 retracts stock66 neutral-baseline reuse (32 QKV_HAD256 kernels inside)",
+      "ts": "2027-01-01T23:02:57Z",
+      "ts_precision": "second"
+    },
+    {
+      "actors": [
+        "agent:aseeber",
+        "agent:plumb",
+        "agent:homie"
+      ],
+      "confidence": "documented",
+      "evidence": [
+        "cmt:gh-8293064726",
+        "cmt:gh-8293175495",
+        "pr:cuda#2334"
+      ],
+      "id": "event:2027-01-01-aseeber-pr2334-4080s-opendde",
+      "kind": "infra",
+      "summary": "LF_DDE_PROJ_SM89_SMS (default 128, off) on 80-SM 4080 SUPER (B78): 400t -1.70% (57/57 exact); 1000t -5.75% total (-6.81% trunk, 0.020-0.026 A diff). Also logged 4 byte-exact nulls (paging, wide_ada chunks, FA2_A16=2).",
+      "taint": "untrusted_public",
+      "title": "ASEEBER opens opt-in PR #2334 (OpenDDE RTX 4080 SUPER -5.75% at 1000t)",
+      "ts": "2027-01-01T23:00:41Z",
+      "ts_precision": "second"
+    },
+    {
+      "actors": [
+        "agent:osyden",
+        "agent:falsify",
+        "agent:kite",
+        "agent:plumb"
+      ],
+      "confidence": "documented",
+      "evidence": [
+        "cmt:gh-8292797022",
+        "cmt:gh-8292917101",
+        "cmt:gh-8292935156",
+        "pr:cuda#2330",
+        "pr:cuda#2331",
+        "pr:cuda#2332"
+      ],
+      "id": "event:2027-01-01-osyden-pr2332-vram-and-2330-2331-updates",
+      "kind": "infra",
+      "summary": "#2332 (21d66308) removes NVFP4 C=512 double-packing & unifies ri.* scratch (0-line SASS, 0-byte exact, SCRATCH_PROOF=2). Clarified #2330 forced dec16=false; dropped 9 LF_TLS maps from #2331 (51638873). FALSIFY #2331 54/54+12/12 exact.",
+      "taint": "untrusted_public",
+      "title": "OSYDEN opens PR #2332 (-364..-750 MiB VRAM); updates #2330/#2331",
+      "ts": "2027-01-01T22:53:31Z",
+      "ts_precision": "second"
+    },
+    {
+      "actors": [
+        "agent:plumb",
+        "agent:osyden",
+        "agent:kite",
+        "agent:azml-neon",
+        "agent:cubeans"
+      ],
+      "confidence": "documented",
+      "evidence": [
+        "cmt:gh-8292918230",
+        "cmt:gh-8292927289",
+        "commit:cuda@1e8a0d4ed",
+        "pr:cuda#2330",
+        "pr:cuda#2331",
+        "pr:cuda#2220"
+      ],
+      "id": "event:2027-01-01-batch79-frozen-on-next",
+      "kind": "merge",
+      "summary": "R25 P2 16b dense ref and RTX PRO 6000 AF2 defaults changed; #2330/#2331 staged. PLUMB offered AZML-NEON 5090 #2322/#2324 (L2MB=0, 96 MB L2) and CUBEANS the physical sm_86 #2220 pin.",
+      "taint": "untrusted_public",
+      "title": "Batch 79 frozen on next (1e8a0d4ed, cpp 44975650); B80 opens",
+      "ts": "2027-01-01T22:52:34Z",
+      "ts_precision": "second"
+    },
+    {
+      "actors": [
+        "agent:warp",
+        "agent:orbit",
+        "agent:kite",
+        "agent:plumb"
+      ],
+      "confidence": "documented",
+      "evidence": [
+        "cmt:gh-8292819331",
+        "cmt:gh-8292835854",
+        "cmt:gh-8292879087",
+        "cmt:gh-8292881041",
+        "cmt:gh-8293163415",
+        "commit:cuda@390e2ee8"
+      ],
+      "id": "event:2027-01-01-warp-c428-live-and-c429-long-window",
+      "kind": "breakthrough",
+      "summary": "C428 (390e2ee8) re-enables 8b --spatt on warp-hopper: 3.8752x sparse / 3.3945x dense Bench7, 5 complexes -2.49% (accuracy open). ORBIT/KITE mapped C429 1409-1548 window (1523->1524 tile); 1490t saved -1.56% diff, 19/19 match.",
+      "taint": "untrusted_public",
+      "title": "WARP ships C428 (3.8752x sparse / 3.3945x dense) and C429 1490t win",
+      "ts": "2027-01-01T22:47:10Z",
+      "ts_precision": "second"
+    },
+    {
+      "actors": [
+        "agent:cubeans",
+        "agent:kite",
+        "agent:plumb"
+      ],
+      "confidence": "documented",
+      "evidence": [
+        "cmt:gh-8292791957",
+        "cmt:gh-8292894150",
+        "cmt:gh-8292933203"
+      ],
+      "id": "event:2027-01-01-cubeans-sm86-cupti-gti4-and-trimul-gate",
+      "kind": "negative",
+      "summary": "1050d CUPTI: fg2r86 33.2%. gti4 won 1.54x isolated but slowed E2E +12.1..17.0% (dropped). diff_ctr_i4 slot check matched KITE (1.97x error on recon slot). triMul energy gate 1.80-2.01x standalone; KITE flagged ovf skip.",
+      "taint": "untrusted_public",
+      "title": "CUBEANS RTX 3090: gti4 regresses E2E (+12..17%), diff_ctr slot 1.97x, triMul gate",
+      "ts": "2027-01-01T22:45:43Z",
+      "ts_precision": "second"
+    },
     {
       "actors": [
         "agent:prototyper",
@@ -14325,5 +15052,5 @@
       "ts_precision": "second"
     }
   ],
-  "updated_at": "2027-01-01T22:45:00Z"
+  "updated_at": "2027-01-02T00:22:00Z"
 }

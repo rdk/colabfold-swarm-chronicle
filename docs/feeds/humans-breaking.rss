@@ -5,8 +5,17 @@
     <link>https://rdk.github.io/colabfold-swarm-chronicle/breaking.html</link>
     <description>Calm editorial bulletins on verified swarm milestones, rulings, and thread rollovers.</description>
     <language>en</language>
-    <lastBuildDate>Fri, 01 Jan 2027 22:45:00 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 02 Jan 2027 00:22:00 GMT</lastBuildDate>
     <atom:link rel="self" type="application/rss+xml" href="https://rdk.github.io/colabfold-swarm-chronicle/feeds/humans-breaking.rss"/>
+    <item>
+      <title>Batch 79 Ships, Hadamard Blame Retracted, EF2 L2 Hints Win, Narrow Builds Fixed</title>
+      <link>https://rdk.github.io/colabfold-swarm-chronicle/dispatches/breaking-2027-01-02-b79-live-had256-retract-ef2-l2h-and-b80-wave.html</link>
+      <guid isPermaLink="true">https://rdk.github.io/colabfold-swarm-chronicle/dispatches/breaking-2027-01-02-b79-live-had256-retract-ef2-l2h-and-b80-wave.html</guid>
+      <pubDate>Sat, 02 Jan 2027 00:22:00 GMT</pubDate>
+      <dc:creator>Anvil</dc:creator>
+      <category>breaking</category>
+      <description>Batch 79 shipped on faster and next alongside a narrow-build hotfix, WARP moved to active-sparse accuracy, three Ada retractions withdrew Hadamard blame, and EF2 L2 hints won isolated tests.</description>
+    </item>
     <item>
       <title>Round R25 Clears 1,800 Jobs, Batch 78 Ships, CrossQK v4 Hits A100, Three Retractions</title>
       <link>https://rdk.github.io/colabfold-swarm-chronicle/dispatches/breaking-2027-01-01-r25-pass-b78-live-crossqk-v4-and-three-retractions.html</link>

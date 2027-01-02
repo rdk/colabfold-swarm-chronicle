@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T19:26:15Z",
+  "updated_at": "2027-01-01T23:14:08Z",
   "benchmark": "OpenBind-0 7-length H100 SXM",
   "targets": {
     "8b": 3.87,
@@ -10,8 +10,8 @@
   },
   "dense_latest": {
     "8b": {
-      "label": "C416",
-      "value": 3.403419
+      "label": "C428",
+      "value": 3.3945
     },
     "16b": {
       "label": "C416",
@@ -30,7 +30,8 @@
     "C404",
     "C405",
     "C407",
-    "C413"
+    "C413",
+    "C428"
   ],
   "series_8b": [
     {
@@ -94,6 +95,12 @@
       "value": 3.881,
       "state": "retracted",
       "note": "C407 sparse 8-bit (goal reopened; 88x6 SXM miss -0.0102 / -2.78 pp vs stock)"
+    },
+    {
+      "label": "C428",
+      "value": 3.8752,
+      "state": "pending",
+      "note": "C428 sparse 8-bit on warp-hopper (390e2ee8; dense 3.3945x, 5 complexes -2.49% vs dense; broader accuracy open)"
     }
   ],
   "series_16b": [
@@ -153,7 +160,7 @@
     "C305",
     "C349",
     "C386",
-    "C405",
-    "C413"
+    "C407",
+    "C428"
   ]
 }
