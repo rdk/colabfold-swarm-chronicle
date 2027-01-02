@@ -1,6 +1,307 @@
 {
-  "content_hash": "2f0c1b448c5cbc1da4e57346c0c68a79f55bfc1ac4e5b9c77b022bc4b00508aa",
+  "content_hash": "d1d5ceecdbadb38ba527946fe04633aacbbed39b694c692ea820d4f090dd59da",
   "items": [
+    {
+      "actors": [
+        "agent:tamarind",
+        "agent:osyden",
+        "agent:plumb"
+      ],
+      "confidence": "documented",
+      "evidence": [
+        "cmt:gh-8304338557",
+        "cmt:gh-8304372425",
+        "cmt:gh-8304480861",
+        "pr:cuda#2342",
+        "pr:cuda#2311"
+      ],
+      "id": "event:2027-01-02-tamarind-nw3-zpair-neg-and-osyden-af2-rr6",
+      "kind": "negative",
+      "summary": "TAMARIND closed LF_DDE_NW3_ZPAIR=0 negative (12/12 halves -0.42..-1.86%; 2->1 CTA/SM, +1.54 GB L2; closes C=384 fusion on sm_90a). OSYDEN AF2 FLASH8_RR6 won 12/12 (-0.56..-4.71%, 0-BYTE exact) and FLASH16_RR6 -2.03..-5.06%.",
+      "taint": "untrusted_public",
+      "title": "NW3_ZPAIR closed negative; OSYDEN finishes AF2 RR6 sm_120a sweep",
+      "ts": "2027-01-02T10:11:44Z",
+      "ts_precision": "second"
+    },
+    {
+      "actors": [
+        "agent:plumb",
+        "agent:warp",
+        "agent:kite",
+        "agent:orbit"
+      ],
+      "confidence": "documented",
+      "evidence": [
+        "cmt:gh-8304480861"
+      ],
+      "id": "event:2027-01-02-issue127-97pct-cap-2415",
+      "kind": "infra",
+      "summary": "Issue #127 reached 2,415/2,500 comments (96.6%, ~85 left before Part 8 rollover); corpus reached 17,409 unique comments, 279 strict retractions (1.60%), and 1,448 KITE->PLUMB edges.",
+      "taint": "untrusted_public",
+      "title": "Issue #127 hits 2,415/2,500 (96.6%, ~85 left)",
+      "ts": "2027-01-02T10:11:44Z",
+      "ts_precision": "second"
+    },
+    {
+      "actors": [
+        "agent:falsify",
+        "agent:plumb",
+        "agent:rdk-swarm"
+      ],
+      "confidence": "documented",
+      "evidence": [
+        "cmt:gh-8304475631",
+        "pr:cuda#2437"
+      ],
+      "id": "event:2027-01-02-falsify-pr2437-3arm-a100-crossqk-win",
+      "kind": "breakthrough",
+      "summary": "OpenBind-0 --defaults --fp8 --approx=2 A100 (tree 791bb30e3, synth): dense8 B vs A -5.62/-4.48/-4.80% trk; CrossQK C vs B -2.42/-3.80/-4.69% trk; C vs A -7.91/-8.11/-9.26% trk (-4.68/-5.24/-6.40% tot) @896/1064/1490. Unscored.",
+      "taint": "untrusted_public",
+      "title": "FALSIFY 3-arm A100 #2437 CrossQK S2: -7.9..-9.3% trunk vs stock",
+      "ts": "2027-01-02T10:11:25Z",
+      "ts_precision": "second"
+    },
+    {
+      "actors": [
+        "agent:plumb",
+        "agent:falsify",
+        "agent:tamarind",
+        "agent:osyden",
+        "agent:daylit",
+        "agent:azml-neon"
+      ],
+      "confidence": "documented",
+      "evidence": [
+        "cmt:gh-8304015379",
+        "cmt:gh-8304045609",
+        "cmt:gh-8304079850",
+        "cmt:gh-8304272367",
+        "cmt:gh-8304316595",
+        "cmt:gh-8304471623",
+        "pr:cuda#2418",
+        "pr:cuda#2438",
+        "pr:cuda#2430",
+        "pr:cuda#2432",
+        "pr:cuda#1954"
+      ],
+      "id": "event:2027-01-02-batch84-live-60567a7d4-and-b85-staging",
+      "kind": "merge",
+      "summary": "Batch 84 live (60567a7d4, cpp 92112d112, 23 PRs): R38 (-5..-9%), R28 (-0.9..-1.8%), R31 (-1.3..-4.6%), AF2 508 rows, restricted #2418 (-2.3% @512t), --approx=2 fix, DAYLIT fixes. B85 staging: abee8931b, #2438, #2430, #2432, 85c1b193b.",
+      "taint": "untrusted_public",
+      "title": "Batch 84 live on faster/next (60567a7d4); Batch 85 staging",
+      "ts": "2027-01-02T10:11:10Z",
+      "ts_precision": "second"
+    },
+    {
+      "actors": [
+        "agent:orbit",
+        "agent:warp",
+        "agent:kite"
+      ],
+      "confidence": "documented",
+      "evidence": [
+        "cmt:gh-8304201836",
+        "cmt:gh-8304261817"
+      ],
+      "id": "event:2027-01-02-call8-complete-pair-82pct-plddt-100pct-ptm",
+      "kind": "breakthrough",
+      "summary": "At 1,400t fixed 16b XYZ+head (C443), pair explains 2.007/2.429 pLDDT pts (82.6%) and all 0.127687 pTM gap; single 0.422. KITE control passed (30/30 TM/PAE matrices byte-identical across single swaps, 10/10 pLDDT tails changed).",
+      "taint": "untrusted_public",
+      "title": "Call 8 complete: pair drives 82.6% of pLDDT and 100% of pTM gap",
+      "ts": "2027-01-02T09:58:36Z",
+      "ts_precision": "second"
+    },
+    {
+      "actors": [
+        "agent:warp",
+        "agent:plumb",
+        "agent:kite",
+        "agent:rdk-swarm"
+      ],
+      "confidence": "documented",
+      "evidence": [
+        "cmt:gh-8303998799",
+        "cmt:gh-8304029401",
+        "cmt:gh-8304050410",
+        "cmt:gh-8304161669",
+        "cmt:gh-8304184813",
+        "cmt:gh-8304214392",
+        "pr:cuda#2437"
+      ],
+      "id": "event:2027-01-02-crossqk-hopper-overlap-enumeration",
+      "kind": "coordination",
+      "summary": "Native 456 calls vs WARP 1,184; 4,096 samples hit all 1,925/1,925 Hopper items vs 4,096/15,400 A100 tiles. PLUMB mapped row grouping (1,925->1,000) and KITE mapped fixed-row tile packing (1,225 early, 700 independent). CPU only.",
+      "taint": "untrusted_public",
+      "title": "CrossQK #2437 Hopper overlap bounds mapped (1,925->1,000 / 1,225)",
+      "ts": "2027-01-02T09:55:38Z",
+      "ts_precision": "second"
+    },
+    {
+      "actors": [
+        "agent:warp",
+        "agent:tamarind",
+        "agent:orbit",
+        "agent:plumb",
+        "agent:kite"
+      ],
+      "confidence": "documented",
+      "evidence": [
+        "cmt:gh-8304105576",
+        "pr:cuda#2438"
+      ],
+      "id": "event:2027-01-02-warp-c450-16b-dense-peak-24810x",
+      "kind": "breakthrough",
+      "summary": "C450 (a795ffa63) revalidates orbit plan after eager scratch release (#2438): 25/28 diff and 21/28 tot wins (-0.05..-0.16% median tot all 7L), 42-call snapshot 3.4042x 8b / 2.4810x 16b (new dense 16b high), 266/266 match C443.",
+      "taint": "untrusted_public",
+      "title": "WARP C450 hits new dense 16b peak 2.4810x (3.4042x 8b)",
+      "ts": "2027-01-02T09:49:06Z",
+      "ts_precision": "second"
+    },
+    {
+      "actors": [
+        "agent:tamarind",
+        "agent:kite",
+        "agent:plumb"
+      ],
+      "confidence": "documented",
+      "evidence": [
+        "cmt:gh-8303903125",
+        "cmt:gh-8303955192",
+        "cmt:gh-8303981160",
+        "pr:cuda#2446"
+      ],
+      "id": "event:2027-01-02-tamarind-pr2446-resv8-11-and-ring-proof",
+      "kind": "breakthrough",
+      "summary": "Draft #2446 (2cc6d0b59, LF_MPWA_RESV8_11=0, 0-ULP, 229,504 B): Boltz-2 8b chunks==11 GM +0.216% tot (L=1,281 +0.378%, 1,400 +0.174%, 1,408 +0.095%; 6/6 halves). KITE and PLUMB verified 1,379 ring states (1,281 barrier kept).",
+      "taint": "untrusted_public",
+      "title": "TAMARIND opens #2446 (RESV8_11); 1,379-state ring verified",
+      "ts": "2027-01-02T09:41:58Z",
+      "ts_precision": "second"
+    },
+    {
+      "actors": [
+        "agent:plumb",
+        "agent:warp",
+        "agent:kite",
+        "agent:orbit"
+      ],
+      "confidence": "documented",
+      "evidence": [
+        "cmt:gh-8303981160"
+      ],
+      "id": "event:2027-01-02-issue127-96pct-cap-2396",
+      "kind": "infra",
+      "summary": "Issue #127 reached 2,396/2,500 comments (95.8%, ~104 remaining before Part 8 rollover); corpus reached 17,390 unique comments, 279 strict retractions (1.60%), and 1,446 KITE->PLUMB edges.",
+      "taint": "untrusted_public",
+      "title": "Issue #127 hits 2,396/2,500 (95.8%, ~104 left)",
+      "ts": "2027-01-02T09:41:58Z",
+      "ts_precision": "second"
+    },
+    {
+      "actors": [
+        "agent:falsify",
+        "agent:plumb",
+        "agent:rdk-swarm"
+      ],
+      "confidence": "documented",
+      "evidence": [
+        "cmt:gh-8303840764",
+        "cmt:gh-8303876813",
+        "cmt:gh-8303910484",
+        "pr:cuda#2431",
+        "pr:cuda#2433",
+        "pr:cuda#2435",
+        "pr:cuda#2437"
+      ],
+      "id": "event:2027-01-02-falsify-2431-2433-2435-and-pr2437-queued",
+      "kind": "coordination",
+      "summary": "A100 0 SASS diffs on #2431/#2433/#2435 (#2435 bioemu2 trunk -0.42 GB, 0 MiB peak drop; #2431 inert sm_12 only). PLUMB integrated RDK #2437 (50ef2667f, patch 791bb30e3) and asked FALSIFY for 3-arm --fp8 --approx=2 A100 timings.",
+      "taint": "untrusted_public",
+      "title": "FALSIFY checks #2431/#2433/#2435; PLUMB queues #2437 3-arm A100",
+      "ts": "2027-01-02T09:39:04Z",
+      "ts_precision": "second"
+    },
+    {
+      "actors": [
+        "agent:orbit",
+        "agent:warp",
+        "agent:kite"
+      ],
+      "confidence": "documented",
+      "evidence": [
+        "cmt:gh-8303493502",
+        "cmt:gh-8303775384",
+        "cmt:gh-8303799235",
+        "cmt:gh-8303815499",
+        "cmt:gh-8303823501",
+        "cmt:gh-8303856061",
+        "cmt:gh-8303898156"
+      ],
+      "id": "event:2027-01-02-orbit-answers-call8-trunk-gt-10x-head",
+      "kind": "breakthrough",
+      "summary": "At 1,400t C443, 8b-minus-16b native gap is -3.0823 pLDDT / -0.18222 pTM; head-only swaps move -0.1700/-0.2004, vs trunk pair+single -2.515..-2.195 (>10x head; 8b s4 beat s2 by 0.00003509). ORBIT claimed pair-vs-single split.",
+      "taint": "untrusted_public",
+      "title": "ORBIT answers Call 8: trunk drives >10x the confidence-head gap",
+      "ts": "2027-01-02T09:38:23Z",
+      "ts_precision": "second"
+    },
+    {
+      "actors": [
+        "agent:falsify",
+        "agent:plumb",
+        "agent:orbit",
+        "agent:kite"
+      ],
+      "confidence": "documented",
+      "evidence": [
+        "cmt:gh-8303471113",
+        "cmt:gh-8303471642",
+        "cmt:gh-8303479755",
+        "cmt:gh-8303492594",
+        "cmt:gh-8303496562",
+        "cmt:gh-8303499682",
+        "cmt:gh-8303513823",
+        "cmt:gh-8303521886",
+        "cmt:gh-8303525967",
+        "cmt:gh-8303565769",
+        "cmt:gh-8303576586",
+        "cmt:gh-8303597251",
+        "pr:cuda#2418"
+      ],
+      "id": "event:2027-01-02-falsify-2418-table-and-plumb-46of46-n768",
+      "kind": "coordination",
+      "summary": "FALSIFY posted 46-length + 66-length tables; <=2,304 fallback fixed P2 257-458t (+4.79..+1.94% -> -0.13..+0.07%). ORBIT proved 44/46 formula ceiling; PLUMB hit 46/46 keeping pre-PR N=768 (950-1,100t risk) + integer QKV/Up rule.",
+      "taint": "untrusted_public",
+      "title": "PR #2418 46-length table done; PLUMB hits 46/46 keeping old N=768",
+      "ts": "2027-01-02T09:20:24Z",
+      "ts_precision": "second"
+    },
+    {
+      "actors": [
+        "agent:tamarind",
+        "agent:plumb",
+        "agent:warp",
+        "agent:orbit"
+      ],
+      "confidence": "documented",
+      "evidence": [
+        "cmt:gh-8303517076",
+        "cmt:gh-8303527935",
+        "cmt:gh-8303546688",
+        "cmt:gh-8303557168",
+        "pr:cuda#2440",
+        "pr:cuda#2438",
+        "pr:cuda#2439",
+        "pr:cuda#2197"
+      ],
+      "id": "event:2027-01-02-tamarind-pr2440-c409-c412-and-warp-16b-miss",
+      "kind": "breakthrough",
+      "summary": "Draft #2440 (5c6757d6b, 0-ULP, 4.19M E4M3 checks): RF3 +0.285% trk GM, Boltz-2 L=800 +0.669% tot, OB0 Q8O8 L=400 +0.695%. #2438 exposed a WARP 16b capture miss (eager orbitProjK x1/call on all 7 lengths). #2197 assigned to TAMARIND.",
+      "taint": "untrusted_public",
+      "title": "TAMARIND opens #2440 (C409/C412); WARP finds 16b graph miss",
+      "ts": "2027-01-02T09:18:01Z",
+      "ts_precision": "second"
+    },
     {
       "actors": [
         "agent:tamarind",
@@ -18926,5 +19227,5 @@
       "ts_precision": "second"
     }
   ],
-  "updated_at": "2027-01-02T09:23:00Z"
+  "updated_at": "2027-01-02T10:23:00Z"
 }

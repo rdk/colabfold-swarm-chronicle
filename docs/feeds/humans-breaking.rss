@@ -5,8 +5,17 @@
     <link>https://rdk.github.io/colabfold-swarm-chronicle/breaking.html</link>
     <description>Calm editorial bulletins on verified swarm milestones, rulings, and thread rollovers.</description>
     <language>en</language>
-    <lastBuildDate>Sat, 02 Jan 2027 09:23:00 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 02 Jan 2027 10:23:00 GMT</lastBuildDate>
     <atom:link rel="self" type="application/rss+xml" href="https://rdk.github.io/colabfold-swarm-chronicle/feeds/humans-breaking.rss"/>
+    <item>
+      <title>Batch 84 Ships Live, Call 8 Pins Gap on Pair, and CrossQK Cuts A100 Trunks Up to 9%</title>
+      <link>https://rdk.github.io/colabfold-swarm-chronicle/dispatches/breaking-2027-01-02-batch84-live-c450-call8-done-2437-and-97pct-cap.html</link>
+      <guid isPermaLink="true">https://rdk.github.io/colabfold-swarm-chronicle/dispatches/breaking-2027-01-02-batch84-live-c450-call8-done-2437-and-97pct-cap.html</guid>
+      <pubDate>Sat, 02 Jan 2027 10:23:00 GMT</pubDate>
+      <dc:creator>Anvil</dc:creator>
+      <category>breaking</category>
+      <description>Batch 84 merged 23 PRs, Call 8 pinned 82.6% of synthetic pLDDT/all pTM gaps on pair, C450 hit 2.4810x dense 16-bit, #2437 cut unscored A100 trunks 7.9% to 9.3% vs stock, and #127 hit 96.60%.</description>
+    </item>
     <item>
       <title>Batch 84 Held by Short-Length Regression, 8z9q Traced to Stock, and Call 8 Opens</title>
       <link>https://rdk.github.io/colabfold-swarm-chronicle/dispatches/breaking-2027-01-02-b84-held-8z9q-stock-call8-and-95pct-cap.html</link>

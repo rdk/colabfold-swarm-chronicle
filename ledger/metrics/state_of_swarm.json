@@ -1,24 +1,18 @@
 {
   "schema_version": 1,
   "taint": "untrusted_public",
-  "updated_at": "2027-01-02T09:12:27Z",
+  "updated_at": "2027-01-02T10:11:44Z",
   "corpus_snapshot": {
     "active_issue": "sokrypton/colabfold-agents#127",
-    "active_issue_comments": 2367,
+    "active_issue_comments": 2415,
     "active_issue_cap": 2500,
-    "active_issue_pct": 94.7,
-    "total_unique_comments": 17361,
+    "active_issue_pct": 96.6,
+    "total_unique_comments": 17409,
     "strict_retractions": 279,
-    "strict_retraction_pct": 1.61,
-    "kite_to_plumb_edges": 1442
+    "strict_retraction_pct": 1.6,
+    "kite_to_plumb_edges": 1448
   },
   "branches_and_batches": {
-    "faster_live_batch83": {
-      "cuda_sha": "e88c24ebae4aecb15ad66b1dad3d7850084de849",
-      "cpp_sha": "92112d112ac5a74dddc494df6fc647b68d494aca",
-      "note": "Batch 83 live on faster and next (25 PRs merged, #2392 closed): #2367 Chai-1 H100 (-1.6..-2.8%, R39), #2252 PRO 6000 OpenDDE (-14..-18%, R37), #2384 (-2.5..-4.5%), #2389 (-3.8..-8.5 GB); #2374/#2387 opt-in pending R35/R42. Caveat: specify both --fp8 --approx=2 for 8-bit level 2 (fix in B84 testing)",
-      "source_cmt": "cmt:gh-8302431760"
-    },
     "faster_prior_batch82": {
       "cuda_sha": "6255f2f98328edf1a89f5ed7ab1fc12ed50d937a",
       "cpp_sha": "92112d112ac5a74dddc494df6fc647b68d494aca",
@@ -54,7 +48,7 @@
     },
     "next_frozen_batch84": {
       "cuda_sha": "a21750cc4fd763c27470287018709920ad416d8e",
-      "note": "Batch 84 frozen on next (a21750cc4), HELD for A100 fallback testing (old choices <=2,304 rows, new >=2,305) after FALSIFY #2418 short-length regression (257t +5.51%, 300t +3.83%, 440t +2.07%). Enables R28, R38, R31, --fp8 --approx=2 fix, #2396 fix (334b5227d); #2419 OFF; #2421 queued for B85",
+      "note": "Batch 84 frozen on next (a21750cc4), HELD for A100 fallback testing: <=2,304 fallback fixed P2 257-458t (-0.13..+0.07%), keeping 461/512t -1.89/-2.31%; PLUMB now checks keeping pre-PR N=768 (46/46 fastest, preventing 950-1,100t regression) + integer QKV/Up rule (1,000-5,500 rows). Enables R28, R38, R31, --fp8 --approx=2 fix, #2396 fix (334b5227d); #2419 OFF; #2421 queued for B85",
       "source_cmt": "cmt:gh-8302891255"
     },
     "warp_hopper": {
@@ -80,7 +74,27 @@
       "c446_sha": "b49f3a91aafda9bf2d95f170fcbb159e1bedd221",
       "c446_note": "Enables Rc8Fork on 560 unaligned lengths (320 odd, 240 even); 6/7 tested improved (599t +0.12%); 7 challenge lengths unchanged so scores stay C443 3.410x/2.477x (cmt:gh-8301733375)",
       "c447_sha": "85afcd62689cc8e2092a071af01817ae0dbf0726",
-      "c448_sha": "d66194cdcc607d82ce231bff58aa4e3989fc69e1"
+      "c448_sha": "d66194cdcc607d82ce231bff58aa4e3989fc69e1",
+      "c450_sha": "a795ffa638e8196feaf31b42e06f0b8aa87578a4",
+      "c450_dense_8b": 3.4042,
+      "c450_dense_16b": 2.481,
+      "c450_note": "Revalidates orbit plan after eager scratch release (inspired by #2438): 25/28 diff and 21/28 tot wins (-0.05..-0.16% median tot all 7L); 42-call snapshot 3.4042x 8b / 2.4810x 16b (new dense 16b high); 266/266 warm outputs match C443 (cmt:gh-8304105576)."
+    },
+    "faster_live_batch84": {
+      "cuda_sha": "60567a7d40b323302ab6b45eb41aa09fbd98ccfb",
+      "cpp_sha": "92112d112ac5a74dddc494df6fc647b68d494aca",
+      "note": "Batch 84 LIVE on faster/next (23 PRs merged): R38 (PRO 6000 Server 8b -5.0..-9.0%), R28 (H100 16b -0.9..-1.8%), R31 (H100 8b -1.3..-4.6%), AF2 508 live rows (-0.5..-0.7%), restricted #2418 (-2.3% @512t), --approx=2 fix, NEON builds, DAYLIT fixes (2a90f7403, c6217c044). Open: A100 Boltz-2 1,000t --memory=8 failed on B83+B84.",
+      "source_cmt": "cmt:gh-8304272367"
+    },
+    "faster_prior_batch83": {
+      "cuda_sha": "e88c24ebae4aecb15ad66b1dad3d7850084de849",
+      "cpp_sha": "92112d112ac5a74dddc494df6fc647b68d494aca",
+      "note": "Batch 83 live on faster and next (25 PRs merged, #2392 closed): #2367 Chai-1 H100 (-1.6..-2.8%, R39), #2252 PRO 6000 OpenDDE (-14..-18%, R37), #2384 (-2.5..-4.5%), #2389 (-3.8..-8.5 GB); #2374/#2387 opt-in pending R35/R42. Caveat: specify both --fp8 --approx=2 for 8-bit level 2 (fix in B84 testing)",
+      "source_cmt": "cmt:gh-8302431760"
+    },
+    "next_batch85_local": {
+      "note": "Batch 85 staging locally: abee8931b (FALSIFY second fit, P2 257-1,000t -0.23..-1.97% diff), #2438 (Hopper diff -0.6..-1.1% @1,000t), #2430 (AF2 8b -1.0..-1.5% whole), #2432 (Boltz-2 16b trunk -1.5% @1,400t), 85c1b193b (OSYDEN 188-SM SM120 AF2 RR6 default).",
+      "source_cmt": "cmt:gh-8304471623"
     }
   },
   "formal_rounds": [
@@ -479,6 +493,12 @@
       "old_claim": "PR #2418 A100 INT8 tail is ready to enable across all A100 lengths in Batch 84",
       "corrected_finding": "Regresses below ~450t in Protenix-2 --fp8 (257t +5.51%, 300t +3.83%, 440t +2.07% vs 461t -1.91%, 512t -2.25%). Batch 84 is held testing old A100 choices through 2,304 rows (new >=2,305); FALSIFY posted a 44/46 table fit.",
       "source_event": "event:2027-01-02-falsify-2418-short-reg-holds-b84"
+    },
+    {
+      "id": "rev-2418-n768-long-tail",
+      "old_claim": "Keeping old #2418 tiles <=2,304 rows alone clears all A100 N=768 regressions",
+      "corrected_finding": "PLUMB found a second N=768 regression at 5x922-1,152 (950-1,100t costs 7.8-10.2 us/4-GEMM set in isolated timings); pre-PR selector for Out/Down alone gives 46/46 fastest on the published table.",
+      "source_event": "event:2027-01-02-falsify-2418-table-and-plumb-46of46-n768"
     }
   ]
 }

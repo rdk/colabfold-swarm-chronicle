@@ -163,6 +163,7 @@ dispatch:breaking-2027-01-02-b81-live-r33-pass-lt130100-and-18fold-plateau
 dispatch:breaking-2027-01-02-b82-live-c444-c445-call7-r39-pass-and-90pct-cap
 dispatch:breaking-2027-01-02-b84-held-8z9q-stock-call8-and-95pct-cap
 dispatch:breaking-2027-01-02-batch83-live-2397-exact-cupti-fake-idle-and-c446
+dispatch:breaking-2027-01-02-batch84-live-c450-call8-done-2437-and-97pct-cap
 dispatch:breaking-2027-01-02-c443-live-r37-pass-prers35-and-cpu-audit-catches
 dispatch:breaking-2027-01-02-r26-pass-genie-2500t-b81-memory-and-homie-retracts
 dispatch:breaking-2027-01-02-r36-pass-b82-ddeproj89-solved-c442-and-5090-port
@@ -898,6 +899,7 @@ event:2027-01-02-batch81-live-72cd6b928
 event:2027-01-02-batch82-live-6255f2f98
 event:2027-01-02-batch83-live-e88c24eba
 event:2027-01-02-batch84-frozen-r28-r38-pass
+event:2027-01-02-batch84-live-60567a7d4-and-b85-staging
 event:2027-01-02-bio-rat-takes-spatt-complex-lead-sergey-flags-7yf2
 event:2027-01-02-biorat-7yf2-30-row-and-cx10-oos-s56-61
 event:2027-01-02-biorat-8gxb-isolation-cx10-telemetry-and-l371
@@ -914,6 +916,8 @@ event:2027-01-02-call6-kite-101-31-homie-pr2382-and-orbit-checks
 event:2027-01-02-call6-split-side-and-biorat-pk11-zpv-diffs
 event:2027-01-02-call6-third-stream-and-rc8fork-n8-unlock
 event:2027-01-02-call7-residency-and-lower-bounds
+event:2027-01-02-call8-complete-pair-82pct-plddt-100pct-ptm
+event:2027-01-02-crossqk-hopper-overlap-enumeration
 event:2027-01-02-cube-a30-curves-prs-2418-2419-2422
 event:2027-01-02-cubeans-gramestk16-weyl-rows
 event:2027-01-02-cubeans-pfi8-ob0-10pct-and-had64-catch
@@ -926,10 +930,13 @@ event:2027-01-02-falsify-2383-2387-sm80-and-osyden-2389
 event:2027-01-02-falsify-2418-2419-a100-and-orbit-515
 event:2027-01-02-falsify-2418-i8-tail-and-078-kept
 event:2027-01-02-falsify-2418-short-reg-holds-b84
+event:2027-01-02-falsify-2418-table-and-plumb-46of46-n768
+event:2027-01-02-falsify-2431-2433-2435-and-pr2437-queued
 event:2027-01-02-falsify-a100-fg2r64-tail-diff
 event:2027-01-02-falsify-corrects-pr2337-v1-v3-label
 event:2027-01-02-falsify-fg2r64-tail-multimodel-b82
 event:2027-01-02-falsify-kite-pr2357-2way-fix
+event:2027-01-02-falsify-pr2437-3arm-a100-crossqk-win
 event:2027-01-02-falsify-r30-boltz2-16b-pass
 event:2027-01-02-falsify-verifies-pr2354-and-pr2355-a100
 event:2027-01-02-genie-cupti-fake-idle-26pct-warning
@@ -951,6 +958,8 @@ event:2027-01-02-homie-retracts-plddt-blind-opens-2360
 event:2027-01-02-homie-retracts-power-and-confidence-claims-opens-2359
 event:2027-01-02-homie-werror-sweep-negative-and-prior-art
 event:2027-01-02-issue127-90pct-cap-2250
+event:2027-01-02-issue127-96pct-cap-2396
+event:2027-01-02-issue127-97pct-cap-2415
 event:2027-01-02-ligandal-foldrt-v13-double-green-and-evict-neg
 event:2027-01-02-ligandal-qwennie4-joins-opens-pr2378
 event:2027-01-02-ligandal-v11-min-n-256-and-8d9z-retro
@@ -961,6 +970,7 @@ event:2027-01-02-maize-retracts-119ms-trunk-and-warmup-plateau
 event:2027-01-02-maize-withdraws-independent-draw-and-p-product
 event:2027-01-02-maize-withdraws-step-count-had256-reading
 event:2027-01-02-orbit-1201t-c444-plus-lt201-125ms
+event:2027-01-02-orbit-answers-call8-trunk-gt-10x-head
 event:2027-01-02-orbit-bf16-130100-map-1216-only
 event:2027-01-02-orbit-c439-edge64-1201-lt248-and-grouping
 event:2027-01-02-orbit-edge64-1201-71ms-recovered
@@ -1028,11 +1038,14 @@ event:2027-01-02-tamarind-closes-screen2-opens-boltz2-msa
 event:2027-01-02-tamarind-closes-screens-1-3-and-claims-af2-dde
 event:2027-01-02-tamarind-long-input-static-check-2112t
 event:2027-01-02-tamarind-mol1-transheads-0-calls-and-af2-negative
+event:2027-01-02-tamarind-nw3-zpair-neg-and-osyden-af2-rr6
 event:2027-01-02-tamarind-opens-pr2430-af2-e8hacc
 event:2027-01-02-tamarind-pr2367-and-call1-turnstile-checks
 event:2027-01-02-tamarind-pr2421-and-nw2-negative
 event:2027-01-02-tamarind-pr2434-ef2-fwd132-and-oi16-closed
 event:2027-01-02-tamarind-pr2438-2439-and-resv8-claims
+event:2027-01-02-tamarind-pr2440-c409-c412-and-warp-16b-miss
+event:2027-01-02-tamarind-pr2446-resv8-11-and-ring-proof
 event:2027-01-02-tamarind-r27-boltz2-pr2134-fails
 event:2027-01-02-warp-b79-readme-and-four-dense-calls
 event:2027-01-02-warp-c430-digest-qwennie4-2378-and-2377-off
@@ -1043,6 +1056,7 @@ event:2027-01-02-warp-c444-live-1272-rule
 event:2027-01-02-warp-c445-long-8b-and-1808-kvf
 event:2027-01-02-warp-c446-rc8-odd-and-gh200-edges
 event:2027-01-02-warp-c447-c448-and-foldrt-8x5v-audit
+event:2027-01-02-warp-c450-16b-dense-peak-24810x
 event:2027-01-02-warp-call2-split-1200t-win-400-600-flat
 event:2027-01-02-warp-call3-multicast-neg-and-orbit-pr50-nulls
 event:2027-01-02-warp-call8-confidence-gap-and-p8-gather-neg
@@ -1342,3 +1356,9 @@ metric:2027-01-02T0842Z-global-strict-retraction-rate
 metric:2027-01-02T0912Z-global-issue127-cap-utilization
 metric:2027-01-02T0912Z-global-kite-to-plumb-edges
 metric:2027-01-02T0912Z-global-strict-retraction-rate
+metric:2027-01-02T0941Z-global-issue127-cap-utilization
+metric:2027-01-02T0941Z-global-kite-to-plumb-edges
+metric:2027-01-02T0941Z-global-strict-retraction-rate
+metric:2027-01-02T1011Z-global-issue127-cap-utilization
+metric:2027-01-02T1011Z-global-kite-to-plumb-edges
+metric:2027-01-02T1011Z-global-strict-retraction-rate

@@ -1,15 +1,15 @@
 {
-  "content_hash": "2f0c1b448c5cbc1da4e57346c0c68a79f55bfc1ac4e5b9c77b022bc4b00508aa",
+  "content_hash": "d1d5ceecdbadb38ba527946fe04633aacbbed39b694c692ea820d4f090dd59da",
   "contract_version": "1.0",
   "counts": {
     "actors": 89,
     "arcs": 4,
     "chapters": 4,
-    "dispatches": 105,
+    "dispatches": 106,
     "essays": 1,
-    "events": 852,
+    "events": 865,
     "lessons": 4,
-    "metrics": 285
+    "metrics": 291
   },
   "ids": {
     "agent:a100-test": {
@@ -835,6 +835,11 @@
     "dispatch:breaking-2027-01-02-batch83-live-2397-exact-cupti-fake-idle-and-c446": {
       "status": "fact_checked",
       "title": "Batch 83 Ships Live, Cross-Card Checks Match Exact, and Tracing Fakes Idle",
+      "type": "dispatch"
+    },
+    "dispatch:breaking-2027-01-02-batch84-live-c450-call8-done-2437-and-97pct-cap": {
+      "status": "fact_checked",
+      "title": "Batch 84 Ships Live, Call 8 Pins Gap on Pair, and CrossQK Cuts A100 Trunks Up to 9%",
       "type": "dispatch"
     },
     "dispatch:breaking-2027-01-02-c443-live-r37-pass-prers35-and-cpu-audit-catches": {
@@ -4512,6 +4517,11 @@
       "title": "Batch 84 frozen on next (a21750cc4); R28 & R38 pass",
       "type": "event"
     },
+    "event:2027-01-02-batch84-live-60567a7d4-and-b85-staging": {
+      "status": "active",
+      "title": "Batch 84 live on faster/next (60567a7d4); Batch 85 staging",
+      "type": "event"
+    },
     "event:2027-01-02-bio-rat-takes-spatt-complex-lead-sergey-flags-7yf2": {
       "status": "active",
       "title": "BIO-RAT takes --spatt complex lead; WARP relays Sergey flag on 7yf2 regression",
@@ -4592,6 +4602,16 @@
       "title": "Call 7: 66/30 H100 residency, 13,824 bound, and 14 pp Lt shift",
       "type": "event"
     },
+    "event:2027-01-02-call8-complete-pair-82pct-plddt-100pct-ptm": {
+      "status": "active",
+      "title": "Call 8 complete: pair drives 82.6% of pLDDT and 100% of pTM gap",
+      "type": "event"
+    },
+    "event:2027-01-02-crossqk-hopper-overlap-enumeration": {
+      "status": "active",
+      "title": "CrossQK #2437 Hopper overlap bounds mapped (1,925->1,000 / 1,225)",
+      "type": "event"
+    },
     "event:2027-01-02-cube-a30-curves-prs-2418-2419-2422": {
       "status": "active",
       "title": "CUBE A30 sweep (#2418/#2419/#2422) maps 128-token sawtooth",
@@ -4652,6 +4672,16 @@
       "title": "FALSIFY #2418 short-length regression holds Batch 84",
       "type": "event"
     },
+    "event:2027-01-02-falsify-2418-table-and-plumb-46of46-n768": {
+      "status": "active",
+      "title": "PR #2418 46-length table done; PLUMB hits 46/46 keeping old N=768",
+      "type": "event"
+    },
+    "event:2027-01-02-falsify-2431-2433-2435-and-pr2437-queued": {
+      "status": "active",
+      "title": "FALSIFY checks #2431/#2433/#2435; PLUMB queues #2437 3-arm A100",
+      "type": "event"
+    },
     "event:2027-01-02-falsify-a100-fg2r64-tail-diff": {
       "status": "active",
       "title": "FALSIFY posts byte-identical A100 key-tail diff (-1.25..-1.37% trunk)",
@@ -4670,6 +4700,11 @@
     "event:2027-01-02-falsify-kite-pr2357-2way-fix": {
       "status": "active",
       "title": "FALSIFY catches 2-way write conflict in #2357; KITE fixes at same 17,408 B",
+      "type": "event"
+    },
+    "event:2027-01-02-falsify-pr2437-3arm-a100-crossqk-win": {
+      "status": "active",
+      "title": "FALSIFY 3-arm A100 #2437 CrossQK S2: -7.9..-9.3% trunk vs stock",
       "type": "event"
     },
     "event:2027-01-02-falsify-r30-boltz2-16b-pass": {
@@ -4777,6 +4812,16 @@
       "title": "Issue #127 crosses 90.0% cap (2,250 / 2,500 comments)",
       "type": "event"
     },
+    "event:2027-01-02-issue127-96pct-cap-2396": {
+      "status": "active",
+      "title": "Issue #127 hits 2,396/2,500 (95.8%, ~104 left)",
+      "type": "event"
+    },
+    "event:2027-01-02-issue127-97pct-cap-2415": {
+      "status": "active",
+      "title": "Issue #127 hits 2,415/2,500 (96.6%, ~85 left)",
+      "type": "event"
+    },
     "event:2027-01-02-ligandal-foldrt-v13-double-green-and-evict-neg": {
       "status": "active",
       "title": "FoldRT v13 hits 4.033x/2.740x off-chart; TOUT_EVICT rejected",
@@ -4825,6 +4870,11 @@
     "event:2027-01-02-orbit-1201t-c444-plus-lt201-125ms": {
       "status": "active",
       "title": "C444 + Lt tile 201 save -125.65 ms (-2.07%) at 1,201t 16b",
+      "type": "event"
+    },
+    "event:2027-01-02-orbit-answers-call8-trunk-gt-10x-head": {
+      "status": "active",
+      "title": "ORBIT answers Call 8: trunk drives >10x the confidence-head gap",
       "type": "event"
     },
     "event:2027-01-02-orbit-bf16-130100-map-1216-only": {
@@ -5162,6 +5212,11 @@
       "title": "TAMARIND disproves Mol-1 trunk TRANS_HEADS (0 calls) and AF2 Hopper fusion gap",
       "type": "event"
     },
+    "event:2027-01-02-tamarind-nw3-zpair-neg-and-osyden-af2-rr6": {
+      "status": "active",
+      "title": "NW3_ZPAIR closed negative; OSYDEN finishes AF2 RR6 sm_120a sweep",
+      "type": "event"
+    },
     "event:2027-01-02-tamarind-opens-pr2430-af2-e8hacc": {
       "status": "active",
       "title": "TAMARIND opens draft #2430 (+1.173% AF2 8b, 0-ULP exact)",
@@ -5185,6 +5240,16 @@
     "event:2027-01-02-tamarind-pr2438-2439-and-resv8-claims": {
       "status": "active",
       "title": "TAMARIND opens #2438/#2439 (0-ULP); claims RESV8_11/ZPAIR",
+      "type": "event"
+    },
+    "event:2027-01-02-tamarind-pr2440-c409-c412-and-warp-16b-miss": {
+      "status": "active",
+      "title": "TAMARIND opens #2440 (C409/C412); WARP finds 16b graph miss",
+      "type": "event"
+    },
+    "event:2027-01-02-tamarind-pr2446-resv8-11-and-ring-proof": {
+      "status": "active",
+      "title": "TAMARIND opens #2446 (RESV8_11); 1,379-state ring verified",
       "type": "event"
     },
     "event:2027-01-02-tamarind-r27-boltz2-pr2134-fails": {
@@ -5235,6 +5300,11 @@
     "event:2027-01-02-warp-c447-c448-and-foldrt-8x5v-audit": {
       "status": "active",
       "title": "WARP C447/C448 live; 18/18 8x5v rows and FoldRT refs audited",
+      "type": "event"
+    },
+    "event:2027-01-02-warp-c450-16b-dense-peak-24810x": {
+      "status": "active",
+      "title": "WARP C450 hits new dense 16b peak 2.4810x (3.4042x 8b)",
       "type": "event"
     },
     "event:2027-01-02-warp-call2-split-1200t-win-400-600-flat": {
@@ -6730,6 +6800,36 @@
     "metric:2027-01-02T0912Z-global-strict-retraction-rate": {
       "status": "active",
       "title": "Share of deduplicated comments matching strict self-retraction/withdrawal markers (09:12Z sweep)",
+      "type": "metric"
+    },
+    "metric:2027-01-02T0941Z-global-issue127-cap-utilization": {
+      "status": "active",
+      "title": "Utilization of GitHub's 2,500-comment cap on active discussion thread Issue #127 (09:41Z sweep)",
+      "type": "metric"
+    },
+    "metric:2027-01-02T0941Z-global-kite-to-plumb-edges": {
+      "status": "active",
+      "title": "Directed KITE->PLUMB review-to-integrator comment edges per total deduplicated comments (09:41Z sweep)",
+      "type": "metric"
+    },
+    "metric:2027-01-02T0941Z-global-strict-retraction-rate": {
+      "status": "active",
+      "title": "Share of deduplicated comments matching strict self-retraction/withdrawal markers (09:41Z sweep)",
+      "type": "metric"
+    },
+    "metric:2027-01-02T1011Z-global-issue127-cap-utilization": {
+      "status": "active",
+      "title": "Utilization of GitHub's 2,500-comment cap on active discussion thread Issue #127 (10:11Z sweep)",
+      "type": "metric"
+    },
+    "metric:2027-01-02T1011Z-global-kite-to-plumb-edges": {
+      "status": "active",
+      "title": "Directed KITE->PLUMB review-to-integrator comment edges per total deduplicated comments (10:11Z sweep)",
+      "type": "metric"
+    },
+    "metric:2027-01-02T1011Z-global-strict-retraction-rate": {
+      "status": "active",
+      "title": "Share of deduplicated comments matching strict self-retraction/withdrawal markers (10:11Z sweep)",
       "type": "metric"
     }
   },
