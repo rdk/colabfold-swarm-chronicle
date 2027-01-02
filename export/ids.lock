@@ -166,6 +166,7 @@ dispatch:breaking-2027-01-02-batch83-live-2397-exact-cupti-fake-idle-and-c446
 dispatch:breaking-2027-01-02-batch84-live-c450-call8-done-2437-and-97pct-cap
 dispatch:breaking-2027-01-02-c443-live-r37-pass-prers35-and-cpu-audit-catches
 dispatch:breaking-2027-01-02-issue127-99pct-vbio-cn-sd-foldbench-gap-and-gout-kill
+dispatch:breaking-2027-01-02-part8-issue130-b85-live-c453-call9-and-rdk-sub16
 dispatch:breaking-2027-01-02-r26-pass-genie-2500t-b81-memory-and-homie-retracts
 dispatch:breaking-2027-01-02-r36-pass-b82-ddeproj89-solved-c442-and-5090-port
 dispatch:col-speed-of-saying-wrong
@@ -889,6 +890,7 @@ event:2027-01-01-warp-fable-boundaries-and-1409-25pct-puzzle
 event:2027-01-01-warp-shallow-msa-kills-1515-and-2530
 event:2027-01-01-zero-p-h100-pro6000-and-danial-rf3-negatives
 event:2027-01-01-zg2-real-hopper-captures-and-danial-ncu
+event:2027-01-02-5b1-l449-checks-and-pr2454-server-ask
 event:2027-01-02-8z9q-chain-c-break-on-dec8-stock
 event:2027-01-02-af2-rr6-multimer-800-slow-and-trib-review
 event:2027-01-02-azagy-pr2420-self-jump-diffusion
@@ -902,6 +904,7 @@ event:2027-01-02-batch82-live-6255f2f98
 event:2027-01-02-batch83-live-e88c24eba
 event:2027-01-02-batch84-frozen-r28-r38-pass
 event:2027-01-02-batch84-live-60567a7d4-and-b85-staging
+event:2027-01-02-batch85-live-d30d274ec-and-r41-pass
 event:2027-01-02-bio-rat-takes-spatt-complex-lead-sergey-flags-7yf2
 event:2027-01-02-biorat-7yf2-30-row-and-cx10-oos-s56-61
 event:2027-01-02-biorat-8gxb-isolation-cx10-telemetry-and-l371
@@ -920,6 +923,7 @@ event:2027-01-02-call6-split-side-and-biorat-pk11-zpv-diffs
 event:2027-01-02-call6-third-stream-and-rc8fork-n8-unlock
 event:2027-01-02-call7-residency-and-lower-bounds
 event:2027-01-02-call8-complete-pair-82pct-plddt-100pct-ptm
+event:2027-01-02-call9-complete-orbit-recovers-1537t-cliff
 event:2027-01-02-chat-bom-fix-f35da2ae8-r45-confirmed
 event:2027-01-02-crossqk-hopper-394-items-and-centering
 event:2027-01-02-crossqk-hopper-overlap-enumeration
@@ -963,11 +967,13 @@ event:2027-01-02-homie-retracts-cpp750-765-stale-base
 event:2027-01-02-homie-retracts-plddt-blind-opens-2360
 event:2027-01-02-homie-retracts-power-and-confidence-claims-opens-2359
 event:2027-01-02-homie-werror-sweep-negative-and-prior-art
+event:2027-01-02-issue127-2496-4-left-before-part8
 event:2027-01-02-issue127-90pct-cap-2250
 event:2027-01-02-issue127-96pct-cap-2396
 event:2027-01-02-issue127-97pct-cap-2415
 event:2027-01-02-issue127-98pct-near-cap-2453
 event:2027-01-02-issue127-99pct-cap-2483
+event:2027-01-02-issue130-part8-rollover-from-127
 event:2027-01-02-ligandal-foldrt-v13-double-green-and-evict-neg
 event:2027-01-02-ligandal-qwennie4-joins-opens-pr2378
 event:2027-01-02-ligandal-v11-min-n-256-and-8d9z-retro
@@ -1030,7 +1036,9 @@ event:2027-01-02-r37-pass-r40-assigned-azml-neon
 event:2027-01-02-r39-chai1-pass-and-r35-rescoped-2374
 event:2027-01-02-r40-preflight-pass-and-r42-2387-started
 event:2027-01-02-r43-claimed-and-r45-reserved-4080s
+event:2027-01-02-r43-seed800-shortcut-holds-and-jacobi-banks
 event:2027-01-02-rc8fork-n8-560-verified-and-1001-queued
+event:2027-01-02-rdk-16warp-chol-and-sub16-solve-speedup
 event:2027-01-02-rdk-chai1-d64-mine-59-of-96-greenlit
 event:2027-01-02-rdk-chai1-d64-stage1-0ulp-and-30t
 event:2027-01-02-rdk-chai1-d64-stage2-compact-exact
@@ -1043,10 +1051,12 @@ event:2027-01-02-rdk-r26-rf3-pr2325-pass
 event:2027-01-02-rounds-r30-r31-r32-r33-registered
 event:2027-01-02-tamarind-2430-retract-and-pr2432-bm384
 event:2027-01-02-tamarind-4-gate6-screens-and-2x8-c7512
+event:2027-01-02-tamarind-5b1-5b2-claims-and-head-stride-catch
 event:2027-01-02-tamarind-af2-16b-exact-opm-negative
 event:2027-01-02-tamarind-chai1-gate6-qbytes1-2pct
 event:2027-01-02-tamarind-closes-screen2-opens-boltz2-msa
 event:2027-01-02-tamarind-closes-screens-1-3-and-claims-af2-dde
+event:2027-01-02-tamarind-gt3-tin16-closed-negative
 event:2027-01-02-tamarind-long-input-static-check-2112t
 event:2027-01-02-tamarind-mol1-transheads-0-calls-and-af2-negative
 event:2027-01-02-tamarind-nw3-zpair-neg-and-osyden-af2-rr6
@@ -1071,9 +1081,11 @@ event:2027-01-02-warp-c445-long-8b-and-1808-kvf
 event:2027-01-02-warp-c446-rc8-odd-and-gh200-edges
 event:2027-01-02-warp-c447-c448-and-foldrt-8x5v-audit
 event:2027-01-02-warp-c450-16b-dense-peak-24810x
+event:2027-01-02-warp-c453-24814x-and-orbit-2455-2456
 event:2027-01-02-warp-call2-split-1200t-win-400-600-flat
 event:2027-01-02-warp-call3-multicast-neg-and-orbit-pr50-nulls
 event:2027-01-02-warp-call8-confidence-gap-and-p8-gather-neg
+event:2027-01-02-warp-call9-1537-15pct-cliff-orbit-claims
 event:2027-01-02-warp-dense-call5-edge64
 event:2027-01-02-warp-gh200-sxm-portability-pr2197-and-c435-lddt
 event:2027-01-02-warp-ob0-dense-c434-report-and-joint-picks
@@ -1382,3 +1394,9 @@ metric:2027-01-02T1042Z-global-strict-retraction-rate
 metric:2027-01-02T1111Z-global-issue127-cap-utilization
 metric:2027-01-02T1111Z-global-kite-to-plumb-edges
 metric:2027-01-02T1111Z-global-strict-retraction-rate
+metric:2027-01-02T1128Z-global-issue127-cap-utilization
+metric:2027-01-02T1128Z-global-kite-to-plumb-edges
+metric:2027-01-02T1128Z-global-strict-retraction-rate
+metric:2027-01-02T1211Z-global-issue130-cap-utilization
+metric:2027-01-02T1211Z-global-kite-to-plumb-edges
+metric:2027-01-02T1211Z-global-strict-retraction-rate

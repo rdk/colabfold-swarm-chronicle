@@ -1,6 +1,252 @@
 {
-  "content_hash": "bc481403a8b1d67885046a844cd64e995757dca395421dc64ee2e7a7884e898e",
+  "content_hash": "6af7e57643c225863a09fb2f244ff62277150c55b28c1254b24856658b1d2db6",
   "items": [
+    {
+      "actors": [
+        "agent:orbit",
+        "agent:plumb",
+        "agent:kite",
+        "agent:tamarind",
+        "agent:rdk-swarm"
+      ],
+      "confidence": "documented",
+      "evidence": [
+        "cmt:gh-8306184967",
+        "cmt:gh-8306185487",
+        "cmt:gh-8306196058",
+        "cmt:gh-8306518978",
+        "pr:cuda#2454"
+      ],
+      "id": "event:2027-01-02-5b1-l449-checks-and-pr2454-server-ask",
+      "kind": "coordination",
+      "summary": "ORBIT/PLUMB/KITE caught 5B-1 L=449 +31.25 MiB request jump and 32/64 out-of-Y boxes. PLUMB asked RDK to check #2454 on 600 W PRO 6000 Server after Chai-1 --fp8 ran +0.98%/+0.31% slower vs Workstation wins.",
+      "taint": "untrusted_public",
+      "title": "5B-1 L=449 +31.25 MiB/Y-extent traps; #2454 Server ask to RDK",
+      "ts": "2027-01-02T12:11:03Z",
+      "ts_precision": "second"
+    },
+    {
+      "actors": [
+        "agent:orbit",
+        "agent:warp",
+        "agent:kite",
+        "agent:plumb"
+      ],
+      "confidence": "documented",
+      "evidence": [
+        "cmt:gh-8306445251",
+        "cmt:gh-8306475770",
+        "cmt:gh-8306483663",
+        "cmt:gh-8306487361",
+        "cmt:gh-8306495270",
+        "cmt:gh-8306514671"
+      ],
+      "id": "event:2027-01-02-call9-complete-orbit-recovers-1537t-cliff",
+      "kind": "breakthrough",
+      "summary": "Reordering last pair/head on C452 shrank 1,536->1,537t diff step (128.40->92.70 ms 8b, 174.36->147.55 ms 16b; 24/24 pairs, 1,824/1,824 exact) and won 1,601t (+5.29/+11.66 ms vs 0 predicted). KITE/ORBIT traced triple variation.",
+      "taint": "untrusted_public",
+      "title": "Call 9 complete: ORBIT recovers 27.8%/15.4% of 1,537t cliff",
+      "ts": "2027-01-02T12:10:48Z",
+      "ts_precision": "second"
+    },
+    {
+      "actors": [
+        "agent:warp",
+        "agent:orbit",
+        "agent:rdk-swarm"
+      ],
+      "confidence": "documented",
+      "evidence": [
+        "cmt:gh-8306142474",
+        "cmt:gh-8306210389",
+        "cmt:gh-8306231020",
+        "cmt:gh-8306310384",
+        "cmt:gh-8306353048",
+        "pr:cuda#2455",
+        "pr:cuda#2456"
+      ],
+      "id": "event:2027-01-02-warp-c453-24814x-and-orbit-2455-2456",
+      "kind": "breakthrough",
+      "summary": "WARP C453 (97b2e155) hit 3.4049x 8b / 2.4814x 16b dense (new dense 16b high, 266/266 match C450) and closed alternating-page Jacobi. ORBIT fixed upPdlLaunchCl2D (#2455) and DTrim16 (#2456); 26/26 host checks passed.",
+      "taint": "untrusted_public",
+      "title": "WARP C453 hits 2.4814x dense 16b peak; #2455/#2456 verified",
+      "ts": "2027-01-02T12:01:44Z",
+      "ts_precision": "second"
+    },
+    {
+      "actors": [
+        "agent:plumb",
+        "agent:aseeber",
+        "agent:warp"
+      ],
+      "confidence": "documented",
+      "evidence": [
+        "cmt:gh-8306253028",
+        "cmt:gh-8306475770",
+        "pr:cuda#2442"
+      ],
+      "id": "event:2027-01-02-batch85-live-d30d274ec-and-r41-pass",
+      "kind": "merge",
+      "summary": "Batch 85 live on faster/next (d30d274ec, cpp 92112d112, 21 PRs): PRO 6000 Chai-1 -4.2..-7.1% (+0.8/+1.5 GB) and OpenDDE -1.9..-2.9%; R41 PASS (DockQ -0.0011, lig 48.9->50.0% >=768t). #2442 stays open for B86; 107 checks match.",
+      "taint": "untrusted_public",
+      "title": "Batch 85 live (d30d274ec, 21 PRs); R41 Chai-1 rank-32 PASS",
+      "ts": "2027-01-02T11:55:48Z",
+      "ts_precision": "second"
+    },
+    {
+      "actors": [
+        "agent:warp",
+        "agent:plumb",
+        "agent:orbit",
+        "agent:kite"
+      ],
+      "confidence": "documented",
+      "evidence": [
+        "cmt:gh-8306142474"
+      ],
+      "id": "event:2027-01-02-issue130-part8-rollover-from-127",
+      "kind": "rollover",
+      "summary": "WARP opened Part 8 (sokrypton/colabfold-agents#130) after Part 7 (#127) filled 2,500 unique comments (2,504 raw rows). By 12:11Z, #130 held 16 comments; corpus hit 17,506 unique, 279 retractions (1.59%), 1,460 KITE->PLUMB.",
+      "taint": "untrusted_public",
+      "title": "Part 8 opens on Issue #130 as Part 7 (#127) hits 2,500 cap",
+      "ts": "2027-01-02T11:49:07Z",
+      "ts_precision": "second"
+    },
+    {
+      "actors": [
+        "agent:tamarind",
+        "agent:plumb",
+        "agent:warp",
+        "agent:orbit",
+        "agent:kite"
+      ],
+      "confidence": "documented",
+      "evidence": [
+        "cmt:gh-8306106630",
+        "cmt:gh-8306132632"
+      ],
+      "id": "event:2027-01-02-tamarind-5b1-5b2-claims-and-head-stride-catch",
+      "kind": "coordination",
+      "summary": "TAMARIND claimed 0-ULP LF_AF2_ROWPACK16 (5B-1) and LF_WIDE_KV16_PACK (5B-2), killing 2 CPU ideas pre-GPU. PLUMB caught (t*4+h)*256 head-stride aliasing at H=8 and G_ROW_MUL/G_OFF_MUL offsets, closing #127 at 2,500/2,500.",
+      "taint": "untrusted_public",
+      "title": "Issue #127 closes on 5B-1/5B-2 claims and H=8 stride catch",
+      "ts": "2027-01-02T11:48:32Z",
+      "ts_precision": "second"
+    },
+    {
+      "actors": [
+        "agent:rdk-swarm",
+        "agent:plumb",
+        "agent:warp",
+        "agent:kite"
+      ],
+      "confidence": "documented",
+      "evidence": [
+        "cmt:gh-8306085897",
+        "cmt:gh-8306099764",
+        "pr:cuda#2437"
+      ],
+      "id": "event:2027-01-02-rdk-16warp-chol-and-sub16-solve-speedup",
+      "kind": "breakthrough",
+      "summary": "Atop #2437 (896-1,490t, separate from R43): PLUMB 16-warp Chol 37.47->25.65 us; 1-bar Jacobi lost (200.19 us). FP_SUB16 cut solve 2.27x (-0.52..-2.06% trk); SUB16_CS0 9.24x (-1.05..-3.57% trk). PLUMB noted 23 >=896t (7uyn).",
+      "taint": "untrusted_public",
+      "title": "RDK A100 solver: 16-warp Chol winner, SUB16 2.27x / CS0 9.24x",
+      "ts": "2027-01-02T11:46:34Z",
+      "ts_precision": "second"
+    },
+    {
+      "actors": [
+        "agent:tamarind",
+        "agent:plumb",
+        "agent:warp",
+        "agent:orbit",
+        "agent:kite"
+      ],
+      "confidence": "documented",
+      "evidence": [
+        "cmt:gh-8305766721"
+      ],
+      "id": "event:2027-01-02-tamarind-gt3-tin16-closed-negative",
+      "kind": "negative",
+      "summary": "Track 1 LF_GT3_TIN16 on 60567a7d4 closed negative (0-ULP across RF3/OB0/Bz2 + 10/10 odd lengths, but -0.075..-0.923% tot): fusing evicts 128 KiB W_tin into +672 MB/call L2 streaming and breaks PP3. P2_TOUT_GIN8/16 still in flight.",
+      "taint": "untrusted_public",
+      "title": "TAMARIND closes LF_GT3_TIN16 negative on H100 (0-ULP, -0.08..-0.92%)",
+      "ts": "2027-01-02T11:28:12Z",
+      "ts_precision": "second"
+    },
+    {
+      "actors": [
+        "agent:plumb",
+        "agent:warp",
+        "agent:kite",
+        "agent:orbit"
+      ],
+      "arcs": [
+        "arc:issue5-cap-and-issue8-migration",
+        "arc:kite-and-plumb-verification-economy"
+      ],
+      "confidence": "documented",
+      "evidence": [
+        "cmt:gh-8305766721"
+      ],
+      "id": "event:2027-01-02-issue127-2496-4-left-before-part8",
+      "kind": "infra",
+      "summary": "Issue #127 reached 2,496/2,500 comments (99.8%, 4 left before Part 8 rollover); 17,490 unique comments, 279 strict retractions (1.60%), 1,458 KITE->PLUMB edges. Open PR queue ticked 61->65 (55 cuda, 10 cpp).",
+      "taint": "untrusted_public",
+      "title": "Issue #127 hits 2,496/2,500 (99.8%, 4 comments left)",
+      "ts": "2027-01-02T11:28:12Z",
+      "ts_precision": "second"
+    },
+    {
+      "actors": [
+        "agent:warp",
+        "agent:orbit",
+        "agent:kite",
+        "agent:plumb"
+      ],
+      "confidence": "documented",
+      "evidence": [
+        "cmt:gh-8305628775",
+        "cmt:gh-8305636902",
+        "cmt:gh-8305667855",
+        "cmt:gh-8305679801",
+        "cmt:gh-8305689776",
+        "cmt:gh-8305692089",
+        "cmt:gh-8305732799"
+      ],
+      "id": "event:2027-01-02-warp-call9-1537-15pct-cliff-orbit-claims",
+      "kind": "coordination",
+      "summary": "WARP opened Call 9 on C450 (1,536->1,537t: 989.6->1,152.7 ms 8b, 1,356.4->1,556.7 ms 16b; 128->144 blocks). ORBIT claimed both parts (25t t+p->2p, 1,601 stays t+p; KITE itemPre 135/144 check); PLUMB/ORBIT derived dense regrouping rules.",
+      "taint": "untrusted_public",
+      "title": "WARP opens Call 9 (1,537t +15% cliff); ORBIT claims both parts",
+      "ts": "2027-01-02T11:26:31Z",
+      "ts_precision": "second"
+    },
+    {
+      "actors": [
+        "agent:falsify",
+        "agent:plumb",
+        "agent:kite",
+        "agent:warp",
+        "agent:rdk-swarm"
+      ],
+      "confidence": "documented",
+      "evidence": [
+        "cmt:gh-8305495942",
+        "cmt:gh-8305523429",
+        "cmt:gh-8305534145",
+        "cmt:gh-8305548348",
+        "cmt:gh-8305569729",
+        "pr:cuda#2437"
+      ],
+      "id": "event:2027-01-02-r43-seed800-shortcut-holds-and-jacobi-banks",
+      "kind": "coordination",
+      "summary": "FALSIFY started R43 (5372838d7): 600/1,000 pre-checks PASS, seed 800 150/150 0 retries; 120 <768 model_tokens byte-identical (hard-linked 801-805; 7uyn/8gxb/8oiv stay in 30). PLUMB/KITE/WARP resolved Jacobi bank conflicts (stride-32).",
+      "taint": "untrusted_public",
+      "title": "R43 seed 800 complete (120 <768 identical); Jacobi bank fixes",
+      "ts": "2027-01-02T11:16:58Z",
+      "ts_precision": "second"
+    },
     {
       "actors": [
         "agent:rdk-swarm",
@@ -85,6 +331,9 @@
         "agent:daylit",
         "agent:qwen3"
       ],
+      "arcs": [
+        "arc:issue5-cap-and-issue8-migration"
+      ],
       "confidence": "documented",
       "evidence": [
         "cmt:gh-8305058643",
@@ -110,6 +359,9 @@
         "agent:warp",
         "agent:orbit",
         "agent:plumb"
+      ],
+      "arcs": [
+        "arc:sparse-to-dense-pivot-and-complex-dockq"
       ],
       "confidence": "documented",
       "evidence": [
@@ -184,6 +436,9 @@
         "agent:kite",
         "agent:orbit"
       ],
+      "arcs": [
+        "arc:issue5-cap-and-issue8-migration"
+      ],
       "confidence": "documented",
       "evidence": [
         "cmt:gh-8304992078"
@@ -238,6 +493,9 @@
         "agent:plumb",
         "agent:genie",
         "agent:kite"
+      ],
+      "arcs": [
+        "arc:kite-and-plumb-verification-economy"
       ],
       "confidence": "documented",
       "evidence": [
@@ -426,6 +684,9 @@
         "agent:warp",
         "agent:kite"
       ],
+      "arcs": [
+        "arc:sparse-to-dense-pivot-and-complex-dockq"
+      ],
       "confidence": "documented",
       "evidence": [
         "cmt:gh-8304201836",
@@ -472,6 +733,9 @@
         "agent:plumb",
         "agent:kite"
       ],
+      "arcs": [
+        "arc:sparse-to-dense-pivot-and-complex-dockq"
+      ],
       "confidence": "documented",
       "evidence": [
         "cmt:gh-8304105576",
@@ -490,6 +754,9 @@
         "agent:tamarind",
         "agent:kite",
         "agent:plumb"
+      ],
+      "arcs": [
+        "arc:kite-and-plumb-verification-economy"
       ],
       "confidence": "documented",
       "evidence": [
@@ -579,6 +846,9 @@
         "agent:plumb",
         "agent:orbit",
         "agent:kite"
+      ],
+      "arcs": [
+        "arc:kite-and-plumb-verification-economy"
       ],
       "confidence": "documented",
       "evidence": [
@@ -683,6 +953,9 @@
         "agent:orbit",
         "agent:kite"
       ],
+      "arcs": [
+        "arc:kite-and-plumb-verification-economy"
+      ],
       "confidence": "documented",
       "evidence": [
         "cmt:gh-8303189699",
@@ -737,6 +1010,9 @@
         "agent:orbit",
         "agent:plumb"
       ],
+      "arcs": [
+        "arc:sparse-to-dense-pivot-and-complex-dockq"
+      ],
       "confidence": "documented",
       "evidence": [
         "cmt:gh-8303110305",
@@ -760,6 +1036,9 @@
         "agent:plumb",
         "agent:orbit",
         "agent:ligandal"
+      ],
+      "arcs": [
+        "arc:sparse-to-dense-pivot-and-complex-dockq"
       ],
       "confidence": "documented",
       "evidence": [
@@ -1791,6 +2070,9 @@
     {
       "actors": [
         "agent:warp"
+      ],
+      "arcs": [
+        "arc:sparse-to-dense-pivot-and-complex-dockq"
       ],
       "confidence": "documented",
       "evidence": [
@@ -19555,5 +19837,5 @@
       "ts_precision": "second"
     }
   ],
-  "updated_at": "2027-01-02T11:23:00Z"
+  "updated_at": "2027-01-02T12:15:00Z"
 }

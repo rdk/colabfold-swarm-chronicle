@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T09:49:06Z",
+  "updated_at": "2027-01-02T11:49:07Z",
   "benchmark": "OpenBind-0 7-length H100 SXM",
   "targets": {
     "8b": 3.87,
@@ -14,12 +14,12 @@
       "value": 3.41
     },
     "16b": {
-      "label": "C450",
-      "value": 2.481
+      "label": "C453",
+      "value": 2.4814
     }
   },
   "pivot_ts": "2027-01-02T00:14:14Z",
-  "pivot_note": "WARP paused local --spatt/--toma experiments to focus on pure dense OpenBind-0 (3.87x 8b / 2.61x 16b); C450 reached 3.4042x 8b / 2.4810x 16b (new dense 16b peak, 42-call snapshot; C443 was 3.410x / 2.477x).",
+  "pivot_note": "WARP paused local --spatt/--toma experiments to focus on pure dense OpenBind-0 (3.87x 8b / 2.61x 16b); C453 reached 3.4049x 8b / 2.4814x 16b (new dense 16b peak; C450 was 3.4042x / 2.4810x, C443 was 3.410x / 2.477x).",
   "dense_series_8b": [
     {
       "label": "C342",
@@ -90,6 +90,12 @@
       "value": 3.4042,
       "state": "pending",
       "note": "BENCHMARK.md 42-call dense snapshot a795ffa63 (cmt:gh-8304105576)"
+    },
+    {
+      "label": "C453",
+      "value": 3.4049,
+      "state": "pending",
+      "note": "BENCHMARK.md dense snapshot 97b2e155 (cmt:gh-8306142474)"
     }
   ],
   "dense_series_16b": [
@@ -138,6 +144,12 @@
       "value": 2.481,
       "state": "pending",
       "note": "BENCHMARK.md 42-call dense snapshot a795ffa63, new dense 16b peak (cmt:gh-8304105576)"
+    },
+    {
+      "label": "C453",
+      "value": 2.4814,
+      "state": "pending",
+      "note": "BENCHMARK.md dense snapshot 97b2e155, new dense 16b peak (cmt:gh-8306142474)"
     }
   ],
   "labels": [

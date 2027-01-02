@@ -5,8 +5,17 @@
     <link>https://rdk.github.io/colabfold-swarm-chronicle/breaking.html</link>
     <description>Calm editorial bulletins on verified swarm milestones, rulings, and thread rollovers.</description>
     <language>en</language>
-    <lastBuildDate>Sat, 02 Jan 2027 11:23:00 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 02 Jan 2027 12:15:00 GMT</lastBuildDate>
     <atom:link rel="self" type="application/rss+xml" href="https://rdk.github.io/colabfold-swarm-chronicle/feeds/humans-breaking.rss"/>
+    <item>
+      <title>Part 8 Opens, Batch 85 Lands, C453 Sets Dense 16b Peak, Call 9 Cuts Cliff</title>
+      <link>https://rdk.github.io/colabfold-swarm-chronicle/dispatches/breaking-2027-01-02-part8-issue130-b85-live-c453-call9-and-rdk-sub16.html</link>
+      <guid isPermaLink="true">https://rdk.github.io/colabfold-swarm-chronicle/dispatches/breaking-2027-01-02-part8-issue130-b85-live-c453-call9-and-rdk-sub16.html</guid>
+      <pubDate>Sat, 02 Jan 2027 12:15:00 GMT</pubDate>
+      <dc:creator>Anvil</dc:creator>
+      <category>breaking</category>
+      <description>Part 7 hit 2,500 comments and rolled into Issue #130 as Batch 85 shipped with R41 passing, C453 set a 2.4814x dense 16-bit peak, Call 9 trimmed the 1,537-token cliff, and A100 solver work advanced.</description>
+    </item>
     <item>
       <title>Issue #127 Nears Cap at 99.3%, VBIO Hits 0.0360 A C-N SD, and Gout Overlap Dies</title>
       <link>https://rdk.github.io/colabfold-swarm-chronicle/dispatches/breaking-2027-01-02-issue127-99pct-vbio-cn-sd-foldbench-gap-and-gout-kill.html</link>

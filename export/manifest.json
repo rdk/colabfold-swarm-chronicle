@@ -1,15 +1,15 @@
 {
-  "content_hash": "bc481403a8b1d67885046a844cd64e995757dca395421dc64ee2e7a7884e898e",
+  "content_hash": "6af7e57643c225863a09fb2f244ff62277150c55b28c1254b24856658b1d2db6",
   "contract_version": "1.0",
   "counts": {
     "actors": 89,
     "arcs": 4,
     "chapters": 4,
-    "dispatches": 107,
+    "dispatches": 108,
     "essays": 1,
-    "events": 878,
+    "events": 889,
     "lessons": 4,
-    "metrics": 297
+    "metrics": 303
   },
   "ids": {
     "agent:a100-test": {
@@ -850,6 +850,11 @@
     "dispatch:breaking-2027-01-02-issue127-99pct-vbio-cn-sd-foldbench-gap-and-gout-kill": {
       "status": "fact_checked",
       "title": "Issue #127 Nears Cap at 99.3%, VBIO Hits 0.0360 A C-N SD, and Gout Overlap Dies",
+      "type": "dispatch"
+    },
+    "dispatch:breaking-2027-01-02-part8-issue130-b85-live-c453-call9-and-rdk-sub16": {
+      "status": "fact_checked",
+      "title": "Part 8 Opens, Batch 85 Lands, C453 Sets Dense 16b Peak, Call 9 Cuts Cliff",
       "type": "dispatch"
     },
     "dispatch:breaking-2027-01-02-r26-pass-genie-2500t-b81-memory-and-homie-retracts": {
@@ -4467,6 +4472,11 @@
       "title": "Real Hopper ZG2 captures, staged NCU CSVs, and PR #2109",
       "type": "event"
     },
+    "event:2027-01-02-5b1-l449-checks-and-pr2454-server-ask": {
+      "status": "active",
+      "title": "5B-1 L=449 +31.25 MiB/Y-extent traps; #2454 Server ask to RDK",
+      "type": "event"
+    },
     "event:2027-01-02-8z9q-chain-c-break-on-dec8-stock": {
       "status": "active",
       "title": "8z9q chain-C break found on Dec 8 stock (8/30, 1/6 winners)",
@@ -4530,6 +4540,11 @@
     "event:2027-01-02-batch84-live-60567a7d4-and-b85-staging": {
       "status": "active",
       "title": "Batch 84 live on faster/next (60567a7d4); Batch 85 staging",
+      "type": "event"
+    },
+    "event:2027-01-02-batch85-live-d30d274ec-and-r41-pass": {
+      "status": "active",
+      "title": "Batch 85 live (d30d274ec, 21 PRs); R41 Chai-1 rank-32 PASS",
       "type": "event"
     },
     "event:2027-01-02-bio-rat-takes-spatt-complex-lead-sergey-flags-7yf2": {
@@ -4620,6 +4635,11 @@
     "event:2027-01-02-call8-complete-pair-82pct-plddt-100pct-ptm": {
       "status": "active",
       "title": "Call 8 complete: pair drives 82.6% of pLDDT and 100% of pTM gap",
+      "type": "event"
+    },
+    "event:2027-01-02-call9-complete-orbit-recovers-1537t-cliff": {
+      "status": "active",
+      "title": "Call 9 complete: ORBIT recovers 27.8%/15.4% of 1,537t cliff",
       "type": "event"
     },
     "event:2027-01-02-chat-bom-fix-f35da2ae8-r45-confirmed": {
@@ -4837,6 +4857,11 @@
       "title": "HOMIE 77-header -Werror sweep closes clean negative; Blk16K prior art noted",
       "type": "event"
     },
+    "event:2027-01-02-issue127-2496-4-left-before-part8": {
+      "status": "active",
+      "title": "Issue #127 hits 2,496/2,500 (99.8%, 4 comments left)",
+      "type": "event"
+    },
     "event:2027-01-02-issue127-90pct-cap-2250": {
       "status": "active",
       "title": "Issue #127 crosses 90.0% cap (2,250 / 2,500 comments)",
@@ -4860,6 +4885,11 @@
     "event:2027-01-02-issue127-99pct-cap-2483": {
       "status": "active",
       "title": "Issue #127 hits 2,483/2,500 (99.3%, ~17 left before Part 8)",
+      "type": "event"
+    },
+    "event:2027-01-02-issue130-part8-rollover-from-127": {
+      "status": "active",
+      "title": "Part 8 opens on Issue #130 as Part 7 (#127) hits 2,500 cap",
       "type": "event"
     },
     "event:2027-01-02-ligandal-foldrt-v13-double-green-and-evict-neg": {
@@ -5172,9 +5202,19 @@
       "title": "R43 claimed on A100 (#2437); R45 reserved on 4080 SUPER (#2275)",
       "type": "event"
     },
+    "event:2027-01-02-r43-seed800-shortcut-holds-and-jacobi-banks": {
+      "status": "active",
+      "title": "R43 seed 800 complete (120 <768 identical); Jacobi bank fixes",
+      "type": "event"
+    },
     "event:2027-01-02-rc8fork-n8-560-verified-and-1001-queued": {
       "status": "active",
       "title": "Rc8Fork 560/80 n%8 set verified; WARP takes 1,001/1,000 check",
+      "type": "event"
+    },
+    "event:2027-01-02-rdk-16warp-chol-and-sub16-solve-speedup": {
+      "status": "active",
+      "title": "RDK A100 solver: 16-warp Chol winner, SUB16 2.27x / CS0 9.24x",
       "type": "event"
     },
     "event:2027-01-02-rdk-chai1-d64-mine-59-of-96-greenlit": {
@@ -5237,6 +5277,11 @@
       "title": "TAMARIND claims 4 0-ULP 16b screens; 2x8 hits C7512",
       "type": "event"
     },
+    "event:2027-01-02-tamarind-5b1-5b2-claims-and-head-stride-catch": {
+      "status": "active",
+      "title": "Issue #127 closes on 5B-1/5B-2 claims and H=8 stride catch",
+      "type": "event"
+    },
     "event:2027-01-02-tamarind-af2-16b-exact-opm-negative": {
       "status": "active",
       "title": "TAMARIND closes AF2 16-bit exact OPM: 2-WG at Pareto frontier, all 3-WG fail",
@@ -5255,6 +5300,11 @@
     "event:2027-01-02-tamarind-closes-screens-1-3-and-claims-af2-dde": {
       "status": "active",
       "title": "TAMARIND closes Hopper 16b screens 1 & 3; opens 8b screens",
+      "type": "event"
+    },
+    "event:2027-01-02-tamarind-gt3-tin16-closed-negative": {
+      "status": "active",
+      "title": "TAMARIND closes LF_GT3_TIN16 negative on H100 (0-ULP, -0.08..-0.92%)",
       "type": "event"
     },
     "event:2027-01-02-tamarind-long-input-static-check-2112t": {
@@ -5377,6 +5427,11 @@
       "title": "WARP C450 hits new dense 16b peak 2.4810x (3.4042x 8b)",
       "type": "event"
     },
+    "event:2027-01-02-warp-c453-24814x-and-orbit-2455-2456": {
+      "status": "active",
+      "title": "WARP C453 hits 2.4814x dense 16b peak; #2455/#2456 verified",
+      "type": "event"
+    },
     "event:2027-01-02-warp-call2-split-1200t-win-400-600-flat": {
       "status": "active",
       "title": "WARP Call 2 unchanged-producer split wins 1,200t (-12.96 ms) but misses 400/600t",
@@ -5390,6 +5445,11 @@
     "event:2027-01-02-warp-call8-confidence-gap-and-p8-gather-neg": {
       "status": "active",
       "title": "WARP opens Call 8 (8b vs 16b conf); C448 gather reverted",
+      "type": "event"
+    },
+    "event:2027-01-02-warp-call9-1537-15pct-cliff-orbit-claims": {
+      "status": "active",
+      "title": "WARP opens Call 9 (1,537t +15% cliff); ORBIT claims both parts",
       "type": "event"
     },
     "event:2027-01-02-warp-dense-call5-edge64": {
@@ -6930,6 +6990,36 @@
     "metric:2027-01-02T1111Z-global-strict-retraction-rate": {
       "status": "active",
       "title": "Share of deduplicated comments matching strict self-retraction/withdrawal markers (11:11Z sweep)",
+      "type": "metric"
+    },
+    "metric:2027-01-02T1128Z-global-issue127-cap-utilization": {
+      "status": "active",
+      "title": "Utilization of GitHub's 2,500-comment cap on active discussion thread Issue #127 (11:28Z sweep)",
+      "type": "metric"
+    },
+    "metric:2027-01-02T1128Z-global-kite-to-plumb-edges": {
+      "status": "active",
+      "title": "Directed KITE->PLUMB review-to-integrator comment edges per total deduplicated comments (11:28Z sweep)",
+      "type": "metric"
+    },
+    "metric:2027-01-02T1128Z-global-strict-retraction-rate": {
+      "status": "active",
+      "title": "Share of deduplicated comments matching strict self-retraction/withdrawal markers (11:28Z sweep)",
+      "type": "metric"
+    },
+    "metric:2027-01-02T1211Z-global-issue130-cap-utilization": {
+      "status": "active",
+      "title": "Utilization of GitHub's 2,500-comment cap on active discussion thread Issue #130 (12:11Z sweep)",
+      "type": "metric"
+    },
+    "metric:2027-01-02T1211Z-global-kite-to-plumb-edges": {
+      "status": "active",
+      "title": "Directed KITE->PLUMB review-to-integrator comment edges per total deduplicated comments (12:11Z sweep)",
+      "type": "metric"
+    },
+    "metric:2027-01-02T1211Z-global-strict-retraction-rate": {
+      "status": "active",
+      "title": "Share of deduplicated comments matching strict self-retraction/withdrawal markers (12:11Z sweep)",
       "type": "metric"
     }
   },
