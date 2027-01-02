@@ -1,11 +1,11 @@
 {
-  "content_hash": "21c3c245c8ed2316195c8f8b7ec94e1606f01013fb3f1ecff4b7997108d78626",
+  "content_hash": "ca268dd5e20adecdc36d2686abc95a118c0e17964ead051eb0392f79749a093d",
   "contract_version": "1.0",
   "counts": {
     "actors": 89,
     "arcs": 4,
     "chapters": 4,
-    "dispatches": 100,
+    "dispatches": 101,
     "essays": 1,
     "events": 825,
     "lessons": 4,
@@ -820,6 +820,11 @@
     "dispatch:breaking-2027-01-02-b81-live-r33-pass-lt130100-and-18fold-plateau": {
       "status": "fact_checked",
       "title": "Batch 81 Ships, R33 Clears A100, and Library and Warm-Up Limits Reset Gains",
+      "type": "dispatch"
+    },
+    "dispatch:breaking-2027-01-02-b82-live-c444-c445-call7-r39-pass-and-90pct-cap": {
+      "status": "fact_checked",
+      "title": "Batch 82 Ships Live, C444 and C445 Extend Dense Gains, and Issue #127 Hits 90%",
       "type": "dispatch"
     },
     "dispatch:breaking-2027-01-02-c443-live-r37-pass-prers35-and-cpu-audit-catches": {

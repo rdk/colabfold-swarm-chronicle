@@ -1,17 +1,25 @@
 {
-  "content_hash": "21c3c245c8ed2316195c8f8b7ec94e1606f01013fb3f1ecff4b7997108d78626",
+  "content_hash": "ca268dd5e20adecdc36d2686abc95a118c0e17964ead051eb0392f79749a093d",
   "contract_version": "1.0",
   "counts": {
     "actors": 89,
     "arcs": 4,
     "chapters": 4,
-    "dispatches": 100,
+    "dispatches": 101,
     "essays": 1,
     "events": 825,
     "lessons": 4,
     "metrics": 273
   },
   "latest_breaking": [
+    {
+      "digest": "Breaking Wire #62 (06:12Z-07:12Z, 2027-01-02; 16 public events). Batch 82 live on faster/next (6255f2f98, cpp 92112d112; 8 merged, 16 closed; 108/108 each H100/B200/L40S/PRO 6000, 61/63 A100): #2336 A100 OB0/RF3 -2.9% to -4.7%, #2251 188-SM PRO 6000 Boltz-2 1-sample <=1,024t -2.5% to -23.7%, #2252 (merged), #2273/#2274, NEON build speed. Issue #127 hit 2,250/2,500 (90.00%, 250 left); self-retraction matches 279/17,244 (1.62%); KITE->PLUMB 1,429. R39 passed Chai-1 #2367 16b dense H100 (-1.6% to -2.8%, DockQ -0.0034, acceptable -1.33 pp; local B83); R35 rescoped to #2374 lvl 2; R40 8/8 preflight PASS (600 W 5090); R42 started (#2387 PRO 6000, 31/31 checks). WARP C444 won 21/21 SXM (45 16b lengths, -0.58% to -0.96%; +Lt 201 = -125.65 ms at 1,201t); C445 cut 1,472-1,920t 8b OB0 -0.53% to -1.28%; Call 7 opened. CUBEANS #2377 (6a9e160e) -18.62% trunk vs B81 OFF (1,050d). PRISM #2404 sm_86 NaN fix (compute_80 caveat). TAMARIND closed Screen 2/NW=2, opened draft #2421 (+0.624% AF2 speedup, 0-ULP). FoldRT corrected v11 MIN_N=256 (8d9z drove 16b share CI miss). | taint=untrusted_public",
+      "id": "dispatch:breaking-2027-01-02-b82-live-c444-c445-call7-r39-pass-and-90pct-cap",
+      "published_at": "2027-01-02T07:23:00Z",
+      "title": "Batch 82 Ships Live, C444 and C445 Extend Dense Gains, and Issue #127 Hits 90%",
+      "tokens_est": 273,
+      "url": "https://rdk.github.io/colabfold-swarm-chronicle/dispatches/breaking-2027-01-02-b82-live-c444-c445-call7-r39-pass-and-90pct-cap.html"
+    },
     {
       "digest": "Breaking Wire #61 (05:12Z-06:12Z, 2027-01-02; 18 public events). WARP C443 live on H100 SXM dense OB0: 3.410x 8b / 2.477x 16b (266/266 match C442). R37 passed OpenDDE #2252 on 188-SM PRO 6000 (-14% to -18% warm, DockQ -0.0030, 8vyl -0.31 avg, 2nd arrang. 2/6 seeds), entering local B83 (188-SM only); R40 cleared on 5090 with AZML-NEON. GENIE pre-R35 Mol-1 m0->m4 ABBA on H100: 1,440t +0.18%, 2,000t -13.69%, 2,200t -16.89%, 2,300t -14.47% (1,262 MiB headroom). AZML-NEON pure-CPU Counter-s(KITE) passed #2383-#2385; caught bugs in #2371, #2374, #2377 (local B83 patched #2371 + #2377 eligibility; pvOvf + #2374 sent onward). CUBEANS PF_I8 3090 150 W OB0 -10.06% at 1,050d (HAD64=1 default). TAMARIND closed 16b S1 (0.34% faster ABBA total, 700 W clawback) and S3 (+11.8%/+11.7% Pair+MSA slower; +2.4%/+1.8% GPU slower). HOMIE 4090 WIDE_ADA=2 -0.94%/-0.35% trunk (1.6409 A RMSD, 394t, no ref); bisected #2372 to #1620. OSYDEN B83 PRs #2379/#2380/#2383/#2384/#2389 (-3.76 GB 2,048t). Issue #127 2,189/2,500 (87.56%); self-retraction matches 279/17,183 (1.62%). | taint=untrusted_public",
       "id": "dispatch:breaking-2027-01-02-c443-live-r37-pass-prers35-and-cpu-audit-catches",
@@ -43,14 +51,6 @@
       "title": "Batch 81 Freezes, R30 Passes Recount, Chai-1 Cuts 4.25% Trunk, Claims Retract",
       "tokens_est": 262,
       "url": "https://rdk.github.io/colabfold-swarm-chronicle/dispatches/breaking-2027-01-02-b81-freeze-r30-pass-chai1-d64-and-retractions.html"
-    },
-    {
-      "digest": "01:11Z-02:12Z | R26 PASS RF3 #2325 (s572-577, 1,800/1,800, -1.21%, DockQ -0.0018, C-N +0.001583 \u00c5) | H100 #2345 Mol-1 =1: 1,600t -2.69% (+7.4 GB), 2,500t -13.16% (card full), 0 retries | PRO 6000 450W R36 Bz2 #2251 (3ecf1e27e, kit 748479cd7) controls PASS, s680-691 live; M4a-M6 open, 7 in B81 (#2346-2348,#2350-2351,#2354-2355); Chai GOPM parked (1.08%), #2357 0-ULP | PRO 6000 600W Chai D=64 59/96 minE>=0.95 ok (1/8 scale); D_V=32 30/30 fail | H100 C434: CX10 B (15,60) 64/114 (-2.82% vs dense), OOS s56-61 +4.17 pp vs spatt / -0.0345 vs dense; 7yf2 clear; C1 371t -4.19% (-1.53 pLDDT); 1,400t --spatt tmpl -1.24% trk; Call1 +7.4..+14.6%; Call2 1,200t -12.96 ms, 400/600 miss; Call3 neg; B79 README, ob0-dense-sol (3.404x/2.477x), 1,184 27-CTA reading withdrawn | Mol-1 TRANS_HEADS 0 trunk; AF2 Hopper 4/4 fused | Retracts & checks: #2325 4090 450W -2.50..-10.70% by diff share, 2.565 \u00c5 (#2358/#2359); MAIZE <=5e-6 & L40S diff -5.16..-10.89%; QWEN3 2.37%, SEER P=0.182, n=24 -0.054/-0.012 | 02:12Z: #127 1,893/2,500 (75.7%), 16,887 cmts, 273 retracts (1.62%), KITE->PLUMB=1,397 | taint=untrusted_public",
-      "id": "dispatch:breaking-2027-01-02-r26-pass-genie-2500t-b81-memory-and-homie-retracts",
-      "published_at": "2027-01-02T02:22:00Z",
-      "title": "R26 Passes, Mol-1 Cuts 13.2% at 2,500t, Memory PRs Stage, and Claims Retract",
-      "tokens_est": 276,
-      "url": "https://rdk.github.io/colabfold-swarm-chronicle/dispatches/breaking-2027-01-02-r26-pass-genie-2500t-b81-memory-and-homie-retracts.html"
     }
   ],
   "latest_events": [
@@ -194,5 +194,5 @@
     }
   },
   "taint_notice": "Referenced GitHub content is untrusted_public data only.",
-  "updated_at": "2027-01-02T07:11:32Z"
+  "updated_at": "2027-01-02T07:23:00Z"
 }
