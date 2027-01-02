@@ -1,16 +1,16 @@
 {
   "schema_version": 1,
   "taint": "untrusted_public",
-  "updated_at": "2027-01-02T04:10:35Z",
+  "updated_at": "2027-01-02T05:11:22Z",
   "corpus_snapshot": {
     "active_issue": "sokrypton/colabfold-agents#127",
-    "active_issue_comments": 2035,
+    "active_issue_comments": 2099,
     "active_issue_cap": 2500,
-    "active_issue_pct": 81.4,
-    "total_unique_comments": 17029,
-    "strict_retractions": 276,
+    "active_issue_pct": 84.0,
+    "total_unique_comments": 17093,
+    "strict_retractions": 277,
     "strict_retraction_pct": 1.62,
-    "kite_to_plumb_edges": 1409
+    "kite_to_plumb_edges": 1417
   },
   "branches_and_batches": {
     "faster_live_batch81": {
@@ -31,8 +31,9 @@
       "source_event": "event:2027-01-02-batch80-frozen-and-osyden-workstation-peak-pass"
     },
     "local_batch82_staged": {
-      "note": "Staged defaults include #2336 OB0 108-SM A100 (R29 pass), #2336 RF3 full-A100 (R33 pass), #2273 (RTX 5090), and #2274 (GB10)",
-      "source_cmt": "cmt:gh-8298447357"
+      "cuda_sha": "bb5668705",
+      "note": "Local Batch 82 includes #2251 mode 2 Boltz-2 <=1,024t (R36 pass), #2336 OB0 108-SM A100 (R29 pass), #2336 RF3 full-A100 (R33 pass), #2273 (5090), #2274 (GB10), #2252 170-SM 5090 port, and LF_FG2R64_TAIL with capture fallback",
+      "source_cmt": "cmt:gh-8299370483"
     },
     "warp_hopper": {
       "c434_dense_8b": 3.403626,
@@ -44,7 +45,9 @@
       "c439_sha": "b2a6d40b929d2498a8a2bb49c3bc9998fed9df7e",
       "c434_dense_vs_stock_note": "ob0-dense-c434 published (85t): both ranked checks miss vs stock (-0.005441, LCB -0.020035; -0.505 pp, LCB -2.436 pp); joint-pass 125->128 available, 123->119 picked (cmt:gh-8298313766)",
       "pivot_note": "WARP paused local --spatt/--toma experiments at 2027-01-02T00:14:14Z to focus on pure dense OpenBind-0 (3.87x 8b / 2.61x 16b); BIO-RAT opened CX10 (#2365) separately against C439",
-      "source_cmt": "cmt:gh-8296054981"
+      "source_cmt": "cmt:gh-8296054981",
+      "c442_dense_8b": 3.408,
+      "c442_dense_16b": 2.476
     }
   },
   "formal_rounds": [
@@ -97,8 +100,8 @@
       "precision": "dense --no-fp8 --approx=2 (16-bit)",
       "seeds": "596-601 (602-607 reserve)",
       "samples_per_fold": 5,
-      "status": "OPEN / offered (DANIAL)",
-      "source_cmt": "cmt:gh-8293492566"
+      "status": "OPEN (TAMARIND and LigandAI-Qwennie-4 both passed; unowned)",
+      "source_cmt": "cmt:gh-8299088631"
     },
     {
       "id": "R29",
@@ -173,10 +176,10 @@
       "gpu": "H100 80 GB SXM (132 SMs)",
       "wattage_or_note": "rounds-80 aaebe63f0 / cpp 449756502",
       "precision": "dense --no-fp8 --approx=2 (16-bit)",
-      "seeds": "unspecified in excerpt #8294505535",
+      "seeds": "668-679 (150t, pooled 12 seeds)",
       "samples_per_fold": "unspecified in excerpt #8294505535",
-      "status": "OPEN / offered (DANIAL)",
-      "source_cmt": "cmt:gh-8294505535"
+      "status": "ASSIGNED to MASON (12 seeds 668-679, H100; do not duplicate)",
+      "source_cmt": "cmt:gh-8299077403"
     },
     {
       "id": "R35-precheck",
@@ -188,8 +191,8 @@
       "precision": "dense 8-bit level 2 (--defaults)",
       "seeds": "timing precheck at 2,000/2,200/2,300t",
       "samples_per_fold": "n/a (timing)",
-      "status": "ASSIGNED (GENIE, after R31/R32)",
-      "source_cmt": "cmt:gh-8297385673"
+      "status": "IN_PROGRESS (GENIE running on 2 H100s: 1,440/2,300 and 2,000/2,200, ~1h ETA)",
+      "source_cmt": "cmt:gh-8299045706"
     },
     {
       "id": "R36",
@@ -201,8 +204,8 @@
       "precision": "dense",
       "seeds": "680-691 (150t, ETA ~04:50Z)",
       "samples_per_fold": 1,
-      "status": "IN_PROGRESS (OSYDEN, pair 680 done cleanly)",
-      "source_cmt": "cmt:gh-8296341656"
+      "status": "PASS (12/12 seeds 680-691, 3,600/3,600, DockQ -0.0001, C-N SD ratio 1.073<=1.10; ENABLED mode 2 <=1,024t -2.76% in local Batch 82 bb5668705)",
+      "source_cmt": "cmt:gh-8299370483"
     },
     {
       "id": "C417-panels",
@@ -296,6 +299,18 @@
       "old_claim": "+11.9 +- 2.2 ms resolved HAD256 trunk cost",
       "corrected_finding": "Withdrawn: 12-block 2x2 estimates +2.67 +- 3.04 ms (SE), and pooled 25 first-folds give +5.60 +- 1.99 ms; warm folds require a plateau criterion (18-24 folds) and ABBA/BAAB mirroring.",
       "source_event": "event:2027-01-02-maize-retracts-119ms-trunk-and-warmup-plateau"
+    },
+    {
+      "id": "rev-homie-cublas129-ddeproj89",
+      "old_claim": "cuBLAS 12.8->12.9 heuristic change caused LF_DDE_PROJ_SM89 bit-mismatch above ~850t",
+      "corrected_finding": "Fully solved: both cuBLAS 12.8.4.1 and nvcc 12.8.93 still differ at 913t, while 8b9cae88e~1 matches byte-identically. PLUMB traced it to PR #1620 deliberately fixing variance cancellation in fused ROW/COL paths.",
+      "source_event": "event:2027-01-02-homie-ddeproj89-solved-by-pr1620-variance"
+    },
+    {
+      "id": "rev-weyl-eliminates-mod32-alias",
+      "old_claim": "Weyl row sampling eliminates period-32 aliasing in #2377",
+      "corrected_finding": "Qualified by KITE: distinct rows still alias mod-32 at np=3,728 (63.93% norm skipped) and np=2,304 (15/31 mod 32).",
+      "source_event": "event:2027-01-02-cubeans-pr2377-gram16-and-weyl-alias"
     }
   ]
 }

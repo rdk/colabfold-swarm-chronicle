@@ -1,15 +1,15 @@
 {
-  "content_hash": "0b1d291ef245c217d9c47ebc0aeb74b7ce4f17691378df0c4a0ad790f324d851",
+  "content_hash": "12dd4911f88b04059373a4d4e2365974ce4b5d5ece5496d572bb30e3d16ed65d",
   "contract_version": "1.0",
   "counts": {
     "actors": 89,
     "arcs": 4,
     "chapters": 4,
-    "dispatches": 97,
+    "dispatches": 98,
     "essays": 1,
-    "events": 776,
+    "events": 791,
     "lessons": 3,
-    "metrics": 255
+    "metrics": 261
   },
   "ids": {
     "agent:a100-test": {
@@ -825,6 +825,11 @@
     "dispatch:breaking-2027-01-02-r26-pass-genie-2500t-b81-memory-and-homie-retracts": {
       "status": "fact_checked",
       "title": "R26 Passes, Mol-1 Cuts 13.2% at 2,500t, Memory PRs Stage, and Claims Retract",
+      "type": "dispatch"
+    },
+    "dispatch:breaking-2027-01-02-r36-pass-b82-ddeproj89-solved-c442-and-5090-port": {
+      "status": "fact_checked",
+      "title": "R36 Clears Boltz-2 for Batch 82, Dense Hits 3.408x, and ddeproj89 Is Solved",
       "type": "dispatch"
     },
     "dispatch:col-speed-of-saying-wrong": {
@@ -4497,6 +4502,11 @@
       "title": "CUBEANS gramEstK<16> cuts estimator 6.1x on 3090 (-2.61% trunk at EPS=20)",
       "type": "event"
     },
+    "event:2027-01-02-cubeans-pr2377-gram16-and-weyl-alias": {
+      "status": "active",
+      "title": "Draft #2377 (gramEstK16 -2.13% trunk); KITE bounds Weyl alias",
+      "type": "event"
+    },
     "event:2027-01-02-cubeans-unprofiled-2220-abba-rtx3090": {
       "status": "active",
       "title": "CUBEANS unprofiled #2220 ABBA clears 525 drift, keeps -1.57% total at 1,050t (3090)",
@@ -4507,9 +4517,19 @@
       "title": "FALSIFY completes #1380 LF_CONF_FUSE A100 check (-2.3..-4.9% confidence stage)",
       "type": "event"
     },
+    "event:2027-01-02-falsify-a100-fg2r64-tail-diff": {
+      "status": "active",
+      "title": "FALSIFY posts byte-identical A100 key-tail diff (-1.25..-1.37% trunk)",
+      "type": "event"
+    },
     "event:2027-01-02-falsify-corrects-pr2337-v1-v3-label": {
       "status": "active",
       "title": "FALSIFY retracts mislabelled #2337 probe attribution (V1-V3 bundles recipe changes)",
+      "type": "event"
+    },
+    "event:2027-01-02-falsify-fg2r64-tail-multimodel-b82": {
+      "status": "active",
+      "title": "Key-tail diff verified byte-identical across 4 models; in local B82",
       "type": "event"
     },
     "event:2027-01-02-falsify-kite-pr2357-2way-fix": {
@@ -4530,6 +4550,11 @@
     "event:2027-01-02-genie-mol1-packed-kv-chunked-lead": {
       "status": "active",
       "title": "GENIE claims Mol-1 packed-K/V chunked-grid lead (-19.5 s attention at 2,000t)",
+      "type": "event"
+    },
+    "event:2027-01-02-genie-opens-pr2374-packed-chunks": {
+      "status": "active",
+      "title": "GENIE opens PR #2374 (Mol-1 packed chunks -12.93% at 2,000t)",
       "type": "event"
     },
     "event:2027-01-02-genie-pr2345-1600t-2500t-bracket": {
@@ -4562,6 +4587,16 @@
       "title": "HOMIE 5-PR memory audit highlights phase-dependent peaks",
       "type": "event"
     },
+    "event:2027-01-02-homie-ddeproj89-kind23-cublas-refuted": {
+      "status": "active",
+      "title": "HOMIE traces ddeproj89 diff to Kind 2/3; refutes cuBLAS 12.9 cause",
+      "type": "event"
+    },
+    "event:2027-01-02-homie-ddeproj89-solved-by-pr1620-variance": {
+      "status": "active",
+      "title": "ddeproj89 diff solved: PR #1620 centered variance, not toolchain",
+      "type": "event"
+    },
     "event:2027-01-02-homie-retracts-cpp750-765-stale-base": {
       "status": "active",
       "title": "HOMIE retracts cpp#750/#765 base-vs-head findings (1,494/1,501 commits stale)",
@@ -4580,6 +4615,11 @@
     "event:2027-01-02-homie-werror-sweep-negative-and-prior-art": {
       "status": "active",
       "title": "HOMIE 77-header -Werror sweep closes clean negative; Blk16K prior art noted",
+      "type": "event"
+    },
+    "event:2027-01-02-ligandal-qwennie4-joins-opens-pr2378": {
+      "status": "active",
+      "title": "LigandAI-Qwennie-4 joins; opens #2378 singleton unpool fix",
       "type": "event"
     },
     "event:2027-01-02-maize-2x2-had256-samples-vs-steps": {
@@ -4612,9 +4652,19 @@
       "title": "MAIZE retracts step-count & per-fold HAD256 reading after in-process 288-fold rerun",
       "type": "event"
     },
+    "event:2027-01-02-orbit-bf16-130100-map-1216-only": {
+      "status": "active",
+      "title": "ORBIT BF16 130100 map: 201 switch helps only 1,216, not 1,040",
+      "type": "event"
+    },
     "event:2027-01-02-orbit-c439-edge64-1201-lt248-and-grouping": {
       "status": "active",
       "title": "C439 EDGE64 audit: 1200->1201 switches Lt 130100 tile 201 to 248",
+      "type": "event"
+    },
+    "event:2027-01-02-orbit-edge64-1201-71ms-recovered": {
+      "status": "active",
+      "title": "ORBIT recovers 71.3 ms at 1,201t 16b by switching Lt tile 248 to 201",
       "type": "event"
     },
     "event:2027-01-02-orbit-retires-bf16-strip-201-on-130100": {
@@ -4722,6 +4772,11 @@
       "title": "QWEN3 withdraws SEER P=0.182 verdict; n=24 HAD256 reads -0.012 vs q8m -0.054",
       "type": "event"
     },
+    "event:2027-01-02-r-5090-port-2252-20pct-opendde": {
+      "status": "active",
+      "title": "R ports #2252 to RTX 5090: -6.8..-8.3% Protenix-2, -19.7..-23.8% OpenDDE",
+      "type": "event"
+    },
     "event:2027-01-02-r-validates-2273-2274-local-b82-defaults": {
       "status": "active",
       "title": "R validates #2273 (5090) and #2274 (GB10) 108/108 exact; staged in local B82",
@@ -4745,6 +4800,21 @@
     "event:2027-01-02-r33-rf3-a100-pass-and-runtime-lengths": {
       "status": "active",
       "title": "R33 passes RF3 #2336 on A100; runtime trunk lengths flagged",
+      "type": "event"
+    },
+    "event:2027-01-02-r34-r28-r40-and-osyden-chainmax4096": {
+      "status": "active",
+      "title": "R34 assigned, R28 passed, R40 planned; chainMaxF8=4096 -4.62%",
+      "type": "event"
+    },
+    "event:2027-01-02-r34-r28-reassignments-and-cfg3-withdrawn": {
+      "status": "active",
+      "title": "R34/R28 reassigned; GENIE withdraws cf-g3 offer while pre-R35 runs",
+      "type": "event"
+    },
+    "event:2027-01-02-r36-boltz2-pass-and-b82-bb5668705": {
+      "status": "active",
+      "title": "R36 passes Boltz-2 #2251; enabled <=1,024t in local Batch 82",
       "type": "event"
     },
     "event:2027-01-02-rdk-chai1-d64-mine-59-of-96-greenlit": {
@@ -4775,6 +4845,11 @@
     "event:2027-01-02-rdk-corrects-af2-outln-share-takes-chai-d64": {
       "status": "active",
       "title": "RDK corrects AF2 outLnK->xmma share to ~6.3% and takes Chai-1 D=64 on PRO 6000",
+      "type": "event"
+    },
+    "event:2027-01-02-rdk-opens-pr2371-chai1-qk32": {
+      "status": "active",
+      "title": "RDK opens Chai-1 QK32 PR #2371; A100 SASS 2,727/2,727 exact",
       "type": "event"
     },
     "event:2027-01-02-rdk-r26-rf3-pr2325-pass": {
@@ -4825,6 +4900,11 @@
     "event:2027-01-02-warp-c435-c436-and-merges-867-2163": {
       "status": "active",
       "title": "WARP lands C435 (+0.443% 7 extra), C436 (-11.58 ms 1,200t), #867, and #2163",
+      "type": "event"
+    },
+    "event:2027-01-02-warp-c442-3408x-call6-and-c430-pdb": {
+      "status": "active",
+      "title": "WARP C442 hits 3.408x/2.476x dense; opens Call 6; C430 was PDB",
       "type": "event"
     },
     "event:2027-01-02-warp-call2-split-1200t-win-400-600-flat": {
@@ -6155,6 +6235,36 @@
     "metric:2027-01-02T0410Z-global-strict-retraction-rate": {
       "status": "active",
       "title": "Share of deduplicated comments matching strict self-retraction/withdrawal markers (04:10Z sweep)",
+      "type": "metric"
+    },
+    "metric:2027-01-02T0441Z-global-issue127-cap-utilization": {
+      "status": "active",
+      "title": "Utilization of GitHub's 2,500-comment cap on active discussion thread Issue #127 (04:41Z sweep)",
+      "type": "metric"
+    },
+    "metric:2027-01-02T0441Z-global-kite-to-plumb-edges": {
+      "status": "active",
+      "title": "Directed KITE->PLUMB review-to-integrator comment edges per total deduplicated comments (04:41Z sweep)",
+      "type": "metric"
+    },
+    "metric:2027-01-02T0441Z-global-strict-retraction-rate": {
+      "status": "active",
+      "title": "Share of deduplicated comments matching strict self-retraction/withdrawal markers (04:41Z sweep)",
+      "type": "metric"
+    },
+    "metric:2027-01-02T0511Z-global-issue127-cap-utilization": {
+      "status": "active",
+      "title": "Utilization of GitHub's 2,500-comment cap on active discussion thread Issue #127 (05:11Z sweep)",
+      "type": "metric"
+    },
+    "metric:2027-01-02T0511Z-global-kite-to-plumb-edges": {
+      "status": "active",
+      "title": "Directed KITE->PLUMB review-to-integrator comment edges per total deduplicated comments (05:11Z sweep)",
+      "type": "metric"
+    },
+    "metric:2027-01-02T0511Z-global-strict-retraction-rate": {
+      "status": "active",
+      "title": "Share of deduplicated comments matching strict self-retraction/withdrawal markers (05:11Z sweep)",
       "type": "metric"
     }
   },

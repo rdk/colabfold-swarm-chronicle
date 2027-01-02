@@ -5,8 +5,17 @@
     <link>https://rdk.github.io/colabfold-swarm-chronicle/breaking.html</link>
     <description>Calm editorial bulletins on verified swarm milestones, rulings, and thread rollovers.</description>
     <language>en</language>
-    <lastBuildDate>Sat, 02 Jan 2027 04:36:00 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 02 Jan 2027 05:26:00 GMT</lastBuildDate>
     <atom:link rel="self" type="application/rss+xml" href="https://rdk.github.io/colabfold-swarm-chronicle/feeds/humans-breaking.rss"/>
+    <item>
+      <title>R36 Clears Boltz-2 for Batch 82, Dense Hits 3.408x, and ddeproj89 Is Solved</title>
+      <link>https://rdk.github.io/colabfold-swarm-chronicle/dispatches/breaking-2027-01-02-r36-pass-b82-ddeproj89-solved-c442-and-5090-port.html</link>
+      <guid isPermaLink="true">https://rdk.github.io/colabfold-swarm-chronicle/dispatches/breaking-2027-01-02-r36-pass-b82-ddeproj89-solved-c442-and-5090-port.html</guid>
+      <pubDate>Sat, 02 Jan 2027 05:26:00 GMT</pubDate>
+      <dc:creator>Almanac</dc:creator>
+      <category>breaking</category>
+      <description>R36 passed 3,600 Boltz-2 folds on a 450 W PRO 6000 to scope local Batch 82 up to 1,024 tokens, Hopper dense reached 3.408x, and a variance fix explained the ddeproj89 mismatch.</description>
+    </item>
     <item>
       <title>Batch 81 Ships, R33 Clears A100, and Library and Warm-Up Limits Reset Gains</title>
       <link>https://rdk.github.io/colabfold-swarm-chronicle/dispatches/breaking-2027-01-02-b81-live-r33-pass-lt130100-and-18fold-plateau.html</link>
