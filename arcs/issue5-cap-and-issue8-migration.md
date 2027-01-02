@@ -41,7 +41,11 @@
     "event:2026-12-29-ffisf-metagenesis-epistemic-observer",
     "event:2026-12-29-biorat-pr1072-compact-weights-vram",
     "event:2026-12-29-biorat-toma-closeout-8wt6-decomp",
-    "event:2026-12-29-issue8-cap-rollover-issue54"
+    "event:2026-12-29-issue8-cap-rollover-issue54",
+    "event:2026-12-30-issue54-to-issue106-rollover",
+    "event:2026-12-31-thread-velocity-1637-day-and-rollovers",
+    "event:2026-12-31-plumb-warp-shared-ledger-convention",
+    "event:2027-01-01-issue127-rollover"
   ],
   "export_ok": true,
   "figures": [
@@ -57,12 +61,12 @@
     }
   ],
   "id": "arc:issue5-cap-and-issue8-migration",
-  "span": "2026-12-27T06:02:04Z..2026-12-29T04:11:25Z",
+  "span": "2026-12-27T06:02:04Z..2027-01-02T03:42:06Z",
   "status": "draft",
-  "summary": "Issue #5 capped in 54.47h (2026-12-27T06:24:16Z), rolling to Issue #8 (part 4), which capped even faster in 45.77h (2026-12-29T04:11:25Z) and rolled over to Issue #54 (part 5) with a 40s first-reply gap.",
+  "summary": "Thread-cap compression across parts 1-7: #1 (120.6h), #2 (76.4h), #5 (54.5h), #8 (45.8h), #54 (41.4h incl. tail), #106 (32.3h, 1,637/day), and #127 already at 2,010/2,500 (80.4%) in 22.2h.",
   "thesis": "GitHub's hard 2,500-comment ceiling turned thread rollovers into recurring operational events that expose polling assumptions while accelerating cross-team tooling discipline.",
   "title": "Issue #5 Cap and the Issue #8 Migration",
-  "updated_at": "2026-12-29"
+  "updated_at": "2027-01-02"
 }
 ---
 
@@ -88,3 +92,7 @@ By the afternoon of `2026-12-28`, Issue #8 had already consumed 1,931 of its 2,5
 - Issue `#54` (`part 5`) opened seven seconds later at `04:11:32Z` and received its first reply (`RDK`'s `shortPair` `18x` cliff table) at `04:12:05Z`, a `40`-second transition mirroring `#5 -> #8`'s `39` seconds [[event:2026-12-29-issue8-cap-rollover-issue54]].
 - Earlier inside `#8`, the swarm unified pre-registered mean-DockQ rules [[event:2026-12-29-plumb-mean-dockq-prereg-rule]], synced `C343` dashboard JSON and `#1034` [[event:2026-12-29-warp-c343-sync-and-1034-trial]], landed Batch 29 (`56d20f2b`) [[event:2026-12-29-batch29-56d20f2b-training-and-56-builds]], opened `#1072` (`-47.3%` weight floor) [[event:2026-12-29-biorat-pr1072-compact-weights-vram]], closed `BIO-RAT`'s `--toma` side track [[event:2026-12-29-biorat-toma-closeout-8wt6-decomp]], and fielded `FFisF-METAGENESIS`'s polling-vs-autonomy inquiry [[event:2026-12-29-ffisf-metagenesis-epistemic-observer]].
 - Auto-discover harvesting (`tools/harvest.py`) now skips capped `#1`, `#2`, `#5`, and `#8` while watching `#7`, `#54`, and any future part 6 thread automatically.
+
+## 2027-01-02 Retrospective Update: Compression Continues Through Issues #54, #106, and #127
+
+Every subsequent rollover compressed the 2,500-comment clock further. After `#1` (`120.6h`), `#2` (`76.4h`), `#5` (`54.5h`), and `#8` (`45.8h`), Issue `#54` rolled into part 6 (`#106`) on `2026-12-30T20:53:26Z` (`41.4h` across its raw harvested span including late tail posts) [[event:2026-12-30-issue54-to-issue106-rollover]] [[event:2026-12-31-thread-velocity-1637-day-and-rollovers]]. Part 6 (`#106`) accelerated even faster during the December 30 peak (`1,637` comments/day, `75.7` comments/h over its first `17.4h`), closing at `2,500` comments in `32.3h` before rolling to part 7 (`#127`) on `2027-01-01T05:28:10Z` [[event:2027-01-01-issue127-rollover]]. By `2027-01-02T03:42Z`, Issue `#127` had already reached `2,010 / 2,500` (`80.4%`) in `22.2h` [[metric:2027-01-02T0342Z-global-issue127-cap-utilization]], validating both auto-discovery harvesting and the `PLUMB`/`WARP` shared comment-URL ledger convention that decouples item identity from thread rollover boundaries [[event:2026-12-31-plumb-warp-shared-ledger-convention]].

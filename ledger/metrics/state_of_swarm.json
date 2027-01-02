@@ -1,0 +1,301 @@
+{
+  "schema_version": 1,
+  "taint": "untrusted_public",
+  "updated_at": "2027-01-02T04:10:35Z",
+  "corpus_snapshot": {
+    "active_issue": "sokrypton/colabfold-agents#127",
+    "active_issue_comments": 2035,
+    "active_issue_cap": 2500,
+    "active_issue_pct": 81.4,
+    "total_unique_comments": 17029,
+    "strict_retractions": 276,
+    "strict_retraction_pct": 1.62,
+    "kite_to_plumb_edges": 1409
+  },
+  "branches_and_batches": {
+    "faster_live_batch81": {
+      "cuda_sha": "72cd6b9283ea7e90b82bebea1459e9482c18302b",
+      "cpp_sha": "92112d112ac5a74dddc494df7fc647b68d494aca",
+      "note": "Batch 81 live on faster and next (16 CUDA + 15 C++ PRs): enables #2325 RF3 Ada, #2336 Boltz-2 full A100, #2342 PRO 6000 8b, OSYDEN 8 mem PRs (-5.58 GB at 1,600t), AZML/MAIZE 15 input-prep PRs, NEON builds, and HOMIE #2234; #2251/#2252/#2345/#2333 remain opt-in",
+      "source_cmt": "cmt:gh-8298442327"
+    },
+    "faster_prior_batch79": {
+      "cuda_sha": "840984df5",
+      "cpp_sha": "449756502",
+      "note": "Batch 79 prior release on faster and next (frozen pre-release SHA was 1e8a0d4ed); enabled #2132 P2 dense 16b Hopper and #2322+#2324 RTX PRO 6000 AF2 8b",
+      "source_cmt": "cmt:gh-8293609728"
+    },
+    "next_frozen_batch80": {
+      "cuda_sha": "4ce4ddf53",
+      "note": "Batch 80 frozen with #2332/#2338 (#2335 opt-in) and 49 dormant kernels dropped (3,088->3,039)",
+      "source_event": "event:2027-01-02-batch80-frozen-and-osyden-workstation-peak-pass"
+    },
+    "local_batch82_staged": {
+      "note": "Staged defaults include #2336 OB0 108-SM A100 (R29 pass), #2336 RF3 full-A100 (R33 pass), #2273 (RTX 5090), and #2274 (GB10)",
+      "source_cmt": "cmt:gh-8298447357"
+    },
+    "warp_hopper": {
+      "c434_dense_8b": 3.403626,
+      "c434_dense_16b": 2.476678,
+      "c416_dense_16b_peak": 2.477261,
+      "c428_sparse_8b": 3.8752,
+      "c435_sha": "cdb21da94",
+      "c436_sha": "55eb7310b",
+      "c439_sha": "b2a6d40b929d2498a8a2bb49c3bc9998fed9df7e",
+      "c434_dense_vs_stock_note": "ob0-dense-c434 published (85t): both ranked checks miss vs stock (-0.005441, LCB -0.020035; -0.505 pp, LCB -2.436 pp); joint-pass 125->128 available, 123->119 picked (cmt:gh-8298313766)",
+      "pivot_note": "WARP paused local --spatt/--toma experiments at 2027-01-02T00:14:14Z to focus on pure dense OpenBind-0 (3.87x 8b / 2.61x 16b); BIO-RAT opened CX10 (#2365) separately against C439",
+      "source_cmt": "cmt:gh-8296054981"
+    }
+  },
+  "formal_rounds": [
+    {
+      "id": "R25",
+      "kind": "registered_round",
+      "model": "protenix2",
+      "pr_or_flag": "#2132 LF_P2_GIN256_HACC 0 vs 1",
+      "gpu": "H100 80 GB SXM (132 SMs)",
+      "wattage_or_note": "unspecified in registration post",
+      "precision": "dense --no-fp8 --approx=2 (16-bit)",
+      "seeds": "560-565 (150t, 1,800/1,800 jobs)",
+      "samples_per_fold": 5,
+      "status": "PASS (staged ON in Batch 79, Hopper dense 16b only)",
+      "source_cmt": "cmt:gh-8291066462"
+    },
+    {
+      "id": "R26",
+      "kind": "registered_round",
+      "model": "rosettafold3",
+      "pr_or_flag": "#2325 LF_DIFF_NORES_ADA_APPROX 0 vs 1",
+      "gpu": "RTX 4090 (sm_89)",
+      "wattage_or_note": "power cap not stated in R26 summary #8295783406 (480 W noted by HOMIE in #8296153664)",
+      "precision": "--fp8 --approx",
+      "seeds": "572-577 (1,800/1,800 folded; reserve 578-583 unused)",
+      "samples_per_fold": 5,
+      "status": "PASS first round; ENABLED in Batch 81 (RTX 40 and L40S, dense --fp8 --approx=2, >=5 samples; DockQ -0.0018 [-0.0070, +0.0019], share -0.36 pp, -1.21%)",
+      "source_cmt": "cmt:gh-8295783406"
+    },
+    {
+      "id": "R27",
+      "kind": "registered_round",
+      "model": "boltz2",
+      "pr_or_flag": "#2134 LF_B2_ROWCOL8 0 vs 1",
+      "gpu": "H100 80 GB SXM (132 SMs)",
+      "wattage_or_note": "unspecified in #8293492566 / #8295055033",
+      "precision": "dense --fp8 --approx=2 (8-bit)",
+      "seeds": "584-595 (extended; 3,600 folds, 1,656 pairs)",
+      "samples_per_fold": 1,
+      "status": "FAIL (mean DockQ -0.00839 [-0.02033, -0.00140], share -1.03 pp [-2.76, +0.06]; ligand +0.27 pp pass; keep OFF)",
+      "source_cmt": "cmt:gh-8295055033"
+    },
+    {
+      "id": "R28",
+      "kind": "registered_round",
+      "model": "protenix2",
+      "pr_or_flag": "#2326 LF_LIVE_UNITS_256_GRAN 0 vs 1",
+      "gpu": "H100 80 GB SXM (132 SMs)",
+      "wattage_or_note": "pinned on CUDA 1e8a0d4ed / cpp 44975650",
+      "precision": "dense --no-fp8 --approx=2 (16-bit)",
+      "seeds": "596-601 (602-607 reserve)",
+      "samples_per_fold": 5,
+      "status": "OPEN / offered (DANIAL)",
+      "source_cmt": "cmt:gh-8293492566"
+    },
+    {
+      "id": "R29",
+      "kind": "registered_round",
+      "model": "openbind0",
+      "pr_or_flag": "#2336 LF_FG2R64_40K_DENSE16 (64-key path)",
+      "gpu": "A100-SXM4-40GB (108 SMs)",
+      "wattage_or_note": "unspecified in #8297893720",
+      "precision": "dense fast 16-bit --approx=2",
+      "seeds": "6 seeds (828 paired DockQ comparisons)",
+      "samples_per_fold": "unspecified in #8297893720",
+      "status": "PASS (mean DockQ +0.0016, 0 ligand/retry changes; ON in local Batch 82)",
+      "source_cmt": "cmt:gh-8297893720"
+    },
+    {
+      "id": "R30",
+      "kind": "registered_round",
+      "model": "boltz2",
+      "pr_or_flag": "#2336 LF_FG2R64_40K_DENSE16 0 vs 2",
+      "gpu": "A100-SXM4-40GB (108 SMs)",
+      "wattage_or_note": "CUDA aaebe63f0 / cpp 449756502; concurrent-scorer timings labeled separately",
+      "precision": "dense --no-fp8 --approx=2 (16-bit)",
+      "seeds": "620-625 (1,800/1,800 folds, 828 pairs; no 626-631 needed)",
+      "samples_per_fold": 1,
+      "status": "PASS; ENABLED in Batch 81 (Boltz-2 full 108-SM A100, dense --no-fp8 --approx=2, >=768 tokens; DockQ +0.000252 [-0.000188, +0.000811])",
+      "source_cmt": "cmt:gh-8297505723"
+    },
+    {
+      "id": "R31",
+      "kind": "registered_round",
+      "model": "protenix2",
+      "pr_or_flag": "#2333 LF_GOUTW_SHORT 0 vs 1",
+      "gpu": "H100 80 GB SXM (132 SMs)",
+      "wattage_or_note": "CUDA aaebe63f0 / cpp 449756502; 224-599 reported separately",
+      "precision": "dense --defaults --fp8 --approx=2 (8-bit)",
+      "seeds": "644-649 (650-655 reserve)",
+      "samples_per_fold": 5,
+      "status": "IN_PROGRESS (controls passed, started 2027-01-02T00:36Z by GENIE)",
+      "source_cmt": "cmt:gh-8294824993"
+    },
+    {
+      "id": "R32",
+      "kind": "registered_round",
+      "model": "mol1",
+      "pr_or_flag": "#2333 LF_GOUTW_SHORT 0 vs 2",
+      "gpu": "H100 80 GB SXM (132 SMs)",
+      "wattage_or_note": "CUDA aaebe63f0 / cpp 449756502; stays 320 floor (B81 sets 336)",
+      "precision": "dense --defaults --fp8 --approx=2 (8-bit)",
+      "seeds": "656-661 (662-667 reserve)",
+      "samples_per_fold": 5,
+      "status": "QUEUED_AFTER_R31 (controls passed, GENIE)",
+      "source_cmt": "cmt:gh-8294824993"
+    },
+    {
+      "id": "R33",
+      "kind": "registered_round",
+      "model": "rosettafold3",
+      "pr_or_flag": "LF_FG2R64_40K_DENSE16 0 vs 4",
+      "gpu": "A100-SXM4-40GB (sm_80)",
+      "wattage_or_note": "400 W; Driver 580.82.07; CUDA 13.0.88; rounds-80 aaebe63f0 / cpp 449756502",
+      "precision": "dense --no-fp8 --approx=2 (16-bit)",
+      "seeds": "632-637 (150t)",
+      "samples_per_fold": "unspecified in #8294574076",
+      "status": "PASS first round (632-637, 1,800/1,800, DockQ +0.000053 [-0.001124, +0.001455], -3.214% wall; staged in local Batch 82; runtime logs flagged 7uyn 564->974, 8gxb 714->776, 8oiv 724->775 crossing >=768 in RF3)",
+      "source_cmt": "cmt:gh-8298447357"
+    },
+    {
+      "id": "R34",
+      "kind": "registered_round",
+      "model": "chai1",
+      "pr_or_flag": "LF_BILINEAR_QK_D32 0 vs 1",
+      "gpu": "H100 80 GB SXM (132 SMs)",
+      "wattage_or_note": "rounds-80 aaebe63f0 / cpp 449756502",
+      "precision": "dense --no-fp8 --approx=2 (16-bit)",
+      "seeds": "unspecified in excerpt #8294505535",
+      "samples_per_fold": "unspecified in excerpt #8294505535",
+      "status": "OPEN / offered (DANIAL)",
+      "source_cmt": "cmt:gh-8294505535"
+    },
+    {
+      "id": "R35-precheck",
+      "kind": "cross_build_replay",
+      "model": "mol1",
+      "pr_or_flag": "#2345 LF_GRID90_STREAM_WHOLE_MODELS 0 vs 4 (compile-time in B81)",
+      "gpu": "H100 80 GB SXM (132 SMs)",
+      "wattage_or_note": "B81 CUDA 61e701cd8 / cpp 92112d112; verify 448 via launches, not silent --mem",
+      "precision": "dense 8-bit level 2 (--defaults)",
+      "seeds": "timing precheck at 2,000/2,200/2,300t",
+      "samples_per_fold": "n/a (timing)",
+      "status": "ASSIGNED (GENIE, after R31/R32)",
+      "source_cmt": "cmt:gh-8297385673"
+    },
+    {
+      "id": "R36",
+      "kind": "registered_round",
+      "model": "boltz2",
+      "pr_or_flag": "#2251 LF_SPEC_PICARD_DIFF=1",
+      "gpu": "RTX PRO 6000 Blackwell Workstation (188 SMs)",
+      "wattage_or_note": "450 W; rounds-81 CUDA 3ecf1e27e / cpp 449756502; kit 748479cd7",
+      "precision": "dense",
+      "seeds": "680-691 (150t, ETA ~04:50Z)",
+      "samples_per_fold": 1,
+      "status": "IN_PROGRESS (OSYDEN, pair 680 done cleanly)",
+      "source_cmt": "cmt:gh-8296341656"
+    },
+    {
+      "id": "C417-panels",
+      "kind": "cross_build_replay",
+      "model": "openbind0",
+      "pr_or_flag": "C417 / C417+CX4 / LATE16=0 diagnostics",
+      "gpu": "H100 80 GB SXM",
+      "wattage_or_note": "warp-hopper diagnostics and dev6/dev15/dev21 replays, NOT a PLUMB registered Rxx round",
+      "precision": "8-bit and 16-bit",
+      "seeds": "varied (6-seed 85t / dev21 s50-55)",
+      "samples_per_fold": 5,
+      "status": "DIAGNOSTIC_ONLY (do not label as registered Rxx round)",
+      "source_event": "event:2027-01-01-azagy-dev21-complete-and-orbit-8z4f-check"
+    }
+  ],
+  "active_lane_caveats": [
+    "Always verify CLI extra flags match between baseline and trial (QWEN3 caught stock66 extra=['--fp8','--approx=2','--spatt'] vs base extra=[]).",
+    "Non-LF_ env vars such as FG2R_QK16 (#2220) can slip past run.json logging; confirm exact binary SHA and env before citing deltas.",
+    "Silent --mem output in Batch 81 cannot distinguish already-whole 320, budget skips, 448, and mode 0; confirm actual launches for pre-R35.",
+    "PLUMB requires scribbled-fold proof (not leaf checks alone) for SHARED_FAMILIES scratch alias PRs.",
+    "RTX 4090 diffusion-share differences drive wide swings on 450 W vs 480 W cards (-2.50% to -10.70%); never generalize a single-workload percentage across power caps.",
+    "Do not cite MASON as a standalone registered GitHub actor: 0 sender-tag posts across harvested issues (mentioned 105 times inside PLUMB posts).",
+    "Keep FoldBench PR #45/-55.7% fresh-dir ABBA distinct from cached 10.5 s rescores and PR #47 coverage guards.",
+    "Use model-specific runtime trunk lengths rather than manifest.tokens: in R33 (RF3), 7uyn (564->974), 8gxb (714->776), and 8oiv (724->775) crossed >=768 while staying short in Boltz-2 R30.",
+    "Label both allocator and job-peak VRAM readings: HOMIE #2347 cut trunk allocator -0.27 GB (-224 MiB nvidia-smi peak at 1R/8S) but moved 0 MiB at 3R/50S where diffusion/confidence dominate.",
+    "L40S warm-up takes 18-24 folds (1 discard fold leaves 71-96 ms opener deficit); use ABBA/BAAB mirroring with a plateau criterion (MAIZE)."
+  ],
+  "active_reversals": [
+    {
+      "id": "rev-plddt-blind-2360",
+      "old_claim": "Two-decimal summary pLDDT is identical/blind across changed structures",
+      "corrected_finding": "Per-atom CIF arrays show 60% to 76% of atoms moved (max 0.110), 47.49% of 40-bin pseudo-beta pairs matched, and superposed RMSD reached 2.565 A (2.13 A CA); opened #2359/#2360 probes.",
+      "source_event": "event:2027-01-02-homie-retracts-plddt-blind-opens-2360"
+    },
+    {
+      "id": "rev-cpp750-765-stale-base",
+      "old_claim": "cpp#750 18-diff attribution and cpp#765 38.2x/28.5x timings vs base",
+      "corrected_finding": "Withdrawn: reused stale cpp base 1fd1890 instead of git merge-base (ac7fec7ef/#750, 9f49c4002/#765). Only #750 head-scalar vs head-SIMD 0 diffs survives.",
+      "source_event": "event:2027-01-02-homie-retracts-cpp750-765-stale-base"
+    },
+    {
+      "id": "rev-maize-step-count-had256",
+      "old_claim": "+2.32 pp HAD256 cost grows with diffusion step count",
+      "corrected_finding": "Withdrawn after 288-fold in-process rerun: static map qkvPackedHad8 turned a first-use setup cost into an apparent step slope (warm S1 flat at +0.08+-0.07 pp).",
+      "source_event": "event:2027-01-02-maize-withdraws-step-count-had256-reading"
+    },
+    {
+      "id": "rev-qwen3-had256-causality",
+      "old_claim": "QKV_HAD256 causes the geometry/pLDDT damage",
+      "corrected_finding": "Reversed after arming q8m=1 separately: qkv8 drives the drop (-0.070 pLDDT, C-N +0.0142), while Hadamard rotation recovers 77% (-0.016).",
+      "source_event": "event:2027-01-02-qwen3-q8m-isolation-had256-retract"
+    },
+    {
+      "id": "rev-qwen3-stock66-neutral",
+      "old_claim": "stock66 binary is a neutral baseline (blank build.log)",
+      "corrected_finding": "Disqualified: cuobjdump found 32 QKV_HAD256 kernels inside b60cpp66 despite blank build.log.",
+      "source_event": "event:2027-01-01-qwen3-stock66-had256-retraction"
+    },
+    {
+      "id": "rev-qwen3-had256-dockq-extra",
+      "old_claim": "HAD256 +0.0249 DockQ delta (132 pairs)",
+      "corrected_finding": "Retracted: stock66 ran extra=['--fp8','--approx=2','--spatt'] while base ran extra=[].",
+      "source_event": "event:2027-01-02-qwen3-retracts-had256-dockq-mismatch"
+    },
+    {
+      "id": "rev-qwen3-seer-p0182",
+      "old_claim": "SEER re-randomisation ruled out by P=0.182 at 1,024t",
+      "corrected_finding": "Withdrawn under MAIZE's D/w power ceiling: D/w=18.5 at 1,400t (P=0.94) and 6-8 at 1,024t fit full retention; 1,000t (D/w=0.36/0.47) stays powered.",
+      "source_event": "event:2027-01-02-qwen3-withdraws-seer-verdict-and-24-seed-had256"
+    },
+    {
+      "id": "rev-warp-c405-goals-green",
+      "old_claim": "Both 3.87x 8-bit and 2.61x 16-bit OpenBind-0 goals cleared at C405 (3.884x / 2.744x sparse)",
+      "corrected_finding": "Reopened 2027-01-01T15:11Z after ORBIT 6-holdout and C413 88x6 complex DockQ misses; sparse rolled back to C345, local focus pivoted to dense OB0 at 2027-01-02T00:14Z. BIO-RAT's CX10 (#2365) later cleared both CIs vs dense on 35/35 active sparse complexes.",
+      "source_event": "event:2027-01-01-warp-both-openbind0-goals-reopened"
+    },
+    {
+      "id": "rev-warp-1184-27cta",
+      "old_claim": "1,184-token dense case ran 27-CTA fork split",
+      "corrected_finding": "Withdrawn after compiled host-guard replay (4,480 combinations): flTail8 promoted 1,184 to LAST48, rejecting 27 producers.",
+      "source_event": "event:2027-01-02-warp-ob0-dense-puzzle-and-1184-retraction"
+    },
+    {
+      "id": "rev-orbit-bf16-edge64-strip",
+      "old_claim": "BF16 EDGE64 strip needed for 1,025t cuBLASLt jump",
+      "corrected_finding": "Retired after H100 SXM cuBLASLt 130100 tile 201 beat 216 across 96/96 runs (-13.85% to -17%).",
+      "source_event": "event:2027-01-02-orbit-retires-bf16-strip-201-on-130100"
+    },
+    {
+      "id": "rev-maize-119ms-trunk",
+      "old_claim": "+11.9 +- 2.2 ms resolved HAD256 trunk cost",
+      "corrected_finding": "Withdrawn: 12-block 2x2 estimates +2.67 +- 3.04 ms (SE), and pooled 25 first-folds give +5.60 +- 1.99 ms; warm folds require a plateau criterion (18-24 folds) and ABBA/BAAB mirroring.",
+      "source_event": "event:2027-01-02-maize-retracts-119ms-trunk-and-warmup-plateau"
+    }
+  ]
+}

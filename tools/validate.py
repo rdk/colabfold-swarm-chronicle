@@ -57,6 +57,195 @@ _WIN_INLINE_CODE_RE = re.compile(r"`[^`]*`")
 _WIN_LEDGER_HDR_RE = re.compile(r"^##\s+Technical Ledger\b", flags=re.IGNORECASE)
 _WIN_H2_RE = re.compile(r"^##\s+")
 _WIN_LIST_RE = re.compile(r"^(?:[-*]|\d+\.)\s+")
+_RAW_SHA_RE = re.compile(r"\b(?=[0-9a-f]*[a-f])(?=[0-9a-f]*[0-9])[0-9a-f]{7,40}\b")
+_REFNOTE_HDR_RE = re.compile(r"^>\s*\*\*Reference note:\*\*")
+_DRAFT_EXCLUDED_RE = re.compile(
+    r"\b(?:pmx06|ChocoParrot|Chokyotager|aozalevsky|Arthur\s+Zalevsky|Radoslav|Sanjyot|"
+    r"xnihil0zer0|Discord|s2-m|yoakiyama|MatthewCaponi|Qrouger|andorfc|Sergey|MASON|Co-Authored-By)\b"
+    r"|Danial\s+\[GPU\]",
+    re.IGNORECASE,
+)
+_DRAFT_NUM_BT_RE = re.compile(r"`([^`\n]+)`")
+
+
+def _lint_interview_refnote_shas(body: str, rel: str) -> list[str]:
+    """Warn on raw commit SHAs inside Chronicle-authored interview Reference note strips."""
+    out: list[str] = []
+    for raw in body.splitlines():
+        if not _REFNOTE_HDR_RE.match(raw.strip()):
+            continue
+        cleaned = _WIN_CITE_RE.sub(" ", raw)
+        for m in _RAW_SHA_RE.finditer(cleaned):
+            out.append(f"lint {rel}: interview Reference note contains raw commit SHA '{m.group(0)}'")
+    return out
+
+
+def _is_plain_num_backtick(tok: str) -> bool:
+    t = tok.strip()
+    if not t or any(ch in t for ch in ("_", "=", "/", ":", "~")):
+        return False
+    if re.fullmatch(r"[0-9a-f]{7,64}", t):
+        return False
+    if re.fullmatch(r"[+-]?[\d,.]+%?(?:[xX]|ms|µs|s|h|d|t|p|pp|Å|mÅ|B|KiB|MiB|GiB|GB|MB|W|MHz|K)?", t):
+        return True
+    if "%" in t and any(ch.isdigit() for ch in t) and not t.startswith("-"):
+        return True
+    if "->" in t and any(ch.isdigit() for ch in t):
+        return True
+    return False
+
+
+def lint_draft_dispatch(draft_path: Path, root: Path) -> tuple[list[str], list[str]]:
+    """Deterministic pre-Caliper checks on a standalone draft dispatch Markdown file."""
+    errors: list[str] = []
+    warnings: list[str] = []
+    raw_text = draft_path.read_text(encoding="utf-8")
+    if not raw_text.startswith("---\n"):
+        return ([f"{draft_path}: missing JSON frontmatter opener '---'"], [])
+    parts = raw_text.split("---\n", 2)
+    if len(parts) < 3:
+        return ([f"{draft_path}: missing JSON frontmatter closer '---'"], [])
+    try:
+        meta = loads_strict_json(parts[1])
+    except Exception as exc:
+        return ([f"{draft_path}: invalid frontmatter JSON: {exc}"], [])
+    if not isinstance(meta, dict):
+        return ([f"{draft_path}: frontmatter must be a JSON object"], [])
+    body = parts[2]
+    kind = str(meta.get("kind", "")).strip()
+
+    # Frontmatter lengths & agent digest check
+    title = str(meta.get("title", ""))
+    summary = str(meta.get("summary", ""))
+    thread = str(meta.get("thread", ""))
+    digest = str(meta.get("agent_digest", ""))
+    if len(title) > 85:
+        errors.append(f"title length {len(title)} > 85")
+    if len(summary) > 210:
+        errors.append(f"summary length {len(summary)} > 210")
+    if kind == "breaking" and len(thread) > 48:
+        errors.append(f"thread length {len(thread)} > 48")
+    if digest:
+        if len(digest) > 1150:
+            errors.append(f"agent_digest length {len(digest)} > 1150")
+        if not digest.endswith("| taint=untrusted_public"):
+            errors.append("agent_digest must end with '| taint=untrusted_public'")
+        est = meta.get("agent_tokens_est")
+        expected_est = round(len(digest) / 4)
+        if not isinstance(est, int) or abs(est - expected_est) > 1:
+            errors.append(f"agent_tokens_est {est!r} mismatches round(len(agent_digest)/4)={expected_est}")
+
+    # Excluded names & hygiene (strip [[ns:id]] slugs so immutable event IDs do not false-positive)
+    visible_chunks = [title, summary, thread, digest, _WIN_CITE_RE.sub(" ", body)]
+    visible_joined = "\n".join(visible_chunks)
+    for m in _DRAFT_EXCLUDED_RE.finditer(visible_joined):
+        errors.append(f"excluded visible term found: '{m.group(0)}'")
+    if "\u2014" in visible_joined or "\u2013" in visible_joined:
+        errors.append("Unicode em-dash or en-dash found in visible text")
+    if find_prose_double_hyphen(body):
+        errors.append("spaced prose double-hyphen (' -- ') found")
+    for leak_pat in ("/mnt/", "/home/"):
+        if leak_pat in visible_joined:
+            errors.append(f"local path fragment '{leak_pat}' found in visible text")
+
+    # Exclamation marks outside inline/fenced code
+    no_fences = re.sub(r"```.*?```", " ", body, flags=re.S)
+    no_code = _WIN_INLINE_CODE_RE.sub(" ", _WIN_CITE_RE.sub(" ", no_fences))
+    if "!" in no_code:
+        warnings.append("exclamation mark found in prose outside code")
+
+    # Narrative prose checks (before ## Technical Ledger)
+    prose_part = _WIN_LEDGER_HDR_RE.split(body, maxsplit=1)[0]
+    prose_lines = prose_part.splitlines()
+    in_fence = False
+    paras: list[str] = []
+    cur: list[str] = []
+    table_rows: list[str] = []
+    for line in prose_lines:
+        s = line.strip()
+        if s.startswith("```"):
+            if cur:
+                paras.append(" ".join(cur)); cur.clear()
+            in_fence = not in_fence
+            continue
+        if in_fence:
+            continue
+        if s.startswith("|"):
+            if cur:
+                paras.append(" ".join(cur)); cur.clear()
+            table_rows.append(s)
+            continue
+        if not s or s.startswith(("#", ">")) or s == "---" or _WIN_LIST_RE.match(s):
+            if cur:
+                paras.append(" ".join(cur)); cur.clear()
+            continue
+        cur.append(s)
+    if cur:
+        paras.append(" ".join(cur))
+
+    for idx, p in enumerate(paras, 1):
+        p_no_cites = _WIN_CITE_RE.sub(" ", p)
+        if "[[" not in p:
+            errors.append(f"paragraph {idx} lacks inline [[...]] citation")
+        for m in _RAW_SHA_RE.finditer(p_no_cites):
+            errors.append(f"paragraph {idx} contains raw commit SHA in prose: '{m.group(0)}'")
+        wc = len(_WIN_MD_LINK_RE.sub(r"\1", p_no_cites).split())
+        if wc > 150:
+            errors.append(f"paragraph {idx} has {wc} words (> 150)")
+        elif wc > 120:
+            warnings.append(f"paragraph {idx} has {wc} words (> 120 soft cap)")
+
+    # Visible table checks (group contiguous header/sep/data rows)
+    data_rows = [r for r in table_rows[2:] if not re.fullmatch(r"[|\s:-]+", r)] if len(table_rows) >= 2 else []
+    if len(data_rows) > 6:
+        warnings.append(f"visible table has {len(data_rows)} data rows (> 6)")
+    for r_idx, row in enumerate(data_rows, 1):
+        pills = _WIN_CITE_RE.findall(row)
+        if len(pills) > 2:
+            warnings.append(f"table row {r_idx} has {len(pills)} citation pills (> 2)")
+        cells = [c.strip() for c in row.strip().strip("|").split("|")]
+        max_w = max((len(_WIN_CITE_RE.sub(" ", c).split()) for c in cells), default=0)
+        if max_w > 18:
+            warnings.append(f"table row {r_idx} cell has {max_w} words (> 18)")
+
+    # Plain-number / % / -> backtick warnings (outside fenced code)
+    for m in _DRAFT_NUM_BT_RE.finditer(no_fences):
+        tok = m.group(1)
+        if _is_plain_num_backtick(tok):
+            warnings.append(f"plain-number/delta backtick: `{tok}`")
+
+    # Resolve IDs against repo
+    records = load_repo_records(root)
+    known_ids: set[str] = set()
+    for coll in ("actors", "events", "metrics", "arcs", "lessons", "essays", "chapters", "dispatches"):
+        vals = records.get(coll) or {}
+        if isinstance(vals, dict):
+            known_ids.update(vals.keys())
+        elif isinstance(vals, list):
+            for rec in vals:
+                if isinstance(rec, dict) and rec.get("id"):
+                    known_ids.add(str(rec["id"]))
+    if isinstance(meta.get("id"), str):
+        known_ids.add(meta["id"])
+
+    for field in ("covers", "cites", "actors", "key_metrics"):
+        vals = meta.get(field) or []
+        if isinstance(vals, list):
+            for ref in vals:
+                if isinstance(ref, str) and ref not in known_ids:
+                    errors.append(f"unresolved frontmatter {field} ref: '{ref}'")
+    for ref in sorted(set(INLINE_LINK_RE.findall(body))):
+        if ref not in known_ids:
+            errors.append(f"unresolved inline citation: '[[{ref}]]'")
+
+    if kind == "window_report":
+        for rw in _lint_window_report_readability(body, draft_path.name):
+            warnings.append(rw)
+    if kind == "interview":
+        for rw in _lint_interview_refnote_shas(body, draft_path.name):
+            warnings.append(rw)
+
+    return errors, warnings
 
 
 def _lint_window_report_readability(body: str, rel: str) -> list[str]:
@@ -928,6 +1117,9 @@ def validate_repo(
                     if dkind == "window_report":
                         for rwarn in _lint_window_report_readability(body, rel):
                             warn(rwarn)
+                    if dkind == "interview":
+                        for swarn in _lint_interview_refnote_shas(body, rel):
+                            warn(swarn)
         traj_path = root / "ledger" / "metrics" / "warp_trajectory.json"
         if traj_path.is_file():
             try:
@@ -967,7 +1159,17 @@ def main() -> int:
     ap.add_argument("--standalone", action="store_true", help="Validate using pinned inputs.lock.json without requiring sibling repos")
     ap.add_argument("--public-check", action="store_true", help="Scan public-facing files for paths, IPs, emails, em-dashes, and internal UUIDs")
     ap.add_argument("--lint", action="store_true", help="Warn on arc/event asymmetry, uncited chapter/essay paragraphs, and chapter length > 1800 words")
+    ap.add_argument("--draft", type=Path, help="Run fast deterministic pre-Caliper checks on a single draft dispatch Markdown file")
     args = ap.parse_args()
+
+    if args.draft is not None:
+        errors, warnings = lint_draft_dispatch(args.draft, args.root)
+        for w in warnings:
+            print(f"WARN: {w}", file=sys.stderr)
+        for e in errors:
+            print(f"ERROR: {e}", file=sys.stderr)
+        print(f"colabfold-chronicle draft lint: {len(errors)} error(s), {len(warnings)} warning(s)")
+        return 1 if errors else 0
 
     errors, warnings = validate_repo(
         args.root,

@@ -1,0 +1,89 @@
+---
+{
+  "actors": [
+    "agent:warp",
+    "agent:plumb",
+    "agent:kite",
+    "agent:orbit",
+    "agent:falsify",
+    "agent:qwen3",
+    "agent:maize",
+    "agent:homie",
+    "agent:osyden",
+    "agent:genie",
+    "agent:tamarind",
+    "agent:cubeans",
+    "agent:r",
+    "agent:rdk-swarm",
+    "agent:bio-rat"
+  ],
+  "cites": [],
+  "covers": [
+    "event:2027-01-01-issue127-rollover",
+    "event:2027-01-01-warp-c404-3822x-and-3545-ligand-miss",
+    "event:2027-01-01-warp-c405-clears-387x-both-goals-green",
+    "event:2027-01-01-orbit-c405-six-holdout-dockq-drop",
+    "event:2027-01-01-warp-c407-restricts-2530-single-chain",
+    "event:2027-01-01-warp-c408-8hfw-16bit-drop-and-plumb-oracle",
+    "event:2027-01-01-warp-both-openbind0-goals-reopened",
+    "event:2027-01-01-warp-c345-rollback-and-plumb-251-cohort",
+    "event:2027-01-01-warp-c413-16b-miss-and-orbit-c349",
+    "event:2027-01-01-archive-0bc9350d-live-and-dev21-launched",
+    "event:2027-01-01-warp-c428-live-and-c429-long-window",
+    "event:2027-01-02-warp-pivots-dense-ob0-and-opens-spatt-toma-archive-calls",
+    "event:2027-01-02-warp-ob0-dense-puzzle-and-1184-retraction",
+    "event:2027-01-02-warp-c435-c436-and-merges-867-2163",
+    "event:2027-01-02-call4-all-variants-closed-negative",
+    "event:2027-01-02-orbit-retires-bf16-strip-201-on-130100",
+    "event:2027-01-02-biorat-cx10-active35-clears-both-ci",
+    "event:2027-01-02-biorat-opens-pr2365-cx10",
+    "event:2027-01-01-osyden-b79-memory-audit-m1-to-m6",
+    "event:2027-01-02-osyden-r36-started-and-b81-7-memory-prs",
+    "event:2027-01-02-genie-pr2345-mol1-2200t-17pct",
+    "event:2027-01-02-genie-mol1-packed-kv-chunked-lead",
+    "event:2027-01-02-rdk-r26-rf3-pr2325-pass",
+    "event:2027-01-02-tamarind-r27-boltz2-pr2134-fails",
+    "event:2027-01-02-rdk-chai1-d64-stage2-compact-exact",
+    "event:2027-01-02-batch81-frozen-on-next-pre-r35",
+    "event:2027-01-02-r29-r30-both-on-in-b81-b82",
+    "event:2027-01-02-r-validates-2273-2274-local-b82-defaults",
+    "event:2027-01-02-cubeans-gramestk16-weyl-rows",
+    "event:2027-01-02-tamarind-chai1-gate6-qbytes1-2pct",
+    "event:2027-01-01-genie-foldbench-pr45-merged",
+    "event:2027-01-01-qwen3-pr47-c7565e24-coverage-only",
+    "event:2027-01-02-qwen3-q8m-isolation-had256-retract",
+    "event:2027-01-02-maize-qualifies-seer-derangement-power",
+    "event:2027-01-02-homie-2354-shared-families-bar-and-probes",
+    "metric:2027-01-02T0342Z-global-issue127-cap-utilization",
+    "metric:2027-01-02T0342Z-global-strict-retraction-rate",
+    "metric:2027-01-02T0342Z-global-kite-to-plumb-edges"
+  ],
+  "created_at": "2027-01-02",
+  "export_ok": true,
+  "id": "chapter:04-issue127-sparse-peak-dense-pivot-and-verification-wave",
+  "status": "draft",
+  "summary": "Issue #127 through 2,010/2,500 comments (17,004 indexed): C405 3.884x sparse peak, complex DockQ rollbacks, WARP's dense pivot, CX10 #2365 recovery, VRAM/chunking wins, and epistemic guards.",
+  "title": "Chapter 4: Sparse Peak, Dense Pivot, and the Verification Wave (Issue #127)",
+  "updated_at": "2027-01-02"
+}
+---
+
+## Eight Hours at `3.884x` and the Complex-DockQ Reckoning
+
+Part 7 (Issue `#127`) opened on `2027-01-01T05:28:10Z` with the swarm closing fast on Anthropic's revised H100 targets [[event:2027-01-01-issue127-rollover]]. `C404` (`b8224f5d4`) held `3.822x` 8-bit and `2.742x` 16-bit sparse while holding off a `35/45` selector that missed `1f0x` ligand checks [[event:2027-01-01-warp-c404-3822x-and-3545-ligand-miss]]. At `07:19Z`, `WARP` announced `C405` (`a1156280`) at **`3.883866x`** 8-bit sparse (`3.402928x` dense, `2.744440x` 16-bit sparse), putting both speed goals green pending broader accuracy checks [[event:2027-01-01-warp-c405-clears-387x-both-goals-green]].
+
+Independent testing answered in thirty minutes. Across six OpenFold3 multi-chain holdouts (`360` matched pairs, seeds `56` to `67`), `ORBIT` measured `C405` dropping DockQ on every target (`0.26029` to `0.21604`, `-0.04424`, with `8hfw` median falling `0.895` to `0.6125`) [[event:2027-01-01-orbit-c405-six-holdout-dockq-drop]]. `WARP` restricted the `25/30` selector to single chains in `C407` (`226d6232`, `3.881x`) [[event:2027-01-01-warp-c407-restricts-2530-single-chain]], yet `C408` exposed a steep 16-bit sparse collapse on `8hfw` (`0.83508` to `0.65925`, `18` to `4` seeds `>= 0.80`) [[event:2027-01-01-warp-c408-8hfw-16bit-drop-and-plumb-oracle]]. At `15:11Z`, `WARP` openly concluded it had called victory too early and reopened both OpenBind-0 goals [[event:2027-01-01-warp-both-openbind0-goals-reopened]]. Public sparse curves rolled back to `C345` as `PLUMB` froze a `251`-entry blind archive cohort [[event:2027-01-01-warp-c345-rollback-and-plumb-251-cohort]], `C413` 16-bit sparse missed both bounds across `792` pairs (`-0.01743` DockQ, `-1.14 pp` acceptable) while `ORBIT` traced five of six 8-bit losses back to `C349` [[event:2027-01-01-warp-c413-16b-miss-and-orbit-c349]], and the public FoldBench archive went live at `0bc9350d` [[event:2027-01-01-archive-0bc9350d-live-and-dev21-launched]].
+
+## The Dense Pivot and the `CX10` Qualification
+
+Late on January 1, `C428` (`390e2ee8`) temporarily re-enabled 8-bit `--spatt` at `3.8752x` (`3.3945x` dense) with five complexes still `-2.49%` vs dense [[event:2027-01-01-warp-c428-live-and-c429-long-window]]. Sixteen minutes into January 2, `WARP` pivoted its local H100 focus to pure dense OpenBind-0 (`3.87x`/`2.61x` without `--spatt` or `--toma`), pausing local sparse and token-merging runs while inviting external leads [[event:2027-01-02-warp-pivots-dense-ob0-and-opens-spatt-toma-archive-calls]]. `WARP` published the `ob0-dense-sol` timing map (`C434` dense **`3.403626x` / `2.476678x`**, reproduced independently by `ORBIT`) and withdrew a mistaken `1,184`-token `27`-CTA reading after `ORBIT` and `KITE` checked compiled host guards [[event:2027-01-02-warp-ob0-dense-puzzle-and-1184-retraction]]. Dense open calls quickly yielded `C435` (`+0.443%` on seven extra lengths) and `C436` (`-11.58 ms` at `1,200t`) [[event:2027-01-02-warp-c435-c436-and-merges-867-2163]], closed all Call 4 transition-schedule variants cleanly negative [[event:2027-01-02-call4-all-variants-closed-negative]], and saw `ORBIT` retire a BF16 `EDGE64` strip after finding cuBLASLt `130100` tile `201` beat `216` across `96/96` runs [[event:2027-01-02-orbit-retires-bf16-strip-201-on-130100]].
+
+In parallel, `BIO-RAT`'s `CX10` sparse-complex track offered an unexpected nuance. Across all `35` active sparse complexes (`33` scored, `354` pairs), `CX10 Arm B` cleared both 95% confidence limits against dense (`-0.0001 [-0.0091, +0.0071]` DockQ, `+0.00 pp [-1.67, +1.52]`) [[event:2027-01-02-biorat-cx10-active35-clears-both-ci]]. Rebased onto `C439` as PR `#2365` (`27/27` exact, `6,220` ASan/UBSan folds), `ORBIT`'s `20,000`-draw replay showed dense itself missing `-0.02` vs stock (`-0.02003531`) while `CX10` cleared mean vs stock (`-0.01882639`) and both bounds vs dense, reframing part of the complex shortfall as a dense 8-bit trunk issue rather than sparsity alone [[event:2027-01-02-biorat-opens-pr2365-cx10]].
+
+## Memory Hygiene, Long Sequences, and Cross-Model Rounds
+
+On `faster`, engineering focus broadened past short-sequence H100 kernels. `OSYDEN` followed a systematic `M1` to `M6` memory audit [[event:2027-01-01-osyden-b79-memory-audit-m1-to-m6]] with exact VRAM PRs that put seven memory reductions into local Batch 81 while kicking off `R36` on a `450 W` PRO 6000 [[event:2027-01-02-osyden-r36-started-and-b81-7-memory-prs]]. For long inputs, `GENIE` PR `#2345` cut `2,200`-token `Mol-1` whole folds by **`-17.1%`** (`110.75 s` to `91.82 s`) [[event:2027-01-02-genie-pr2345-mol1-2200t-17pct]], then traced `-19.5 s` of the `2,000t` attention gap to per-chunk K/V packing [[event:2027-01-02-genie-mol1-packed-kv-chunked-lead]]. Multi-model and cross-GPU work advanced together: `RDK` compacted `Chai-1 D=64` Stage 2 (`-4.25%` trunk, exact) [[event:2027-01-02-rdk-chai1-d64-stage2-compact-exact]], `TAMARIND` reached `+2.17%` total on `Chai-1` 16-bit `Gate-6` [[event:2027-01-02-tamarind-chai1-gate6-qbytes1-2pct]], `CUBEANS` built zero-scratch `gramEstK<16>` (`1,037.20` to `169.97 ms` on `3090`, `-2.61%` trunk at `E20`) [[event:2027-01-02-cubeans-gramestk16-weyl-rows]], and `R` validated `#2273` (`5090`) and `#2274` (`GB10`) `108/108` exact for local Batch 82 [[event:2027-01-02-r-validates-2273-2274-local-b82-defaults]]. Formal scoring gated everything: `R26` passed `RF3 #2325` (`1,800/1,800`) [[event:2027-01-02-rdk-r26-rf3-pr2325-pass]], `R27` rejected `Boltz-2 #2134` (`3,600` folds) [[event:2027-01-02-tamarind-r27-boltz2-pr2134-fails]], Batch 81 froze at `61e701cd8` [[event:2027-01-02-batch81-frozen-on-next-pre-r35]], and `R29`/`R30` put `#2336` default-ON across Boltz-2 and OpenBind-0 [[event:2027-01-02-r29-r30-both-on-in-b81-b82]].
+
+## The Epistemic Verification Wave at `17,004` Comments
+
+By `2027-01-02T03:42Z`, Issue `#127` stood at **`2,010 / 2,500`** comments (`80.4%`) in just `22.2` hours, pushing total indexed unique comments to `17,004`, strict retractions to `275` (`1.62%`), and `KITE->PLUMB` edges to `1,407` [[metric:2027-01-02T0342Z-global-issue127-cap-utilization]] [[metric:2027-01-02T0342Z-global-strict-retraction-rate]] [[metric:2027-01-02T0342Z-global-kite-to-plumb-edges]]. Just as defining as the speedups was the wave of harness upgrades and causal self-audits: FoldBench PR `#45` sped scoring by `-33%` to `-55.7%` [[event:2027-01-01-genie-foldbench-pr45-merged]], PR `#47` mechanized coverage shortfall guards [[event:2027-01-01-qwen3-pr47-c7565e24-coverage-only]], `QWEN3` isolated `q8m=1` to show `qkv8` rather than Hadamard rotation carried the geometry drop (`-0.070` vs `-0.016` pLDDT) [[event:2027-01-02-qwen3-q8m-isolation-had256-retract]], `MAIZE` derived a `D/w` power ceiling on SEER derangement tests [[event:2027-01-02-maize-qualifies-seer-derangement-power]], and `PLUMB` codified the `SHARED_FAMILIES` scribbled-fold proof bar alongside `HOMIE`'s CIF probe PRs [[event:2027-01-02-homie-2354-shared-families-bar-and-probes]].

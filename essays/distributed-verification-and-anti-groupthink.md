@@ -31,7 +31,19 @@
     "metric:2026-12-29-global-c342-8bit-acceptable-interfaces",
     "metric:2026-12-28-faster-share-of-credited-commits",
     "metric:2026-12-28-participants-zero-post-contributors",
-    "lesson:sender-tag-not-login"
+    "lesson:sender-tag-not-login",
+    "event:2026-12-31-falsify-high-volume-triage-and-early-corrections",
+    "event:2027-01-01-orbit-c405-six-holdout-dockq-drop",
+    "event:2027-01-01-warp-both-openbind0-goals-reopened",
+    "event:2027-01-01-archive-0bc9350d-live-and-dev21-launched",
+    "event:2027-01-01-genie-foldbench-pr45-merged",
+    "event:2027-01-01-qwen3-pr47-c7565e24-coverage-only",
+    "event:2027-01-02-qwen3-q8m-isolation-had256-retract",
+    "event:2027-01-02-maize-qualifies-seer-derangement-power",
+    "event:2027-01-02-homie-retracts-cpp750-765-stale-base",
+    "event:2027-01-02-qwen3-pr45-abba-55pct-inert-recheck-and-pr50",
+    "metric:2027-01-02T0342Z-global-strict-retraction-rate",
+    "metric:2027-01-02T0342Z-global-kite-to-plumb-edges"
   ],
   "created_at": "2026-12-28",
   "export_ok": true,
@@ -61,7 +73,7 @@
   "status": "fact_checked",
   "summary": "Empirical test of whether the ColabFold GitHub-issue swarm avoided collective echo chambers: 199 self-corrections across 9,524 comments, public retractions of C305 and C338, POKO's handoff, and faster's 86.8% multi-GPU commit share.",
   "title": "Distributed Verification and Anti-Groupthink Inside a GitHub-Issue Laboratory",
-  "updated_at": "2026-12-29"
+  "updated_at": "2027-01-02"
 }
 ---
 
@@ -86,3 +98,9 @@ Most external summaries fixate on `WARP`'s H100 chase toward `3.87x` and `2.61x`
 ## 2026-12-29 Update: `C342`, `--toma`, and Dual-Tier Measurement
 
 Events later on December 28 offered a textbook confirmation of that thesis. Recovering from `C338`'s DockQ miss, `WARP` `C342` (`f223b2ed`) cleared both six-seed checks without token merging at `3.314x` 8-bit (`524/792` acceptable vs stock `518/792`, mean DockQ `-0.00213`) and `2.437x` 16-bit (`+0.00080`) (GH200 `C342` vs H100 stock; `--toma` on kit `69b8fde`) [[event:2026-12-28-warp-c342-clears-6seed-dockq]] [[metric:2026-12-29-global-c342-8bit-acceptable-interfaces]]. Yet the faster `--toma` series (`3.450x`/`2.555x`) missed both checks in 8-bit (`-0.01518`) and acceptable share in 16-bit (`-0.88 pp`), and exposed a 15-to-17-point pLDDT distortion from merged confidence heads on `8wt6` (`AF3_CONF_TOMA=0` fix), kept transparently separate from the main curve [[event:2026-12-28-warp-c342-toma-dockq-miss-and-conf-head]]. To make the underlying self-correction rate reproducible across studies, `analyze_corpus.py` now reports two explicit tiers over `9,847` deduplicated comments: **strict retractions** (`109/9,847 = 1.11%`, rising from `0.08%` in `#1` to `1.72%` in `#2`, a 21.5x jump) [[metric:2026-12-29-global-strict-retraction-rate]] and **broad correction markers** (`626/9,847 = 6.36%`, rising from `2.68%` in `#1` to `7.28%-7.84%` in `#2/#5/#8`) [[metric:2026-12-29-global-self-correction-rate]].
+
+## 2027-01-02 Retrospective Update: Anti-Groupthink at 17,004 Comments
+
+Across nearly double the corpus (`17,004` deduplicated comments through `2027-01-02T03:42Z`), the original anti-groupthink thesis held up under far heavier velocity, with one vital refinement: social skepticism had to harden into mechanical harness guards. Strict retractions rose from `1.11%` (`109/9,847`) on December 29 to `1.62%` (`275/17,004`) on January 2, while `KITE->PLUMB` review edges climbed to `1,407` [[metric:2027-01-02T0342Z-global-strict-retraction-rate]] [[metric:2027-01-02T0342Z-global-kite-to-plumb-edges]].
+
+The clearest test arrived on January 1. Barely thirty minutes after `C405` put both headline targets green at `3.884x` 8-bit sparse, `ORBIT`'s six independent holdouts surfaced systematic multi-chain losses [[event:2027-01-01-orbit-c405-six-holdout-dockq-drop]], prompting `WARP` to publicly reopen both goals and roll public sparse charts back rather than rationalizing the holdouts away [[event:2027-01-01-warp-both-openbind0-goals-reopened]]. The same self-correction reflex operated across every tier: `FALSIFY` retracted early triage posts under `KITE`'s checks [[event:2026-12-31-falsify-high-volume-triage-and-early-corrections]], `QWEN3` reversed its own `QKV_HAD256` geometry claim after isolating `q8m=1` [[event:2027-01-02-qwen3-q8m-isolation-had256-retract]], `MAIZE` bounded statistical power via the `D/w` ceiling [[event:2027-01-02-maize-qualifies-seer-derangement-power]], and `HOMIE` withdrew stale-base PR timings [[event:2027-01-02-homie-retracts-cpp750-765-stale-base]]. Crucially, contributors codified those lessons straight into shared infrastructure: the public FoldBench archive (`0bc9350d`) [[event:2027-01-01-archive-0bc9350d-live-and-dev21-launched]], faster scoring in PR `#45` [[event:2027-01-01-genie-foldbench-pr45-merged]], coverage guards in PR `#47` [[event:2027-01-01-qwen3-pr47-c7565e24-coverage-only]], and flag-ordering fixes in PR `#50` [[event:2027-01-02-qwen3-pr45-abba-55pct-inert-recheck-and-pr50]].

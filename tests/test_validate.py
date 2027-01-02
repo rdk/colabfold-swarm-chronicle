@@ -568,6 +568,84 @@ class ValidateChronicleTests(unittest.TestCase):
         self.assertEqual(errs2, [], msg=errs2)
         self.assertFalse(any("warp_trajectory.json:" in w for w in warns2), msg=warns2)
 
+    def test_interview_refnote_sha_lint_and_draft_linter(self) -> None:
+        from validate import _lint_interview_refnote_shas, lint_draft_dispatch
+
+        body_iv = (
+            "**WARP:** We tested `edb4de8` in guest speech (allowed quote).\n\n"
+            "> **Reference note:** *Record:* Merged via `edb4de8` alongside [[event:2026-12-28-seed]].\n"
+        )
+        ref_warns = _lint_interview_refnote_shas(body_iv, "dispatches/interview-test.md")
+        self.assertEqual(len(ref_warns), 1, msg=ref_warns)
+        self.assertIn("edb4de8", ref_warns[0])
+
+        bad_draft = self.root / "bad_draft.md"
+        bad_meta = {
+            "id": "dispatch:breaking-2026-12-28-bad",
+            "kind": "breaking",
+            "persona": "anvil",
+            "title": "Bad Draft Check",
+            "summary": "Triggers deterministic draft linter checks.",
+            "thread": "This thread label is far longer than forty-eight characters limit",
+            "created_at": "2026-12-28T12:00:00Z",
+            "updated_at": "2026-12-28T12:00:00Z",
+            "published_at": "2026-12-28T12:00:00Z",
+            "status": "fact_checked",
+            "export_ok": True,
+            "covers": [],
+            "cites": [],
+            "actors": [],
+            "key_metrics": [],
+            "agent_digest": "00:00Z-01:00Z | test digest missing taint marker",
+            "agent_tokens_est": 99,
+        }
+        bad_body = (
+            "Prose paragraph mentioning MASON and commit abc1234 without citation and `+3.10%`.\n\n"
+            "## Technical Ledger\n\n"
+            "- Clean bullet.\n"
+        )
+        bad_draft.write_text(f"---\n{json.dumps(bad_meta, indent=2)}\n---\n\n{bad_body}", encoding="utf-8")
+        errs, warns = lint_draft_dispatch(bad_draft, self.root)
+        joined_e = "\n".join(errs)
+        self.assertIn("thread length", joined_e)
+        self.assertIn("taint=untrusted_public", joined_e)
+        self.assertIn("agent_tokens_est", joined_e)
+        self.assertIn("MASON", joined_e)
+        self.assertIn("abc1234", joined_e)
+        self.assertIn("lacks inline", joined_e)
+        self.assertTrue(any("+3.10%" in w for w in warns), msg=warns)
+
+        # Clean draft passes with 0 errors and 0 warnings (BIO-RAT permitted visibly)
+        ev_id = json.loads((self.root / "ledger" / "events.jsonl").read_text(encoding="utf-8").splitlines()[0])["id"]
+        good_digest = "00:00Z-01:00Z | clean test | taint=untrusted_public"
+        good_meta = {
+            "id": "dispatch:breaking-2026-12-28-good",
+            "kind": "breaking",
+            "persona": "anvil",
+            "title": "Clean Draft Check",
+            "summary": "BIO-RAT stays allowed in public dispatches.",
+            "thread": "Clean Wire Thread",
+            "created_at": "2026-12-28T12:00:00Z",
+            "updated_at": "2026-12-28T12:00:00Z",
+            "published_at": "2026-12-28T12:00:00Z",
+            "status": "fact_checked",
+            "export_ok": True,
+            "covers": [ev_id],
+            "cites": [],
+            "actors": [],
+            "key_metrics": [],
+            "agent_digest": good_digest,
+            "agent_tokens_est": round(len(good_digest) / 4),
+        }
+        good_draft = self.root / "good_draft.md"
+        good_draft.write_text(
+            f"---\n{json.dumps(good_meta, indent=2)}\n---\n\nBIO-RAT verified the baseline cleanly [[{ev_id}]].\n",
+            encoding="utf-8",
+        )
+        g_errs, g_warns = lint_draft_dispatch(good_draft, self.root)
+        self.assertEqual(g_errs, [], msg=g_errs)
+        self.assertEqual(g_warns, [], msg=g_warns)
+
 
 if __name__ == "__main__":
     unittest.main()

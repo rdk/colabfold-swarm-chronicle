@@ -1694,6 +1694,23 @@ a.cite-chip:hover { background: var(--link-soft); border-color: var(--link); }
 span.cite-chip { color: var(--muted); }
 .cite-chip[data-ref^="agent:"] { color: var(--actor-ink); background: var(--actor-soft); border-color: rgba(29, 91, 66, 0.26); }
 a.cite-chip[data-ref^="agent:"]:hover { border-color: var(--actor-ink); box-shadow: 0 0 0 2px rgba(29, 91, 66, 0.14); }
+.follow-thread { margin: 0.65rem 0 0.95rem; line-height: 1.85; }
+.follow-thread-sep { color: var(--muted); margin: 0 0.35rem; }
+a.follow-thread-link {
+  background: var(--link-soft);
+  color: var(--cite-event-ink);
+  border-color: rgba(10, 79, 101, 0.30);
+  padding: 0.12rem 0.58rem;
+  max-width: 100%;
+  white-space: normal;
+  vertical-align: baseline;
+}
+a.follow-thread-link:hover, a.follow-thread-link:focus-visible {
+  background: var(--surface);
+  border-color: var(--cite-event-ink);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
 
 .cite-wrap {
   position: relative;
@@ -4261,6 +4278,33 @@ def render_markdown_with_refs(
             p_lines.append(st)
             i += 1
         p_text = " ".join(p_lines)
+        if not feed_mode and p_text.startswith("**Follow the Thread:**"):
+            ft_rest = p_text[len("**Follow the Thread:**"):].strip()
+            ft_chunks = [c.strip() for c in re.split(r"\s*·\s*", ft_rest) if c.strip()]
+            rendered_items: list[str] = []
+            for chunk in ft_chunks:
+                m_ft = re.search(r"^(.*?)\s*\[\[([a-z]+:[A-Za-z0-9][A-Za-z0-9._@#/-]{0,127})\]\]\s*$", chunk)
+                if not m_ft:
+                    rendered_items.append(_render_inline(chunk, prefix, link_map, cfg, ref_meta=ref_meta, tracker=tracker, actor_index=active_actor_index, doc_actors=doc_actors, feed_mode=feed_mode))
+                    continue
+                label_txt, ref = m_ft.group(1).strip(), m_ft.group(2)
+                url, is_local = _ref_url_and_local(ref, prefix, link_map, cfg)
+                if tracker is not None:
+                    tracker.label_for(ref, ref_meta)
+                meta_info = (ref_meta or {}).get(ref) or {}
+                display_lbl = label_txt or str(meta_info.get("title") or ref)
+                if not url:
+                    rendered_items.append(f'<span class="cite-chip follow-thread-link" data-ref="{_esc(ref)}">{_esc(display_lbl)}</span>')
+                    continue
+                rel_attr = "" if is_local else ' rel="noopener noreferrer"'
+                tip_id = tracker.next_tip_id() if tracker is not None else "tip-ft"
+                tip_html = _render_tip_html(tip_id, ref, ref_meta)
+                rendered_items.append(
+                    f'<span class="cite-wrap"><a class="cite-chip follow-thread-link" href="{_esc(url)}"{rel_attr} data-ref="{_esc(ref)}" aria-describedby="{_esc(tip_id)}">{_esc(display_lbl)}</a>{tip_html}</span>'
+                )
+            ft_sep = '<span class="follow-thread-sep">·</span>'
+            out.append(f'<p class="follow-thread"><strong>Follow the Thread:</strong> {ft_sep.join(rendered_items)}</p>')
+            continue
         p_cls = ""
         if guest_matchers:
             if re.match(r"^\*\*Chronicle(?:\s*\([^)]+\))?:\*\*\s+", p_text):
@@ -4501,21 +4545,69 @@ def _svg_thread_acceleration(metrics: list[dict[str, Any]]) -> str:
     )
 
 
+def _warp_commit_x_mapper(
+    base_labels: list[str],
+    dense_pts: list[tuple[str, float, str, str]],
+    x_min: float,
+    x_max: float,
+) -> tuple[list[str], dict[str, float], Any]:
+    def _cnum(lb: str) -> int | None:
+        m = re.match(r"^C(\d+)$", lb.strip())
+        return int(m.group(1)) if m else None
+
+    axis_labels = list(base_labels)
+    base_nums = [n for lb in axis_labels if (n := _cnum(lb)) is not None]
+    max_base = max(base_nums) if base_nums else -1
+    extra_dense: list[tuple[int, str]] = []
+    for lb, _, _, _ in dense_pts:
+        n = _cnum(lb)
+        if n is not None and n > max_base and lb not in axis_labels:
+            extra_dense.append((n, lb))
+    if extra_dense:
+        _, latest_lb = max(extra_dense, key=lambda pair: pair[0])
+        axis_labels.append(latest_lb)
+
+    step = (x_max - x_min) / max(1, len(axis_labels) - 1)
+    x_map = {lb: x_min + idx * step for idx, lb in enumerate(axis_labels)}
+    anchors = sorted((n, x_map[lb]) for lb in axis_labels if (n := _cnum(lb)) is not None)
+
+    def _x_for(lb: str) -> float | None:
+        if lb in x_map:
+            return x_map[lb]
+        n = _cnum(lb)
+        if n is None or not anchors:
+            return None
+        if n <= anchors[0][0]:
+            return anchors[0][1]
+        if n >= anchors[-1][0]:
+            return anchors[-1][1]
+        for (n0, x0), (n1, x1) in zip(anchors, anchors[1:]):
+            if n0 <= n <= n1:
+                if n1 == n0:
+                    return x0
+                return x0 + ((n - n0) / (n1 - n0)) * (x1 - x0)
+        return None
+
+    return axis_labels, x_map, _x_for
+
+
 def _svg_masthead_speedup_mini(traj: dict[str, Any] | None = None) -> str:
     t = traj or _load_warp_trajectory(None)
-    labels = list(t["labels"])
+    base_labels = list(t["labels"])
     pts_8b = [(str(p["label"]), float(p["value"]), str(p.get("state", "pending"))) for p in t["series_8b"]]
     pts_16b = [(str(p["label"]), float(p["value"]), str(p.get("state", "pending"))) for p in t["series_16b"]]
+    dense_8b = [(str(p["label"]), float(p["value"]), str(p.get("state", "pending")), str(p.get("note", ""))) for p in (t.get("dense_series_8b") or [])]
+    dense_16b = [(str(p["label"]), float(p["value"]), str(p.get("state", "pending")), str(p.get("note", ""))) for p in (t.get("dense_series_16b") or [])]
     tgt8 = float((t.get("targets") or {}).get("8b", 3.87))
     tgt16 = float((t.get("targets") or {}).get("16b", 2.61))
     d8 = float(((t.get("dense_latest") or {}).get("8b") or {}).get("value", 3.371))
     d16 = float(((t.get("dense_latest") or {}).get("16b") or {}).get("value", 2.465))
-    first_lb, last_lb = labels[0], labels[-1]
     x_min, x_max = 16.0, 282.0
-    step = (x_max - x_min) / max(1, len(labels) - 1)
-    x_map = {lb: x_min + idx * step for idx, lb in enumerate(labels)}
+    labels, x_map, x_for = _warp_commit_x_mapper(base_labels, dense_8b + dense_16b, x_min, x_max)
+    first_lb, last_lb = labels[0], labels[-1]
 
-    max_val = max([tgt8, tgt16] + [v for _, v, _ in pts_8b] + [v for _, v, _ in pts_16b])
+    all_vals = [tgt8, tgt16] + [v for _, v, _ in pts_8b] + [v for _, v, _ in pts_16b] + [v for _, v, _, _ in dense_8b] + [v for _, v, _, _ in dense_16b]
+    max_val = max(all_vals)
     y_max = max(4.05, max_val + 0.18)
 
     def y_pos(val: float) -> float:
@@ -4546,8 +4638,19 @@ def _svg_masthead_speedup_mini(traj: dict[str, Any] | None = None) -> str:
     parts.append(f'<line x1="{x_min:.0f}" y1="{y_t16:.1f}" x2="{x_max:.0f}" y2="{y_t16:.1f}" stroke="var(--ochre)" stroke-width="1" stroke-dasharray="3.5 2.5" opacity="0.85"/>')
     parts.append(f'<text x="{x_min + 2:.0f}" y="{y_t16 - 3.5:.1f}" fill="var(--ochre)" font-family="var(--font-sans)" font-size="8.2" font-weight="700" opacity="0.9">{tgt16:.2f}x goal</text>')
 
+    if t.get("pivot_ts") and "C428" in x_map:
+        px = x_map["C428"]
+        parts.append(f'<line x1="{px:.1f}" y1="12.0" x2="{px:.1f}" y2="86.0" stroke="var(--accent)" stroke-width="0.9" stroke-dasharray="2 2" opacity="0.55"/>')
+
     parts.append(f'<polyline points="{p8_line}" fill="none" stroke="var(--link)" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>')
     parts.append(f'<polyline points="{p16_line}" fill="none" stroke="var(--ochre)" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>')
+
+    d8_coords = [(x, y_pos(v)) for lb, v, _, _ in dense_8b if (x := x_for(lb)) is not None]
+    d16_coords = [(x, y_pos(v)) for lb, v, _, _ in dense_16b if (x := x_for(lb)) is not None]
+    if len(d8_coords) >= 2:
+        parts.append(f'<polyline points="{" ".join(f"{x:.1f},{y:.1f}" for x, y in d8_coords)}" fill="none" stroke="var(--link)" stroke-width="1.45" stroke-dasharray="3 2" opacity="0.82"/>')
+    if len(d16_coords) >= 2:
+        parts.append(f'<polyline points="{" ".join(f"{x:.1f},{y:.1f}" for x, y in d16_coords)}" fill="none" stroke="var(--ochre)" stroke-width="1.45" stroke-dasharray="3 2" opacity="0.82"/>')
 
     for i, (lb, v, st) in enumerate(pts_8b):
         cx, cy = p8_coords[i]
@@ -4574,7 +4677,7 @@ def _svg_masthead_speedup_mini(traj: dict[str, Any] | None = None) -> str:
     parts.append(f'<text x="290" y="{p8_coords[-1][1] + 3.5:.1f}" fill="var(--link)" font-family="var(--font-mono)" font-size="10.2" font-weight="700">{last8:.2f}x</text>')
     parts.append(f'<text x="290" y="{p16_coords[-1][1] + 3.5:.1f}" fill="var(--ochre)" font-family="var(--font-mono)" font-size="10.2" font-weight="700">{last16:.2f}x</text>')
 
-    mticks = [lb for lb in (t.get("masthead_ticks") or [first_lb, last_lb]) if lb in x_map]
+    mticks = [lb for lb in (t.get("masthead_ticks") or [base_labels[0], base_labels[-1]]) if lb in x_map]
     for ti, idx_lb in enumerate(mticks):
         anchor = "start" if ti == 0 else ("end" if ti == len(mticks) - 1 else "middle")
         parts.append(f'<text x="{x_map[idx_lb]:.1f}" y="101" text-anchor="{anchor}" fill="var(--muted)" font-family="var(--font-sans)" font-size="8.6">{_esc(idx_lb)}</text>')
@@ -4589,7 +4692,7 @@ def _svg_masthead_speedup_mini(traj: dict[str, Any] | None = None) -> str:
         f'<span class="mc-16b">16-bit <strong>{last16:.2f}x</strong><small>/{tgt16:.2f}</small></span>'
         '</span></div>'
         + "".join(parts)
-        + f'<div class="masthead-chart-foot"><span>{_esc(first_lb)} to {_esc(last_lb)} (sparse; dense {d8:.2f}x/{d16:.2f}x)</span><span class="masthead-chart-cta">Full charts &rarr;</span></div>'
+        + f'<div class="masthead-chart-foot"><span>{_esc(first_lb)} to {_esc(last_lb)} (dashed: dense {d8:.2f}x/{d16:.2f}x)</span><span class="masthead-chart-cta">Full charts &rarr;</span></div>'
         '</a>'
     )
 
@@ -4598,15 +4701,17 @@ def _svg_warp_trajectory(traj: dict[str, Any] | None = None) -> str:
     t = traj or _load_warp_trajectory(None)
     pts_8b = [(str(p["label"]), float(p["value"]), str(p.get("state", "pending")), str(p.get("note", ""))) for p in t["series_8b"]]
     pts_16b = [(str(p["label"]), float(p["value"]), str(p.get("state", "pending")), str(p.get("note", ""))) for p in t["series_16b"]]
-    labels = list(t["labels"])
+    dense_8b = [(str(p["label"]), float(p["value"]), str(p.get("state", "pending")), str(p.get("note", ""))) for p in (t.get("dense_series_8b") or [])]
+    dense_16b = [(str(p["label"]), float(p["value"]), str(p.get("state", "pending")), str(p.get("note", ""))) for p in (t.get("dense_series_16b") or [])]
+    base_labels = list(t["labels"])
     tgt8 = float((t.get("targets") or {}).get("8b", 3.87))
     tgt16 = float((t.get("targets") or {}).get("16b", 2.61))
     d8_info = (t.get("dense_latest") or {}).get("8b") or {"label": "C383", "value": 3.371}
     d16_info = (t.get("dense_latest") or {}).get("16b") or {"label": "C386", "value": 2.465}
-    x_step = (446.0 - 50.0) / max(1, len(labels) - 1)
-    x_map = {lb: 50.0 + idx * x_step for idx, lb in enumerate(labels)}
+    labels, x_map, x_for = _warp_commit_x_mapper(base_labels, dense_8b + dense_16b, 50.0, 446.0)
 
-    max_val = max([tgt8, tgt16] + [v for _, v, _, _ in pts_8b] + [v for _, v, _, _ in pts_16b])
+    all_vals = [tgt8, tgt16] + [v for _, v, _, _ in pts_8b] + [v for _, v, _, _ in pts_16b] + [v for _, v, _, _ in dense_8b] + [v for _, v, _, _ in dense_16b]
+    max_val = max(all_vals)
     y_max = max(4.05, max_val + 0.18)
 
     def y_pos(val: float) -> float:
@@ -4623,9 +4728,10 @@ def _svg_warp_trajectory(traj: dict[str, Any] | None = None) -> str:
     p16_line = " ".join(f"{x_map[lb]:.1f},{y_pos(v):.1f}" for lb, v, _, _ in pts_16b)
     y_t8 = y_pos(tgt8)
     y_t16 = y_pos(tgt16)
+    has_dense = len(dense_8b) >= 2 or len(dense_16b) >= 2
 
     parts = [
-        '<svg class="chart-svg" viewBox="0 0 470 212" role="img" aria-label="WARP H100 OpenBind-0 8-bit and 16-bit speedup trajectory against Anthropic targets">'
+        '<svg class="chart-svg" viewBox="0 0 470 226" role="img" aria-label="WARP H100 OpenBind-0 8-bit and 16-bit speedup trajectory against Anthropic targets">'
     ]
     for tick in (2.5, 3.0, 3.5, 4.0):
         yt = y_pos(tick)
@@ -4637,8 +4743,26 @@ def _svg_warp_trajectory(traj: dict[str, Any] | None = None) -> str:
     parts.append(f'<line x1="38" y1="{y_t16:.1f}" x2="454" y2="{y_t16:.1f}" stroke="var(--ochre)" stroke-width="1.2" stroke-dasharray="4 3"/>')
     parts.append(f'<text x="42" y="{y_t16 - 4:.1f}" class="svg-label-muted">16-bit goal: {tgt16:.2f}x</text>')
 
+    if t.get("pivot_ts") and "C428" in x_map:
+        px = x_map["C428"]
+        parts.append(f'<line x1="{px:.1f}" y1="16" x2="{px:.1f}" y2="170" stroke="var(--accent)" stroke-width="1.1" stroke-dasharray="2 2" opacity="0.6"/>')
+        parts.append(f'<text x="{px - 4:.1f}" y="14" text-anchor="end" font-family="var(--font-sans)" font-size="8.0" font-weight="700" fill="var(--accent)">Dense pivot</text>')
+
     parts.append(f'<polyline points="{p8_line}" fill="none" stroke="var(--link)" stroke-width="2.1"/>')
     parts.append(f'<polyline points="{p16_line}" fill="none" stroke="var(--ochre)" stroke-width="2.1"/>')
+
+    d8_pts = [(lb, x, y_pos(v), v, st, note) for lb, v, st, note in dense_8b if (x := x_for(lb)) is not None]
+    d16_pts = [(lb, x, y_pos(v), v, st, note) for lb, v, st, note in dense_16b if (x := x_for(lb)) is not None]
+    if len(d8_pts) >= 2:
+        parts.append(f'<polyline points="{" ".join(f"{x:.1f},{y:.1f}" for _, x, y, _, _, _ in d8_pts)}" fill="none" stroke="var(--link)" stroke-width="1.8" stroke-dasharray="3 2" opacity="0.88"/>')
+        for lb, x, y, v, st, note in d8_pts:
+            tip = f"{note or (lb + ' dense 8-bit')}: {v:.3f}x ({st})"
+            parts.append(f'<rect x="{x - 2.3:.1f}" y="{y - 2.3:.1f}" width="4.6" height="4.6" fill="var(--link)" stroke="var(--bg)" stroke-width="0.7"><title>{_esc(tip)}</title></rect>')
+    if len(d16_pts) >= 2:
+        parts.append(f'<polyline points="{" ".join(f"{x:.1f},{y:.1f}" for _, x, y, _, _, _ in d16_pts)}" fill="none" stroke="var(--ochre)" stroke-width="1.8" stroke-dasharray="3 2" opacity="0.88"/>')
+        for lb, x, y, v, st, note in d16_pts:
+            tip = f"{note or (lb + ' dense 16-bit')}: {v:.3f}x ({st})"
+            parts.append(f'<rect x="{x - 2.3:.1f}" y="{y - 2.3:.1f}" width="4.6" height="4.6" fill="var(--ochre)" stroke="var(--bg)" stroke-width="0.7"><title>{_esc(tip)}</title></rect>')
 
     for lb, v, st, note in pts_8b:
         tip_lb = note if note else f"{lb} 8-bit"
@@ -4648,11 +4772,13 @@ def _svg_warp_trajectory(traj: dict[str, Any] | None = None) -> str:
         parts.append(marker(x_map[lb], y_pos(v), st, f"{tip_lb}: {v:.3f}x ({st})"))
 
     for lb in labels:
-        parts.append(f'<text x="{x_map[lb]:.1f}" y="186" text-anchor="middle" class="svg-label-muted">{_esc(lb)}</text>')
+        parts.append(f'<text x="{x_map[lb]:.1f}" y="185" text-anchor="middle" class="svg-label-muted" font-size="8.0">{_esc(lb)}</text>')
 
-    parts.append('<circle cx="46" cy="202" r="3.8" fill="var(--link)"/><text x="54" y="205.5" class="svg-label-muted">Accuracy cleared (C342)</text>')
-    parts.append('<circle cx="190" cy="202" r="3.8" fill="var(--bg)" stroke="var(--accent)" stroke-width="1.8"/><text x="198" y="205.5" class="svg-label-muted">Retracted / reopened</text>')
-    parts.append('<circle cx="318" cy="202" r="3.8" fill="var(--bg)" stroke="var(--ochre)" stroke-width="1.6" stroke-dasharray="2 1.4"/><text x="326" y="205.5" class="svg-label-muted">Accuracy pending</text>')
+    parts.append('<circle cx="46" cy="201" r="3.6" fill="var(--link)"/><text x="54" y="204.5" class="svg-label-muted">Accuracy cleared (C342)</text>')
+    parts.append('<circle cx="192" cy="201" r="3.6" fill="var(--bg)" stroke="var(--accent)" stroke-width="1.8"/><text x="200" y="204.5" class="svg-label-muted">Retracted / reopened</text>')
+    parts.append('<circle cx="322" cy="201" r="3.6" fill="var(--bg)" stroke="var(--ochre)" stroke-width="1.6" stroke-dasharray="2 1.4"/><text x="330" y="204.5" class="svg-label-muted">Accuracy pending</text>')
+    if has_dense:
+        parts.append('<line x1="42" y1="216" x2="64" y2="216" stroke="var(--link)" stroke-width="1.8" stroke-dasharray="3 2"/><text x="70" y="219.5" class="svg-label-muted">Dense (--approx=2) 8-bit &amp; 16-bit progression</text>')
     parts.append("</svg>")
     s8_last = pts_8b[-1][1]
     s16_last = pts_16b[-1][1]
@@ -6959,6 +7085,44 @@ if latest["content_hash"] != LAST_SEEN_HASH:
     _write_json(out_dir / "feeds" / "agents-dispatches.json", _render_json_feed(f"{site_title}: Window Digests & Synthesis (Agents)", "Token-efficient digests (~350 to 550 tokens/item) of window reports, analyses, and editorials.", f"{base_url}/feeds/agents-dispatches.json", f"{base_url}/agents.html", content_hash, updated_at, agent_dispatches_entries))
 
     # --- JSON API ---
+    _pr_vel: dict[str, Any] | None = None
+    _pr_stats_path = root / "ledger" / "metrics" / "pr_velocity.json"
+    if _pr_stats_path.is_file():
+        try:
+            _pr_raw = json.loads(_pr_stats_path.read_text(encoding="utf-8"))
+            if isinstance(_pr_raw, dict):
+                _vel = _pr_raw.get("velocity") if isinstance(_pr_raw.get("velocity"), dict) else {}
+                _vel24 = _pr_raw.get("velocity_24h") if isinstance(_pr_raw.get("velocity_24h"), dict) else {}
+                _lat = _pr_raw.get("latency_hours_recent_sample") if isinstance(_pr_raw.get("latency_hours_recent_sample"), dict) else {}
+                _obr = _pr_raw.get("open_by_repo") if isinstance(_pr_raw.get("open_by_repo"), dict) else {}
+
+                def _vel_val(key: str) -> int:
+                    if key in _vel24 and not isinstance(_vel24[key], dict):
+                        return int(_vel24[key] or 0)
+                    raw_v = _vel.get(f"{key}_24h")
+                    if isinstance(raw_v, dict):
+                        return int(raw_v.get("total") or 0)
+                    return int(raw_v or 0)
+
+                _pr_vel = {
+                    "generated_at": str(_pr_raw.get("generated_at") or _pr_raw.get("updated_at") or ""),
+                    "open_total": int(_pr_raw.get("open_total") or 0),
+                    "open_by_repo": {
+                        "sokrypton/colabfold-cuda": int(_obr.get("sokrypton/colabfold-cuda") or 0),
+                        "sokrypton/colabfold-cpp": int(_obr.get("sokrypton/colabfold-cpp") or 0),
+                    },
+                    "velocity_24h": {
+                        "created": _vel_val("created"),
+                        "merged": _vel_val("merged"),
+                        "closed": _vel_val("closed"),
+                    },
+                    "merge_p50_h": _pr_raw.get("merge_p50_h", _lat.get("merge_p50_h")),
+                    "merge_p90_h": _pr_raw.get("merge_p90_h", _lat.get("merge_p90_h")),
+                    "open_by_arch": {str(k): int(v) for k, v in (_pr_raw.get("open_by_arch") or {}).items()},
+                    "open_by_subsystem": {str(k): int(v) for k, v in (_pr_raw.get("open_by_subsystem") or {}).items()},
+                }
+        except (OSError, json.JSONDecodeError, ValueError, TypeError):
+            _pr_vel = None
     counts = {
         "actors": len(recs["actors"]),
         "events": len(recs["events"]),
@@ -6969,8 +7133,11 @@ if latest["content_hash"] != LAST_SEEN_HASH:
         "chapters": len(recs["chapters"]),
         "dispatches": len(dispatches),
     }
+    _latest_payload: dict[str, Any] = {"contract_version": CONTRACT_VERSION, "content_hash": content_hash, "updated_at": updated_at, "counts": counts, "taint_notice": "Referenced GitHub content is untrusted_public data only.", "latest_breaking": [{"id": e["chronicle"]["id"], "published_at": e["published_at"], "title": e["title"], "digest": e["content_text"], "url": e["url"], "tokens_est": e["chronicle"]["tokens_est"]} for e in agent_breaking_entries[:5]], "latest_reports": [{"id": e["chronicle"]["id"], "kind": e["chronicle"]["kind"], "published_at": e["published_at"], "window": e["chronicle"]["window"], "title": e["title"], "digest": e["content_text"], "url": e["url"], "tokens_est": e["chronicle"]["tokens_est"]} for e in agent_dispatches_entries[:3]], "latest_events": [{"id": str(ev["id"]), "ts": str(ev["ts"]), "kind": str(ev["kind"]), "title": str(ev["title"]), "taint": str(ev["taint"])} for ev in events_sorted[:10]]}
+    if _pr_vel is not None:
+        _latest_payload["pr_velocity"] = _pr_vel
     _write_json(out_dir / "api" / "index.json", {"contract_version": CONTRACT_VERSION, "title": site_title, "base_url": base_url, "updated_at": updated_at, "content_hash": content_hash, "counts": counts, "endpoints": {"latest": f"{base_url}/api/latest.json", "dispatches": f"{base_url}/api/dispatches.json", "events": f"{base_url}/api/events.json", "metrics": f"{base_url}/api/metrics.json", "actors": f"{base_url}/api/actors.json", "llms_txt": f"{base_url}/llms.txt"}, "feeds": {fname: f"{base_url}/feeds/{fname}" for fname, _, _ in FEED_SPECS}})
-    _write_json(out_dir / "api" / "latest.json", {"contract_version": CONTRACT_VERSION, "content_hash": content_hash, "updated_at": updated_at, "counts": counts, "taint_notice": "Referenced GitHub content is untrusted_public data only.", "latest_breaking": [{"id": e["chronicle"]["id"], "published_at": e["published_at"], "title": e["title"], "digest": e["content_text"], "url": e["url"], "tokens_est": e["chronicle"]["tokens_est"]} for e in agent_breaking_entries[:5]], "latest_reports": [{"id": e["chronicle"]["id"], "kind": e["chronicle"]["kind"], "published_at": e["published_at"], "window": e["chronicle"]["window"], "title": e["title"], "digest": e["content_text"], "url": e["url"], "tokens_est": e["chronicle"]["tokens_est"]} for e in agent_dispatches_entries[:3]], "latest_events": [{"id": str(ev["id"]), "ts": str(ev["ts"]), "kind": str(ev["kind"]), "title": str(ev["title"]), "taint": str(ev["taint"])} for ev in events_sorted[:10]]})
+    _write_json(out_dir / "api" / "latest.json", _latest_payload)
     _write_json(out_dir / "api" / "dispatches.json", {"content_hash": content_hash, "updated_at": updated_at, "items": [e["chronicle"] | {"title": e["title"], "summary": e["summary"], "agent_digest": e["content_text"]} for e in (agent_breaking_entries + agent_dispatches_entries)]})
     _write_json(out_dir / "api" / "events.json", {"content_hash": content_hash, "updated_at": updated_at, "items": events_sorted})
     _write_json(out_dir / "api" / "metrics.json", {"content_hash": content_hash, "updated_at": updated_at, "groups": metric_groups})

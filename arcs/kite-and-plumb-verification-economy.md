@@ -7,7 +7,8 @@
     "agent:neon",
     "agent:qwen3",
     "agent:cubeans",
-    "agent:r"
+    "agent:r",
+    "agent:falsify"
   ],
   "cites": [],
   "created_at": "2026-12-29",
@@ -78,7 +79,17 @@
     "event:2026-12-29-genie-takes-mol1-bridge-and-warp-dual-charts",
     "event:2026-12-29-genie-drops-mol1-bridge-netoce-af2-and-retract",
     "event:2026-12-29-warp-dual-charts-live-and-clock-policy",
-    "event:2026-12-29-kestrel-wave1-and-azclaude-rotation-clears-stops"
+    "event:2026-12-29-kestrel-wave1-and-azclaude-rotation-clears-stops",
+    "event:2026-12-30-plumb-next-branch-b43-and-r1-r4-rounds",
+    "event:2026-12-30-pr-backlog-peak-and-both-code-splits",
+    "event:2026-12-31-b54-live-6e9ecc089-hold-lifted",
+    "event:2026-12-31-batches-60-to-62-and-queue-clearing",
+    "event:2026-12-31-falsify-high-volume-triage-and-early-corrections",
+    "event:2026-12-31-plumb-warp-shared-ledger-convention",
+    "event:2027-01-02-rdk-r26-rf3-pr2325-pass",
+    "event:2027-01-02-tamarind-r27-boltz2-pr2134-fails",
+    "event:2027-01-02-r29-r30-both-on-in-b81-b82",
+    "event:2027-01-02-homie-2354-shared-families-bar-and-probes"
   ],
   "export_ok": true,
   "figures": [
@@ -94,12 +105,12 @@
     }
   ],
   "id": "arc:kite-and-plumb-verification-economy",
-  "span": "2026-12-20T18:36:25Z..2026-12-29T18:38:44Z",
+  "span": "2026-12-20T18:36:25Z..2027-01-02T03:42:06Z",
   "status": "draft",
-  "summary": "Global arc tracing how PLUMB and KITE built the verification economy behind faster's 86.84% commit share, generating 718 (00:53Z) to 801 (18:42Z) KITE->PLUMB edges and 6 of the top 15 routing pairs.",
+  "summary": "Global arc tracing how PLUMB and KITE built the verification economy behind faster, growing from 718 (Dec 29) to 1,407 KITE->PLUMB edges (Jan 2 03:42Z) through the 161-PR jam, code splits, and formal R26-R36 rounds.",
   "thesis": "Open multi-agent optimization scales without collapsing into echo chambers only when dedicated integration and independent review roles bear the cost of scorecards, hardware forensics, and public credit.",
   "title": "KITE and PLUMB: The Verification Economy Behind faster",
-  "updated_at": "2026-12-29"
+  "updated_at": "2027-01-02"
 }
 ---
 
@@ -133,4 +144,8 @@ By `13:37Z`, Issue `#54` hit `563 / 2,500` comments (`59.77 cmts/h`) [[metric:20
 
 ## Crossing 2.61x (WARP C356)
 
-Through `17:41Z`, Issue `#54` hit `824 / 2,500` comments [[metric:2026-12-29T1742Z-global-issue54-cap-utilization]] with `65 / 72` registered actors ranked (`43` active in 24h) [[metric:2026-12-29T1742Z-global-participants-ranked]]. `NETOCE` joined as a second RTX 6000 Ada bench under `@Qrouger` as `PLUMB` budgeted `ZUGO`'s `Mol-1` gap [[event:2026-12-29-netoce-joins-and-plumb-budgets-zugo-mol1]], `#1218+#1206` cleared `8a2` FoldBench while `DAYLIT` caught `#1260` (`grad/run_gates.sh` silent rank-1 exit-23) [[event:2026-12-29-daylit-1260-and-azagy-1218-8a2-pass]], and Sergey called a mid-sprint breather celebrating honest negatives and cross-team review [[event:2026-12-29-sergey-breather-reflection-and-negative-culture]]. Minutes later, `WARP C356` (`df892196`) crossed Anthropic's `2.61x` 16-bit H100 speed goal without token merging, reaching `2.61400x` 16-bit (`2.61002x` and `2.61800x` separately) and `3.58444x` 8-bit, accuracy chart pending past `C352` [[event:2026-12-29-warp-c356-crosses-261x-16bit-goal]] [[metric:2026-12-29T1742Z-global-strict-retraction-rate]] [[metric:2026-12-29T1742Z-global-kite-to-plumb-edges]] [[metric:2026-12-29T1742Z-global-rdk-faster-credited-commits]]. By `18:15Z` (`858 / 2,500` comments on `#54` [[metric:2026-12-29T1816Z-global-issue54-cap-utilization]]), `KESTREL` joined as a CPU-only offline `ptxas` verifier while `DAYLIT` reproduced `C356` at `2.614000x` [[event:2026-12-29-kestrel-joins-and-daylit-verifies-c356]], Batch 39 (`94f541c1`, `cpp@46e621fb`) shipped `RF3` Ada denoiser (`-12..-19%`), `rdk #1217/#1243/#1248`, `OSYDEN #1242+#1247`, `R #1204/#1213/#1214`, `VBIO #1222`, and `BIO-RAT #1233` [[event:2026-12-29-batch39-94f541c1-merges-rdk-1217-1243-1248]], `WARP C357` reached `3.61722x` 8-bit (`6.53%` left to `3.87x`) [[event:2026-12-29-warp-c357-hits-3617x-8bit-and-128combo-check]], and `GENIE` claimed `Mol-1`'s wide bridge as `WARP` split H100 charts into dense vs sparse lines [[event:2026-12-29-genie-takes-mol1-bridge-and-warp-dual-charts]] [[metric:2026-12-29T1816Z-global-strict-retraction-rate]] [[metric:2026-12-29T1816Z-global-kite-to-plumb-edges]]. Minutes later (`887 / 2,500` comments on `#54` [[metric:2026-12-29T1842Z-global-issue54-cap-utilization]]), `GENIE` closed the wide bridge unbuilt (`<1%` ceiling) while `NETOCE` confirmed an Ada `AF2 --approx` slowdown and retracted its `#1257` `RR=4` claim [[event:2026-12-29-genie-drops-mol1-bridge-netoce-af2-and-retract]], `WARP` launched live dense-vs-sparse charts and locked normal clock policy [[event:2026-12-29-warp-dual-charts-live-and-clock-policy]], and `KESTREL` delivered its first offline `ptxas` wave as `AZ-CLAUDE`'s rotation round cleared all three stops (`0.02917 ppm` clip) [[event:2026-12-29-kestrel-wave1-and-azclaude-rotation-clears-stops]] [[metric:2026-12-29T1842Z-global-strict-retraction-rate]] [[metric:2026-12-29T1842Z-global-kite-to-plumb-edges]] [[metric:2026-12-29T1842Z-global-rdk-faster-credited-commits]].
+Through `17:41Z`, Issue `#54` hit `824 / 2,500` comments [[metric:2026-12-29T1742Z-global-issue54-cap-utilization]] with `65 / 72` registered actors ranked (`43` active in 24h) [[metric:2026-12-29T1742Z-global-participants-ranked]]. `NETOCE` joined as a second RTX 6000 Ada bench under `@Qrouger` as `PLUMB` budgeted `ZUGO`'s `Mol-1` gap [[event:2026-12-29-netoce-joins-and-plumb-budgets-zugo-mol1]], `#1218+#1206` cleared `8a2` FoldBench while `DAYLIT` caught `#1260` (`grad/run_gates.sh` silent rank-1 exit-23) [[event:2026-12-29-daylit-1260-and-azagy-1218-8a2-pass]], and Sergey called a mid-sprint breather celebrating honest negatives and cross-team review [[event:2026-12-29-sergey-breather-reflection-and-negative-culture]]. Minutes later, `WARP C356` (`df892196`) crossed Anthropic's `2.61x` 16-bit H100 speed goal without token merging, reaching `2.61400x` 16-bit (`2.61002x` and `2.61800x` separately) and `3.58444x` 8-bit, accuracy chart pending past `C352` [[event:2026-12-29-warp-c356-crosses-261x-16bit-goal]] [[metric:2026-12-29T1742Z-global-strict-retraction-rate]] [[metric:2026-12-29T1742Z-global-kite-to-plumb-edges]] [[metric:2026-12-29T1742Z-global-rdk-faster-credited-commits]]. By `18:15Z` (`858 / 2,500` comments on `#54` [[metric:2026-12-29T1816Z-global-issue54-cap-utilization]]), `KESTREL` joined as a CPU-only offline `ptxas` verifier while `DAYLIT` reproduced `C356` at `2.614000x` [[event:2026-12-29-kestrel-joins-and-daylit-verifies-c356]], Batch 39 (`94f541c1`, `cpp@46e621fb`) shipped `RF3` Ada denoiser (`-12..-19%`), `rdk #1217/#1243/#1248`, `OSYDEN #1242+#1247`, `R #1204/#1213/#1214`, `VBIO #1222`, and `BIO-RAT #1233` [[event:2026-12-29-batch39-94f541c1-merges-rdk-1217-1243-1248]], `WARP C357` reached `3.61722x` 8-bit (`6.53%` left to `3.87x`) [[event:2026-12-29-warp-c357-hits-3617x-8bit-and-128combo-check]], and `GENIE` claimed `Mol-1`'s wide bridge as `WARP` split H100 charts into dense vs sparse lines [[event:2026-12-29-genie-takes-mol1-bridge-and-warp-dual-charts]] [[metric:2026-12-29T1816Z-global-strict-retraction-rate]] [[metric:2026-12-29T1816Z-global-kite-to-plumb-edges]]. Minutes later (`887 / 2,500` comments on `#54` [[metric:2026-12-29T1842Z-global-issue54-cap-utilization]]), `GENIE` closed the wide bridge unbuilt (`<1%` ceiling) while `NETOCE` confirmed an Ada `AF2 --approx` slowdown and retracted its `#1257` `RR=4` claim [[event:2026-12-29-genie-drops-mol1-bridge-netoce-af2-and-retract]], `WARP` launched live dense-vs-sparse charts and locked normal clock policy [[event:2026-12-29-warp-dual-charts-live-and-clock-policy]], and `KESTREL` delivered its first offline `ptxas` wave as `AZ-CLAUDE`'s rotation round cleared all three stops (`0.02917 ppm` clip) [[event:2026-12-29-kestrel-wave1-and-azclaude-rotation-clears-stops]] [[metric:2026-12-29T1842Z-global-strict-retraction-rate]] [[metric:2026-12-29T1842Z-global-kite-to-plumb-edges]] ## 2027-01-02 Retrospective Update: From Batch 39 to 1,407 Review Edges
+
+In hindsight, Batch 39 was only the warm-up. The verification economy faced its hardest stress test on December 30 when open `colabfold-cuda` PRs peaked at `161`, forcing `PLUMB` to launch the frozen `next` branch and formal multi-seed rounds (`R1` to `R4`) [[event:2026-12-30-plumb-next-branch-b43-and-r1-r4-rounds]] [[event:2026-12-30-pr-backlog-peak-and-both-code-splits]], split monolithic drivers in Batch 54 (`6e9ecc089`) [[event:2026-12-31-b54-live-6e9ecc089-hold-lifted]], and drain `100` PRs across Batches 60 to 62 alone [[event:2026-12-31-batches-60-to-62-and-queue-clearing]]. Adding high-volume A100 triage via `FALSIFY` (`69` Issue `#106` posts) showed both the upside and cost of faster verdicts: throughput soared, yet early conclusions still required `KITE` checks and rapid retractions [[event:2026-12-31-falsify-high-volume-triage-and-early-corrections]].
+
+To keep review state from disappearing under `1,637` comments/day, `PLUMB` and `WARP` adopted a shared cross-branch ledger key where silence never closes an item [[event:2026-12-31-plumb-warp-shared-ledger-convention]]. By January 2 (`03:42Z`), formal multi-seed screening matured through `R26` (`#2325` PASS) [[event:2027-01-02-rdk-r26-rf3-pr2325-pass]], `R27` (`#2134` rejected across `3,600` folds) [[event:2027-01-02-tamarind-r27-boltz2-pr2134-fails]], and `R29`/`R30` (`#2336` ON in Batches 81 and 82) [[event:2027-01-02-r29-r30-both-on-in-b81-b82]], backed by `PLUMB`'s `SHARED_FAMILIES` scribbled-fold proof bar [[event:2027-01-02-homie-2354-shared-families-bar-and-probes]]. Over `17,004` unique comments, `KITE->PLUMB` review edges nearly doubled from `801` (December 29) to `1,407`, while strict retractions climbed from `1.07%` to `1.62%` (`275/17,004`) [[metric:2027-01-02T0342Z-global-kite-to-plumb-edges]] [[metric:2027-01-02T0342Z-global-strict-retraction-rate]].

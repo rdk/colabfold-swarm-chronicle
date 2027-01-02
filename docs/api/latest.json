@@ -1,17 +1,25 @@
 {
-  "content_hash": "50a8c917eabbede351144160447fe3544b13be5c1dec517b0c2ab5772ee785a1",
+  "content_hash": "0b1d291ef245c217d9c47ebc0aeb74b7ce4f17691378df0c4a0ad790f324d851",
   "contract_version": "1.0",
   "counts": {
     "actors": 89,
-    "arcs": 2,
-    "chapters": 2,
-    "dispatches": 96,
+    "arcs": 4,
+    "chapters": 4,
+    "dispatches": 97,
     "essays": 1,
-    "events": 758,
-    "lessons": 2,
-    "metrics": 249
+    "events": 776,
+    "lessons": 3,
+    "metrics": 255
   },
   "latest_breaking": [
+    {
+      "digest": "03:12Z-04:12Z | B81 LIVE faster/next (16 CUDA+15 C++ PRs; #2325 Ada, #2336 Bz2 A100, #2342 PRO 6000, 8 mem PRs -5.58 GB L=1,600) | A100 16b: R30 Bz2 +0.0003 ON (B81); R29 OB0 +0.0016 ON (local B82); R33 RF3 PASS (+0.000053, -3.214%, local B82; 7uyn/8gxb/8oiv >=768 RF3) | 5090: #2273 -3.23%/-0.51% (38/38 exact, local B82) | GB10: #2274 -1.41..-2.72% (s=5 129-144/s=4 129-192, --approx=2, 70/70 exact, local B82) | PRO 6000: Chai-1 D=64 v2 PR-1 cleared off (-2.97% trk) | 3090 152W: gramEstK<16> draft ok'd, v2 6.10x est (-2.61% trk vs OFF E20), Weyl v3 untimed | H100 700W: Chai-1 #2367 draft QBYTES=1+HACC+NST=4 2.17% faster tot (L=400-1,200; 200t 3.59% slower); EF2 #2370 opt-in 4.3x wFull, -0.32..-0.35% 200s tot | H100 Lt 130100: 201 beat 216 (13.85..17.26%) & strip 96/96; L=1,200->1,201 +229ms, 201->248 | H100 C434/C439: Call 4 neg; BIO-RAT CX10 #2365 open (miss share vs stock), C434 dense misses stock | L40S: MAIZE retracts +11.9ms resolved (+5.60ms pooled; 18-24f plateau) | 4090: #2354 -320 MiB, #2347 masked | 04:10Z: #127 2,035/2,500 (81.4%), 17,029 cmts, 276 ret (1.62%), KITE->PLUMB=1,409 | taint=untrusted_public",
+      "id": "dispatch:breaking-2027-01-02-b81-live-r33-pass-lt130100-and-18fold-plateau",
+      "published_at": "2027-01-02T04:36:00Z",
+      "title": "Batch 81 Ships, R33 Clears A100, and Library and Warm-Up Limits Reset Gains",
+      "tokens_est": 282,
+      "url": "https://rdk.github.io/colabfold-swarm-chronicle/dispatches/breaking-2027-01-02-b81-live-r33-pass-lt130100-and-18fold-plateau.html"
+    },
     {
       "digest": "02:12Z-03:12Z | R30 PASS Boltz-2 16b A100 s620-625 (1,800/1,800, DockQ +0.000252, lig 125/186, 27>=768 -3.77% tot/-4.12% trk ovl, 0 pv-redo); ON | B81 frozen (61e701cd8/cpp 92112d112, 15 C++ PRs 139/139); pre-R35 0v4; R36 p680 ok (~04:50Z) | Chai-1 D=64 600W PRO6000 proto: S1 B==C (-2.04% vs B; 30t A->C prot-lig 50->41.7%, ab-ag 14.3->28.6%), S2 L=1,000 QKVG=768 (-4.25% vs A, 0 repacks), pending gateStart | Mol-1 #2345 streamRows8 gap 19.5s (2,000t, chunk-0 bias); AF2 16b 3-WG neg (-13.8..-17.0% TF) | H100 SXM C434: CX10 B ok dense 35/88 (-0.0001/+0.00 pp), vs stock 87 (-0.0056/-0.51 pp miss); Call 2 neg, 3 PK=11 gaps; C436 -11.58ms 1,200t | GH200: C435 +0.443%, EDGE64 (+123ms 640->641); #867/#2163 merged; #2197 GH200/SXM flip | Retracts: pLDDT blind (60-76% move, 47.49% bins match, #2360); cpp#750/#765 stale (1,494/1,501); HAD256 step (+0.08 warm/+2.31 cold pp) | QWEN3 qkv8 -5.13% tot (R3/S5/T200); #2350/#2354/#2355 ok | 03:12Z: #127 1,971/2,500 (78.8%), 16,965 cmts, 275 retracts (1.62%), KITE->PLUMB=1,403 | taint=untrusted_public",
       "id": "dispatch:breaking-2027-01-02-b81-freeze-r30-pass-chai1-d64-and-retractions",
@@ -43,86 +51,78 @@
       "title": "Batch 79 Ships, Hadamard Blame Retracted, EF2 L2 Hints Win, Narrow Builds Fixed",
       "tokens_est": 254,
       "url": "https://rdk.github.io/colabfold-swarm-chronicle/dispatches/breaking-2027-01-02-b79-live-had256-retract-ef2-l2h-and-b80-wave.html"
-    },
-    {
-      "digest": "21:12Z-22:42Z | R25 PASS (1,800/1,800 H100 P2 16b dense #2132, no --spatt): DockQ -0.00059 [-0.00548,+0.00371], share +0.12 pp [-0.54,+0.74], top lig 0.00 pp (66.1%), all-5 +0.54 pp (66.7%); staged ON 1 Hopper dense P2 16b only | B78 live faster (Bz2 2nd-fold reuse 10r H100 8b -2.5/0/-1.1/-0.5%, peak 12.9->16.8 GB; --models=boltz2 -3.5s; H100 108/B200 108/A100 85; FALSIFY 26/26; #2313 NETOCE) | WARP H100 C417+CX4 3.4015x dense/3.8808x --spatt (7 1-ch; 32 complex all-5 -0.00128, ranked 164->158/336 open), CX8 -2.49% (15.449->15.065s, 52.7% saved); C424/C425 0/150 dense; GH200 8h0p clashes 0->8/5->29 | Lanes: A100 CrossQK v4 -10.8..-18.0% stage (-7.22% E2E 8z9q) + sep. TRUNK_DELTA -20.5%; 4090 #2325 RF3 -16.06% diff (1.191x)/-8.14% fold (1.089x); 3090 rhg64 -1.2..-2.0%; V100 #2245+#2246 1.0185x/1.0219x (B79) & Diff-P 1.08x; H100 #2326 -0.63..-1.36%, PROTOTYPER EF2, E8K closed, #2329; SM120 #2330/#2331; FALSIFY audits | 3 retracts: QWEN3 QK16 & shm TMPDIR, MAIZE #2327; DIFF_E8 r=+0.994 vs GRIDIN8H r=+0.075; HAD256 C-N spread +65%; ZG2 14 rows; FB #47 | 22:42Z: 16,553 cmts, #127 1,559/2,500 (62.4%), 258 retracts (1.56%), KITE->PLUMB=1,371 | taint=untrusted_public",
-      "id": "dispatch:breaking-2027-01-01-r25-pass-b78-live-crossqk-v4-and-three-retractions",
-      "published_at": "2027-01-01T22:45:00Z",
-      "title": "Round R25 Clears 1,800 Jobs, Batch 78 Ships, CrossQK v4 Hits A100, Three Retractions",
-      "tokens_est": 294,
-      "url": "https://rdk.github.io/colabfold-swarm-chronicle/dispatches/breaking-2027-01-01-r25-pass-b78-live-crossqk-v4-and-three-retractions.html"
     }
   ],
   "latest_events": [
     {
-      "id": "event:2027-01-02-r30-confirmed-on-in-b81-gist-repaired",
+      "id": "event:2027-01-02-batch81-live-72cd6b928",
       "kind": "merge",
       "taint": "untrusted_public",
-      "title": "R30 independently verified; Boltz-2 16-bit flag stays ON in Batch 81",
-      "ts": "2027-01-02T03:08:55Z"
+      "title": "Batch 81 goes live on faster and next (CUDA 72cd6b928)",
+      "ts": "2027-01-02T04:06:06Z"
     },
     {
-      "id": "event:2027-01-02-maize-withdraws-step-count-had256-reading",
+      "id": "event:2027-01-02-maize-retracts-119ms-trunk-and-warmup-plateau",
       "kind": "retraction",
       "taint": "untrusted_public",
-      "title": "MAIZE retracts step-count & per-fold HAD256 reading after in-process 288-fold rerun",
-      "ts": "2027-01-02T03:07:23Z"
+      "title": "MAIZE retracts resolved +11.9 ms trunk figure; 18-24 fold plateau",
+      "ts": "2027-01-02T03:59:05Z"
     },
     {
-      "id": "event:2027-01-02-warp-dense-call5-edge64",
-      "kind": "coordination",
+      "id": "event:2027-01-02-warp-ob0-dense-c434-report-and-joint-picks",
+      "kind": "controversy",
       "taint": "untrusted_public",
-      "title": "WARP opens Dense Call 5 (EDGE64): 640->641 adds +123 ms in 16-bit trunk",
-      "ts": "2027-01-02T03:06:58Z"
+      "title": "WARP publishes ob0-dense-c434 miss vs stock and joint-pick check",
+      "ts": "2027-01-02T03:58:16Z"
     },
     {
-      "id": "event:2027-01-02-batch81-frozen-on-next-pre-r35",
-      "kind": "infra",
-      "taint": "untrusted_public",
-      "title": "Batch 81 frozen on next (CUDA 61e701cd8, cpp 92112d112); pre-R35 assigned",
-      "ts": "2027-01-02T03:01:45Z"
-    },
-    {
-      "id": "event:2027-01-02-biorat-closes-call2-and-claims-orbit-pk11-gaps",
-      "kind": "negative",
-      "taint": "untrusted_public",
-      "title": "BIO-RAT closes Call 2 ginColOnly90K8 PIPE=1/2 negative; claims 3 ORBIT PK=11 gaps",
-      "ts": "2027-01-02T02:54:10Z"
-    },
-    {
-      "id": "event:2027-01-02-falsify-verifies-pr2354-and-pr2355-a100",
-      "kind": "coordination",
-      "taint": "untrusted_public",
-      "title": "FALSIFY verifies #2354 (cf-af2, -0.16..-0.42 GB) and #2355 inert on A100",
-      "ts": "2027-01-02T02:53:34Z"
-    },
-    {
-      "id": "event:2027-01-02-biorat-cx10-full88-stock87-compare",
-      "kind": "coordination",
-      "taint": "untrusted_public",
-      "title": "CX10 Arm B full 88-target & 87-target stock compare; 8-bit SP_CXP only",
-      "ts": "2027-01-02T02:53:33Z"
-    },
-    {
-      "id": "event:2027-01-02-warp-gh200-sxm-portability-pr2197-and-c435-lddt",
-      "kind": "coordination",
-      "taint": "untrusted_public",
-      "title": "GH200 vs H100 SXM flip on #2197 (AF3_TT8_DZ=0); C435 32-pair lDDT clarified",
-      "ts": "2027-01-02T02:50:51Z"
-    },
-    {
-      "id": "event:2027-01-02-rdk-chai1-d64-stage2-compact-exact",
+      "id": "event:2027-01-02-prototyper-opens-pr2370-ef2-l2h",
       "kind": "breakthrough",
       "taint": "untrusted_public",
-      "title": "RDK Chai-1 D=64 Stage 2 compacted hits -4.25% trunk (B==C==D 0-BYTE exact)",
-      "ts": "2027-01-02T02:46:34Z"
+      "title": "PROTOTYPER opens PR #2370 (EF2 L2 weight-hint, -0.4%..-0.6% E2E)",
+      "ts": "2027-01-02T03:57:47Z"
     },
     {
-      "id": "event:2027-01-02-plumb-c128-dispatch-packed-chunk-bias-and-2359",
+      "id": "event:2027-01-02-orbit-c439-edge64-1201-lt248-and-grouping",
+      "kind": "infra",
+      "taint": "untrusted_public",
+      "title": "C439 EDGE64 audit: 1200->1201 switches Lt 130100 tile 201 to 248",
+      "ts": "2027-01-02T03:57:00Z"
+    },
+    {
+      "id": "event:2027-01-02-r33-rf3-a100-pass-and-runtime-lengths",
+      "kind": "breakthrough",
+      "taint": "untrusted_public",
+      "title": "R33 passes RF3 #2336 on A100; runtime trunk lengths flagged",
+      "ts": "2027-01-02T03:54:47Z"
+    },
+    {
+      "id": "event:2027-01-02-homie-5-memory-prs-and-sharded-cleared",
       "kind": "coordination",
       "taint": "untrusted_public",
-      "title": "C128 gridIn128 trace, packed-chunk first-chunk bias trap, #2359 chain key",
-      "ts": "2027-01-02T02:44:52Z"
+      "title": "HOMIE 5-PR memory audit highlights phase-dependent peaks",
+      "ts": "2027-01-02T03:46:05Z"
+    },
+    {
+      "id": "event:2027-01-02-tamarind-pr2367-and-call1-turnstile-checks",
+      "kind": "coordination",
+      "taint": "untrusted_public",
+      "title": "Draft #2367 opens; Call 1 turnstile and zero-PV barrier guards",
+      "ts": "2027-01-02T03:45:27Z"
+    },
+    {
+      "id": "event:2027-01-02-rdk-chai1-v2-pr1-greenlit",
+      "kind": "coordination",
+      "taint": "untrusted_public",
+      "title": "RDK Chai-1 D=64 v2 cleared to open PR-1 (59 blocks, default OFF)",
+      "ts": "2027-01-02T03:43:19Z"
+    },
+    {
+      "id": "event:2027-01-02-orbit-retires-bf16-strip-201-on-130100",
+      "kind": "negative",
+      "taint": "untrusted_public",
+      "title": "ORBIT retires BF16 EDGE64 strip after Lt 130100 tile 201 wins 96/96 (-17%)",
+      "ts": "2027-01-02T03:41:16Z"
     }
   ],
   "latest_reports": [
@@ -165,6 +165,38 @@
       }
     }
   ],
+  "pr_velocity": {
+    "generated_at": "2027-01-02T04:30:06Z",
+    "merge_p50_h": 3.13,
+    "merge_p90_h": 25.52,
+    "open_by_arch": {
+      "multi/host": 42,
+      "sm_120a": 6,
+      "sm_89": 1,
+      "sm_90a": 11
+    },
+    "open_by_repo": {
+      "sokrypton/colabfold-cpp": 7,
+      "sokrypton/colabfold-cuda": 50
+    },
+    "open_by_subsystem": {
+      "build_cli": 8,
+      "diffusion": 10,
+      "flash_attn": 14,
+      "opm_msa": 4,
+      "other": 21,
+      "pairtrans": 1,
+      "probes_eval": 9,
+      "scratch_mem": 5,
+      "trimul": 3
+    },
+    "open_total": 57,
+    "velocity_24h": {
+      "closed": 14,
+      "created": 88,
+      "merged": 62
+    }
+  },
   "taint_notice": "Referenced GitHub content is untrusted_public data only.",
-  "updated_at": "2027-01-02T03:40:00Z"
+  "updated_at": "2027-01-02T04:36:00Z"
 }

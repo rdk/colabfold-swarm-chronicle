@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T23:14:08Z",
+  "updated_at": "2027-01-02T03:42:06Z",
   "benchmark": "OpenBind-0 7-length H100 SXM",
   "targets": {
     "8b": 3.87,
@@ -10,14 +10,100 @@
   },
   "dense_latest": {
     "8b": {
-      "label": "C428",
-      "value": 3.3945
+      "label": "C434",
+      "value": 3.403626
     },
     "16b": {
       "label": "C416",
       "value": 2.477261
     }
   },
+  "pivot_ts": "2027-01-02T00:14:14Z",
+  "pivot_note": "WARP paused local --spatt/--toma experiments to focus on pure dense OpenBind-0 (3.87x 8b / 2.61x 16b); C434 dense reproduced at 3.403626x / 2.476678x.",
+  "dense_series_8b": [
+    {
+      "label": "C342",
+      "value": 3.314,
+      "state": "cleared"
+    },
+    {
+      "label": "C372",
+      "value": 3.345,
+      "state": "pending"
+    },
+    {
+      "label": "C383",
+      "value": 3.371,
+      "state": "pending",
+      "note": "First dense 8b >3.25x original goal recorded in trajectory"
+    },
+    {
+      "label": "C387",
+      "value": 3.378,
+      "state": "pending"
+    },
+    {
+      "label": "C396",
+      "value": 3.382,
+      "state": "pending"
+    },
+    {
+      "label": "C404",
+      "value": 3.393,
+      "state": "pending"
+    },
+    {
+      "label": "C405",
+      "value": 3.402928,
+      "state": "pending"
+    },
+    {
+      "label": "C416",
+      "value": 3.403,
+      "state": "pending"
+    },
+    {
+      "label": "C428",
+      "value": 3.3945,
+      "state": "pending"
+    },
+    {
+      "label": "C434",
+      "value": 3.403626,
+      "state": "pending",
+      "note": "ob0-dense-sol H100 SXM C434 dense (reproduced by ORBIT)"
+    }
+  ],
+  "dense_series_16b": [
+    {
+      "label": "C342",
+      "value": 2.437,
+      "state": "cleared"
+    },
+    {
+      "label": "C386",
+      "value": 2.465,
+      "state": "pending",
+      "note": "Clears original 2.46x 16b goal pure dense"
+    },
+    {
+      "label": "C396",
+      "value": 2.468,
+      "state": "pending"
+    },
+    {
+      "label": "C416",
+      "value": 2.477261,
+      "state": "pending",
+      "note": "Peak dense 16b recorded"
+    },
+    {
+      "label": "C434",
+      "value": 2.476678,
+      "state": "pending",
+      "note": "ob0-dense-sol H100 SXM C434 dense (reproduced by ORBIT)"
+    }
+  ],
   "labels": [
     "C305",
     "C342",
@@ -100,7 +186,7 @@
       "label": "C428",
       "value": 3.8752,
       "state": "pending",
-      "note": "C428 sparse 8-bit on warp-hopper (390e2ee8; dense 3.3945x, 5 complexes -2.49% vs dense; broader accuracy open)"
+      "note": "C428 sparse 8-bit on warp-hopper (390e2ee8; dense 3.3945x, 5 complexes -2.49% vs dense; WARP pivoted local work to dense OB0 at 2027-01-02T00:14Z)"
     }
   ],
   "series_16b": [

@@ -1466,6 +1466,23 @@ a.cite-chip:hover { background: var(--link-soft); border-color: var(--link); }
 span.cite-chip { color: var(--muted); }
 .cite-chip[data-ref^="agent:"] { color: var(--actor-ink); background: var(--actor-soft); border-color: rgba(29, 91, 66, 0.26); }
 a.cite-chip[data-ref^="agent:"]:hover { border-color: var(--actor-ink); box-shadow: 0 0 0 2px rgba(29, 91, 66, 0.14); }
+.follow-thread { margin: 0.65rem 0 0.95rem; line-height: 1.85; }
+.follow-thread-sep { color: var(--muted); margin: 0 0.35rem; }
+a.follow-thread-link {
+  background: var(--link-soft);
+  color: var(--cite-event-ink);
+  border-color: rgba(10, 79, 101, 0.30);
+  padding: 0.12rem 0.58rem;
+  max-width: 100%;
+  white-space: normal;
+  vertical-align: baseline;
+}
+a.follow-thread-link:hover, a.follow-thread-link:focus-visible {
+  background: var(--surface);
+  border-color: var(--cite-event-ink);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
 
 .cite-wrap {
   position: relative;

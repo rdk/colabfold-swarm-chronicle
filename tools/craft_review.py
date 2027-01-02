@@ -191,7 +191,12 @@ def audit_prompts(root: Path = CHRON_ROOT) -> tuple[list[str], list[str]]:
     return errors, warnings
 
 
-def validate_entry(entry: dict[str, Any], existing_ids: set[str], allow_tier0_note: bool = False) -> dict[str, Any]:
+def validate_entry(
+    entry: dict[str, Any],
+    existing_ids: set[str],
+    allow_tier0_note: bool = False,
+    human_approved: bool = False,
+) -> dict[str, Any]:
     required = ("id", "kind", "tier", "status", "target", "summary", "evidence", "check", "proposed_by", "decided_by")
     for k in required:
         if k not in entry:
@@ -217,7 +222,9 @@ def validate_entry(entry: dict[str, Any], existing_ids: set[str], allow_tier0_no
     if tier == 1 and status == "adopted" and any(kw in low_target for kw in TIER0_TARGET_KEYWORDS) and not allow_tier0_note:
         raise ValueError(f"refusing Tier-1 adopted edit targeting Tier-0 anchor {target!r} (use --allow-tier0-note for observation only)")
     if tier == 2 and status == "adopted":
-        raise ValueError("Tier-2 structural changes must be logged as proposed_human until human approval")
+        dec_low = str(entry.get("decided_by") or "").lower()
+        if not (human_approved and ("user" in dec_low or "human" in dec_low)):
+            raise ValueError("Tier-2 structural changes must be logged as proposed_human until human approval (--human-approved with user/human in decided_by)")
 
     evidence = entry["evidence"]
     if not isinstance(evidence, list) or not all(isinstance(x, str) and x.strip() for x in evidence):
@@ -324,10 +331,15 @@ def render_dashboard(root: Path = CHRON_ROOT) -> Path:
     return out
 
 
-def log_entry(root: Path, entry: dict[str, Any], allow_tier0_note: bool = False) -> dict[str, Any]:
+def log_entry(
+    root: Path,
+    entry: dict[str, Any],
+    allow_tier0_note: bool = False,
+    human_approved: bool = False,
+) -> dict[str, Any]:
     existing = load_journal(root)
     existing_ids = {str(e["id"]) for e in existing}
-    clean = validate_entry(entry, existing_ids, allow_tier0_note=allow_tier0_note)
+    clean = validate_entry(entry, existing_ids, allow_tier0_note=allow_tier0_note, human_approved=human_approved)
     path = root / JOURNAL_FILE
     path.parent.mkdir(parents=True, exist_ok=True)
     lines = [json.dumps(e, sort_keys=True) for e in existing]
@@ -360,6 +372,7 @@ def main(argv: list[str] | None = None) -> int:
     p_log.add_argument("--proposed-by")
     p_log.add_argument("--decided-by")
     p_log.add_argument("--allow-tier0-note", action="store_true", help="Allow log-only observation referencing Tier-0 terms")
+    p_log.add_argument("--human-approved", action="store_true", help="Confirm explicit user/human approval when logging a Tier-2 adopted entry")
 
     args = parser.parse_args(argv)
     root = args.root.resolve()
@@ -398,7 +411,12 @@ def main(argv: list[str] | None = None) -> int:
                 "decided_by": args.decided_by or "",
             }
         try:
-            saved = log_entry(root, payload, allow_tier0_note=bool(args.allow_tier0_note))
+            saved = log_entry(
+                root,
+                payload,
+                allow_tier0_note=bool(args.allow_tier0_note),
+                human_approved=bool(args.human_approved),
+            )
         except Exception as exc:
             print(json.dumps({"ok": False, "error": str(exc)}))
             return 1

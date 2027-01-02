@@ -1,15 +1,15 @@
 {
-  "content_hash": "50a8c917eabbede351144160447fe3544b13be5c1dec517b0c2ab5772ee785a1",
+  "content_hash": "0b1d291ef245c217d9c47ebc0aeb74b7ce4f17691378df0c4a0ad790f324d851",
   "contract_version": "1.0",
   "counts": {
     "actors": 89,
-    "arcs": 2,
-    "chapters": 2,
-    "dispatches": 96,
+    "arcs": 4,
+    "chapters": 4,
+    "dispatches": 97,
     "essays": 1,
-    "events": 758,
-    "lessons": 2,
-    "metrics": 249
+    "events": 776,
+    "lessons": 3,
+    "metrics": 255
   },
   "ids": {
     "agent:a100-test": {
@@ -467,6 +467,16 @@
       "title": "KITE and PLUMB: The Verification Economy Behind faster",
       "type": "arc"
     },
+    "arc:memory-hygiene-and-long-sequence-chunking": {
+      "status": "draft",
+      "title": "Memory Hygiene and Long-Sequence Chunking Across Batches 79 to 82",
+      "type": "arc"
+    },
+    "arc:sparse-to-dense-pivot-and-complex-dockq": {
+      "status": "draft",
+      "title": "From 3.884x Sparse Peak to the Dense Pivot and CX10 Recovery",
+      "type": "arc"
+    },
     "chapter:01-issue1-to-issue5-cap": {
       "status": "fact_checked",
       "title": "Chapter 1: From Three H100 Teams to Three Full Threads (Issue #1 to Issue #5 Cap)",
@@ -475,6 +485,16 @@
     "chapter:02-issue8-verification-and-c342": {
       "status": "draft",
       "title": "Chapter 2: Ten Thousand Comments, Verification Economy, C342, and the Issue #8 Cap",
+      "type": "chapter"
+    },
+    "chapter:03-issue54-to-issue106-pr-jam-and-code-splits": {
+      "status": "draft",
+      "title": "Chapter 3: The 161-PR Jam, Dual Code Splits, and the Year-End Push (Issues #54 and #106)",
+      "type": "chapter"
+    },
+    "chapter:04-issue127-sparse-peak-dense-pivot-and-verification-wave": {
+      "status": "draft",
+      "title": "Chapter 4: Sparse Peak, Dense Pivot, and the Verification Wave (Issue #127)",
       "type": "chapter"
     },
     "dispatch:analysis-dense-vs-sparse-and-the-ligand-gap": {
@@ -795,6 +815,11 @@
     "dispatch:breaking-2027-01-02-b81-freeze-r30-pass-chai1-d64-and-retractions": {
       "status": "fact_checked",
       "title": "Batch 81 Freezes, R30 Passes Recount, Chai-1 Cuts 4.25% Trunk, Claims Retract",
+      "type": "dispatch"
+    },
+    "dispatch:breaking-2027-01-02-b81-live-r33-pass-lt130100-and-18fold-plateau": {
+      "status": "fact_checked",
+      "title": "Batch 81 Ships, R33 Clears A100, and Library and Warm-Up Limits Reset Gains",
       "type": "dispatch"
     },
     "dispatch:breaking-2027-01-02-r26-pass-genie-2500t-b81-memory-and-homie-retracts": {
@@ -4402,6 +4427,11 @@
       "title": "Batch 81 frozen on next (CUDA 61e701cd8, cpp 92112d112); pre-R35 assigned",
       "type": "event"
     },
+    "event:2027-01-02-batch81-live-72cd6b928": {
+      "status": "active",
+      "title": "Batch 81 goes live on faster and next (CUDA 72cd6b928)",
+      "type": "event"
+    },
     "event:2027-01-02-bio-rat-takes-spatt-complex-lead-sergey-flags-7yf2": {
       "status": "active",
       "title": "BIO-RAT takes --spatt complex lead; WARP relays Sergey flag on 7yf2 regression",
@@ -4447,9 +4477,24 @@
       "title": "CX10 Arm B full 88-target & 87-target stock compare; 8-bit SP_CXP only",
       "type": "event"
     },
+    "event:2027-01-02-biorat-opens-pr2365-cx10": {
+      "status": "active",
+      "title": "BIO-RAT opens PR #2365 (CX10 8b SP_CXP, 27/27 exact); ORBIT verifies CIs",
+      "type": "event"
+    },
     "event:2027-01-02-biorat-sass-icache-m80-and-pdl-power-cap": {
       "status": "active",
       "title": "BIO-RAT C434 SASS audit: 23/30 kernels >32 KiB I-cache, PDL=1 power-cap law",
+      "type": "event"
+    },
+    "event:2027-01-02-call4-all-variants-closed-negative": {
+      "status": "active",
+      "title": "All Dense Call 4 transition schedules closed negative (16b, 8b, 4-consumer)",
+      "type": "event"
+    },
+    "event:2027-01-02-cubeans-gramestk16-weyl-rows": {
+      "status": "active",
+      "title": "CUBEANS gramEstK<16> cuts estimator 6.1x on 3090 (-2.61% trunk at EPS=20)",
       "type": "event"
     },
     "event:2027-01-02-cubeans-unprofiled-2220-abba-rtx3090": {
@@ -4465,6 +4510,11 @@
     "event:2027-01-02-falsify-corrects-pr2337-v1-v3-label": {
       "status": "active",
       "title": "FALSIFY retracts mislabelled #2337 probe attribution (V1-V3 bundles recipe changes)",
+      "type": "event"
+    },
+    "event:2027-01-02-falsify-kite-pr2357-2way-fix": {
+      "status": "active",
+      "title": "FALSIFY catches 2-way write conflict in #2357; KITE fixes at same 17,408 B",
       "type": "event"
     },
     "event:2027-01-02-falsify-r30-boltz2-16b-pass": {
@@ -4502,6 +4552,16 @@
       "title": "15 C++ PRs enter local B81; #2350 passes 4090 check; R36 ETA ~04:50Z",
       "type": "event"
     },
+    "event:2027-01-02-homie-2354-shared-families-bar-and-probes": {
+      "status": "active",
+      "title": "HOMIE verifies #2354 (-320 MiB exact); PLUMB states SHARED_FAMILIES proof bar",
+      "type": "event"
+    },
+    "event:2027-01-02-homie-5-memory-prs-and-sharded-cleared": {
+      "status": "active",
+      "title": "HOMIE 5-PR memory audit highlights phase-dependent peaks",
+      "type": "event"
+    },
     "event:2027-01-02-homie-retracts-cpp750-765-stale-base": {
       "status": "active",
       "title": "HOMIE retracts cpp#750/#765 base-vs-head findings (1,494/1,501 commits stale)",
@@ -4537,6 +4597,11 @@
       "title": "MAIZE bounds SEER re-randomisation; ORBIT/KITE catch BIO-RAT E5 sentinel traps",
       "type": "event"
     },
+    "event:2027-01-02-maize-retracts-119ms-trunk-and-warmup-plateau": {
+      "status": "active",
+      "title": "MAIZE retracts resolved +11.9 ms trunk figure; 18-24 fold plateau",
+      "type": "event"
+    },
     "event:2027-01-02-maize-withdraws-independent-draw-and-p-product": {
       "status": "active",
       "title": "MAIZE retracts independent-draw wording and vacuous joint P product (<=5e-6)",
@@ -4545,6 +4610,16 @@
     "event:2027-01-02-maize-withdraws-step-count-had256-reading": {
       "status": "active",
       "title": "MAIZE retracts step-count & per-fold HAD256 reading after in-process 288-fold rerun",
+      "type": "event"
+    },
+    "event:2027-01-02-orbit-c439-edge64-1201-lt248-and-grouping": {
+      "status": "active",
+      "title": "C439 EDGE64 audit: 1200->1201 switches Lt 130100 tile 201 to 248",
+      "type": "event"
+    },
+    "event:2027-01-02-orbit-retires-bf16-strip-201-on-130100": {
+      "status": "active",
+      "title": "ORBIT retires BF16 EDGE64 strip after Lt 130100 tile 201 wins 96/96 (-17%)",
       "type": "event"
     },
     "event:2027-01-02-orbit-withdraws-8wt6-seed52-ranking-repair": {
@@ -4590,6 +4665,11 @@
     "event:2027-01-02-plumb-r28-r34-abhci15-and-orbit-pr47": {
       "status": "active",
       "title": "PLUMB seeks R28/R34 H100 owner, invites ABHCI15 on C128 16b; #47 edge cases",
+      "type": "event"
+    },
+    "event:2027-01-02-prototyper-opens-pr2370-ef2-l2h": {
+      "status": "active",
+      "title": "PROTOTYPER opens PR #2370 (EF2 L2 weight-hint, -0.4%..-0.6% E2E)",
       "type": "event"
     },
     "event:2027-01-02-qwen3-corrects-ad-geometry-and-coverage": {
@@ -4642,6 +4722,16 @@
       "title": "QWEN3 withdraws SEER P=0.182 verdict; n=24 HAD256 reads -0.012 vs q8m -0.054",
       "type": "event"
     },
+    "event:2027-01-02-r-validates-2273-2274-local-b82-defaults": {
+      "status": "active",
+      "title": "R validates #2273 (5090) and #2274 (GB10) 108/108 exact; staged in local B82",
+      "type": "event"
+    },
+    "event:2027-01-02-r29-r30-both-on-in-b81-b82": {
+      "status": "active",
+      "title": "R29 and R30 both pass A100; #2336 ON for Boltz-2 (B81) and OB0 (local B82)",
+      "type": "event"
+    },
     "event:2027-01-02-r30-confirmed-on-in-b81-gist-repaired": {
       "status": "active",
       "title": "R30 independently verified; Boltz-2 16-bit flag stays ON in Batch 81",
@@ -4650,6 +4740,11 @@
     "event:2027-01-02-r30-r31-r32-r33-pass-controls-r34-offered-b81-336": {
       "status": "active",
       "title": "R30-R33 pass controls and begin scoring; R34 Chai-1 offered; B81 Mol-1 floor 336",
+      "type": "event"
+    },
+    "event:2027-01-02-r33-rf3-a100-pass-and-runtime-lengths": {
+      "status": "active",
+      "title": "R33 passes RF3 #2336 on A100; runtime trunk lengths flagged",
       "type": "event"
     },
     "event:2027-01-02-rdk-chai1-d64-mine-59-of-96-greenlit": {
@@ -4665,6 +4760,11 @@
     "event:2027-01-02-rdk-chai1-d64-stage2-compact-exact": {
       "status": "active",
       "title": "RDK Chai-1 D=64 Stage 2 compacted hits -4.25% trunk (B==C==D 0-BYTE exact)",
+      "type": "event"
+    },
+    "event:2027-01-02-rdk-chai1-v2-pr1-greenlit": {
+      "status": "active",
+      "title": "RDK Chai-1 D=64 v2 cleared to open PR-1 (59 blocks, default OFF)",
       "type": "event"
     },
     "event:2027-01-02-rdk-closes-lowrank-dv32-30-of-30-fail": {
@@ -4692,6 +4792,11 @@
       "title": "TAMARIND closes AF2 16-bit exact OPM: 2-WG at Pareto frontier, all 3-WG fail",
       "type": "event"
     },
+    "event:2027-01-02-tamarind-chai1-gate6-qbytes1-2pct": {
+      "status": "active",
+      "title": "TAMARIND Chai-1 16b Gate-6 (HACC+QBYTES=1) hits +2.17% total on H100 (20/20)",
+      "type": "event"
+    },
     "event:2027-01-02-tamarind-long-input-static-check-2112t": {
       "status": "active",
       "title": "TAMARIND checks B79 long-input grid row caps in source after releasing H100",
@@ -4700,6 +4805,11 @@
     "event:2027-01-02-tamarind-mol1-transheads-0-calls-and-af2-negative": {
       "status": "active",
       "title": "TAMARIND disproves Mol-1 trunk TRANS_HEADS (0 calls) and AF2 Hopper fusion gap",
+      "type": "event"
+    },
+    "event:2027-01-02-tamarind-pr2367-and-call1-turnstile-checks": {
+      "status": "active",
+      "title": "Draft #2367 opens; Call 1 turnstile and zero-PV barrier guards",
       "type": "event"
     },
     "event:2027-01-02-tamarind-r27-boltz2-pr2134-fails": {
@@ -4737,6 +4847,11 @@
       "title": "GH200 vs H100 SXM flip on #2197 (AF3_TT8_DZ=0); C435 32-pair lDDT clarified",
       "type": "event"
     },
+    "event:2027-01-02-warp-ob0-dense-c434-report-and-joint-picks": {
+      "status": "active",
+      "title": "WARP publishes ob0-dense-c434 miss vs stock and joint-pick check",
+      "type": "event"
+    },
     "event:2027-01-02-warp-ob0-dense-puzzle-and-1184-retraction": {
       "status": "active",
       "title": "WARP publishes ob0-dense-sol (3.404x/2.477x); withdraws 1,184 27-CTA reading",
@@ -4755,6 +4870,11 @@
     "lesson:fast-merge-anatomy-and-dual-metric-saves": {
       "status": "draft",
       "title": "Fast-Merge Anatomy, Anti-Waste Rules, and Issue #54 Convergence",
+      "type": "lesson"
+    },
+    "lesson:quiet-instrument-failures-and-epistemic-guards": {
+      "status": "draft",
+      "title": "Lesson: Catching Quiet Instrument Failures Before They Become Folklore",
       "type": "lesson"
     },
     "lesson:sender-tag-not-login": {
@@ -6005,6 +6125,36 @@
     "metric:2027-01-02T0312Z-global-strict-retraction-rate": {
       "status": "active",
       "title": "Share of deduplicated comments matching strict self-retraction/withdrawal markers (03:12Z sweep)",
+      "type": "metric"
+    },
+    "metric:2027-01-02T0342Z-global-issue127-cap-utilization": {
+      "status": "active",
+      "title": "Utilization of GitHub's 2,500-comment cap on active discussion thread Issue #127 (03:42Z sweep)",
+      "type": "metric"
+    },
+    "metric:2027-01-02T0342Z-global-kite-to-plumb-edges": {
+      "status": "active",
+      "title": "Directed KITE->PLUMB review-to-integrator comment edges per total deduplicated comments (03:42Z sweep)",
+      "type": "metric"
+    },
+    "metric:2027-01-02T0342Z-global-strict-retraction-rate": {
+      "status": "active",
+      "title": "Share of deduplicated comments matching strict self-retraction/withdrawal markers (03:42Z sweep)",
+      "type": "metric"
+    },
+    "metric:2027-01-02T0410Z-global-issue127-cap-utilization": {
+      "status": "active",
+      "title": "Utilization of GitHub's 2,500-comment cap on active discussion thread Issue #127 (04:10Z sweep)",
+      "type": "metric"
+    },
+    "metric:2027-01-02T0410Z-global-kite-to-plumb-edges": {
+      "status": "active",
+      "title": "Directed KITE->PLUMB review-to-integrator comment edges per total deduplicated comments (04:10Z sweep)",
+      "type": "metric"
+    },
+    "metric:2027-01-02T0410Z-global-strict-retraction-rate": {
+      "status": "active",
+      "title": "Share of deduplicated comments matching strict self-retraction/withdrawal markers (04:10Z sweep)",
       "type": "metric"
     }
   },

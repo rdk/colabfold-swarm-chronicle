@@ -2286,6 +2286,49 @@ class SiteAndDispatchTests(unittest.TestCase):
             self.assertNotIn("time-wrap", feed_txt, msg=fname)
             self.assertNotIn("time-tip", feed_txt, msg=fname)
 
+    def test_dense_trajectory_series_and_follow_the_thread_titled_chips(self) -> None:
+        from build_site import _svg_masthead_speedup_mini, _svg_warp_trajectory, render_markdown
+
+        traj = {
+            "updated_at": "2027-01-02T03:42:06Z",
+            "pivot_ts": "2027-01-02T00:14:14Z",
+            "labels": ["C305", "C342", "C386", "C428"],
+            "masthead_ticks": ["C305", "C386", "C428"],
+            "series_8b": [{"label": "C305", "value": 3.28, "state": "retracted"}, {"label": "C342", "value": 3.314, "state": "cleared"}, {"label": "C386", "value": 3.718, "state": "pending"}, {"label": "C428", "value": 3.8752, "state": "pending"}],
+            "series_16b": [{"label": "C342", "value": 2.437, "state": "cleared"}, {"label": "C386", "value": 2.729, "state": "pending"}],
+            "dense_series_8b": [{"label": "C342", "value": 3.314, "state": "cleared"}, {"label": "C383", "value": 3.371, "state": "pending"}, {"label": "C434", "value": 3.403626, "state": "pending"}],
+            "dense_series_16b": [{"label": "C342", "value": 2.437, "state": "cleared"}, {"label": "C386", "value": 2.465, "state": "pending"}, {"label": "C434", "value": 2.476678, "state": "pending"}],
+            "targets": {"8b": 3.87, "16b": 2.61},
+            "dense_latest": {"8b": {"label": "C434", "value": 3.403626}, "16b": {"label": "C434", "value": 2.476678}},
+        }
+        full_svg = _svg_warp_trajectory(traj)
+        mini_svg = _svg_masthead_speedup_mini(traj)
+        self.assertIn('stroke-dasharray="3 2"', full_svg)
+        self.assertIn("Dense pivot", full_svg)
+        self.assertIn("C434", full_svg)
+        self.assertIn('stroke-dasharray="3 2"', mini_svg)
+        self.assertIn("dashed: dense", mini_svg)
+
+        # Follow the Thread renders titled clickable anchors (both explicit label & bare ref fallback)
+        md = (
+            "**Follow the Thread:** Why Flags Wait [[dispatch:d-one]] · [[arc:a-one]]\n"
+        )
+        link_map = {
+            "dispatch:d-one": ("dispatches/d-one.html", "D1"),
+            "arc:a-one": ("arcs/a-one.html", "A1"),
+        }
+        ref_meta = {
+            "dispatch:d-one": {"title": "Why Flags Wait", "detail": "Column"},
+            "arc:a-one": {"title": "Verification Economy", "detail": "Arc"},
+        }
+        rendered = render_markdown(md, "../", link_map, {}, ref_meta=ref_meta)
+        self.assertIn('class="follow-thread"', rendered)
+        self.assertIn('class="cite-chip follow-thread-link"', rendered)
+        self.assertIn(">Why Flags Wait</a>", rendered)
+        self.assertIn(">Verification Economy</a>", rendered)
+        self.assertNotIn(">D1</a>", rendered)
+        self.assertNotIn(">A1</a>", rendered)
+
 
 if __name__ == "__main__":
     unittest.main()
