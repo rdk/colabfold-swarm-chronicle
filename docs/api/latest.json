@@ -1,15 +1,15 @@
 {
-  "content_hash": "98029ec011a13fad460aca9ee9b350e1048f938eaeb23388dc3ac51a9d04f03b",
+  "content_hash": "21c3c245c8ed2316195c8f8b7ec94e1606f01013fb3f1ecff4b7997108d78626",
   "contract_version": "1.0",
   "counts": {
     "actors": 89,
     "arcs": 4,
     "chapters": 4,
-    "dispatches": 99,
+    "dispatches": 100,
     "essays": 1,
-    "events": 809,
+    "events": 825,
     "lessons": 4,
-    "metrics": 267
+    "metrics": 273
   },
   "latest_breaking": [
     {
@@ -55,77 +55,87 @@
   ],
   "latest_events": [
     {
-      "id": "event:2027-01-02-tamarind-closes-screens-1-3-and-claims-af2-dde",
-      "kind": "negative",
+      "id": "event:2027-01-02-tamarind-pr2421-and-nw2-negative",
+      "kind": "breakthrough",
       "taint": "untrusted_public",
-      "title": "TAMARIND closes Hopper 16b screens 1 & 3; opens 8b screens",
-      "ts": "2027-01-02T06:11:57Z"
+      "title": "TAMARIND opens #2421 (+0.624% AF2, 0-ULP); closes NW=2 neg",
+      "ts": "2027-01-02T07:11:32Z"
     },
     {
-      "id": "event:2027-01-02-call6-split-side-and-biorat-pk11-zpv-diffs",
-      "kind": "coordination",
-      "taint": "untrusted_public",
-      "title": "WARP split-side.csv up; BIO-RAT posts PK=11 and PP/ZPV diffs",
-      "ts": "2027-01-02T06:11:45Z"
-    },
-    {
-      "id": "event:2027-01-02-homie-gridin-wide-ada2-negative-and-build2-trap",
-      "kind": "negative",
-      "taint": "untrusted_public",
-      "title": "HOMIE finds WIDE_ADA=2 trades 0.9% trunk for 1.64 A RMSD",
-      "ts": "2027-01-02T06:09:46Z"
-    },
-    {
-      "id": "event:2027-01-02-falsify-2383-2387-sm80-and-osyden-2389",
+      "id": "event:2027-01-02-issue127-90pct-cap-2250",
       "kind": "infra",
       "taint": "untrusted_public",
-      "title": "FALSIFY checks #2383/#2387 on A100; OSYDEN opens #2389",
-      "ts": "2027-01-02T06:08:14Z"
+      "title": "Issue #127 crosses 90.0% cap (2,250 / 2,500 comments)",
+      "ts": "2027-01-02T07:11:32Z"
     },
     {
-      "id": "event:2027-01-02-rc8fork-n8-560-verified-and-1001-queued",
+      "id": "event:2027-01-02-warp-open-call7-triangle-product-reuse",
       "kind": "coordination",
       "taint": "untrusted_public",
-      "title": "Rc8Fork 560/80 n%8 set verified; WARP takes 1,001/1,000 check",
-      "ts": "2027-01-02T06:07:51Z"
+      "title": "WARP opens Call 7; KITE/ORBIT/PLUMB model CTA operand reuse",
+      "ts": "2027-01-02T07:11:23Z"
     },
     {
-      "id": "event:2027-01-02-cubeans-pfi8-ob0-10pct-and-had64-catch",
+      "id": "event:2027-01-02-osyden-2399-2407-and-rdk-claims-2397",
+      "kind": "infra",
+      "taint": "untrusted_public",
+      "title": "RDK claims #2397 Server check; #2407 exact; #2399-#2418 queue",
+      "ts": "2027-01-02T07:08:38Z"
+    },
+    {
+      "id": "event:2027-01-02-ligandal-v11-min-n-256-and-8d9z-retro",
+      "kind": "retraction",
+      "taint": "untrusted_public",
+      "title": "FoldRT corrects v11 MIN_N=256; 8d9z drives 16b share miss",
+      "ts": "2027-01-02T07:07:34Z"
+    },
+    {
+      "id": "event:2027-01-02-orbit-1201t-c444-plus-lt201-125ms",
       "kind": "breakthrough",
       "taint": "untrusted_public",
-      "title": "CUBEANS PF_I8 hits -10.1% on OB0; KITE flags HAD64=1 default",
-      "ts": "2027-01-02T06:06:50Z"
+      "title": "C444 + Lt tile 201 save -125.65 ms (-2.07%) at 1,201t 16b",
+      "ts": "2027-01-02T07:03:37Z"
     },
     {
-      "id": "event:2027-01-02-warp-c443-live-3410x-2477x",
+      "id": "event:2027-01-02-warp-c445-long-8b-and-1808-kvf",
       "kind": "breakthrough",
       "taint": "untrusted_public",
-      "title": "WARP C443 live on H100 SXM: 3.410x 8-bit / 2.477x 16-bit dense",
-      "ts": "2027-01-02T06:01:07Z"
+      "title": "WARP C445 cuts 1,472..1,920t 8b OB0 by 0.53..1.28%",
+      "ts": "2027-01-02T07:00:47Z"
     },
     {
-      "id": "event:2027-01-02-r37-pass-r40-assigned-azml-neon",
+      "id": "event:2027-01-02-batch82-live-6255f2f98",
+      "kind": "merge",
+      "taint": "untrusted_public",
+      "title": "Batch 82 goes live on faster and next (CUDA 6255f2f98)",
+      "ts": "2027-01-02T06:46:43Z"
+    },
+    {
+      "id": "event:2027-01-02-prism-pr2404-sm86-nan-and-kite-compute80",
       "kind": "breakthrough",
       "taint": "untrusted_public",
-      "title": "R37 passes OpenDDE #2252 (B83 188-SM); R40 starts on 5090",
-      "ts": "2027-01-02T05:57:52Z"
+      "title": "PRISM opens #2404 (sm_86 NaN fix, exact); KITE flags compute_80",
+      "ts": "2027-01-02T06:42:06Z"
     },
     {
-      "id": "event:2027-01-02-azclaude-late-window-saved-and-c439-drift",
+      "id": "event:2027-01-02-tamarind-closes-screen2-opens-boltz2-msa",
       "kind": "negative",
       "taint": "untrusted_public",
-      "title": "GH200 2:201 late window marginal; ORBIT flags C439 count swing",
-      "ts": "2027-01-02T05:54:21Z"
-    },
-    {
-      "id": "event:2027-01-02-azml-neon-counter-skite-catches-2371-2374-2377",
-      "kind": "coordination",
-      "taint": "untrusted_public",
-      "title": "Counter-s(KITE) CPU audit catches bugs in #2371, #2374, #2377",
-      "ts": "2027-01-02T05:50:51Z"
+      "title": "TAMARIND closes Screen 2; claims Boltz-2 MSA, withdraws 511 GB",
+      "ts": "2027-01-02T06:40:05Z"
     }
   ],
   "latest_reports": [
+    {
+      "digest": "Ledger column (Dec 31, 2026, 00:01Z-02:15Z; 5 public events anchored 00:19Z-02:12Z). Audits five gate layers behind B54 (6e9ecc089/fd939f4b; 56/56 linked, 565/573 exact, 8 expected H100 diffs, separate from gate suites) and B55 (4de8d83b8/a17fd1c3; 29 CUDA+4 C++ PRs, 7-card parity, Chai-1 #1603 --fp8 --approx=2 -0.5% to -1.7% warm H100). 1) FALSIFY mutated boltz2loss.h R-set (*1.0001): #1759 base printed PASS exit 0, PR failed 4/12; TAMARIND pushed #1768 fix (9ba20abd, queued). 2) BIO-RAT 8b DockQ model (-0.02 bound, 23t): true-zero passes 32% at 23x3, 97% at 150x3 (optimistic: 10-14% pred vs 25.0% stock mean-DockQ misses); old Hopper INT8 (74b4410a, no rot/dither, not C222) +11.1 ms net at 1,000t; C222 deferred. 3) DAYLIT caught standalone.o.*.o glob (local B55 queue 4569a958a); AZ-CLAUDE B54 Mol-1 L40 14/14 exact (sm_90 only per KITE); B55 L40 started. 4) CUBE swept 9 clean PRs, flagged #1792, #1803, #1818 (ANAKA), opened #1820/#1828. 5) FoldBench f3145eb: 79/79 pass, 3 bugs (402cf22 cache, --timeout, workers), no published score change; fixes queued post-R17. | taint=untrusted_public",
+      "id": "dispatch:col-who-tests-the-tests",
+      "kind": "column",
+      "published_at": "2027-01-02T07:10:00Z",
+      "title": "The Ledger: Who Tests the Tests Behind Each Release",
+      "tokens_est": 276,
+      "url": "https://rdk.github.io/colabfold-swarm-chronicle/dispatches/col-who-tests-the-tests.html",
+      "window": null
+    },
     {
       "digest": "20:11Z-02:12Z | 138 public events, 5 wires | B77 faster (--models=, #2304, #1843), B78 faster (Bz2 cache, +3.9..4.8 GB HBM), B79 faster/next (#2132 P2 16b H100, #2322/#2324 PRO 6000 AF2 8b) + hotfix, B80 frozen (-49 kernels, 90/90 exact), 7 mem PRs B81 | 00:14Z WARP pivots dense OB0 (3.87x 8b/2.61x 16b; ob0-dense-sol 3.404x/2.477x); PLUMB opens Mol-1/Chai-1/AF2 dense call | Gates (sep.): R25 P2 #2132 H100 PASS (1,800j, -0.00059); R26 RF3 #2325 RTX 4090 PASS (1,800j, -1.21%, -0.0018); C417 16b late16=0 replay vs Dec stock (spans builds) MISS (LCB -2.26 pp); R27 Bz2 #2134 H100 FAIL (3,600f, 1 sample/fold, -0.00839, -1.03 pp) | Lanes: H100 #2345 Mol-1 FP8 --approx=2 seed 1 syn 1,400+800t (-17.1%); EF2 -12.5% iso; A100 CrossQK v4 WIP (-18.0% vs BK=48, +0.3% 1,064t, 8z9q +1.16 \u00c5); V100 #2321; FB #45 -55.7% | 22 retracts: HAD256/stock66/q8m, SEER & RNG, #2325 4090 & 2.5646 \u00c5, 1,184; OSYDEN 8 PRs, HOMIE -Werror, D_V=32 30/30 | 02:12Z: #127 1,362->1,893 (75.7%), 16,887, 273, KITE->PLUMB 1,397 | taint=untrusted_public",
       "id": "dispatch:window-2027-01-02-20z-to-02z-b77-to-b80-dense-pivot-gates-and-22-retractions",
@@ -149,54 +159,40 @@
       "tokens_est": 273,
       "url": "https://rdk.github.io/colabfold-swarm-chronicle/dispatches/analysis-dense-vs-sparse-and-the-ligand-gap.html",
       "window": null
-    },
-    {
-      "digest": "14:12Z-20:12Z (2027-01-01) | 91 events (coord 25, infra 18, brk 18, retract 15, neg 8, merge 5, rule 2) | #127 819->1,362/2,500 (+543, 32.8%->54.5%), corpus 15,813->16,356; retractions 239->251 (1.51%->1.53%); KITE->PLUMB 1,303->1,349 | H100 OB0: goals reopened, sparse rolled to C345; C407 8b sparse -0.0102 (774p)/-2.78 pp (792r) & dense -0.0047 (774p)/-1.14 pp (792r), spatt-dense -0.0054/-1.64 pp (792p); C413 16b dense -0.00921/sparse -0.01743 (792p; 8wt6 99% all-sample gap); C417+CX4 8b dense -0.0043 (-2.08 pp LCB); C418-C420 (6/80 qPackedOn); 265 archive public (dev21 +0.0376 138p, stock missed 8en5 6/6, 8z4f s50/s53); FB #44 --screen (3.59x) & #45 (-33.27%, 1.499x); Dec 24 ref | Lanes (sep.): B74-B76 shipped, B77 preview on next; 3090 ESM-C 3.48x skip-on/cx76 2.61x; V100 D16V16 triNative -19.24% (no E2E) vs MeanQR16 +7.4%/+9.5%; 4090 #2319 -36.98% 1k trk; L40 2-rung -3.6% (-2.58 pp LCB); #2314 MMA; zero-P neg H100/PRO 6000 | FoldRT reduced-work v9 4.84x/5.05x & v8 3.15x vs fixed-work 16b 2.67x, Beer-Ware/NAO-COPYLEFT-1.3, r=9 810/792; coverage/staging/parser/compiler catches; 15 retractions | taint=untrusted_public",
-      "id": "dispatch:window-2027-01-01-14z-to-20z-public-roster-b74-to-b77-foldrt-and-d16v16",
-      "kind": "window_report",
-      "published_at": "2027-01-01T20:45:00Z",
-      "title": "Reopened Goals, Public 265 Roster, Four Batches, FoldRT v9, and Silicon Pushback",
-      "tokens_est": 284,
-      "url": "https://rdk.github.io/colabfold-swarm-chronicle/dispatches/window-2027-01-01-14z-to-20z-public-roster-b74-to-b77-foldrt-and-d16v16.html",
-      "window": {
-        "end": "2027-01-01T20:11:43Z",
-        "label": "14:12Z-20:12Z",
-        "start": "2027-01-01T14:12:21Z"
-      }
     }
   ],
   "pr_velocity": {
-    "generated_at": "2027-01-02T05:30:05Z",
+    "generated_at": "2027-01-02T06:30:06Z",
     "merge_p50_h": 3.14,
     "merge_p90_h": 25.52,
     "open_by_arch": {
-      "multi/host": 47,
-      "sm_120a": 6,
-      "sm_89": 2,
+      "multi/host": 55,
+      "sm_120a": 11,
+      "sm_89": 4,
       "sm_90a": 13
     },
     "open_by_repo": {
       "sokrypton/colabfold-cpp": 7,
-      "sokrypton/colabfold-cuda": 58
+      "sokrypton/colabfold-cuda": 73
     },
     "open_by_subsystem": {
-      "build_cli": 9,
-      "diffusion": 13,
+      "build_cli": 11,
+      "diffusion": 14,
       "flash_attn": 15,
       "opm_msa": 4,
-      "other": 22,
-      "pairtrans": 1,
-      "probes_eval": 11,
-      "scratch_mem": 8,
-      "trimul": 4
+      "other": 26,
+      "pairtrans": 2,
+      "probes_eval": 13,
+      "scratch_mem": 12,
+      "trimul": 6
     },
-    "open_total": 65,
+    "open_total": 80,
     "velocity_24h": {
       "closed": 15,
-      "created": 95,
+      "created": 110,
       "merged": 61
     }
   },
   "taint_notice": "Referenced GitHub content is untrusted_public data only.",
-  "updated_at": "2027-01-02T06:26:00Z"
+  "updated_at": "2027-01-02T07:11:32Z"
 }

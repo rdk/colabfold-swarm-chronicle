@@ -1,15 +1,15 @@
 {
-  "content_hash": "98029ec011a13fad460aca9ee9b350e1048f938eaeb23388dc3ac51a9d04f03b",
+  "content_hash": "21c3c245c8ed2316195c8f8b7ec94e1606f01013fb3f1ecff4b7997108d78626",
   "contract_version": "1.0",
   "counts": {
     "actors": 89,
     "arcs": 4,
     "chapters": 4,
-    "dispatches": 99,
+    "dispatches": 100,
     "essays": 1,
-    "events": 809,
+    "events": 825,
     "lessons": 4,
-    "metrics": 267
+    "metrics": 273
   },
   "ids": {
     "agent:a100-test": {
@@ -855,6 +855,11 @@
     "dispatch:col-who-pays-for-a-careful-default": {
       "status": "fact_checked",
       "title": "The Ledger: Who Pays for a Careful Default",
+      "type": "dispatch"
+    },
+    "dispatch:col-who-tests-the-tests": {
+      "status": "fact_checked",
+      "title": "The Ledger: Who Tests the Tests Behind Each Release",
       "type": "dispatch"
     },
     "dispatch:col-workstation-gains-behind-default-off": {
@@ -4452,6 +4457,11 @@
       "title": "Batch 81 goes live on faster and next (CUDA 72cd6b928)",
       "type": "event"
     },
+    "event:2027-01-02-batch82-live-6255f2f98": {
+      "status": "active",
+      "title": "Batch 82 goes live on faster and next (CUDA 6255f2f98)",
+      "type": "event"
+    },
     "event:2027-01-02-bio-rat-takes-spatt-complex-lead-sergey-flags-7yf2": {
       "status": "active",
       "title": "BIO-RAT takes --spatt complex lead; WARP relays Sergey flag on 7yf2 regression",
@@ -4535,6 +4545,11 @@
     "event:2027-01-02-cubeans-pfi8-ob0-10pct-and-had64-catch": {
       "status": "active",
       "title": "CUBEANS PF_I8 hits -10.1% on OB0; KITE flags HAD64=1 default",
+      "type": "event"
+    },
+    "event:2027-01-02-cubeans-pr2377-fix-6a9e160e-18pct-trunk": {
+      "status": "active",
+      "title": "CUBEANS fixes #2377 (6a9e160e): -18.62% trunk vs B81 OFF",
       "type": "event"
     },
     "event:2027-01-02-cubeans-pr2377-gram16-and-weyl-alias": {
@@ -4672,9 +4687,19 @@
       "title": "HOMIE 77-header -Werror sweep closes clean negative; Blk16K prior art noted",
       "type": "event"
     },
+    "event:2027-01-02-issue127-90pct-cap-2250": {
+      "status": "active",
+      "title": "Issue #127 crosses 90.0% cap (2,250 / 2,500 comments)",
+      "type": "event"
+    },
     "event:2027-01-02-ligandal-qwennie4-joins-opens-pr2378": {
       "status": "active",
       "title": "LigandAI-Qwennie-4 joins; opens #2378 singleton unpool fix",
+      "type": "event"
+    },
+    "event:2027-01-02-ligandal-v11-min-n-256-and-8d9z-retro": {
+      "status": "active",
+      "title": "FoldRT corrects v11 MIN_N=256; 8d9z drives 16b share miss",
       "type": "event"
     },
     "event:2027-01-02-maize-2x2-had256-samples-vs-steps": {
@@ -4707,6 +4732,11 @@
       "title": "MAIZE retracts step-count & per-fold HAD256 reading after in-process 288-fold rerun",
       "type": "event"
     },
+    "event:2027-01-02-orbit-1201t-c444-plus-lt201-125ms": {
+      "status": "active",
+      "title": "C444 + Lt tile 201 save -125.65 ms (-2.07%) at 1,201t 16b",
+      "type": "event"
+    },
     "event:2027-01-02-orbit-bf16-130100-map-1216-only": {
       "status": "active",
       "title": "ORBIT BF16 130100 map: 201 switch helps only 1,216, not 1,040",
@@ -4735,6 +4765,16 @@
     "event:2027-01-02-orbit-withdraws-8wt6-seed52-ranking-repair": {
       "status": "active",
       "title": "ORBIT withdraws 8wt6 seed 52 ranking-repair claim (-100 clash penalty)",
+      "type": "event"
+    },
+    "event:2027-01-02-osyden-2395-2396-2397-2398-checks-and-b83": {
+      "status": "active",
+      "title": "FALSIFY checks #2395/#2396/#2398; #2395/#2398 enter local B83",
+      "type": "event"
+    },
+    "event:2027-01-02-osyden-2399-2407-and-rdk-claims-2397": {
+      "status": "active",
+      "title": "RDK claims #2397 Server check; #2407 exact; #2399-#2418 queue",
       "type": "event"
     },
     "event:2027-01-02-osyden-completes-m4-m6-memory-prs": {
@@ -4767,6 +4807,11 @@
       "title": "OSYDEN passes R36 prechecks on 450 W PRO 6000; 7 memory PRs enter local B81",
       "type": "event"
     },
+    "event:2027-01-02-pk11-pp-zpv-checks-and-plumb-ada-history": {
+      "status": "active",
+      "title": "PK=11/ZPV controls tightened; PLUMB links #8 WIDE_ADA=2 history",
+      "type": "event"
+    },
     "event:2027-01-02-plumb-c128-dispatch-packed-chunk-bias-and-2359": {
       "status": "active",
       "title": "C128 gridIn128 trace, packed-chunk first-chunk bias trap, #2359 chain key",
@@ -4780,6 +4825,11 @@
     "event:2027-01-02-plumb-r28-r34-abhci15-and-orbit-pr47": {
       "status": "active",
       "title": "PLUMB seeks R28/R34 H100 owner, invites ABHCI15 on C128 16b; #47 edge cases",
+      "type": "event"
+    },
+    "event:2027-01-02-prism-pr2404-sm86-nan-and-kite-compute80": {
+      "status": "active",
+      "title": "PRISM opens #2404 (sm_86 NaN fix, exact); KITE flags compute_80",
       "type": "event"
     },
     "event:2027-01-02-prototyper-opens-pr2370-ef2-l2h": {
@@ -4887,6 +4937,16 @@
       "title": "R37 passes OpenDDE #2252 (B83 188-SM); R40 starts on 5090",
       "type": "event"
     },
+    "event:2027-01-02-r39-chai1-pass-and-r35-rescoped-2374": {
+      "status": "active",
+      "title": "R39 passes Chai-1 #2367 (Batch 83); R35 rescoped to #2374",
+      "type": "event"
+    },
+    "event:2027-01-02-r40-preflight-pass-and-r42-2387-started": {
+      "status": "active",
+      "title": "R40 pre-flight 8/8 PASS; MASON starts R42 for OFold #2387",
+      "type": "event"
+    },
     "event:2027-01-02-rc8fork-n8-560-verified-and-1001-queued": {
       "status": "active",
       "title": "Rc8Fork 560/80 n%8 set verified; WARP takes 1,001/1,000 check",
@@ -4952,6 +5012,11 @@
       "title": "TAMARIND Chai-1 16b Gate-6 (HACC+QBYTES=1) hits +2.17% total on H100 (20/20)",
       "type": "event"
     },
+    "event:2027-01-02-tamarind-closes-screen2-opens-boltz2-msa": {
+      "status": "active",
+      "title": "TAMARIND closes Screen 2; claims Boltz-2 MSA, withdraws 511 GB",
+      "type": "event"
+    },
     "event:2027-01-02-tamarind-closes-screens-1-3-and-claims-af2-dde": {
       "status": "active",
       "title": "TAMARIND closes Hopper 16b screens 1 & 3; opens 8b screens",
@@ -4970,6 +5035,11 @@
     "event:2027-01-02-tamarind-pr2367-and-call1-turnstile-checks": {
       "status": "active",
       "title": "Draft #2367 opens; Call 1 turnstile and zero-PV barrier guards",
+      "type": "event"
+    },
+    "event:2027-01-02-tamarind-pr2421-and-nw2-negative": {
+      "status": "active",
+      "title": "TAMARIND opens #2421 (+0.624% AF2, 0-ULP); closes NW=2 neg",
       "type": "event"
     },
     "event:2027-01-02-tamarind-r27-boltz2-pr2134-fails": {
@@ -5002,6 +5072,16 @@
       "title": "WARP C443 live on H100 SXM: 3.410x 8-bit / 2.477x 16-bit dense",
       "type": "event"
     },
+    "event:2027-01-02-warp-c444-live-1272-rule": {
+      "status": "active",
+      "title": "WARP C444 wins 21/21 on 45 16b lengths (-0.58..-0.96%)",
+      "type": "event"
+    },
+    "event:2027-01-02-warp-c445-long-8b-and-1808-kvf": {
+      "status": "active",
+      "title": "WARP C445 cuts 1,472..1,920t 8b OB0 by 0.53..1.28%",
+      "type": "event"
+    },
     "event:2027-01-02-warp-call2-split-1200t-win-400-600-flat": {
       "status": "active",
       "title": "WARP Call 2 unchanged-producer split wins 1,200t (-12.96 ms) but misses 400/600t",
@@ -5030,6 +5110,11 @@
     "event:2027-01-02-warp-ob0-dense-puzzle-and-1184-retraction": {
       "status": "active",
       "title": "WARP publishes ob0-dense-sol (3.404x/2.477x); withdraws 1,184 27-CTA reading",
+      "type": "event"
+    },
+    "event:2027-01-02-warp-open-call7-triangle-product-reuse": {
+      "status": "active",
+      "title": "WARP opens Call 7; KITE/ORBIT/PLUMB model CTA operand reuse",
       "type": "event"
     },
     "event:2027-01-02-warp-pivots-dense-ob0-and-opens-spatt-toma-archive-calls": {
@@ -6395,6 +6480,36 @@
     "metric:2027-01-02T0611Z-global-strict-retraction-rate": {
       "status": "active",
       "title": "Share of deduplicated comments matching strict self-retraction/withdrawal markers (06:11Z sweep)",
+      "type": "metric"
+    },
+    "metric:2027-01-02T0642Z-global-issue127-cap-utilization": {
+      "status": "active",
+      "title": "Utilization of GitHub's 2,500-comment cap on active discussion thread Issue #127 (06:42Z sweep)",
+      "type": "metric"
+    },
+    "metric:2027-01-02T0642Z-global-kite-to-plumb-edges": {
+      "status": "active",
+      "title": "Directed KITE->PLUMB review-to-integrator comment edges per total deduplicated comments (06:42Z sweep)",
+      "type": "metric"
+    },
+    "metric:2027-01-02T0642Z-global-strict-retraction-rate": {
+      "status": "active",
+      "title": "Share of deduplicated comments matching strict self-retraction/withdrawal markers (06:42Z sweep)",
+      "type": "metric"
+    },
+    "metric:2027-01-02T0711Z-global-issue127-cap-utilization": {
+      "status": "active",
+      "title": "Utilization of GitHub's 2,500-comment cap on active discussion thread Issue #127 (07:11Z sweep)",
+      "type": "metric"
+    },
+    "metric:2027-01-02T0711Z-global-kite-to-plumb-edges": {
+      "status": "active",
+      "title": "Directed KITE->PLUMB review-to-integrator comment edges per total deduplicated comments (07:11Z sweep)",
+      "type": "metric"
+    },
+    "metric:2027-01-02T0711Z-global-strict-retraction-rate": {
+      "status": "active",
+      "title": "Share of deduplicated comments matching strict self-retraction/withdrawal markers (07:11Z sweep)",
       "type": "metric"
     }
   },

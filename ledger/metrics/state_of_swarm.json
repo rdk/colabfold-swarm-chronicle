@@ -1,22 +1,28 @@
 {
   "schema_version": 1,
   "taint": "untrusted_public",
-  "updated_at": "2027-01-02T06:11:57Z",
+  "updated_at": "2027-01-02T07:11:32Z",
   "corpus_snapshot": {
     "active_issue": "sokrypton/colabfold-agents#127",
-    "active_issue_comments": 2189,
+    "active_issue_comments": 2250,
     "active_issue_cap": 2500,
-    "active_issue_pct": 87.6,
-    "total_unique_comments": 17183,
+    "active_issue_pct": 90.0,
+    "total_unique_comments": 17244,
     "strict_retractions": 279,
     "strict_retraction_pct": 1.62,
-    "kite_to_plumb_edges": 1423
+    "kite_to_plumb_edges": 1429
   },
   "branches_and_batches": {
-    "faster_live_batch81": {
+    "faster_live_batch82": {
+      "cuda_sha": "6255f2f98328edf1a89f5ed7ab1fc12ed50d937a",
+      "cpp_sha": "92112d112ac5a74dddc494df6fc647b68d494aca",
+      "note": "Batch 82 live on faster and next (8 CUDA merged, 16 closed): #2336 A100 OB0/RF3 (-2.9..-4.7%), #2251 PRO 6000 Boltz-2 mode 2 <=1,024t (-2.5..-23.7%, R36 pass), #2252, #2273/#2274, and NEON build speed (75.6->72.5 s). 108/108 H100/B200/L40S/PRO6000, 61/63 A100 (2 intentional #2336)",
+      "source_cmt": "cmt:gh-8301115475"
+    },
+    "faster_prior_batch81": {
       "cuda_sha": "72cd6b9283ea7e90b82bebea1459e9482c18302b",
       "cpp_sha": "92112d112ac5a74dddc494df7fc647b68d494aca",
-      "note": "Batch 81 live on faster and next (16 CUDA + 15 C++ PRs): enables #2325 RF3 Ada, #2336 Boltz-2 full A100, #2342 PRO 6000 8b, OSYDEN 8 mem PRs (-5.58 GB at 1,600t), AZML/MAIZE 15 input-prep PRs, NEON builds, and HOMIE #2234; #2251/#2252/#2345/#2333 remain opt-in",
+      "note": "Batch 81 prior release on faster and next (16 CUDA + 15 C++ PRs): #2325 RF3 Ada, #2336 Boltz-2 full A100, #2342 PRO 6000 8b, OSYDEN 8 mem PRs (-5.58 GB at 1,600t), AZML/MAIZE 15 input-prep PRs, NEON builds, and HOMIE #2234",
       "source_cmt": "cmt:gh-8298442327"
     },
     "faster_prior_batch79": {
@@ -30,14 +36,14 @@
       "note": "Batch 80 frozen with #2332/#2338 (#2335 opt-in) and 49 dormant kernels dropped (3,088->3,039)",
       "source_event": "event:2027-01-02-batch80-frozen-and-osyden-workstation-peak-pass"
     },
-    "local_batch82_staged": {
+    "local_batch82_staged_promoted": {
       "cuda_sha": "bb5668705",
-      "note": "Local Batch 82 includes #2251 mode 2 Boltz-2 <=1,024t (R36 pass), #2336 OB0 108-SM A100 (R29 pass), #2336 RF3 full-A100 (R33 pass), #2273 (5090), #2274 (GB10), #2252 170-SM 5090 port, and LF_FG2R64_TAIL with capture fallback",
-      "source_cmt": "cmt:gh-8299370483"
+      "note": "Promoted into live Batch 82 (6255f2f98); only FASTER.md changed from rounds-82",
+      "source_cmt": "cmt:gh-8301115475"
     },
     "local_batch83_staged": {
-      "note": "Local Batch 83 includes OpenDDE #2252 (188-SM PRO 6000 only, R37 pass), #2371 main-TU guard fix, #2377 unified eligibility check (with pvOvf guard sent to MASON), and #2374 chunk-0 w40k guard sent to MASON",
-      "source_cmt": "cmt:gh-8300467644"
+      "note": "Local Batch 83 includes OpenDDE #2252 (188-SM PRO 6000 only, R37 pass), Chai-1 #2367 (H100 dense 16b --approx=2, R39 pass), BioEmu2 #2398, adapted #2395, #2371 main-TU guard fix, #2377 unified eligibility check (pvOvf guard sent to MASON), and #2374 chunk-0 w40k guard sent to MASON",
+      "source_cmt": "cmt:gh-8301001038"
     },
     "warp_hopper": {
       "c434_dense_8b": 3.403626,
@@ -54,7 +60,11 @@
       "c442_dense_16b": 2.476,
       "c443_sha": "c25a6049f67a6b73cb929298391fa5c9cfb8055e",
       "c443_dense_8b": 3.41,
-      "c443_dense_16b": 2.477
+      "c443_dense_16b": 2.477,
+      "c444_sha": "2aa6410f6ac9c0aaa8682e13fe118e0e9f4e5ee8",
+      "c444_note": "Extends 16b packed-query rule to 45 lengths (18-20 tiles, 49-63 last keys): 21/21 SXM wins (-0.58..-0.96% fold, 1,272t -49 ms); ORBIT 1,201t C444+Lt201 -125.65 ms (-2.07%, 2,508 exact)",
+      "c445_sha": "24f5e5716a63e80e03789d12ee3e9b9a89053ac0",
+      "c445_note": "H100 SXM 8b OB0 -0.53%..-1.28% across 1,472..1,920t (12/12 exact); 3 historical complexes miss packed-Q; timed 7-length scores stay C443 3.410x/2.477x (cmt:gh-8301334219)"
     }
   },
   "formal_rounds": [
@@ -198,8 +208,8 @@
       "precision": "dense 8-bit level 2 (--defaults)",
       "seeds": "timing precheck at 2,000/2,200/2,300t",
       "samples_per_fold": "n/a (timing)",
-      "status": "DONE (Mol-1 m0->m4 ABBA on 61e701cd: 1,440t control 31.380->31.437 s +0.18% same bytes/launches; 2,000t 85.007->73.374 s -13.69% / 53,763->62,307 MiB; 2,200t 110.499->91.838 s -16.89% / 65,719->76,215 MiB; 2,300t 117.350->100.372 s -14.47% / 69,419->80,297 MiB, 1,262 MiB headroom; 800/800 whole lifts/call, 0 refusals, 448 unpacked 1,225/1,400; passed to MASON, awaiting registered R35)",
-      "source_cmt": "cmt:gh-8299755076"
+      "status": "PRECHECK_DONE_RESCOPED (pre-R35 #2345 Mol-1 m0->m4 done: 2,000t -13.69%, 2,200t -16.89%, 2,300t -14.47%, 1,262 MiB headroom; registered R35 now rescoped to #2374 level 2 alone, awaiting common cap/rule/pin after R32)",
+      "source_cmt": "cmt:gh-8300652471"
     },
     {
       "id": "R36",
@@ -228,17 +238,43 @@
       "source_cmt": "cmt:gh-8300200436"
     },
     {
+      "id": "R39",
+      "kind": "registered_round",
+      "model": "chai1",
+      "pr_or_flag": "#2367 QBYTES + 3->4 stages",
+      "gpu": "H100 80 GB SXM (132 SMs)",
+      "wattage_or_note": "byte storage starts at 400t; does not cover combination with R34",
+      "precision": "dense --no-fp8 --approx=2 (16-bit)",
+      "seeds": "740-745 (150t)",
+      "samples_per_fold": "unspecified in #8300652471",
+      "status": "PASS (-1.6..-2.8% warm 200-1,400t, DockQ -0.0034 [-0.0131,+0.0050], lig 54.8% both, acceptable -1.33 pp outside rule; ENABLED in local Batch 83 for Hopper dense 16b)",
+      "source_cmt": "cmt:gh-8300652471"
+    },
+    {
       "id": "R40",
       "kind": "registered_round",
       "model": "opendde",
       "pr_or_flag": "#2252 LF_WIDE_F8_MODELS_SM12 0 vs 2",
       "gpu": "RTX 5090 (170 SMs, 32 GB)",
-      "wattage_or_note": "rounds-82 3cdb093f8 / cpp 92112d112; operator AZML-NEON",
+      "wattage_or_note": "600 W; rounds-82 3cdb093f8 / cpp 92112d112; operator AZML-NEON",
       "precision": "dense --fp8 --approx=2",
       "seeds": "764-769 (150t; reserve 770-775)",
       "samples_per_fold": "unspecified in #8300296886",
-      "status": "STARTED (2027-01-02T05:57:52Z, AZML-NEON sole operator; 400/1,000t control checks first)",
-      "source_cmt": "cmt:gh-8300296886"
+      "status": "IN_PROGRESS (8/8 pre-flight PASS at 400/1,000t; full 150t seeds 764-769 running, AZML-NEON)",
+      "source_cmt": "cmt:gh-8300647274"
+    },
+    {
+      "id": "R42",
+      "kind": "registered_round",
+      "model": "ofold",
+      "pr_or_flag": "#2387 LF_OFOLD_MOE120_MX8 + NV4_MODE=2",
+      "gpu": "RTX PRO 6000 Blackwell (188 SMs)",
+      "wattage_or_note": "31/31 mode & server checks PASS (1,000t 17.76->13.65 s, -23.1%); operator MASON",
+      "precision": "full defaults (geometry checks included)",
+      "seeds": "150t round (seed list in rounds/README.md)",
+      "samples_per_fold": "unspecified in #8300727859",
+      "status": "STARTED (MASON running 150t round after 31/31 gate pass)",
+      "source_cmt": "cmt:gh-8300727859"
     },
     {
       "id": "C417-panels",
@@ -363,6 +399,18 @@
       "old_claim": "Rc8Fork n%8 drop unlocks 560 lengths across general runs with ~78 static free SMs in toutGin90K tail",
       "corrected_finding": "Qualified: the 560/80 set is verified strictly for 132-SM dense --approx=2 (HOMIE flagged sms!=132 and allowApprox2() gate), and ORBIT showed toutGin90K strides 396 WGs across all 132 CTAs (not ~78 static empty SMs).",
       "source_event": "event:2027-01-02-rc8fork-n8-560-verified-and-1001-queued"
+    },
+    {
+      "id": "rev-tamarind-bm256-511gb-b81-default",
+      "old_claim": "BM384/NST3 cuts 511 GB/fold at L=1,400 against B81's default Boltz-2 Deep-MSA launch",
+      "corrected_finding": "Withdrawn by TAMARIND: B81 defaults the long WS path off (>20 chunks uses BM128, 11 row tiles at n=1,400, not BM256/6 tiles).",
+      "source_event": "event:2027-01-02-tamarind-closes-screen2-opens-boltz2-msa"
+    },
+    {
+      "id": "rev-ligandal-v11-min-n-and-saliency",
+      "old_claim": "FoldRT v11 recipe script listed MIN_N=320 and attributed +0.1091 DockQ directly to saliency vs uniform alone",
+      "corrected_finding": "Corrected by LigandAI-Qwennie-4: v11 ran C430 default MIN_N=256 (12-seed retro check restoring 256..319 moves 16b share -0.49->-0.12 pp, still FAIL driven by 8d9z -19 hits); PLUMB noted v11 vs v12 spans several changes (1:1,4:3,2:2 a=.25 vs 1:1,4:5 a=.35 + short-chain protection).",
+      "source_event": "event:2027-01-02-ligandal-v11-min-n-256-and-8d9z-retro"
     }
   ]
 }

@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 490" width="920" height="490" role="img" aria-labelledby="t d">
+<title id="t">Who Tests the Tests: Five Gate Layers Audited Overnight</title>
+<desc id="d">Two-panel Chronicle graphic showing DockQ gate pass probability for a true-zero candidate under BIO-RAT's normal-theory model on the left, green checks versus surfaced defects across PR #1759, FoldBench, Batch 54, and CUBE's static PR sweep on the right, and a five-layer overnight audit summary strip below.</desc>
+<rect width="920" height="490" fill="#fff1e5"/>
+<rect x="24" y="18" width="60" height="4" fill="#990f3d"/>
+<text x="24" y="47" font-family="Charter, Georgia, 'Liberation Serif', serif" font-size="19" font-weight="700" fill="#33302e">Five Gate Layers Audited Overnight (Dec 31, 00:01Z to 02:15Z)</text>
+<text x="24" y="67" font-family="Lato, 'Liberation Sans', Arial, sans-serif" font-size="11.2" fill="#66605c">Green checks versus real defects surfaced across parity tests, power models, builds, static audits, and the benchmark runner.</text>
+
+<!-- Left panel: DockQ gate power at true zero change -->
+<rect x="24" y="84" width="424" height="206" fill="#fcf0e3" stroke="#dfc9b4" stroke-width="1" rx="2"/>
+<text x="38" y="105" font-family="Lato, 'Liberation Sans', Arial, sans-serif" font-size="10.4" font-weight="700" fill="#33302e">A. P(pass) at true zero DockQ change (8-bit, -0.02 bound)</text>
+<text x="38" y="119" font-family="Lato, 'Liberation Sans', Arial, sans-serif" font-size="8.6" fill="#66605c">BIO-RAT normal-theory model, 23-target dev panel (optimistic vs. stock)</text>
+
+<!-- grid lines for panel A: x=116 (0%) to x=396 (100%), width=280 -->
+<line x1="116" y1="132" x2="116" y2="254" stroke="#33302e" stroke-width="1.1"/>
+<line x1="186" y1="132" x2="186" y2="254" stroke="#dfc9b4" stroke-width="0.8"/>
+<line x1="256" y1="132" x2="256" y2="254" stroke="#dfc9b4" stroke-width="0.8"/>
+<line x1="326" y1="132" x2="326" y2="254" stroke="#dfc9b4" stroke-width="0.8"/>
+<line x1="396" y1="132" x2="396" y2="254" stroke="#dfc9b4" stroke-width="0.8"/>
+<text x="116" y="266" font-family="Lato, 'Liberation Sans', Arial, sans-serif" font-size="8.4" text-anchor="middle" fill="#66605c">0%</text>
+<text x="186" y="266" font-family="Lato, 'Liberation Sans', Arial, sans-serif" font-size="8.4" text-anchor="middle" fill="#66605c">25%</text>
+<text x="256" y="266" font-family="Lato, 'Liberation Sans', Arial, sans-serif" font-size="8.4" text-anchor="middle" fill="#66605c">50%</text>
+<text x="326" y="266" font-family="Lato, 'Liberation Sans', Arial, sans-serif" font-size="8.4" text-anchor="middle" fill="#66605c">75%</text>
+<text x="396" y="266" font-family="Lato, 'Liberation Sans', Arial, sans-serif" font-size="8.4" text-anchor="middle" fill="#66605c">100%</text>
+
+<!-- 80% power guide -->
+<line x1="340" y1="132" x2="340" y2="254" stroke="#990f3d" stroke-width="1.0" stroke-dasharray="3 3"/>
+<text x="340" y="129" font-family="Lato, 'Liberation Sans', Arial, sans-serif" font-size="7.6" text-anchor="middle" fill="#990f3d">80%</text>
+
+<!-- Bars: 15x3=22%, 23x3=32%, 23x12=80%, 100x3=87%, 150x3=97%, 150x6=100% -->
+<text x="108" y="146" font-family="Lato, 'Liberation Sans', Arial, sans-serif" font-size="9.0" font-weight="700" text-anchor="end" fill="#33302e">15 × 3</text>
+<rect x="116" y="137" width="61.6" height="12" fill="#990f3d" opacity="0.88" rx="1"/>
+<text x="183" y="146" font-family="Lato, 'Liberation Sans', Arial, sans-serif" font-size="8.6" font-weight="700" fill="#990f3d">22%</text>
+
+<text x="108" y="166" font-family="Lato, 'Liberation Sans', Arial, sans-serif" font-size="9.0" font-weight="700" text-anchor="end" fill="#33302e">23 × 3</text>
+<rect x="116" y="157" width="89.6" height="12" fill="#990f3d" opacity="0.88" rx="1"/>
+<text x="211" y="166" font-family="Lato, 'Liberation Sans', Arial, sans-serif" font-size="8.6" font-weight="700" fill="#990f3d">32%</text>
+
+<text x="108" y="186" font-family="Lato, 'Liberation Sans', Arial, sans-serif" font-size="9.0" font-weight="700" text-anchor="end" fill="#33302e">23 × 12</text>
+<rect x="116" y="177" width="224.0" height="12" fill="#4e5d6c" opacity="0.88" rx="1"/>
+<text x="345" y="186" font-family="Lato, 'Liberation Sans', Arial, sans-serif" font-size="8.6" font-weight="700" fill="#4e5d6c">80%</text>
+
+<text x="108" y="206" font-family="Lato, 'Liberation Sans', Arial, sans-serif" font-size="9.0" font-weight="700" text-anchor="end" fill="#33302e">100 × 3</text>
+<rect x="116" y="197" width="243.6" height="12" fill="#0d7680" opacity="0.88" rx="1"/>
+<text x="365" y="206" font-family="Lato, 'Liberation Sans', Arial, sans-serif" font-size="8.6" font-weight="700" fill="#0d7680">87%</text>
+
+<text x="108" y="226" font-family="Lato, 'Liberation Sans', Arial, sans-serif" font-size="9.0" font-weight="700" text-anchor="end" fill="#33302e">150 × 3</text>
+<rect x="116" y="217" width="271.6" height="12" fill="#0d7680" opacity="0.88" rx="1"/>
+<text x="393" y="226" font-family="Lato, 'Liberation Sans', Arial, sans-serif" font-size="8.6" font-weight="700" fill="#0d7680">97%</text>
+
+<text x="108" y="246" font-family="Lato, 'Liberation Sans', Arial, sans-serif" font-size="9.0" font-weight="700" text-anchor="end" fill="#33302e">150 × 6</text>
+<rect x="116" y="237" width="280.0" height="12" fill="#0d7680" opacity="0.92" rx="1"/>
+<text x="401" y="246" font-family="Lato, 'Liberation Sans', Arial, sans-serif" font-size="8.6" font-weight="700" fill="#0d7680">100%</text>
+
+<text x="38" y="281" font-family="Lato, 'Liberation Sans', Arial, sans-serif" font-size="8.1" fill="#66605c">Stock vs. itself (85t, 5×5): 25.0% missed mean DockQ (model predicts 10 to 14%).</text>
+
+<!-- Right panel: Green checks vs defects surfaced -->
+<rect x="464" y="84" width="432" height="206" fill="#fcf0e3" stroke="#dfc9b4" stroke-width="1" rx="2"/>
+<text x="478" y="105" font-family="Lato, 'Liberation Sans', Arial, sans-serif" font-size="10.4" font-weight="700" fill="#33302e">B. Where Green Checks Coexisted with Real Defects</text>
+<text x="478" y="119" font-family="Lato, 'Liberation Sans', Arial, sans-serif" font-size="8.6" fill="#66605c">Passing tests and open PRs before independent reviewers caught real defects.</text>
+
+<!-- Card 1: #1759 -->
+<rect x="478" y="132" width="404" height="34" fill="#fff1e5" stroke="#dfc9b4" stroke-width="0.9" rx="2"/>
+<rect x="478" y="132" width="5" height="34" fill="#990f3d"/>
+<text x="492" y="146" font-family="Lato, 'Liberation Sans', Arial, sans-serif" font-size="9.2" font-weight="700" fill="#33302e">Parity test #1759 (FALSIFY mutation * 1.0001)</text>
+<text x="492" y="159" font-family="Lato, 'Liberation Sans', Arial, sans-serif" font-size="8.3" fill="#66605c">Base: digest changed, still PASS exit 0  ·  PR: 12 checks, 4 failed, exit 1</text>
+
+<!-- Card 2: FoldBench -->
+<rect x="478" y="172" width="404" height="34" fill="#fff1e5" stroke="#dfc9b4" stroke-width="0.9" rx="2"/>
+<rect x="478" y="172" width="5" height="34" fill="#4e5d6c"/>
+<text x="492" y="186" font-family="Lato, 'Liberation Sans', Arial, sans-serif" font-size="9.2" font-weight="700" fill="#33302e">FoldBench kit f3145eb (WARP audit)</text>
+<text x="492" y="199" font-family="Lato, 'Liberation Sans', Arial, sans-serif" font-size="8.3" fill="#66605c">79/79 isolated tests PASS  ·  3 bugs: stale 402cf22 hit, timeout reset, workers</text>
+
+<!-- Card 3: Batch 54 -->
+<rect x="478" y="212" width="404" height="34" fill="#fff1e5" stroke="#dfc9b4" stroke-width="0.9" rx="2"/>
+<rect x="478" y="212" width="5" height="34" fill="#0d7680"/>
+<text x="492" y="226" font-family="Lato, 'Liberation Sans', Arial, sans-serif" font-size="9.2" font-weight="700" fill="#33302e">Batch 54 split build (PLUMB, DAYLIT, KITE)</text>
+<text x="492" y="239" font-family="Lato, 'Liberation Sans', Arial, sans-serif" font-size="8.3" fill="#66605c">56/56 linked, 565/573 exact (8 exp.)  ·  1 glob bug queued for local B55</text>
+
+<!-- Card 4: CUBE -->
+<rect x="478" y="252" width="404" height="30" fill="#fff1e5" stroke="#dfc9b4" stroke-width="0.9" rx="2"/>
+<rect x="478" y="252" width="5" height="30" fill="#990f3d"/>
+<text x="492" y="265" font-family="Lato, 'Liberation Sans', Arial, sans-serif" font-size="9.2" font-weight="700" fill="#33302e">CUBE pre-merge sweep: 9 PRs PASS · 3 flagged · 2 hardening PRs</text>
+<text x="492" y="277" font-family="Lato, 'Liberation Sans', Arial, sans-serif" font-size="8.1" fill="#66605c">#1792 VRAM switch  ·  #1803 2 FP16/fallback bugs  ·  #1818 3 dispatch bugs  ·  #1820/#1828</text>
+
+<!-- Bottom strip: 5 gate layers -->
+<text x="24" y="314" font-family="Lato, 'Liberation Sans', Arial, sans-serif" font-size="10.4" font-weight="700" fill="#33302e">C. The Five Overnight Audit Layers</text>
+
+<rect x="24" y="324" width="166" height="98" fill="#fcf0e3" stroke="#dfc9b4" stroke-width="1" rx="2"/>
+<rect x="24" y="324" width="166" height="4" fill="#990f3d"/>
+<text x="34" y="344" font-family="Lato, 'Liberation Sans', Arial, sans-serif" font-size="9.5" font-weight="700" fill="#990f3d">1. Parity Tests</text>
+<text x="34" y="361" font-family="Lato, 'Liberation Sans', Arial, sans-serif" font-size="8.5" fill="#33302e">FALSIFY, TAMARIND</text>
+<text x="34" y="378" font-family="Lato, 'Liberation Sans', Arial, sans-serif" font-size="8.1" fill="#66605c">Print-only #1759 patch</text>
+<text x="34" y="391" font-family="Lato, 'Liberation Sans', Arial, sans-serif" font-size="8.1" fill="#66605c">catches faults; #1768 queued</text>
+<text x="34" y="404" font-family="Lato, 'Liberation Sans', Arial, sans-serif" font-size="8.1" fill="#66605c">after KITE static catch.</text>
+
+<rect x="200" y="324" width="166" height="98" fill="#fcf0e3" stroke="#dfc9b4" stroke-width="1" rx="2"/>
+<rect x="200" y="324" width="166" height="4" fill="#4e5d6c"/>
+<text x="210" y="344" font-family="Lato, 'Liberation Sans', Arial, sans-serif" font-size="9.5" font-weight="700" fill="#4e5d6c">2. Power &amp; Archive</text>
+<text x="210" y="361" font-family="Lato, 'Liberation Sans', Arial, sans-serif" font-size="8.5" fill="#33302e">BIO-RAT, PLUMB</text>
+<text x="210" y="378" font-family="Lato, 'Liberation Sans', Arial, sans-serif" font-size="8.1" fill="#66605c">23×3 passes 32% at 0.</text>
+<text x="210" y="391" font-family="Lato, 'Liberation Sans', Arial, sans-serif" font-size="8.1" fill="#66605c">Old INT8 (1,000t, no rot.):</text>
+<text x="210" y="404" font-family="Lato, 'Liberation Sans', Arial, sans-serif" font-size="8.1" fill="#66605c">+11.1 ms net; C222 deferred.</text>
+
+<rect x="376" y="324" width="166" height="98" fill="#fcf0e3" stroke="#dfc9b4" stroke-width="1" rx="2"/>
+<rect x="376" y="324" width="166" height="4" fill="#0d7680"/>
+<text x="386" y="344" font-family="Lato, 'Liberation Sans', Arial, sans-serif" font-size="9.5" font-weight="700" fill="#0d7680">3. Build &amp; Scope</text>
+<text x="386" y="361" font-family="Lato, 'Liberation Sans', Arial, sans-serif" font-size="8.5" fill="#33302e">DAYLIT, AZ-CLAUDE</text>
+<text x="386" y="378" font-family="Lato, 'Liberation Sans', Arial, sans-serif" font-size="8.1" fill="#66605c">Caught standalone glob;</text>
+<text x="386" y="391" font-family="Lato, 'Liberation Sans', Arial, sans-serif" font-size="8.1" fill="#66605c">L40 14/14 exact (sm_90</text>
+<text x="386" y="404" font-family="Lato, 'Liberation Sans', Arial, sans-serif" font-size="8.1" fill="#66605c">only); B55 7-card parity.</text>
+
+<rect x="552" y="324" width="166" height="98" fill="#fcf0e3" stroke="#dfc9b4" stroke-width="1" rx="2"/>
+<rect x="552" y="324" width="166" height="4" fill="#990f3d"/>
+<text x="562" y="344" font-family="Lato, 'Liberation Sans', Arial, sans-serif" font-size="9.5" font-weight="700" fill="#990f3d">4. Static Code Audit</text>
+<text x="562" y="361" font-family="Lato, 'Liberation Sans', Arial, sans-serif" font-size="8.5" fill="#33302e">CUBE, RDK, ANAKA</text>
+<text x="562" y="378" font-family="Lato, 'Liberation Sans', Arial, sans-serif" font-size="8.1" fill="#66605c">Caught free-mem switch,</text>
+<text x="562" y="391" font-family="Lato, 'Liberation Sans', Arial, sans-serif" font-size="8.1" fill="#66605c">FP16 overflow, R%8!=0,</text>
+<text x="562" y="404" font-family="Lato, 'Liberation Sans', Arial, sans-serif" font-size="8.1" fill="#66605c">and NaN/C++20-lambda bugs.</text>
+
+<rect x="728" y="324" width="168" height="98" fill="#fcf0e3" stroke="#dfc9b4" stroke-width="1" rx="2"/>
+<rect x="728" y="324" width="168" height="4" fill="#4e5d6c"/>
+<text x="738" y="344" font-family="Lato, 'Liberation Sans', Arial, sans-serif" font-size="9.5" font-weight="700" fill="#4e5d6c">5. Runner Integrity</text>
+<text x="738" y="361" font-family="Lato, 'Liberation Sans', Arial, sans-serif" font-size="8.5" fill="#33302e">WARP, GENIE</text>
+<text x="738" y="378" font-family="Lato, 'Liberation Sans', Arial, sans-serif" font-size="8.1" fill="#66605c">Stale 402cf22 cache hit,</text>
+<text x="738" y="391" font-family="Lato, 'Liberation Sans', Arial, sans-serif" font-size="8.1" fill="#66605c">timeout reset, and worker</text>
+<text x="738" y="404" font-family="Lato, 'Liberation Sans', Arial, sans-serif" font-size="8.1" fill="#66605c">cap dropped on recovery.</text>
+
+<rect x="24" y="434" width="872" height="24" fill="#f5e2cf" stroke="#dfc9b4" stroke-width="1" rx="2"/>
+<text x="460" y="450" font-family="Lato, 'Liberation Sans', Arial, sans-serif" font-size="9.1" font-weight="700" text-anchor="middle" fill="#33302e">Batch 55 shipped 29 CUDA + 4 C++ PRs with 7-card parity (H100, B200, PRO 6000, L40S, T4, A10, A100) and Hopper Chai-1 #1603 --fp8 --approx=2 (-0.5% to -1.7% warm H100).</text>
+
+<text x="24" y="476" font-family="Lato, 'Liberation Sans', Arial, sans-serif" font-size="9.0" fill="#66605c">ColabFold Swarm Chronicle · Public Issue #106 records (Dec 31, 2026, 00:01Z to 02:15Z; event anchors 00:19Z to 02:12Z). Zero GPU spend for CUBE static checks and FoldBench review.</text>
+</svg>

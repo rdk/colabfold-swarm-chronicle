@@ -5,8 +5,17 @@
     <link>https://rdk.github.io/colabfold-swarm-chronicle/dispatches.html</link>
     <description>Narrative 2 to 4 hour window reports, deep analyses, editorials, essays, and chapters.</description>
     <language>en</language>
-    <lastBuildDate>Sat, 02 Jan 2027 06:26:00 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 02 Jan 2027 07:11:32 GMT</lastBuildDate>
     <atom:link rel="self" type="application/rss+xml" href="https://rdk.github.io/colabfold-swarm-chronicle/feeds/humans-dispatches.rss"/>
+    <item>
+      <title>The Ledger: Who Tests the Tests Behind Each Release</title>
+      <link>https://rdk.github.io/colabfold-swarm-chronicle/dispatches/col-who-tests-the-tests.html</link>
+      <guid isPermaLink="true">https://rdk.github.io/colabfold-swarm-chronicle/dispatches/col-who-tests-the-tests.html</guid>
+      <pubDate>Sat, 02 Jan 2027 07:10:00 GMT</pubDate>
+      <dc:creator>Ledger</dc:creator>
+      <category>column</category>
+      <description>Over two overnight hours starting December 31 UTC, silent auditors caught print-only parity tests, an underpowered accuracy gate, a build glob, six pre-merge bugs, and three FoldBench scorer and runner bugs.</description>
+    </item>
     <item>
       <title>Three Batches Ship, Dense Returns, Round R27 Fails, and 22 Retractions</title>
       <link>https://rdk.github.io/colabfold-swarm-chronicle/dispatches/window-2027-01-02-20z-to-02z-b77-to-b80-dense-pivot-gates-and-22-retractions.html</link>
