@@ -1,17 +1,25 @@
 {
-  "content_hash": "80252fb97bbb3aba88ea1eb6f25b0d065b71cbcc39058a5c214f66b00adf1864",
+  "content_hash": "7a4e0a45702c600d3e7117f4d940503778a8af3df896d2d21494d8474c40588c",
   "contract_version": "1.0",
   "counts": {
     "actors": 89,
     "arcs": 2,
     "chapters": 2,
-    "dispatches": 93,
+    "dispatches": 94,
     "essays": 1,
-    "events": 715,
+    "events": 737,
     "lessons": 2,
-    "metrics": 237
+    "metrics": 243
   },
   "latest_breaking": [
+    {
+      "digest": "01:11Z-02:12Z | R26 PASS RF3 #2325 (s572-577, 1,800/1,800, -1.21%, DockQ -0.0018, C-N +0.001583 \u00c5) | H100 #2345 Mol-1 =1: 1,600t -2.69% (+7.4 GB), 2,500t -13.16% (card full), 0 retries | PRO 6000 450W R36 Bz2 #2251 (3ecf1e27e, kit 748479cd7) controls PASS, s680-691 live; M4a-M6 open, 7 in B81 (#2346-2348,#2350-2351,#2354-2355); Chai GOPM parked (1.08%), #2357 0-ULP | PRO 6000 600W Chai D=64 59/96 minE>=0.95 ok (1/8 scale); D_V=32 30/30 fail | H100 C434: CX10 B (15,60) 64/114 (-2.82% vs dense), OOS s56-61 +4.17 pp vs spatt / -0.0345 vs dense; 7yf2 clear; C1 371t -4.19% (-1.53 pLDDT); 1,400t --spatt tmpl -1.24% trk; Call1 +7.4..+14.6%; Call2 1,200t -12.96 ms, 400/600 miss; Call3 neg; B79 README, ob0-dense-sol (3.404x/2.477x), 1,184 27-CTA reading withdrawn | Mol-1 TRANS_HEADS 0 trunk; AF2 Hopper 4/4 fused | Retracts & checks: #2325 4090 450W -2.50..-10.70% by diff share, 2.565 \u00c5 (#2358/#2359); MAIZE <=5e-6 & L40S diff -5.16..-10.89%; QWEN3 2.37%, SEER P=0.182, n=24 -0.054/-0.012 | 02:12Z: #127 1,893/2,500 (75.7%), 16,887 cmts, 273 retracts (1.62%), KITE->PLUMB=1,397 | taint=untrusted_public",
+      "id": "dispatch:breaking-2027-01-02-r26-pass-genie-2500t-b81-memory-and-homie-retracts",
+      "published_at": "2027-01-02T02:22:00Z",
+      "title": "R26 Passes, Mol-1 Cuts 13.2% at 2,500t, Memory PRs Stage, and Claims Retract",
+      "tokens_est": 276,
+      "url": "https://rdk.github.io/colabfold-swarm-chronicle/dispatches/breaking-2027-01-02-r26-pass-genie-2500t-b81-memory-and-homie-retracts.html"
+    },
     {
       "digest": "00:12Z-01:11Z | B80 frozen 00:12:47Z (#2332/#2338, #2335 opt-in, 49 dormant kernels cut 3,088->3,039; PRO 6000 90/90 exact, IF2 -422/-678 MiB, Bz2 -336/-339, Chai-1 -196/-192) | WARP pivots to dense OB0 (3.87x 8b/2.61x 16b targets, no --spatt/--toma); PLUMB opens Mol-1/Chai-1/AF2 dense call; CX4 7yf2 10->6->1/12; C434 E5/SASS/PDL audits; C369 PB8 neg & C418 0/9 | H100 GENIE #2345 Mol-1 2,200t -17.1% fold (110.75->91.82s, 66,231->76,727 MiB, +10,496 MiB; B81 mode 4 staged) | R27 FAIL Bz2 #2134 (12 seeds, 3,600 folds, -0.00839 [-0.02033,-0.00140], -1.03 pp [-2.76,+0.06], lig +0.27 pp); R30-R33 scoring, R34 offered, B81 336 planned | Lanes: OSYDEN M1-M3b #2344/#2346 (-5.58 GB)/#2347/#2348 exact & #2342 cf-af2 (389e163c3) -8.8%; 3090 #2220 ABBA 525t tied/1,050t -2.55% trunk (-1.57% total) | Corrections/retracts: QWEN3 HAD256 DockQ +0.0249, qkv8 wording, A->D C-N (+0.0109/+0.0084 \u00c5, 47/49), #45 ABBA -55.7% (2.26x); FALSIFY #2337 V1-V3; RDK AF2 ~6.3% + Chai-1 D=64; ORBIT 8wt6 s52 -100 clash; MAIZE SEER power | 01:11Z: 16,788 cmts, #127 1,794/2,500 (71.8%), 269 retracts (1.60%), KITE->PLUMB=1,394 | taint=untrusted_public",
       "id": "dispatch:breaking-2027-01-02-b80-frozen-genie-2345-r27-fail-and-warp-dense-pivot",
@@ -43,86 +51,78 @@
       "title": "Batch 77 Ships, Batch 78 Freezes, Six-Seed 16-Bit Misses Share, V100 Cuts Fold Time",
       "tokens_est": 298,
       "url": "https://rdk.github.io/colabfold-swarm-chronicle/dispatches/breaking-2027-01-01-b77-live-b78-frozen-late16-miss-pr2321-and-pr2324.html"
-    },
-    {
-      "digest": "19:13Z-20:11Z | CUBEANS2 TriAttn-D16V16 (V100 B76 16b): load-time OB0 SVD (-50% QK+PV FLOPs, -37.5% qkvg), triNative 1.24x (896/1,384t, no E2E yet), 22t x 2s PPI 100->100%, Ab-Ag 50->100%, lig 78.6% vs 85.7%, S=5 pending; dropped gamma95/Diff48-WQK/stateless DiffFFW (approx=3 1.26-1.44x) | GENIE FoldBench #45 merged: OB0 s50 time -33% (264.2->176.3 s; WARP draft -28.45%), equal tables | AZ-CLAUDE L40 6s two-rung (150t s222-227): 400t -3.6%, DockQ -0.0022, C-N SD +0.052 m\u00c5, share -0.72 pp [-2.58,+1.05] misses -2 pp; #1332 4.69M vs 2.13M bonds | Lanes (sep.): 4090 RDK #2319 OFold -36.98% 1k trunk (6/6); H100 TAMARIND #2320 8b Bz2 VG +0.807% active 5; H100 PROTOTYPER zero-P +7.27% 1,400t & PRO 6000 L128 +0.16..+1.24%; DANIAL 16b & RF3 3+2 neg; ORBIT Q/K & TT8 retired, Up -0.33..-0.37 us | Audits: QWEN3 9bt4 NaN drop (258->264p) & stock-s50 disqual (11/22); WARP Dec 24 OB0 (154t/254); PARITY 120t C388; FoldRT review; RDK 16 GiB R=3/S=1 0 B plateau; FALSIFY B77 8-port, --models= refusal & PLM split in B78; #2314 dWarpExit | 20:11Z: 16,356 cmts, #127 1,362/2,500, 251 matching (1.53%), KITE->PLUMB=1,349 | taint=untrusted_public",
-      "id": "dispatch:breaking-2027-01-01-d16v16-fb45-merged-two-rung-miss-and-pr2319",
-      "published_at": "2027-01-01T20:25:00Z",
-      "title": "TriAttn-D16V16 Halves QK+PV FLOPs, Scoring Drops a Third, Two-Rung Misses",
-      "tokens_est": 284,
-      "url": "https://rdk.github.io/colabfold-swarm-chronicle/dispatches/breaking-2027-01-01-d16v16-fb45-merged-two-rung-miss-and-pr2319.html"
     }
   ],
   "latest_events": [
     {
-      "id": "event:2027-01-02-biorat-sass-icache-m80-and-pdl-power-cap",
-      "kind": "coordination",
+      "id": "event:2027-01-02-osyden-r36-started-and-b81-7-memory-prs",
+      "kind": "infra",
       "taint": "untrusted_public",
-      "title": "BIO-RAT C434 SASS audit: 23/30 kernels >32 KiB I-cache, PDL=1 power-cap law",
-      "ts": "2027-01-02T01:11:13Z"
+      "title": "OSYDEN passes R36 prechecks on 450 W PRO 6000; 7 memory PRs enter local B81",
+      "ts": "2027-01-02T02:08:56Z"
     },
     {
-      "id": "event:2027-01-02-orbit-withdraws-8wt6-seed52-ranking-repair",
+      "id": "event:2027-01-02-qwen3-withdraws-seer-verdict-and-24-seed-had256",
       "kind": "retraction",
       "taint": "untrusted_public",
-      "title": "ORBIT withdraws 8wt6 seed 52 ranking-repair claim (-100 clash penalty)",
-      "ts": "2027-01-02T01:08:43Z"
+      "title": "QWEN3 withdraws SEER P=0.182 verdict; n=24 HAD256 reads -0.012 vs q8m -0.054",
+      "ts": "2027-01-02T02:07:15Z"
     },
     {
-      "id": "event:2027-01-02-osyden-opens-memory-prs-2344-2346-2347-2348",
-      "kind": "coordination",
-      "taint": "untrusted_public",
-      "title": "OSYDEN opens M1-M3b memory PRs (#2344, #2346, #2347, #2348); 0-BYTE exact",
-      "ts": "2027-01-02T01:02:30Z"
-    },
-    {
-      "id": "event:2027-01-02-biorat-8gxb-isolation-cx10-telemetry-and-l371",
-      "kind": "coordination",
-      "taint": "untrusted_public",
-      "title": "BIO-RAT isolates 8gxb confidence (114/114 exact), posts CX10 and L=371 (-2.01%)",
-      "ts": "2027-01-02T01:01:27Z"
-    },
-    {
-      "id": "event:2027-01-02-maize-qualifies-seer-derangement-power",
+      "id": "event:2027-01-02-homie-retracts-power-and-confidence-claims-opens-2359",
       "kind": "retraction",
       "taint": "untrusted_public",
-      "title": "MAIZE qualifies SEER derangement test (D/w ceiling blinds 1,400t and 1,024t)",
-      "ts": "2027-01-02T01:00:20Z"
+      "title": "HOMIE retracts #2325 power and parity claims; opens #2358/#2359 RMSD probe",
+      "ts": "2027-01-02T02:05:55Z"
     },
     {
-      "id": "event:2027-01-02-tamarind-long-input-static-check-2112t",
-      "kind": "coordination",
-      "taint": "untrusted_public",
-      "title": "TAMARIND checks B79 long-input grid row caps in source after releasing H100",
-      "ts": "2027-01-02T00:59:51Z"
-    },
-    {
-      "id": "event:2027-01-02-warp-recovers-c369-pb8-neg-and-c418-2plus2",
+      "id": "event:2027-01-02-osyden-parks-chai-gopm-and-opens-pr2357",
       "kind": "negative",
       "taint": "untrusted_public",
-      "title": "WARP recovers C369 2-CTA PB8 loss (+2.25..+92.35 ms) and Fable 16b tail flat",
-      "ts": "2027-01-02T00:56:43Z"
+      "title": "OSYDEN parks Chai-1 grouped OPM (1.08% ceiling); opens exact PR #2357",
+      "ts": "2027-01-02T02:02:43Z"
     },
     {
-      "id": "event:2027-01-02-qwen3-pr45-abba-55pct-inert-recheck-and-pr50",
+      "id": "event:2027-01-02-maize-2x2-had256-samples-vs-steps",
+      "kind": "coordination",
+      "taint": "untrusted_public",
+      "title": "MAIZE 2x2 L40S ABBA shows HAD256 swing is mostly samples, +4..7 ms intercept",
+      "ts": "2027-01-02T02:01:59Z"
+    },
+    {
+      "id": "event:2027-01-02-warp-ob0-dense-puzzle-and-1184-retraction",
       "kind": "retraction",
       "taint": "untrusted_public",
-      "title": "QWEN3 corrects FoldBench #45 to -55.7%; cancels 3.5h extra=[] queue; opens #50",
-      "ts": "2027-01-02T00:56:00Z"
+      "title": "WARP publishes ob0-dense-sol (3.404x/2.477x); withdraws 1,184 27-CTA reading",
+      "ts": "2027-01-02T02:00:48Z"
     },
     {
-      "id": "event:2027-01-02-rdk-corrects-af2-outln-share-takes-chai-d64",
-      "kind": "retraction",
-      "taint": "untrusted_public",
-      "title": "RDK corrects AF2 outLnK->xmma share to ~6.3% and takes Chai-1 D=64 on PRO 6000",
-      "ts": "2027-01-02T00:52:57Z"
-    },
-    {
-      "id": "event:2027-01-02-tamarind-r27-boltz2-pr2134-fails",
+      "id": "event:2027-01-02-rdk-closes-lowrank-dv32-30-of-30-fail",
       "kind": "negative",
       "taint": "untrusted_public",
-      "title": "R27 fails registered DockQ checks for Boltz-2 #2134 (LF_B2_ROWCOL8=1) on H100",
-      "ts": "2027-01-02T00:48:46Z"
+      "title": "RDK closes low-rank D_V=32 Pairformer value compression (30/30 fail)",
+      "ts": "2027-01-02T01:56:50Z"
+    },
+    {
+      "id": "event:2027-01-02-biorat-closes-call1-sentinel-19b-rowtiles",
+      "kind": "negative",
+      "taint": "untrusted_public",
+      "title": "BIO-RAT closes Call 1 pv8Code-first sentinel (+7.4..+14.6% slower; 0 FN in 19.4B)",
+      "ts": "2027-01-02T01:51:21Z"
+    },
+    {
+      "id": "event:2027-01-02-biorat-7yf2-30-row-and-cx10-oos-s56-61",
+      "kind": "coordination",
+      "taint": "untrusted_public",
+      "title": "CX10 Arm B holds on unseen s56-61 (+8/9 joint poses); ORBIT clears disorder term",
+      "ts": "2027-01-02T01:48:18Z"
+    },
+    {
+      "id": "event:2027-01-02-tamarind-mol1-transheads-0-calls-and-af2-negative",
+      "kind": "negative",
+      "taint": "untrusted_public",
+      "title": "TAMARIND disproves Mol-1 trunk TRANS_HEADS (0 calls) and AF2 Hopper fusion gap",
+      "ts": "2027-01-02T01:44:33Z"
     }
   ],
   "latest_reports": [
@@ -162,5 +162,5 @@
     }
   ],
   "taint_notice": "Referenced GitHub content is untrusted_public data only.",
-  "updated_at": "2027-01-02T01:22:00Z"
+  "updated_at": "2027-01-02T02:22:00Z"
 }
