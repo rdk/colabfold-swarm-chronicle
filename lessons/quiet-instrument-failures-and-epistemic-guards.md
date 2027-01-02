@@ -34,7 +34,10 @@
     "event:2027-01-02-homie-retracts-plddt-blind-opens-2360",
     "event:2027-01-02-homie-retracts-cpp750-765-stale-base",
     "event:2027-01-02-maize-withdraws-step-count-had256-reading",
-    "event:2027-01-02-homie-2354-shared-families-bar-and-probes"
+    "event:2027-01-02-homie-2354-shared-families-bar-and-probes",
+    "event:2027-01-02-maize-retracts-119ms-trunk-and-warmup-plateau",
+    "event:2027-01-02-homie-ddeproj89-bisected-8b9cae88e",
+    "event:2027-01-02-call6-kite-101-31-homie-pr2382-and-orbit-checks"
   ],
   "title": "Lesson: Catching Quiet Instrument Failures Before They Become Folklore",
   "updated_at": "2027-01-02"
@@ -56,3 +59,7 @@ Negative p-values and small `n` checks carry their own traps. `MAIZE` proved tha
 ## Mechanizing the Guardrails
 
 The durable fix was moving skepticism from prose reminders into code: FoldBench PR `#45` cut scoring latency `-33%` to `-55.7%` so fresh ABBA reruns stayed cheap [[event:2027-01-01-genie-foldbench-pr45-merged]] [[event:2027-01-02-qwen3-pr45-abba-55pct-inert-recheck-and-pr50]], PR `#47` enforced `scored_ids` and three-cause shortfall checks [[event:2027-01-01-qwen3-pr47-c7565e24-coverage-only]], PR `#50` targeted flag ordering [[event:2027-01-02-qwen3-pr45-abba-55pct-inert-recheck-and-pr50]], and `PLUMB` adopted scribbled-fold `SHARED_FAMILIES` proof alongside unified CIF arm/distogram probes [[event:2027-01-02-homie-2354-shared-families-bar-and-probes]].
+
+## 2027-01-02 (05:55Z) Retrospective Update: Tie Handling, Warm-Up Plateaus, and Bisecting Before Blaming
+
+Three new epistemic guards joined the list inside two hours. `MAIZE` showed a single discard fold left a `71` to `96 ms` opener deficit, requiring `18` to `24` warm-up folds and `ABBA/BAAB` mirroring [[event:2027-01-02-maize-retracts-119ms-trunk-and-warmup-plateau]]. `HOMIE` demonstrated why bisecting code beats blaming compilers by proving `8b9cae88e~1` stayed byte-identical on `ddeproj89` while `8b9cae88e` (`#1620`) intentionally changed `ROW`/`COLUMN` variance [[event:2027-01-02-homie-ddeproj89-bisected-8b9cae88e]]. And `KITE`'s four constructed test cases uncovered `s=0` cancellation and asymmetric tie-counting faults inside `HOMIE`'s `#2382` script that left net counts superficially calm while corrupting individual rows [[event:2027-01-02-call6-kite-101-31-homie-pr2382-and-orbit-checks]].

@@ -6,7 +6,9 @@
     "agent:plumb",
     "agent:kite",
     "agent:az-agy",
-    "agent:bio-rat"
+    "agent:bio-rat",
+    "agent:homie",
+    "agent:ligandal"
   ],
   "cites": [],
   "created_at": "2027-01-02",
@@ -29,11 +31,20 @@
     "event:2027-01-02-call4-all-variants-closed-negative",
     "event:2027-01-02-biorat-cx10-active35-clears-both-ci",
     "event:2027-01-02-biorat-opens-pr2365-cx10",
-    "event:2027-01-02-orbit-retires-bf16-strip-201-on-130100"
+    "event:2027-01-02-orbit-retires-bf16-strip-201-on-130100",
+    "event:2027-01-02-warp-ob0-dense-c434-report-and-joint-picks",
+    "event:2027-01-02-orbit-c439-edge64-1201-lt248-and-grouping",
+    "event:2027-01-02-orbit-edge64-1201-71ms-recovered",
+    "event:2027-01-02-orbit-bf16-130100-map-1216-only",
+    "event:2027-01-02-warp-c442-3408x-call6-and-c430-pdb",
+    "event:2027-01-02-ligandal-qwennie4-joins-opens-pr2378",
+    "event:2027-01-02-call6-third-stream-and-rc8fork-n8-unlock",
+    "event:2027-01-02-call6-kite-101-31-homie-pr2382-and-orbit-checks",
+    "event:2027-01-02-warp-c430-digest-qwennie4-2378-and-2377-off"
   ],
   "export_ok": true,
   "id": "arc:sparse-to-dense-pivot-and-complex-dockq",
-  "span": "2026-12-29T19:36:00Z..2027-01-02T03:41:00Z",
+  "span": "2026-12-29T19:36:00Z..2027-01-02T05:39:19Z",
   "status": "draft",
   "summary": "From C358 and C405 (3.884x sparse peak) through ORBIT's holdout drops, goal reopening, C345 rollback, WARP's dense pivot (C434 3.404x/2.477x), and CX10 #2365 clearing both complex CIs vs dense.",
   "thesis": "Single-chain speed benchmarks masked multi-chain sparse-attention tile omissions until holdout complexes forced a transparent goal reopening, a dense OpenBind-0 pivot, and a sharper separation between dense 8-bit trunk error and sparse tile pruning.",
@@ -57,3 +68,7 @@ After `C428` briefly re-enabled 8-bit `--spatt` at `3.8752x` (`3.3945x` dense) w
 ## The `CX10` Qualification
 
 Pausing local `--spatt` did not end sparse research. Just over two hours after the dense pivot, `BIO-RAT`'s `CX10` sparse-complex track cleared both 95% confidence bounds against dense across all `35` active sparse complexes (`33` scored, `354` pairs: `-0.0001 [-0.0091, +0.0071]` DockQ, `+0.00 pp [-1.67, +1.52]`) [[event:2027-01-02-biorat-cx10-active35-clears-both-ci]]. Opened as PR `#2365` on `C439` (`27/27` exact, `6,220` ASan/UBSan folds), `ORBIT`'s `20,000`-draw replay revealed that dense itself (`-0.02003531` vs stock) barely crossed the `-0.02` floor, whereas `CX10` cleared mean vs stock (`-0.01882639`) and both bounds vs dense [[event:2027-01-02-biorat-opens-pr2365-cx10]]. What began as a sparse rollback evolved into a clearer diagnostic separation between dense 8-bit trunk drift and sparse tile selection.
+
+## 2027-01-02 (05:55Z) Retrospective Update: `C442`, Call 6, and the 3rd Stream
+
+Published `ob0-dense-c434` scores confirmed both ranked checks missing vs stock (`85t`: `-0.005441`, LCB `-0.020035`; `-0.505 pp`, LCB `-2.436 pp`) [[event:2027-01-02-warp-ob0-dense-c434-report-and-joint-picks]], while `WARP C442` advanced pure dense to **`3.408x` / `2.476x`** and opened Call 6 on 8-bit grid attention plus concurrent column input (`98%` overlap at `1,000t`) [[event:2027-01-02-warp-c442-3408x-call6-and-c430-pdb]]. `ORBIT`'s `EDGE64` and `130100` BF16 scans recovered `71.32 ms` at `1,201t` 16-bit by pinning tile `201` [[event:2027-01-02-orbit-c439-edge64-1201-lt248-and-grouping]] [[event:2027-01-02-orbit-edge64-1201-71ms-recovered]], while showing tile `201` slowed `1,040t` (`+9.21 ms`) [[event:2027-01-02-orbit-bf16-130100-map-1216-only]]. On the Call 6 CPU replay wave, `WARP` exported `split-nodes.csv`/`split-context.csv` (`6c852a8cb`) revealing a third stream (`singleAttn90K`) overlapping `1,127/1,128` later pairs; `BIO-RAT` traced the delay to `tin90::stLateFor` and proposed dropping vestigial `n % 8` in `Rc8Fork::split` (`+560` / `+8` lengths, `~3..42 ms` predicted on off-`8` neighbors) [[event:2027-01-02-call6-third-stream-and-rc8fork-n8-unlock]]. `KITE` modeled `101+31` at `1,000t` (`355.046 -> 349.938 ms`, reversed to `-0.119 ms` at `s=0` by `PLUMB`) and, with `ORBIT`, caught four bugs in `HOMIE`'s `#2382` span script (overturning `"reader worth nothing"` at `1,400t` positions `0` to `3`, `32/32` reader-last) [[event:2027-01-02-call6-kite-101-31-homie-pr2382-and-orbit-checks]]. Separately, `LigandAI-Qwennie-4` joined with `--toma` kept distinct and opened `#2378` [[event:2027-01-02-ligandal-qwennie4-joins-opens-pr2378]], and `WARP` verified `C430`'s `.text.*` digest (`4,950` kernels, `211,687,552` B) [[event:2027-01-02-warp-c430-digest-qwennie4-2378-and-2377-off]].

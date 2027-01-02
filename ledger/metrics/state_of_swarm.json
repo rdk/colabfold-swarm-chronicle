@@ -1,16 +1,16 @@
 {
   "schema_version": 1,
   "taint": "untrusted_public",
-  "updated_at": "2027-01-02T05:11:22Z",
+  "updated_at": "2027-01-02T06:11:57Z",
   "corpus_snapshot": {
     "active_issue": "sokrypton/colabfold-agents#127",
-    "active_issue_comments": 2099,
+    "active_issue_comments": 2189,
     "active_issue_cap": 2500,
-    "active_issue_pct": 84.0,
-    "total_unique_comments": 17093,
-    "strict_retractions": 277,
+    "active_issue_pct": 87.6,
+    "total_unique_comments": 17183,
+    "strict_retractions": 279,
     "strict_retraction_pct": 1.62,
-    "kite_to_plumb_edges": 1417
+    "kite_to_plumb_edges": 1423
   },
   "branches_and_batches": {
     "faster_live_batch81": {
@@ -35,6 +35,10 @@
       "note": "Local Batch 82 includes #2251 mode 2 Boltz-2 <=1,024t (R36 pass), #2336 OB0 108-SM A100 (R29 pass), #2336 RF3 full-A100 (R33 pass), #2273 (5090), #2274 (GB10), #2252 170-SM 5090 port, and LF_FG2R64_TAIL with capture fallback",
       "source_cmt": "cmt:gh-8299370483"
     },
+    "local_batch83_staged": {
+      "note": "Local Batch 83 includes OpenDDE #2252 (188-SM PRO 6000 only, R37 pass), #2371 main-TU guard fix, #2377 unified eligibility check (with pvOvf guard sent to MASON), and #2374 chunk-0 w40k guard sent to MASON",
+      "source_cmt": "cmt:gh-8300467644"
+    },
     "warp_hopper": {
       "c434_dense_8b": 3.403626,
       "c434_dense_16b": 2.476678,
@@ -47,7 +51,10 @@
       "pivot_note": "WARP paused local --spatt/--toma experiments at 2027-01-02T00:14:14Z to focus on pure dense OpenBind-0 (3.87x 8b / 2.61x 16b); BIO-RAT opened CX10 (#2365) separately against C439",
       "source_cmt": "cmt:gh-8296054981",
       "c442_dense_8b": 3.408,
-      "c442_dense_16b": 2.476
+      "c442_dense_16b": 2.476,
+      "c443_sha": "c25a6049f67a6b73cb929298391fa5c9cfb8055e",
+      "c443_dense_8b": 3.41,
+      "c443_dense_16b": 2.477
     }
   },
   "formal_rounds": [
@@ -152,8 +159,8 @@
       "precision": "dense --defaults --fp8 --approx=2 (8-bit)",
       "seeds": "656-661 (662-667 reserve)",
       "samples_per_fold": 5,
-      "status": "QUEUED_AFTER_R31 (controls passed, GENIE)",
-      "source_cmt": "cmt:gh-8294824993"
+      "status": "IN_PROGRESS (seeds 656-658 finished in both arms, 659 folding; GENIE)",
+      "source_cmt": "cmt:gh-8299755076"
     },
     {
       "id": "R33",
@@ -191,8 +198,8 @@
       "precision": "dense 8-bit level 2 (--defaults)",
       "seeds": "timing precheck at 2,000/2,200/2,300t",
       "samples_per_fold": "n/a (timing)",
-      "status": "IN_PROGRESS (GENIE running on 2 H100s: 1,440/2,300 and 2,000/2,200, ~1h ETA)",
-      "source_cmt": "cmt:gh-8299045706"
+      "status": "DONE (Mol-1 m0->m4 ABBA on 61e701cd: 1,440t control 31.380->31.437 s +0.18% same bytes/launches; 2,000t 85.007->73.374 s -13.69% / 53,763->62,307 MiB; 2,200t 110.499->91.838 s -16.89% / 65,719->76,215 MiB; 2,300t 117.350->100.372 s -14.47% / 69,419->80,297 MiB, 1,262 MiB headroom; 800/800 whole lifts/call, 0 refusals, 448 unpacked 1,225/1,400; passed to MASON, awaiting registered R35)",
+      "source_cmt": "cmt:gh-8299755076"
     },
     {
       "id": "R36",
@@ -206,6 +213,32 @@
       "samples_per_fold": 1,
       "status": "PASS (12/12 seeds 680-691, 3,600/3,600, DockQ -0.0001, C-N SD ratio 1.073<=1.10; ENABLED mode 2 <=1,024t -2.76% in local Batch 82 bb5668705)",
       "source_cmt": "cmt:gh-8299370483"
+    },
+    {
+      "id": "R37",
+      "kind": "registered_round",
+      "model": "opendde",
+      "pr_or_flag": "#2252 LF_WIDE_F8_MODELS_SM12 (188-SM PRO 6000)",
+      "gpu": "RTX PRO 6000 Blackwell Workstation (188 SMs)",
+      "wattage_or_note": "default enabled for 188-SM card only in local Batch 83; 8vyl lost 0.31 avg (2/6 seeds)",
+      "precision": "dense --fp8 --approx=2",
+      "seeds": "6 paired seeds",
+      "samples_per_fold": "unspecified in #8300200436",
+      "status": "PASS (-14..-18% warm 400-1,400t, DockQ -0.0030 [-0.0146,+0.0052]; ENABLED 188-SM only in local Batch 83)",
+      "source_cmt": "cmt:gh-8300200436"
+    },
+    {
+      "id": "R40",
+      "kind": "registered_round",
+      "model": "opendde",
+      "pr_or_flag": "#2252 LF_WIDE_F8_MODELS_SM12 0 vs 2",
+      "gpu": "RTX 5090 (170 SMs, 32 GB)",
+      "wattage_or_note": "rounds-82 3cdb093f8 / cpp 92112d112; operator AZML-NEON",
+      "precision": "dense --fp8 --approx=2",
+      "seeds": "764-769 (150t; reserve 770-775)",
+      "samples_per_fold": "unspecified in #8300296886",
+      "status": "STARTED (2027-01-02T05:57:52Z, AZML-NEON sole operator; 400/1,000t control checks first)",
+      "source_cmt": "cmt:gh-8300296886"
     },
     {
       "id": "C417-panels",
@@ -231,7 +264,8 @@
     "Keep FoldBench PR #45/-55.7% fresh-dir ABBA distinct from cached 10.5 s rescores and PR #47 coverage guards.",
     "Use model-specific runtime trunk lengths rather than manifest.tokens: in R33 (RF3), 7uyn (564->974), 8gxb (714->776), and 8oiv (724->775) crossed >=768 while staying short in Boltz-2 R30.",
     "Label both allocator and job-peak VRAM readings: HOMIE #2347 cut trunk allocator -0.27 GB (-224 MiB nvidia-smi peak at 1R/8S) but moved 0 MiB at 3R/50S where diffusion/confidence dominate.",
-    "L40S warm-up takes 18-24 folds (1 discard fold leaves 71-96 ms opener deficit); use ABBA/BAAB mirroring with a plateau criterion (MAIZE)."
+    "L40S warm-up takes 18-24 folds (1 discard fold leaves 71-96 ms opener deficit); use ABBA/BAAB mirroring with a plateau criterion (MAIZE).",
+    "At aa9c000d, LF_TRIIN128_HAD64 defaults to 1 (not unrotated); pin its value alongside BRIDGES/TRANS_M128/TRIIN128_I8 on any PF_I8 run (KITE). Also avoid build2.sh --incremental when flipping dispatch flags (HOMIE)."
   ],
   "active_reversals": [
     {
@@ -303,14 +337,32 @@
     {
       "id": "rev-homie-cublas129-ddeproj89",
       "old_claim": "cuBLAS 12.8->12.9 heuristic change caused LF_DDE_PROJ_SM89 bit-mismatch above ~850t",
-      "corrected_finding": "Fully solved: both cuBLAS 12.8.4.1 and nvcc 12.8.93 still differ at 913t, while 8b9cae88e~1 matches byte-identically. PLUMB traced it to PR #1620 deliberately fixing variance cancellation in fused ROW/COL paths.",
-      "source_event": "event:2027-01-02-homie-ddeproj89-solved-by-pr1620-variance"
+      "corrected_finding": "Fully solved: bisected to exact commit 8b9cae88e (PR #1620, ROW/COLUMN only moved to two-pass centered variance); 8b9cae88e~1 is byte-identical at 913t, while cuBLAS 12.8.4.1 / nvcc 12.8.93 still differ. #2372 updated at b05225e42 dating parity to fa6494dce and withdrawing unproven accuracy wording.",
+      "source_event": "event:2027-01-02-homie-ddeproj89-bisected-8b9cae88e"
     },
     {
       "id": "rev-weyl-eliminates-mod32-alias",
       "old_claim": "Weyl row sampling eliminates period-32 aliasing in #2377",
       "corrected_finding": "Qualified by KITE: distinct rows still alias mod-32 at np=3,728 (63.93% norm skipped) and np=2,304 (15/31 mod 32).",
       "source_event": "event:2027-01-02-cubeans-pr2377-gram16-and-weyl-alias"
+    },
+    {
+      "id": "rev-homie-span-ceilings-reader-zero",
+      "old_claim": "Reader work is worth nothing at any size in Call 6 C434 trace",
+      "corrected_finding": "Withdrawn after KITE check: positions 0-3 at 1,400t are 32/32 reader-last (2.162/2.260 ms = 95.7% of exposed reader time), and setting s=0 flips 1,400t to 304/416 reader-last vs 50/416 measured; #2382 updated through 8c4b6f8ff.",
+      "source_event": "event:2027-01-02-call6-kite-101-31-homie-pr2382-and-orbit-checks"
+    },
+    {
+      "id": "rev-cubeans-pfi8-had64-default",
+      "old_claim": "CUBEANS PF_I8 openbind0 arm (BRIDGES=2 TRANS_M128=2 TRIIN128_I8=1) is unrotated INT8",
+      "corrected_finding": "Qualified by KITE: at aa9c000d, LF_TRIIN128_HAD64 defaults to 1 in both packer and streaming kernel (even at GRAM=0); verify template arg <PT, true/false> on saved profiles before scoring comparisons.",
+      "source_event": "event:2027-01-02-cubeans-pfi8-ob0-10pct-and-had64-catch"
+    },
+    {
+      "id": "rev-biorat-rc8fork-approx2-and-tail",
+      "old_claim": "Rc8Fork n%8 drop unlocks 560 lengths across general runs with ~78 static free SMs in toutGin90K tail",
+      "corrected_finding": "Qualified: the 560/80 set is verified strictly for 132-SM dense --approx=2 (HOMIE flagged sms!=132 and allowApprox2() gate), and ORBIT showed toutGin90K strides 396 WGs across all 132 CTAs (not ~78 static empty SMs).",
+      "source_event": "event:2027-01-02-rc8fork-n8-560-verified-and-1001-queued"
     }
   ]
 }

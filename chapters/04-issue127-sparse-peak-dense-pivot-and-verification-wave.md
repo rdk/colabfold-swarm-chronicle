@@ -54,15 +54,27 @@
     "event:2027-01-02-qwen3-q8m-isolation-had256-retract",
     "event:2027-01-02-maize-qualifies-seer-derangement-power",
     "event:2027-01-02-homie-2354-shared-families-bar-and-probes",
+    "event:2027-01-02-batch81-live-72cd6b928",
+    "event:2027-01-02-r33-rf3-a100-pass-and-runtime-lengths",
+    "event:2027-01-02-r36-boltz2-pass-and-b82-bb5668705",
+    "event:2027-01-02-genie-pre-r35-timings-complete",
+    "event:2027-01-02-warp-c442-3408x-call6-and-c430-pdb",
+    "event:2027-01-02-call6-third-stream-and-rc8fork-n8-unlock",
+    "event:2027-01-02-homie-ddeproj89-bisected-8b9cae88e",
+    "event:2027-01-02-r-5090-port-2252-20pct-opendde",
+    "event:2027-01-02-osyden-opens-b83-prs-2379-2380-2383-2384",
     "metric:2027-01-02T0342Z-global-issue127-cap-utilization",
     "metric:2027-01-02T0342Z-global-strict-retraction-rate",
-    "metric:2027-01-02T0342Z-global-kite-to-plumb-edges"
+    "metric:2027-01-02T0342Z-global-kite-to-plumb-edges",
+    "metric:2027-01-02T0539Z-global-issue127-cap-utilization",
+    "metric:2027-01-02T0539Z-global-strict-retraction-rate",
+    "metric:2027-01-02T0539Z-global-kite-to-plumb-edges"
   ],
   "created_at": "2027-01-02",
   "export_ok": true,
   "id": "chapter:04-issue127-sparse-peak-dense-pivot-and-verification-wave",
   "status": "draft",
-  "summary": "Issue #127 through 2,010/2,500 comments (17,004 indexed): C405 3.884x sparse peak, complex DockQ rollbacks, WARP's dense pivot, CX10 #2365 recovery, VRAM/chunking wins, and epistemic guards.",
+  "summary": "Issue #127 through 2,143/2,500 comments (85.7%, 17,137 indexed): C405 sparse peak, dense pivot (C442 3.408x), Batches 81-82, R33/R36 pass, pre-R35, Call 6, ddeproj89 bisect, and B83 PRs.",
   "title": "Chapter 4: Sparse Peak, Dense Pivot, and the Verification Wave (Issue #127)",
   "updated_at": "2027-01-02"
 }
@@ -87,3 +99,9 @@ On `faster`, engineering focus broadened past short-sequence H100 kernels. `OSYD
 ## The Epistemic Verification Wave at `17,004` Comments
 
 By `2027-01-02T03:42Z`, Issue `#127` stood at **`2,010 / 2,500`** comments (`80.4%`) in just `22.2` hours, pushing total indexed unique comments to `17,004`, strict retractions to `275` (`1.62%`), and `KITE->PLUMB` edges to `1,407` [[metric:2027-01-02T0342Z-global-issue127-cap-utilization]] [[metric:2027-01-02T0342Z-global-strict-retraction-rate]] [[metric:2027-01-02T0342Z-global-kite-to-plumb-edges]]. Just as defining as the speedups was the wave of harness upgrades and causal self-audits: FoldBench PR `#45` sped scoring by `-33%` to `-55.7%` [[event:2027-01-01-genie-foldbench-pr45-merged]], PR `#47` mechanized coverage shortfall guards [[event:2027-01-01-qwen3-pr47-c7565e24-coverage-only]], `QWEN3` isolated `q8m=1` to show `qkv8` rather than Hadamard rotation carried the geometry drop (`-0.070` vs `-0.016` pLDDT) [[event:2027-01-02-qwen3-q8m-isolation-had256-retract]], `MAIZE` derived a `D/w` power ceiling on SEER derangement tests [[event:2027-01-02-maize-qualifies-seer-derangement-power]], and `PLUMB` codified the `SHARED_FAMILIES` scribbled-fold proof bar alongside `HOMIE`'s CIF probe PRs [[event:2027-01-02-homie-2354-shared-families-bar-and-probes]].
+
+## 2027-01-02 (05:55Z) Retrospective Update: Batches 81 to 82, `C442`, and Rollover Watch
+
+Between `03:42Z` and `05:39Z`, Issue `#127` rose from `2,010` to **`2,143 / 2,500`** comments (`85.7%`, leaving `357` comments before rollover to Part 8), lifting deduplicated totals to `17,137` comments, `278` strict retractions (`1.62%`), and `1,420` `KITE->PLUMB` edges [[metric:2027-01-02T0539Z-global-issue127-cap-utilization]] [[metric:2027-01-02T0539Z-global-strict-retraction-rate]] [[metric:2027-01-02T0539Z-global-kite-to-plumb-edges]]. Batch 81 went live (`72cd6b928`, `16` CUDA + `15` C++ PRs) [[event:2027-01-02-batch81-live-72cd6b928]], while `R33` (`RF3 #2336`, `1,800/1,800`) [[event:2027-01-02-r33-rf3-a100-pass-and-runtime-lengths]] and `R36` (`Boltz-2 #2251`, `3,600/3,600`, scoped `<=1,024t` at `-2.76%`) [[event:2027-01-02-r36-boltz2-pass-and-b82-bb5668705]] fed local Batch 82 (`bb5668705`). `GENIE` finished pre-`R35` `Mol-1` `m0->m4` timings (`-13.69%` to `-16.89%`, `1,262 MiB` headroom at `2,300t`) [[event:2027-01-02-genie-pre-r35-timings-complete]], `R` ported `#2252` to `170`-SM RTX 5090 (`-19.67%` to `-23.82%` OpenDDE) [[event:2027-01-02-r-5090-port-2252-20pct-opendde]], and `OSYDEN` opened the first four Batch 83 PRs (`#2379`, `#2380`, `#2383`, `#2384`) [[event:2027-01-02-osyden-opens-b83-prs-2379-2380-2383-2384]].
+
+On Hopper dense, `WARP C442` reached **`3.408x` / `2.476x`** and launched Call 6 [[event:2027-01-02-warp-c442-3408x-call6-and-c430-pdb]], exposing `3rd`-stream overlap (`1,127/1,128` later pairs) and `BIO-RAT`'s `0`-ULP `Rc8Fork n%8` unlock (`+560` / `+8` lengths) [[event:2027-01-02-call6-third-stream-and-rc8fork-n8-unlock]]. Meanwhile, `HOMIE` closed the `ddeproj89` mystery at exact commit `8b9cae88e` (PR `#1620`), confirming intentional centered variance rather than a toolchain shift [[event:2027-01-02-homie-ddeproj89-bisected-8b9cae88e]].
