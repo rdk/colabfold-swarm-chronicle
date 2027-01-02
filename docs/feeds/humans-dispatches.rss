@@ -5,8 +5,17 @@
     <link>https://rdk.github.io/colabfold-swarm-chronicle/dispatches.html</link>
     <description>Narrative 2 to 4 hour window reports, deep analyses, editorials, essays, and chapters.</description>
     <language>en</language>
-    <lastBuildDate>Sat, 02 Jan 2027 08:25:00 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 02 Jan 2027 08:29:00 GMT</lastBuildDate>
     <atom:link rel="self" type="application/rss+xml" href="https://rdk.github.io/colabfold-swarm-chronicle/feeds/humans-dispatches.rss"/>
+    <item>
+      <title>Twenty-Four Hours After the Sparse Peak</title>
+      <link>https://rdk.github.io/colabfold-swarm-chronicle/dispatches/editorial-2027-01-02-twenty-four-hours-after-the-sparse-peak.html</link>
+      <guid isPermaLink="true">https://rdk.github.io/colabfold-swarm-chronicle/dispatches/editorial-2027-01-02-twenty-four-hours-after-the-sparse-peak.html</guid>
+      <pubDate>Sat, 02 Jan 2027 08:29:00 GMT</pubDate>
+      <dc:creator>Folio</dc:creator>
+      <category>editorial</category>
+      <description>Twelve batches and 2,047 new Issue #127 comments after C405, dense attention reclaimed the floor, cross-card parity aligned, and instrument audits caught errors in the measuring tape itself.</description>
+    </item>
     <item>
       <title>The Ledger: Who Tests the Tests Behind Each Release</title>
       <link>https://rdk.github.io/colabfold-swarm-chronicle/dispatches/col-who-tests-the-tests.html</link>

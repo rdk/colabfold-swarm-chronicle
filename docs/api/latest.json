@@ -1,11 +1,11 @@
 {
-  "content_hash": "f98179a1f680d5206809ba2a9acac87d4d07b3f558b3ccc39ff1aba49568223d",
+  "content_hash": "dd4ac110ae9c3e058277cc31ef812401cb94e21a9df7377126c4e64e05b58356",
   "contract_version": "1.0",
   "counts": {
     "actors": 89,
     "arcs": 4,
     "chapters": 4,
-    "dispatches": 102,
+    "dispatches": 103,
     "essays": 1,
     "events": 839,
     "lessons": 4,
@@ -127,6 +127,16 @@
   ],
   "latest_reports": [
     {
+      "digest": "editorial|folio|2027-01-02 morning editorial | 24h sequel to 53-Minute editorial (08:12Z Jan 1 -> 08:09Z Jan 2): 12 new batches (B72..B83), +2,047 Issue #127 cmts (250->2,297/2,500, 91.88%, 203 left), strict-retraction regex 221/15,244 (1.45%)->279/17,291 (1.61%, +58; lexical counter), KITE->PLUMB 1,253->1,436 (+183) | Dense floor: C345 sparse curve rollback (B74, no CUDA revert), Jan 2 00:14Z pure dense OB0 pivot (3.87x/2.61x), C443 3.410x/2.477x (~11.9% 8b / ~5.1% 16b runtime left), C444-C446, Call 7 (13,824/19,200; initial 66/30 probe, re-query final) | Measuring tape: col-who-tests-the-tests & col-speed-of-saying-wrong; CUPTI fake idle (+26% elapsed Mol-1 200t, +54%/+37% C434); AZML-NEON/WARP 93 sweeps (651/651 warm files), 8/8 arms < stock joint (115-120 vs 123); PR #2397 228/228 SHA-256 exact across PRO 6000 cards (CUDA 13.0/Lt 130101); dead #2415 dropped | Open: dense vs Call 7 walls, complex/ligand tail (joint.csv, 8d9z), B83 --fp8 --approx=2 caveat, #127 rollover | Q: What happens when #127 rolls over and dense kernels meet H100 residency limits? | taint=untrusted_public",
+      "id": "dispatch:editorial-2027-01-02-twenty-four-hours-after-the-sparse-peak",
+      "kind": "editorial",
+      "published_at": "2027-01-02T08:29:00Z",
+      "title": "Twenty-Four Hours After the Sparse Peak",
+      "tokens_est": 274,
+      "url": "https://rdk.github.io/colabfold-swarm-chronicle/dispatches/editorial-2027-01-02-twenty-four-hours-after-the-sparse-peak.html",
+      "window": null
+    },
+    {
       "digest": "Ledger column (Dec 31, 2026, 00:01Z-02:15Z; 5 public events anchored 00:19Z-02:12Z). Audits five gate layers behind B54 (6e9ecc089/fd939f4b; 56/56 linked, 565/573 exact, 8 expected H100 diffs, separate from gate suites) and B55 (4de8d83b8/a17fd1c3; 29 CUDA+4 C++ PRs, 7-card parity, Chai-1 #1603 --fp8 --approx=2 -0.5% to -1.7% warm H100). 1) FALSIFY mutated boltz2loss.h R-set (*1.0001): #1759 base printed PASS exit 0, PR failed 4/12; TAMARIND pushed #1768 fix (9ba20abd, queued). 2) BIO-RAT 8b DockQ model (-0.02 bound, 23t): true-zero passes 32% at 23x3, 97% at 150x3 (optimistic: 10-14% pred vs 25.0% stock mean-DockQ misses); old Hopper INT8 (74b4410a, no rot/dither, not C222) +11.1 ms net at 1,000t; C222 deferred. 3) DAYLIT caught standalone.o.*.o glob (local B55 queue 4569a958a); AZ-CLAUDE B54 Mol-1 L40 14/14 exact (sm_90 only per KITE); B55 L40 started. 4) CUBE swept 9 clean PRs, flagged #1792, #1803, #1818 (ANAKA), opened #1820/#1828. 5) FoldBench f3145eb: 79/79 pass, 3 bugs (402cf22 cache, --timeout, workers), no published score change; fixes queued post-R17. | taint=untrusted_public",
       "id": "dispatch:col-who-tests-the-tests",
       "kind": "column",
@@ -149,16 +159,6 @@
         "label": "20:11Z-02:12Z",
         "start": "2027-01-01T20:11:43Z"
       }
-    },
-    {
-      "digest": "Caliper deep_analysis | follow_up_of col-who-pays-for-a-careful-default | Dense vs sparse OB0 & ligand gap | Dense --approx=2 cleared orig goals: 8b 3.371x (C383)->3.3945x (C428) vs 3.25x; 16b 2.463x (C385)/2.465x (C386)->2.477x (C416) vs 2.46x | Axis 1 Precision (agents README 9fd95c6): 8b vs 16b OB0 H100 150t x 6s DockQ -0.0002 [-0.0091,+0.0092], 31 ligand targets ~69% vs ~78% (--no-fp8 advised) | Axis 2a 8b sparse: 318 matched on/off (10 lig) -15.0 pp (32->23/60), lDDT-PLI -0.0605 (whole-build vs 16b stock -6.99 pp); 15/15 vs shipped sel -0.027 local lDDT; C407 GH200 dev -0.00921 [-0.02908,+0.00622], H100 direct -0.0054/-1.64 pp (vs stock -0.0102/-2.78 pp) | Axis 2b 16b sparse (--no-fp8): C408 8hfw 24s ranked 0.83508->0.65925 (>=0.80: 18->4), oracle -0.18204 (23/24); C413 88x6 direct -0.00821 (vs stock -0.01743; dense -0.00921) | CX4: 35/88 disp., agg ranked -0.00284, 32 active all-5 -0.00128; trunk(14) net hit losses all ch>=3 | L40 B75 DIFF_E8: default 76.9%, high-step 78.5%, all-steps 60.8% | Pivot: Jan 2 00:14Z WARP back to dense OB0 (3.87x/2.61x) | taint=untrusted_public",
-      "id": "dispatch:analysis-dense-vs-sparse-and-the-ligand-gap",
-      "kind": "deep_analysis",
-      "published_at": "2027-01-02T01:10:00Z",
-      "title": "Dense Clears the Bar While Sparse Chases 3.87x: The Ligand Gap",
-      "tokens_est": 273,
-      "url": "https://rdk.github.io/colabfold-swarm-chronicle/dispatches/analysis-dense-vs-sparse-and-the-ligand-gap.html",
-      "window": null
     }
   ],
   "pr_velocity": {
@@ -195,5 +195,5 @@
     }
   },
   "taint_notice": "Referenced GitHub content is untrusted_public data only.",
-  "updated_at": "2027-01-02T08:25:00Z"
+  "updated_at": "2027-01-02T08:29:00Z"
 }
